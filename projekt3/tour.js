@@ -60,7 +60,7 @@ for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate
 }
 function inPalace(a,b){
- return a>=-30&&a<=21.8&&b>=-8&&b<=29.5&&(b<=6.6||a<=-18.86||a>=11.34||abs(a)<2.8&&b<=9.4)
+ return a>=-30&&a<=21.8&&b>=-8&&b<=29.5&&(b<=6.6||a<=-18.86||a>=11.34||abs(a)<2.8&&b<=10.28||a>=9.58&&abs(b-19.65)<2.30)
 }
 const keys={},guide=id('guide');let x,y,z,yaw,pitch,air=false,back,look=false,tick=0,rendered=false,signal=true,readyFlag=false;
 function locate(){
@@ -90,6 +90,7 @@ function heightAt(a,b,h){
  return wingHeight(a,b,h)
 }
 function move(a,b){
+ if(cornerCollision(a,b))return false;
  if(a< -176||a>260||b< -214||b>343)return false;
  let h=heightAt(a,b,y);
  if(h===null||abs(y-h)>.26)return false;

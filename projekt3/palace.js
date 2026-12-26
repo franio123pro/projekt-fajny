@@ -1,10 +1,10 @@
 const eave=2*F;
-// Centimetre coordinates read from the two 1983 drawings. The same outlines
+// Coordinates estimated in centimetres from the two 1983 drawings. The same outlines
 // bound the slabs, curved masonry, collision checks and both plan views.
 const metres=points=>points.map(([x,z])=>[x/100,z/100]);
 const bayX=1.30;
-const bayShoulder=metres([[218,-638],[211,-644],[203,-653],[195,-664],
- [187,-677],[180,-691],[174,-706],[169,-722],[166,-739],[165,-760]]);
+const bayShoulder=metres([[218,-638],[218,-674],[207,-680],[197,-688],
+ [188,-696],[180,-706],[174,-717],[169,-730],[166,-744],[165,-760]]);
 const stairShoulder=metres([[264,827],[120,971],[120,978]]);
 const portalShoulder=metres([[1148,1735],[1076,1735],[1069,1750],[1058,1764],
  [1045,1777],[1030,1788],[1014,1797],[996,1804],[977,1809],[958,1811]]);
@@ -24,21 +24,35 @@ function prism(points,y,h,color,material){
 function corner(edge,inner){
  const polygon=[...edge,...inner.slice().reverse()];
  profileEdges.push(edge);
- cornerSolids.push(polygon);
+ const xs=polygon.map(p=>p[0]),zs=polygon.map(p=>p[1]);
+ cornerSolids.push({polygon,minX:Math.min(...xs)-.205,maxX:Math.max(...xs)+.205,
+  minZ:Math.min(...zs)-.205,maxZ:Math.max(...zs)+.205});
  prism(polygon,0,eave,plaster,'wall');
- for(let y of [.23,F,eave])prism(polygon,y-.095,.19,sill,'stone')
+ // Follow the outside edge only. A second full prism would flicker on the plaster.
+ for(let i=1;i<edge.length;i++){
+  const [x,z]=edge[i-1],[u,v]=edge[i];
+  for(const y of [.23,F,eave])
+   box((x+u)/2,y,(z+v)/2,Math.hypot(u-x,v-z)+.025,.19,.12,sill,'stone',0,Math.atan2(z-v,u-x))
+ }
 }
 function cornerCollision(x,z){
- if(z>0&&z<6.4||z>10.6&&z<17||z>22.3||z<0&&z> -6)return false;
- for(const polygon of cornerSolids){
+ for(const {polygon,minX,maxX,minZ,maxZ} of cornerSolids){
+  if(x<minX||x>maxX||z<minZ||z>maxZ)continue;
+  let inside=false;
   for(let i=0;i<polygon.length;i++){
    const [u,v]=polygon[i],[a,b]=polygon[(i+1)%polygon.length];
    const dx=a-u,dz=b-v;
+   if((v>z)!==(b>z)&&x<u+dx*(z-v)/dz)inside=!inside;
    const t=T.MathUtils.clamp(((x-u)*dx+(z-v)*dz)/(dx*dx+dz*dz),0,1);
    if((x-u-t*dx)**2+(z-v-t*dz)**2<.205**2)return true
   }
+  if(inside)return true
  }
  return false
+}
+// Recess slab edges in the masonry so no faces coincide on the facade.
+function insetSlab(outline,cx,cz){
+ return outline.map(([x,z])=>[x+(cx-x)*.04,z+(cz-z)*.04])
 }
 function projections(){
  for(const s of [-1,1]){
@@ -47,22 +61,30 @@ function projections(){
   corner(portalEdge(s),[[11.48,19.65+s*1.44],[11,19.65+s*1.44],
    [10.26,19.65+s*.92],[9.58,19.65+s*.92]]);
  }
- for(const b of [0,F]){
-  prism(bayOutline,b-.17,.17,white,'parquet');
-  prism(bayOutline,b+F-.24,.16,white,'wall');
-  prism(portalOutline,b-.17,.17,white,'stone');
-  prism(portalOutline,b+F-.24,.16,white,'wall');
-  for(const s of [-1,1]){
-   wall(1,bayX+s*1.93,-6.38,-5.35,b,windows([-5.91],.78),plaster,F,.5);
-   wall(1,s*2.41,6.45,8.27,b,[],plaster,F,.46)
-  }
-  wall(0,-7.36,.11,2.49,b,windows([.65,1.95],.96),plaster,F,.48);
-  wall(0,10.025,-1.2,1.2,b,windows([0],1.96,b?.02:1.55,b?2.45:2.28),plaster,F,.49);
-  wall(1,9.92,18.73,20.57,b,[[19.65,1.57,b?'win':'door']],plaster,F,.68)
+ // Return the outline to the front planes at the window jambs.
+ for(const s of [-1,1]){
+  profileEdges.push([[bayX+s*1.65,-7.6],[bayX+s*1.19,-7.6]]);
+  profileEdges.push([[s*1.2,9.78],[s*1.2,10.27]]);
+  profileEdges.push([[9.58,19.65+s*1.44],[9.58,19.65+s*.92]])
  }
- prism(stairOutline,7.44,.18,0x6a918e,'wall');
+ const baySlab=insetSlab(bayOutline,bayX,-5.35);
+ const portalSlab=insetSlab(portalOutline,11.48,19.65);
+ for(const b of [0,F]){
+  prism(baySlab,b-.17,.17,white,'parquet');
+  prism(baySlab,b+F-.24,.16,white,'wall');
+  prism(portalSlab,b-.17,.17,white,'stone');
+  prism(portalSlab,b+F-.24,.16,white,'wall');
+  for(const s of [-1,1]){
+   wall(1,bayX+s*1.93,-6.38,-5.35,b,windows([b?-6.02:-5.91],b?.62:.87),plaster,F,.5,bayX+s*2.18);
+   wall(1,s*2.41,6.45,8.27,b,[],plaster,F,.46,s*2.64)
+  }
+  wall(0,-7.36,.11,2.49,b,windows([.63,1.89],.94),plaster,F,.48,-7.60);
+  wall(0,10.025,-1.2,1.2,b,windows([0],1.96,b?.02:1.55,b?2.45:2.28),plaster,F,.49,10.27);
+  wall(1,9.92,18.73,20.57,b,[[19.65,1.57,b?'win':'door']],plaster,F,.68,9.58)
+ }
+ prism(insetSlab(stairOutline,0,6.45),7.44,.18,0x6a918e,'wall');
  for(const y of [.23,F,eave]){
-  box(bayX,y,-7.37,2.39,.19,.59,sill,'stone');
+  box(bayX,y,-7.37,3.32,.19,.59,sill,'stone');
   for(const s of [-1,1])box(bayX+s*1.93,y,-5.86,.59,.19,1.05,sill,'stone')
  }
 }
@@ -72,8 +94,8 @@ function palaceShell(){
  for(let b of [0,F]){
  wall(0,6.45,-19,-2.62,b,[...windows([-17.25,-14.5,-9.6,-6.8]),b?[-4.32,1.5,'win']:[-4.32,2.02,'gate']]);
  wall(0,6.45,2.62,11.48,b,[...windows([4.3,7.1,9.55])]);
- wall(0,-5.35,-29.84,-.38,b,[...windows(b?[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9,-6.1]:[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9]),...(b?windows([-3.61]):[[-3.61,1.98,'win',.12,2.77]])]);
- wall(0,-5.35,2.98,11,b,windows([5.85,9]));
+ wall(0,-5.35,-29.84,-.88,b,[...windows(b?[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9,-6.1]:[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9]),...(b?windows([-3.61]):[[-3.61,1.98,'win',.12,2.77]])]);
+ wall(0,-5.35,3.48,11,b,windows([5.85,9]));
  wall(1,-29.84,-5.35,29.3,b,windows(b?[-2.2,2,5.1,8.7,12.7,16,19.5,23.1,26.4]:[2,5.1,8.7,12.7,16,19.5,23.1,26.4]));
  wall(1,-19,6.4,29.3,b,[...windows([9,13,16.2,21.9,26.7]),b?[19,1.35,'win']:[19,1.6]]);
  wall(0,29.3,-29.84,-19,b,windows([-27,-23]));
@@ -95,7 +117,7 @@ function palaceShell(){
  }
  for(let y of [.23,F,eave]){
  let c=y==.23?0xc1ac91:0xbdb7aa;
- for(let [x,z,w,d] of [[-24.42,29.3,11.28,.42],[16.565,29,10.57,.41],[-10.8,6.45,16.35,.49],[7.05,6.45,8.86,.49],[-29.84,12,.48,34.9],[-19,18,.48,22.8],[11.48,17.75,.48,22.58],[21.65,15.4,.48,27.46],[-15.11,-5.35,29.46,.48],[6.99,-5.35,8.02,.48]]){
+ for(let [x,z,w,d] of [[-24.42,29.3,11.28,.42],[16.565,29,10.57,.41],[-10.8,6.45,16.35,.49],[7.05,6.45,8.86,.49],[-29.84,12,.48,34.9],[-19,18,.48,22.8],[11.48,17.75,.48,22.58],[21.65,15.4,.48,27.46],[-15.36,-5.35,28.96,.48],[7.24,-5.35,7.52,.48]]){
  if(y<F&&z==6.45&&x<0)continue;
  if(y<F&&d>21&&(x==11.48||x==-19))continue;
  box(x,y,z,w,.19,d,c,'stone');
@@ -104,7 +126,7 @@ function palaceShell(){
  roof(-9.18,.55,41.32,11.8,eave,6.05);roof(-24.42,11.975,10.84,34.65,eave,5.8,true);roof(16.565,15.4,10.17,27.2,eave,5.65,true);
  // Garden bay, NID p. 27. The octagonal cap meets the main roof.
  onion(bayX,-6.02,eave,2.39,5.04);
- for(let x of [.65,1.95])for(let b of [0,F])
+ for(let x of [.63,1.89])for(let b of [0,F])
   chain(t=>[x+.53*cos(PI*t),b+2.91+.32*sin(PI*t),-7.65],18,.1,ivory,'stone');
  gable(-24.42,29.46,eave,5.56);gable(16.565,29.16,eave,5.23);
  for(let x of [-14.45,-7.62,5.52]){
@@ -196,7 +218,9 @@ function staircase(){
  }
  for(let z of [2.77,3.23])chain(t=>[1.31+1.16*cos(t*PI),F+2.65+.51*sin(t*PI),z],36,.158,0x833e28,'wood');
  chain(t=>[1.31+1.16*cos(t*PI),F+2.65+.51*sin(t*PI),3],32,.128,0x803e2c,'wood',boxGeo);
- for(let x of [-1.1,0,1.1])plant(x,2.15,8.75,.48)
+ // Stone base under the recessed window, beyond the circular treads.
+ prism([[-2.18,8.27],[-1.2,9.25],[-1.2,9.78],[1.2,9.78],[1.2,9.25],[2.18,8.27]],0,1.55,ivory,'stone');
+ for(let x of [-.76,0,.76])plant(x,1.55,9.48,.42)
 }
 function plan(){
  floor(-29.84,11,-5.4,6.5,0);

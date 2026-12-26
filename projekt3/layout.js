@@ -26,10 +26,16 @@ function showView(which){
  }
  const paper='#fbfaf4';
  if(!attic){
- rect(-29.84,-5.35,40.84,11.8,paper);rect(-29.84,6.45,10.84,22.85,paper);rect(11,1.8,.48,4.65,paper);rect(11.48,1.8,10.17,27.2,paper);rect(-1.7,-7.85,5.5,2.5,paper);
- rect(-2.6,6.45,5.2,2.74,paper);
+ rect(-29.84,-5.35,40.84,11.8,paper);rect(-29.84,6.45,10.84,22.85,paper);rect(11,1.8,.48,4.65,paper);rect(11.48,1.8,10.17,27.2,paper);
+ for(const outline of [bayOutline,stairOutline,portalOutline])
+  svg+='<polygon points="'+outline.join(' ')+'" fill="'+paper+'"/>';
+ svg+='<clipPath id="bayClip"><polygon points="'+bayOutline.join(' ')+'"/></clipPath>';
+ svg+='<clipPath id="stairsClip"><polygon points="'+stairOutline.concat([[2.64,3],[-2.64,3]]).join(' ')+'"/></clipPath>';
+ svg+='<g clip-path="url(#bayClip)">';
+ region(-.88,-7.6,3.48,-5.35,'Wykusz',b?45:21);
+ svg+='</g>';
  region(11,-5.665,16.015,-.455,'Wieża');
- if(!b)region(-1.7,-7.85,3.8,-5.35,'Wykusz',21);
+
  if(!b){
  region(-29.84,-5.35,-19,-.45,'Czytelnia',46);
  region(-19,-5.35,-11.25,-.45,'Biblioteka',6);
@@ -55,7 +61,7 @@ function showView(which){
  region(-29.84,-5.35,-19,-.45,'Pracownia krajobrazu',52);
  region(-19,-5.35,-11.25,-.45,'Laboratorium',50);
  region(-11.25,-5.35,-5.18,1,'Biologia',29);
- region(-1.7,-7.85,3.8,-5.35,'Wykusz',45);
+
  region(-5.18,-5.35,7.6,1,'Sala historyczna',5);
  region(-29.84,-.45,-19,6.56,'Język polski',51);
  region(-19,-.45,-11.25,6.45,'Chemia',7);
@@ -69,7 +75,10 @@ function showView(which){
  region(13.68,11.97,21.65,17.36,'Informatyka',8);
  region(11.48,23.41,18.43,29,'Pracownia|komputerowa')
  }
- region(-2.54,3,2.54,9.19,'Schody|z lwem',b?23:4);
+ svg+='<g clip-path="url(#stairsClip)">';
+ region(-2.54,3,2.54,10.27,'Schody|z lwem',b?23:4);
+ svg+='</g>';
+ for(const edge of profileEdges)svg+='<polyline points="'+edge.join(' ')+'" stroke="#43504b" stroke-width=".187" fill="none" pointer-events="none"/>';
  region(-25.85,18.05,-21.55,21.39,'Schody',b?43:42);
  region(15.2,18.17,18.54,22.47,'Schody',b?44:26);
  label(-4.11,18.32,'DZIEDZINIEC',13.5,'cap',1.09);

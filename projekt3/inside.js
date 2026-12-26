@@ -213,13 +213,13 @@ function notice(x,y,z,w,h,ang=0){
 }
 function lobby(){
  mosaic();
- zone('Schody marmurowe','Pałac　/　Ryzalit od dziedzińca',-2.56,2.56,3.06,9.3,0,7);
+ zone('Schody marmurowe','Pałac　/　Ryzalit od dziedzińca',-2.56,2.56,3.06,10.27,0,7);
  zone('Hol główny','Pałac　/　Parter',-6.3,4.81,1,6.6);
  zone('Przedsionek Laguny','Pałac　/　Parter',-11.25,-6.3,1,6.6);
  zone('Hol na piętrze','Pałac　/　I piętro',-11.25,11,1,6.61,F);
  zone('Błękitna Laguna','Pałac　/　Pokój holenderski',-19,-11.25,-.45,6.5);
  zone('Korytarz z flizami','Pałac　/　Przy sekretariacie',-5.22,-2,-5.35,1);
- zone('Sekretariat','Pałac　/　Parter',-2.03,4.81,-7.85,1);
+ zone('Sekretariat','Pałac　/　Parter',-2.03,4.81,-7.6,1);
  for(let [s,p,a,b,h] of [[0,1.187,-6.27,-4.76],[0,1.187,-2.77,4.79],[0,6.24,-6.22,-5.39],[0,6.24,-3.29,-2.62],[0,2.82,.11,2.53],[1,-6.106,1.2,2.69],[1,-6.106,4.58,6.21],[1,-2.74,3.02,6.3],[1,2.74,3.03,6.24],[1,4.62,1.15,2.45],[1,4.62,4.46,6.26],[0,6.23,2.69,4.71,.78]])panels(s,p,a,b,0,h||3.52,0xa46e4a);
  for(let [s,p,u,w] of [[1,-6.11,3.64,1.88],[0,1.19,-3.77,2.08],[0,6.25,-4.32,2.15]]){
  let h=p>6?3.27:2.68;
@@ -348,14 +348,16 @@ function laguna(){
  for(let x of [-11.44,-18.77])chain(t=>[x,2.484+.292*sin(PI*t),3.45+.79*cos(PI*t)],18,.097,ivory);
 }
 function offices(){
- for(let [s,p,a,b] of [[0,-7.65,-1.49,-1.28],[0,-7.65,.81,1.36],[0,-7.65,3.37,3.67],[0,-5.15,3.9,4.62],[1,3.61,-7.57,-5.29],[1,-1.51,-7.57,-5.33]]){
- panels(s,p,a,b,0,.793);
- strip(s,p,(a+b)/2,3.16,b-a,.662,.069,walnut,'wood')
+ panels(0,-7.07,.15,2.45,0,.79);
+ for(let x of [.63,1.89])plant(x,.94,-6.99,.32);
+ for(let sign of [-1,1]){
+  const edge=bayX+sign*1.63;
+  panels(1,edge,-6.37,-5.36,0,.79);
+  box(bayX+sign*1.39,.4,-6.72,.87,.79,.07,walnut,'wood',0,sign*-1)
  }
- for(let x of [-.24,2.37]){panels(0,-7.637,x-.99,x+.99,0,.807);plant(x,.94,-7.42,.43)}
- ceiling(1.07,-6.451,5.21,2.41,3.54);
- let x=1.28,z=-5.87;
- for(let [w,h,y] of [[3.31,.026,.031],[3.17,.022,.053],[2.99,.022,.068],[1.58,.082,.812],[.21,.766,.42],[.66,.08,.113]])rod(x,y,z,w,h,y<.07?y==.053?ivory:0x8b3831:0x854125,y<.07?'plain':'wood');
+ let x=bayX,z=-5.45;
+ hit(x,z,1.36,1.36,0,.86);
+ for(let [w,h,y] of [[2.9,.026,.031],[2.8,.022,.053],[2.7,.022,.068],[1.58,.082,.812],[.21,.766,.42],[.66,.08,.113]])rod(x,y,z,w,h,y<.07?y==.053?ivory:0x8b3831:0x854125,y<.07?'plain':'wood');
  rod(x,.859,z,.829,.013,white);plant(x,.87,z,.416);
  for(let j=0;j<5;j++){
  let a=j*TAU/5,u=x+cos(a)*1.13,v=z+sin(a)*1.13;

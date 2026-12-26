@@ -174,7 +174,7 @@ function frontage(){
  }
  for(let x of [-18.71,11.2])for(let z of [6.82,17.4,28.76])rod(x,3.86,z,.112,7.77,0x524438);
  for(let [x,z,s] of [[11.48,19.65,-1],[-19,19,1],[11.48,9.5,-1]]){
- let p=x+(z==19.65?1.09:.2)*s;
+ let p=x+(z==19.65?1.98:.2)*s;
  for(let a of [-1,1]){
  box(p,1.41,z+a*.925,.31,2.91,.197,0xe0d5c4,'stone');
  for(let y of [.17,2.66,2.747])box(p,y,z+a*.921,.368,.094,.291,0xf5e6d3,'stone')
@@ -212,7 +212,7 @@ function frontage(){
 // Courtyard entrances. Hinged leaves open as the visitor approaches.
 const entries=[];
 function doors(){
- for(let [u,b,v,w,kind] of [[-19,0,19,1.6,0],[10.53,0,19.65,1.57,1],[11.33,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
+ for(let [u,b,v,w,kind] of [[-19,0,19,1.6,0],[9.92,0,19.65,1.57,1],[11.33,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
  let group=new T.Group();group.position.set(u,b,v);sc.add(group);
  let wings=[];
  for(let s of [-1,1]){
@@ -252,7 +252,7 @@ function swingSides(dt){
  let target=!air&&abs(d.b-y)<1.17&&Math.hypot(x-d.u,z-d.v)<2.57?1.545:0;
  if(abs(target-d.angle)<.0001)continue;
  d.angle=dt>.3?target:T.MathUtils.damp(d.angle,target,10,dt);
- for(let i=0;i<2;i++)d.wings[i].rotation.y=(d.u==10.53||d.u==11.33?-1:1)*(i*2-1)*d.angle;
+ for(let i=0;i<2;i++)d.wings[i].rotation.y=(d.u==9.92||d.u==11.33?-1:1)*(i*2-1)*d.angle;
  signal=true
  }
 }

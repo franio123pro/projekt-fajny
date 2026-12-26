@@ -55,6 +55,16 @@ const right=[[16.035,17.8],[16.035,21.88],[17.705,21.88],[17.705,17.8]];
 roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...right,[15.13,17.8],[15.13,7.59]],2*F);
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);
+assert.equal(cornerSolids.length,6);
+for(const {polygon} of cornerSolids){
+ for(const [a,b] of polygon)assert(cornerCollision(a,b));
+}
+assert(cornerCollision(-.36,-7.04));
+assert(!cornerCollision(bayX,-6.59));
+assert(!cornerCollision(9.92,19.65));
+roundTrip(45,[[1.3,-6.84]],F);
+roundTrip(53,[[138,-104],[184,-104]],0);
+roundTrip(54,[[-64.4,-130],[-64.4,-15],[-65,41.6],[-67.5,104.7],[-68.6,127],[-76,127]],0);
 for(let floor=1;floor<=3;floor++){
  showView(floor);
  const links=[...id('scheme').innerHTML.matchAll(/data-jump="([0-9]+)"/g)];
@@ -86,7 +96,7 @@ for(let pos=0;pos<queue.length;pos++){
  for(let [i,j] of [[u-1,v],[u+1,v],[u,v-1],[u,v+1]]){
   if(i< -155||i>115||j< -45||j>180)continue;
   const a=i/5,b=j/5,t=heightAt(a,b,h);
-  if(t===null||abs(t-h)>.26)continue;
+  if(cornerCollision(a,b)||t===null||abs(t-h)>.26)continue;
   const k=i*1000+j+Math.round(t*10)*1e6;
   if(seen.has(k))continue;
   seen.add(k);
@@ -99,21 +109,41 @@ for(const s of stops.filter(s=>inPalace(s.x,s.z))){
  const k=Math.round(s.x*5)*1000+Math.round(s.z*5)+Math.round(s.y/F)*1e6;
  assert([0,1,-1,1000,-1000].some(offset=>near.has(k+offset)),s.name+' unreachable')
 }
-Object.assign(model,{layoutWalls,F});
+Object.assign(model,{layoutWalls,F,profileEdges});
 console.log(stops.length+' stops and round trips OK');
 `,env);
 if(process.argv.includes('--overlay')){
- const {layoutWalls,F}=env.model;
- const layers=[[20,'parter',2121,1757,1262,697,29.7,0],[22,'pietro',2034,1758,1173,710,29.1,F]];
- let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie ścian, pomarańcz oznacza okna. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
- for(const [page,name,w,h,x,y,scale,b] of layers){
+ const {layoutWalls,F,profileEdges}=env.model;
+ const layers=[[20,'parter',2121,1757,1261,697,29.7,0,-.55],[22,'pietro',2034,1758,1169,710,29.1,F,.87]];
+ let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%;display:block;max-height:85vh}button,label{font:inherit;padding:.45em;margin:.2em;cursor:pointer}button[aria-pressed=true]{background:#134a42;color:white}section{border-top:1px solid #ccc;padding-bottom:1em}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie prostych ścian i zewnętrzne lica występów, pomarańcz oznacza okna. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
+ for(const [page,name,w,h,x,y,scale,b,angle] of layers){
   const jpg='dokumentacja/rzuty/'+page+'-'+name+'-1983.jpg';
-  html+='<h2>NID s. '+page+' • '+scale+' px/m</h2><svg viewBox="0 0 '+w+' '+h+'"><image width="'+w+'" height="'+h+'" href="'+jpg+'"/><g transform="translate('+x+' '+y+') scale('+scale+') translate(0 -6.45)" fill="none" stroke-width=".15">';
+  const views={
+   'Cały rzut':[0,0,w,h],
+   'Wykusz':[page===20?1180:1100,page===20?250:265,220,145],
+   'Schody główne':[x-145,y-85,290,240],
+   'Wejście boczne':[x+210,y+scale*13.2-135,280,270]
+  };
+  html+='<section><h2>NID s. '+page+' • '+scale+' px/m</h2>';
+  for(const [label,rect] of Object.entries(views))
+   html+='<button aria-pressed="'+(label==='Cały rzut')+'" data-view="'+rect.join(' ')+'">'+label+'</button>';
+  html+='<label><input type="checkbox" checked> Obrys modelu</label><svg viewBox="0 0 '+w+' '+h+'"><image width="'+w+'" height="'+h+'" href="'+jpg+'"/><g transform="translate('+x+' '+y+') rotate('+angle+') scale('+scale+') translate(0 -6.45)" fill="none" stroke-width=".15">';
   for(const [level,side,p,f,t,win] of layoutWalls){
    if(level!==b||t<=f)continue;
    html+='<path stroke="'+(win?'#fa7110':'#00bca3')+'" d="M'+(side?p:f)+' '+(side?f:p)+'L'+(side?p:t)+' '+(side?t:p)+'"/>';
   }
-  html+='<rect stroke="#00bca3" x="10.885" y="-5.665" width="5.13" height="5.21"/></g></svg>';
+  for(const edge of profileEdges)html+='<polyline stroke="#00bca3" points="'+edge.join(' ')+'"/>';
+  html+='<rect stroke="#00bca3" x="10.885" y="-5.665" width="5.13" height="5.21"/></g></svg></section>';
  }
+ html+=`<script>
+ for(const section of document.querySelectorAll('section')){
+  const svg=section.querySelector('svg'),buttons=section.querySelectorAll('button');
+  for(const button of buttons)button.onclick=()=>{
+   svg.setAttribute('viewBox',button.dataset.view);
+   for(const other of buttons)other.setAttribute('aria-pressed',String(other===button))
+  };
+  section.querySelector('input').onchange=e=>svg.querySelector('g').style.display=e.target.checked?'':'none'
+ }
+ </script>`;
  fs.writeFileSync(__dirname+'/../porownanie-lokalne.html',html);
 }

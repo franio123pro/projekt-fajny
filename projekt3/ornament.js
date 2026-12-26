@@ -24,9 +24,9 @@ function ornaments(){
  beam([0,7.39,6.68],[2.25*cos(t),7.39,6.68+2.25*sin(t)],.041,ivory)}
  // Panelling around the stair glazing
  for(let i=0;i<3;i++){
- let x=(i-1)*1.18;
+ let x=(i-1)*.65;
  for(let s of [-1,1]){
- for(let j=0;j<5;j++)ball(x+s*(.17+.067*j),6.17-.076*j,9.041,.072,.135,.021,0x176c72,'plain',0,0,s*.61)
+ for(let j=0;j<5;j++)ball(x+s*(.09+.038*j),6.17-.076*j,9.89,.072,.135,.021,0x176c72,'plain',0,0,s*.61)
  }
  }
  // Villa scroll gable
@@ -113,16 +113,9 @@ function parkDetails(){
  hit(99+30*cos(a)*cos(.55)-44*sin(a)*sin(.55),302+30*cos(a)*sin(.55)+44*sin(a)*cos(.55),6,7)
  }
  // West wing doorway and faceted roof
- for(let z of [18.36,20.91]){
- box(10.91,3.83,z,.98,7.56,.36,plaster,'wall');
- for(let y of [.23,2.77,3.34,3.81,6.45,7.58])box(10.84,y,z,1.04,.21,.56,sill,'stone')
- }
- for(let y of [2.78,6.52])chain(t=>[10.39,y+.59*sin(PI*t),19.635+1.26*cos(PI*t)],18,.17,sill,'stone');
- box(10.94,3.54,19.65,1.22,.71,2.93,white,'stone');box(10.94,7.4,19.65,1.22,.97,2.93,plaster,'wall');
- for(let y of [3.83,7.72])box(10.97,y,19.65,1.46,.17,3.47,ivory,'stone');
- onion(11.35,19.65,7.78,2.04,4.35);
- for(let z of [18.9,19.65,20.4])box(10.54,5.27,z,.115,2.57,.108,walnut,'wood');
- box(10.54,5.36,19.65,.051,2.41,2.17,blue,'glass');
+ for(let y of [2.78,6.52])chain(t=>[9.5,y+.59*sin(PI*t),19.65+.98*cos(PI*t)],18,.17,sill,'stone');
+ for(let y of [3.83,7.72])box(9.88,y,19.65,.85,.17,2.86,ivory,'stone');
+ onion(10.98,19.65,7.78,2.17,4.35);
  // clipped evergreen beds along side elevations
  for(let u of [-31.17,22.88]){
  for(let j=0;j<6;j++){
@@ -150,7 +143,7 @@ function ceilingReliefs(){
  // Reading room, former office and bay.
  frame(-24.42,-2.9,3.51,2.44,.85,4,.17);
  frame(1.34,-2.12,3.54,2.22,2.05,4,.12);
- frame(1.05,-6.54,3.72,1.66,.92,4,.055);
+ frame(bayX,-6.23,3.51,1.12,.73,4,.055);
  // The salon has paired scrolls framing the central ornament.
  for(let s of [-1,1]){
   frame(1.2+s*2.52,-2.16,7.44,2.36,1.83,4,.054);
@@ -160,7 +153,7 @@ function ceilingReliefs(){
    for(let j=0;j<5;j++)ball(x+q*.22*cos(j*.58),7.39,z+side*.21*sin(j*.58),.21,.08,.092,cream,'wall',0,-q*side*j*.58)
   }
  }
- frame(1.05,-6.54,7.57,1.47,.94,4,.1);
+ frame(bayX,-6.23,7.36,1.12,.73,4,.1);
  frame(-15.13,3,F+3.51,1.12,.54,4,.09);
  frame(-26.565,25.8,F+3.51,2.05,2.24,8,.13)
 }

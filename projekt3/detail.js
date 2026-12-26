@@ -104,15 +104,15 @@ function strip(side,pos,u,y,len,h,d,c,k,block=false){
 }
 // Walls are specified by their transverse coordinate, endpoints and openings.
 const layoutWalls=[],palaceDoors=[];
-function wall(side,pos,a,b,y=0,open=[],color=plaster,height=F,th=.28){
+function wall(side,pos,a,b,y=0,open=[],color=plaster,height=F,th=.28,planPos=pos){
  if(side?pos>=-29.84&&pos<=21.65&&a>=-8&&b<=29.4:pos>=-8&&pos<=29.4&&a>=-29.84&&b<=21.65){
  let f=a;
  for(let [center,w=1.46,kind] of [...open].sort((a,b)=>a[0]-b[0])){
- layoutWalls.push([y,side,pos,f,center-w/2,false]);f=center+w/2;
- if(kind=='win')layoutWalls.push([y,side,pos,center-w/2,f,true]);
+ layoutWalls.push([y,side,planPos,f,center-w/2,false]);f=center+w/2;
+ if(kind=='win')layoutWalls.push([y,side,planPos,center-w/2,f,true]);
  else palaceDoors.push({level:y,side,pos,center,w,kind:kind||'door'})
  }
- layoutWalls.push([y,side,pos,f,b,false])
+ layoutWalls.push([y,side,planPos,f,b,false])
  }
  let last=a;
  function part(s,e,base,H){if(e-s>.004&&H>0)strip(side,pos,(s+e)/2,y+base+H/2,e-s,H,th,color,'wall',true)}

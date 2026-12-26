@@ -105,3 +105,17 @@ Kod źródłowy jest w folderze `projekt3`. W tym folderze uruchom `python3 buil
 W lewym skrzydle do pracowni dochodzi się od strony korytarza. Na piętrze matematyka i gabinet pielęgniarki mają oddzielne wejścia od schodów. W prawym skrzydle WC w modelu ma wejście od spocznika na parterze. Piętro ma w tym miejscu większą salę informatyczną. Te podziały i funkcje są przybliżone. Szkoła potwierdza numer 1, parter i lewe skrzydło dla gabinetu pedagoga. [Podstawa i ograniczenia korekt](Zrodla.md#kontrola-drzwi-i-dojść-do-klas).
 
 Polecenie `node projekt3/test_walk.cjs` sprawdza przejście środkiem otworów w obu kierunkach, dojście do gabinetu od dziedzińca, trasy schodami oraz punkty spaceru. Wynik dotyczy geometrii modelu.
+
+## Wykusz i występy od dziedzińca
+
+W [lokalnym porównaniu](../porownanie-lokalne.html) wybierz **Wykusz**, **Schody główne** lub **Wejście boczne**. Wyłączenie warstwy „Obrys modelu” odsłania sam skan. Dla występów rysowana jest zewnętrzna krawędź muru. Na prostych ścianach pozostałych części budynku linia biegnie po osi.
+
+| Element | Wymiar w modelu | Podstawa i ograniczenie |
+| --- | ---: | --- |
+| Wykusz od ogrodu | 436 cm przy elewacji, 330 cm z przodu | Na obu skanach widoczne jest zwężenie. Narożniki odwzorowano odcinkami. |
+| Wysunięcie wykusza | 211 cm | Od lica przy Z = −5,49 m do Z = −7,60 m, bez gzymsu |
+| Okna wykusza | 94 cm z przodu, 87 cm z boku na parterze i 62 cm na piętrze | Otwory szacowane z rysunku, ościeża uproszczone |
+| Ryzalit głównych schodów | 528 cm u nasady, 240 cm z przodu | Ścięte boki i wnęka pod witrażem. Zachowano witraż znany z materiałów szkoły. |
+| Wejście do prawego skrzydła | 460 cm u nasady, 288 cm z przodu | Profilowane narożniki, oś drzwi przy X = 9,92 m |
+
+Wartości w centymetrach opisują geometrię modelu. Piksel oryginalnego skanu odpowiada około 3,37 cm na parterze i 3,44 cm na piętrze. Grubość kreski, deformacja papieru i różnice między arkuszami zwiększają błąd. Do potwierdzenia dokładności 1 cm potrzebny jest aktualny pomiar obu lic murów, narożników i otworów, np. z inwentaryzacji geodezyjnej.

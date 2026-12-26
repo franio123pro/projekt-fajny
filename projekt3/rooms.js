@@ -88,7 +88,7 @@ function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
 }
 function palaceRooms(){
  lobby();
- zone('Sala historyczna','Pałac　/　I piętro',-5.18,7.6,-7.8,1,F);
+ zone('Sala historyczna','Pałac　/　I piętro',-5.18,7.6,-7.6,1,F);
  for(let x of [-5.01,-2.2]){
  for(let [a,b] of [[-5.26,-3.04],[-1.42,.84]]){
  panels(1,x,a,b,0,1.32);strip(1,x,(a+b)/2,2.47,b-a,2.26,.051,white,'tile2');
@@ -114,7 +114,7 @@ function palaceRooms(){
  laguna();
   for(let x of [-1.83,4.63])for(let [a,b] of [[-5.14,-3.66],[-1.25,.84]])panels(1,x,a,b,0,3.58);
  panels(0,.82,-1.85,4.64,0,3.5);
- ceiling(1.4,-2.11,6.32,5.99,3.71);table(1.56,0,-2.33,3,1.15);chair(1.5,0,-1.52);screen(1.43,1.03,-2.39);plant(.2,0,-6.8);
+ ceiling(1.4,-2.11,6.32,5.99,3.71);table(1.56,0,-2.33,3,1.15);chair(1.5,0,-1.52);screen(1.43,1.03,-2.39);
  offices();
   // Former salon
  ceiling(1.26,-2.16,12.4,6.05,7.59);chandelier(-2.87,7.42,-2.1);chandelier(5.35,7.42,-2.1);
@@ -126,7 +126,7 @@ function palaceRooms(){
  for(let x of [-3.36,-.45,2.64,5.76])for(let z of [-3.89,-2.41,-.96]){
  table(x,F,z,1.82,.64);for(let a of [-.46,.46])chair(x+a,F,z+.51)
  }
- for(let x of [-1.12,3.23])plant(x,F,-6.3);
+ for(let x of [.09,2.51])plant(x,F,-6.3);
  for(let s of [-1,1])box(7.23,F+.77,-3.3+.89*s,.43,1.58,.27,ivory,'marble');
  box(7.37,F+.6,-3.3,.14,1.2,1.55,ink);
  box(7.18,F+1.57,-3.3,.61,.18,2.34,white,'marble');
