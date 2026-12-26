@@ -103,13 +103,14 @@ function strip(side,pos,u,y,len,h,d,c,k,block=false){
  let a=side?[pos,y,u,d,h,len]:[u,y,pos,len,h,d];(block?solid:box)(...a,c,k)
 }
 // Walls are specified by their transverse coordinate, endpoints and openings.
-const layoutWalls=[];
+const layoutWalls=[],palaceDoors=[];
 function wall(side,pos,a,b,y=0,open=[],color=plaster,height=F,th=.28){
  if(side?pos>=-29.84&&pos<=21.65&&a>=-8&&b<=29.4:pos>=-8&&pos<=29.4&&a>=-29.84&&b<=21.65){
  let f=a;
  for(let [center,w=1.46,kind] of [...open].sort((a,b)=>a[0]-b[0])){
  layoutWalls.push([y,side,pos,f,center-w/2,false]);f=center+w/2;
- if(kind=='win')layoutWalls.push([y,side,pos,center-w/2,f,true])
+ if(kind=='win')layoutWalls.push([y,side,pos,center-w/2,f,true]);
+ else palaceDoors.push({level:y,side,pos,center,w,kind:kind||'door'})
  }
  layoutWalls.push([y,side,pos,f,b,false])
  }

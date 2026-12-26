@@ -99,3 +99,9 @@ Kod źródłowy jest w folderze `projekt3`. W tym folderze uruchom `python3 buil
 - `shell.html`, `tour.js` i `notes.js` odpowiadają za menu, nawigację i opisy.
 - `engine.js` oraz `effects.js` sterują materiałami, oświetleniem i cieniowaniem.
 - Zestawienie stron i licencji znajduje się w pliku `Zrodla.md`.
+
+## Przejścia w obu skrzydłach
+
+W lewym skrzydle do pracowni dochodzi się od strony korytarza. Na piętrze matematyka i gabinet pielęgniarki mają oddzielne wejścia od schodów. W prawym skrzydle WC w modelu ma wejście od spocznika na parterze. Piętro ma w tym miejscu większą salę informatyczną. Te podziały i funkcje są przybliżone. Szkoła potwierdza numer 1, parter i lewe skrzydło dla gabinetu pedagoga. [Podstawa i ograniczenia korekt](Zrodla.md#kontrola-drzwi-i-dojść-do-klas).
+
+Polecenie `node projekt3/test_walk.cjs` sprawdza przejście środkiem otworów w obu kierunkach, dojście do gabinetu od dziedzińca, trasy schodami oraz punkty spaceru. Wynik dotyczy geometrii modelu.

@@ -38,6 +38,15 @@ function roundTrip(i,points,level){
  walk(path.reverse());
  assert(Math.abs(y-stops[i].y)<.01,'wrong return floor');
 }
+// A reachable destination can still have a blocked second door.
+for(const {level,side,pos,center} of palaceDoors){
+ const point=t=>side?[pos+t,center]:[center,pos+t];
+ const reach=level===2*F&&pos===23.15?.41:.62;
+ [x,z]=point(-reach);y=level;
+ walk([point(reach),point(-reach)]);
+}
+console.log(palaceDoors.length+' openings crossed both ways');
+roundTrip(24,[[-20.31,21.85],[-20.31,19],[-17,19]],0);
 roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
 roundTrip(1,[[-4.34,2],[-1.32,2],[-1.32,6.6],...Array.from({length:36},(_,i)=>[-1.32*cos((i+1)*PI/36),6.6+1.32*sin((i+1)*PI/36)]),[1.32,2],[1.32,-6.18]],F);

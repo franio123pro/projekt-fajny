@@ -51,12 +51,20 @@ function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
  box(boardX,b+1.12,z1+.42,2.96,.06,.18,0x7d695b);
  for(let j=0;j<3;j++)box(boardX+1-j*.141,b+1.164,z1+.432,.117,.022,.026,[white,0xadd7de,0xe2d693][j]);
   if(type=='library'){for(let x of [x1+1.7,x2-1.7])bookcase(x,b,z1+.58,2.69);bookcase(X,b,z2-.72,W-.8);table(X,b,Z,2,.98);chair(X,b,Z+.61);return}
+ // Leave a clear approach on the room side of each palace doorway.
+ const doors=palaceDoors.filter(d=>d.level===b&&(d.side?
+  (d.pos===x1||d.pos===x2)&&d.center>z1&&d.center<z2:
+  (d.pos===z1||d.pos===z2)&&d.center>x1&&d.center<x2));
  let cols=W<4.2?1:W<6.4?2:3,rows=D<4.65?2:D>6.8?4:3;
  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
  let x=X+(i-(cols-1)/2)*(W-1.55)/cols-(b===2*F&&i===0?.34:0),z=z1+1.35+(D-2.52)*j/(rows-1),y=b+.817;
+ const deskWidth=Math.min(1.46,(W-2)/cols);
+ if(doors.some(d=>d.side?
+  abs(x-d.pos)<deskWidth/2+1.08&&abs(z+.18-d.center)<.54+d.w/2:
+  abs(z+.18-d.pos)<1.62&&abs(x-d.center)<deskWidth/2+d.w/2))continue;
  if(type=='hotel'){if(i==1&&j==1){table(x,b,z,1,1,white);ball(x,y+.13,z,.16,.28,.16,brass)}else if(j%2==0){table(x,b,z,1.56,.86,white);chair(x,b,z+.61,0x33404c);for(let s of [-1,1])rod(x+s*.33,y,z,.34,.024,ivory)}continue}
  if((b===2*F&&i===0&&(j===rows-1||j===0))||(title==='Matematyka'&&i===0&&j===rows-1))continue;
- table(x,b,z,Math.min(1.46,(W-2)/cols),.65,['pc','bio','lang','lab','design'].includes(type)?white:0xfce0b1);
+ table(x,b,z,deskWidth,.65,['pc','bio','lang','lab','design'].includes(type)?white:0xfce0b1);
  for(let s of [-1,1]){
  let a=x+s*.32;
  chair(a,b,z+.48,type=='lang'?blue:walnut);
@@ -72,7 +80,9 @@ function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
  else if(rand()<.24)box(a,y,z,.32,.018,.23,pick([0xcebd92,0x3e5257,0xa95a38]),'plain',0,rand()*.4)
  }}
  if(type=='lab'){solid(x2-.85,b+1.14,z1+.57,1.26,2.27,.78,white);box(x2-.85,b+1.45,z1+.973,1.08,.93,.04,0x6a8082)}
- if(type=='pc'){table(x1+1,b,z1+.62,1.12,.62);for(let a of [-.3,.3])box(x1+1+a,b+1.14,z1+.62,.046,.69,.052,ink);for(let y of [.88,1.32,1.46])box(x1+1,b+y,z1+.62,.64,.04,.18,ink);rod(x1+1,b+1.28,z1+.62,.09,.13,brass)}
+ if(type=='pc'){
+ const station=doors.some(d=>!d.side&&d.pos===z1&&abs(d.center-(x1+1))<1.6)?x2-1:x1+1;
+ table(station,b,z1+.62,1.12,.62);for(let a of [-.3,.3])box(station+a,b+1.14,z1+.62,.046,.69,.052,ink);for(let y of [.88,1.32,1.46])box(station,b+y,z1+.62,.64,.04,.18,ink);rod(station,b+1.28,z1+.62,.09,.13,brass)}
  if(type=='bio'){table(X,b,z1+.59,1.28,.6);ball(X,b+1.1,z1+.6,.75,.42,.31,ivory);for(let i=0;i<7;i++)ball(X-.26+i*.08,b+1.13,z1+.73,.045,.36,.076,0xba9275)}
  if(type=='school')plant(x2-.67,b,z1+.72,.62)
 }

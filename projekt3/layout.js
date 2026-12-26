@@ -44,7 +44,7 @@ function showView(which){
  region(4.81,1,11,6.45,'Pokój|nauczycielski');
  region(-29.84,11.35,-24.78,17.29,'Pracownia');
  region(-29.84,22.3,-23.29,29.3,'Sala pod|sklepieniem');
- region(-23.29,22.3,-19,29.3,'Gabinet|pedagogów',24);
+ region(-23.29,22.3,-19,29.3,'Pedagog|nr 1',24);
  region(13.68,1.8,21.65,6.51,'Bunkier',41);
  region(13.68,6.51,21.65,11.97,'Bunkier',28);
  region(13.68,11.97,19.12,17.36,'Przedmioty|zawodowe');
@@ -57,16 +57,16 @@ function showView(which){
  region(-11.25,-5.35,-5.18,1,'Biologia',29);
  region(-1.7,-7.85,3.8,-5.35,'Wykusz',45);
  region(-5.18,-5.35,7.6,1,'Sala historyczna',5);
- region(-29.84,-.45,-19,6.55,'Język polski',51);
+ region(-29.84,-.45,-19,6.56,'Język polski',51);
  region(-19,-.45,-11.25,6.45,'Chemia',7);
  region(-11.25,1,-2.58,6.45,'Hol',23);region(2.58,1,11,6.45,'Hol',23);
- region(-29.84,6.55,-24.78,11.38,'Przedmioty|zawodowe');
+ region(-29.84,6.56,-24.78,11.38,'Przedmioty|zawodowe');
  region(-29.84,11.38,-24.78,17.29,'Pracownia');
  region(-29.84,22.3,-23.29,29.3,'Matematyka',35);
  region(-23.29,22.3,-19,29.3,'Gabinet|pielęgniarki',36);
  region(13.68,1.8,21.65,6.51,'Pracownia|językowa',48);
  region(13.68,6.51,21.65,11.97,'Język angielski',49);
- region(13.68,11.97,19.12,17.36,'Informatyka',8);
+ region(13.68,11.97,21.65,17.36,'Informatyka',8);
  region(11.48,23.41,18.43,29,'Pracownia|komputerowa')
  }
  region(-2.54,3,2.54,9.19,'Schody|z lwem',b?23:4);
@@ -97,7 +97,7 @@ function showView(which){
  a.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();e.stopPropagation();a.onclick()}}
  }
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
- 'Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
+ 'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
  'Film potwierdza przedmioty na piętrze w poszczególnych częściach pałacu. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
  'Na filmie widać piętro z pracowniami informatyki i angielskiego w prawym skrzydle. Liczba, kolejność i wymiary sal na poddaszu są umowne.'
  ][which-1]
