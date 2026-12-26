@@ -4,8 +4,8 @@ stop('Hol główny','Pałac • parter',-4.34,0,5.86,-.135,.018)
 stop('Błękitna Laguna','Pokój holenderski • parter',-11.78,0,3.21,1.56,-.014)
 stop('Korytarz z flizami','Pałac • przy sekretariacie',-3.85,0,.49,-.05,-.012)
 stop('Schody marmurowe','Pałac • ryzalit',-1.33,0,2.24,PI,.37)
-stop('Sala historyczna','Pałac • piętro',1.52,F,.45,.26,.12)
-stop('Biblioteka','Pałac • układ przybliżony',-11.85,0,-2.97,1.56,0)
+stop('Sala historyczna','Pałac • piętro',1.31,F,-.16,.26,.12)
+stop('Biblioteka','Pałac • parter',-11.85,0,-2.97,1.56,0)
 stop('Pracownia chemiczna','Pałac • I piętro',-11.79,F,5.66,.94,-.08)
 stop('Informatyka','Prawe skrzydło • I piętro',14.15,F,16.75,-.53,-.14)
 stop('Willa pałacowa','Główna 2b • wejście',54,0,51,1.54,.18)
@@ -21,13 +21,13 @@ stop('Hala jeździecka','Kryta ujeżdżalnia',88,0,225.3,-2.96,.07)
 stop('Plac jeździecki','Przeszkody treningowe',-.21,0,220.3,-3,-.03)
 stop('Pawilon ogrodowy','Park na południe od pałacu',4.72,0,-22.2,.25,.13)
 stop('Sekretariat','Parter • stolarka i wykusz',-.97,0,-3.23,-.619,.11)
-stop('Lew z rogiem obfitości','Schody • półpiętro',-.71,F*(3.6+1.32*1.177)/(7.2+1.32*PI),8.31,-.54,.236)
+stop('Lew z rogiem obfitości','Schody • półpiętro',-.71,F*(mainRun+mainRadius*Math.atan2(1.71,.71))/mainSpan,8.31,-.54,.236)
 stop('Hol na piętrze','Pałac • I piętro',1.31,F,2.56,1.42,.025)
 stop('Gabinet pedagogów','Lewe skrzydło • parter',-20.47,0,22.94,2.92,-.074)
 stop('Lewe skrzydło','Wejście z dziedzińca',-12.4,0,18.42,1.66,.17)
-stop('Prawe skrzydło','Drewniane schody',11.7,0,19.65,-1.74,.015)
+stop('Prawe skrzydło','Drewniane schody',12.13,0,19.65,-1.74,.015)
 stop('Poddasze','Prawe skrzydło • II piętro',14.62,2*F,20.65,-.42,.014)
-stop('Bunkier','Prawe skrzydło • parter',12.15,0,9.52,-1.57,.087)
+stop('Bunkier','Prawe skrzydło • parter',14.45,0,9.52,-1.57,.087)
 stop('Biologia','Pałac • I piętro',-6.02,F,.26,.58,-.06)
 stop('Hol przy bibliotece','Pałac • parter',-8.26,0,.24,0,.014)
 stop('Przystanek','Ulica Główna • przy sali gimnastycznej',-61.64,0,50.33,-2.68,-.06)
@@ -40,10 +40,32 @@ stop('Angielski na poddaszu','Prawe skrzydło • II piętro',14.76,2*F,15.72,-.
 stop('Informatyka na poddaszu','Prawe skrzydło • II piętro',14.66,2*F,7.59,-.36,-.084)
 stop('Pracownia językowa','Prawe skrzydło • II piętro',19.66,2*F,28.36,.63,-.12)
 stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
+stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
+stop('Schody lewego skrzydła','Lewe skrzydło • parter',-21,0,18.89,PI/2)
+stop('Schody lewego skrzydła','Lewe skrzydło • I piętro',-21,F,20.55,PI/2)
+stop('Schody prawego skrzydła','Prawe skrzydło • I piętro',16,F,17.78,PI)
+stop('Wykusz salonu','Pałac • I piętro',1.08,F,-6.18,PI,.03)
+stop('Czytelnia','Lewe skrzydło • parter',-20.04,0,-2.8,1.57)
+stop('Sala z kominkiem','Lewe skrzydło • parter',-20.2,0,3.44,1.23)
+stop('Pracownia językowa','Prawe skrzydło • I piętro',14.21,F,4,-1.57)
+stop('Język angielski','Prawe skrzydło • I piętro',14.21,F,9.42,-1.57)
+stop('Laboratorium','Pałac • I piętro',-11.78,F,-2.9,1.57)
+stop('Język polski','Lewe skrzydło • I piętro',-19.61,F,3.46,1.57)
+stop('Pracownia krajobrazu','Lewe skrzydło • I piętro',-19.61,F,-2.8,1.57)
+stop('Sad','Za parkiem • lokalizacja przybliżona',138,0,-103,-1.64,.08)
+stop('Ogrodowa','Skrzyżowanie z Główną',-64.4,0,-186,PI,.03)
+stop('Zacisze','Widok w stronę folwarku',-76,0,127,-1.69,.06)
+const approximate='lokalizacja przybliżona';
+for(let s of stops){
+ if(inPalace(s.x,s.z))s.desc+=' • '+approximate
+}
+function inPalace(a,b){
+ return a>=-30&&a<=21.8&&b>=-8&&b<=29.5&&(b<=6.6||a<=-18.86||a>=11.34||abs(a)<2.8&&b<=9.4)
+}
 const keys={},guide=id('guide');let x,y,z,yaw,pitch,air=false,back,look=false,tick=0,rendered=false,signal=true,readyFlag=false;
 function locate(){
  let place=zones.find(q=>q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h);
- let ground=(x< -54&&x> -73&&z<128)?'Ulica Główna':abs(x+4)<16&&z>6&&z<38?'Dziedziniec':x>-30&&x<22.5&&z>-5.5&&z<29.4?'Pałac':z>160?'Teren jeździecki':z>128?'Folwark':'Park szkolny';
+ let ground=(x< -54&&x> -73&&z<128&&z> -245)?'Ulica Główna':abs(x+4)<16&&z>6&&z<38?'Dziedziniec':inPalace(x,z)?'Pałac':z>160?'Teren jeździecki':z>128?'Folwark':x< -73||x>120||z< -85?'Okolice szkoły':'Park szkolny';
  if(!air&&y<1&&x>105&&x<112&&z>10&&z<22)ground='Wiata';
  id('where').textContent=air?'Lot nad terenem':place?.name||ground;
  id('area').textContent=air?'Spacja ↑　 C ↓　 Shift • szybciej':place?.area||'Krzyżowice　/　PZS nr 1'
@@ -55,17 +77,20 @@ jump(0);
 stops.forEach((s,i)=>{let b=document.createElement('button');b.className='entry';b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s.name+'<div>'+s.desc+'</div>';b.onclick=()=>jump(i);id('list').append(b)})
 // Steps are sampled on the two straight runs and the turning flight.
 function heightAt(a,b,h){
- if(a>=-2.58&&a<=2.58&&b>2.99&&b<9.21){
+ // Keep head clearance under both sloping sides of the attic.
+ if(h>1.8*F&&b>=2.12&&b<=28.83&&a>12.5&&a<20.6&&abs(a-16.565)>3.30)return null;
+ if(a>=-2.58&&a<=2.58&&b>3&&b<9.21){
  if(b<6.6&&abs(a)<.39)return null;
- let t=b>=6.6?3.6+1.32*Math.atan2(b-6.6,-a):a<0?b-3:7.2+1.32*PI-(b-3);
- return F*t/(7.2+1.32*PI)
+ let t=b>=6.6?mainRun+mainRadius*Math.atan2(b-6.6,-a):a<0?b-3:mainSpan-(b-3);
+ return F*t/mainSpan
  }
  let vh=villaRise(a,b,h);
  if(vh!==undefined)return vh;
+ if(a>=20&&a<=35&&b>=38&&b<=61)return Math.round(h/villaFloor)*villaFloor;
  return wingHeight(a,b,h)
 }
 function move(a,b){
- if(a< -91||a>144||b< -79||b>343)return false;
+ if(a< -176||a>260||b< -214||b>343)return false;
  let h=heightAt(a,b,y);
  if(h===null||abs(y-h)>.26)return false;
  if(colliders.some(([u,v,w,d,B,H])=>h+1.82>B&&h+.16<H&&abs(a-u)<w&&abs(b-v)<d))return false;
@@ -98,7 +123,7 @@ onkeydown=e=>{
  if(k=='KeyE'&&gateDistance()<6)manual=true;
  if(k=='KeyR')jump(0)
  if(k=='KeyV'){
- if(!air){back={x,y,z,yaw,pitch};x=-17;y=30;z=49;yaw=-.337;pitch=-.574}
+ if(!air){back={x,y,z,yaw,pitch};x=-21;y=38;z=59;yaw=-.32;pitch=-.514}
  else ({x,y,z,yaw,pitch}=back);
  air=!air;signal=true
  }}
@@ -131,7 +156,7 @@ function frame(t){
  let a=(r*cos(yaw)-f*sin(yaw))*speed,b=(-f*cos(yaw)-r*sin(yaw))*speed;
  let h=(keys.ArrowLeft||0)-(keys.ArrowRight||0),v=(keys.ArrowUp||0)-(keys.ArrowDown||0)
  yaw+=h*delta*1.61;pitch=T.MathUtils.clamp(pitch+delta*v*1.24,-1.5,1.5);
- if(air){x=T.MathUtils.clamp(x+a,-135,197);z=T.MathUtils.clamp(z+b,-160,366);y=T.MathUtils.clamp(y+u*speed,1,132)}
+ if(air){x=T.MathUtils.clamp(x+a,-254,335);z=T.MathUtils.clamp(z+b,-240,366);y=T.MathUtils.clamp(y+u*speed,1,132)}
  else if(f||r){let n=Math.ceil(speed/.036);for(let i=0;i<n;i++){move(x+a/n,z);move(x,z+b/n)}}
  if(signal||f||r||h||v||u||cam.fov!=(keys.KeyF?27:65))render()
  }

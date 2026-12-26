@@ -1,4 +1,4 @@
-const F=3.85;
+const F=3.85, villaFloor=3.85;
 function tileSet(kind){
  let N=16,L=128;
  return drawTex(N*L,(g,W)=>{
@@ -105,7 +105,7 @@ function strip(side,pos,u,y,len,h,d,c,k,block=false){
 // Walls are specified by their transverse coordinate, endpoints and openings.
 const layoutWalls=[];
 function wall(side,pos,a,b,y=0,open=[],color=plaster,height=F,th=.28){
- if((side?pos>=-30&&pos<=22.2&&a>=-8&&b<=29.4:pos>=-8&&pos<=29.4&&a>=-30&&b<=22.2)){
+ if(side?pos>=-29.84&&pos<=21.65&&a>=-8&&b<=29.4:pos>=-8&&pos<=29.4&&a>=-29.84&&b<=21.65){
  let f=a;
  for(let [center,w=1.46,kind] of [...open].sort((a,b)=>a[0]-b[0])){
  layoutWalls.push([y,side,pos,f,center-w/2,false]);f=center+w/2;

@@ -1,6 +1,6 @@
 # Krzyżowice • PZS nr 1
 
-Interaktywny model pałacu, willi i folwarku. Wersja 0.3 na komputer, z polskim interfejsem. To rekonstrukcja edukacyjna łącząca stan archiwalny z nowszymi zdjęciami. Model nie jest aktualną inwentaryzacją budowlaną.
+Interaktywny model pałacu, willi i folwarku. Wersja 0.4 na komputer, z polskim interfejsem. To rekonstrukcja edukacyjna łącząca stan archiwalny z nowszymi zdjęciami. Model nie jest aktualną inwentaryzacją budowlaną.
 
 ## Uruchomienie
 
@@ -11,7 +11,7 @@ Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox z włączonym WebGL 2 i
 | Kliknięcie i mysz | Rozglądanie się. Gdy przeglądarka nie przechwytuje myszy, przytrzymaj lewy przycisk i przeciągnij. Działają też strzałki. |
 | W A S D i Shift | Spacer i bieg |
 | E | Wcześniejsze otwarcie drzwi głównych. Otwierają się też automatycznie. |
-| M | Lista 41 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
+| M | Lista 56 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
 | L | Interaktywny plan pałacu. Zmień piętro lub kliknij zielone pomieszczenie. |
 | I | Krótki opis i odnośnik do źródła dla wybranych obiektów |
 | F | Przytrzymaj, żeby zobaczyć detale |
@@ -21,6 +21,40 @@ Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox z włączonym WebGL 2 i
 | H | Ukryj lub pokaż interfejs |
 | R | Wróć przed pałac |
 | Esc | Zwolnij kursor lub zamknij okno |
+
+## Kontrola modelu z 26 grudnia 2026 r.
+
+To **częściowo zweryfikowana rekonstrukcja współczesnej szkoły**. Jednostką jest metr. Poniżej podano wymiary bryły bez cokołów, obramień i gzymsów. Wartości między licami wynikają z przyjęcia 28 cm grubości ścian modelu. Rzeczywiste mury mają zmienny przekrój.
+
+| Odcinek | NID, s. 20 | Wcześniej między licami | Teraz między osiami | Teraz między licami |
+| --- | ---: | ---: | ---: | ---: |
+| Lewe skrzydło, wschodnie | 11,12 m | 11,28 m | 10,84 m | 11,12 m |
+| Dziedziniec, między prostymi ścianami | 30,20 m | 29,72 m | 30,48 m | 30,20 m |
+| Prawe skrzydło, zachodnie | 10,45 m | 11,48 m | 10,17 m | 10,45 m |
+| Całość | 51,77 m z sumy | 52,48 m | 51,49 m | 51,77 m |
+
+Przyjęto, że kreski pod skrzydłami wskazują zewnętrzne krawędzie, a wymiar poprzeczny opisuje wolną przestrzeń dziedzińca poza występem wejścia. Pozycje osi X wynoszą −29,84, −19,00, 11,48 i 21,65 m. Zdjęcie satelitarne potwierdza układ U oraz cofnięcie skrzydła przy wieży. Nie daje dokładności centymetrowej. Zgodność z liczbami z 1983 r. jest założeniem roboczym.
+
+- Podziałki 10 m mierzą około 297 px na parterze i 291 px na piętrze w lokalnych JPG. Punktem odniesienia jest oś głównych schodów na linii fasady dziedzińca. Na obu arkuszach północ jest skierowana w dół z niewielkim odchyleniem. Po nałożeniu bez rozciągania widać przesunięcia rzędu 0,5–1,3 m przy końcu lewego skrzydła i różnice obrysu ryzalitu. Wieża i wykusz wypadają po właściwych stronach osi.
+- Lewa linia 35 m obejmuje odległość od ogrodu do czoła skrzydła, w modelu 34,93 m. Prawa zaczyna się na wysokości wieży. Od jej ogrodowego lica do czoła skrzydła jest w modelu 34,81 m, a sam krótszy trakt ma 27,48 m. Górna linia opisana 29,43 m ma według podziałki około 46 m. Nie użyto jej do skalowania.
+- Z podziałek elewacji wynika około 31–32 m do blanków i 13–14 m do głównej kalenicy. W modelu jest odpowiednio około 31,66 i 13,75 m. Poziom gzymsu wynosi 7,70 m, na rysunkach około 6,5–7,2 m. Poziomy posadzek 0, 3,85 i 7,70 m pozostają przybliżone. Napis „h = 6,60 m” nie określa wysokości każdej kondygnacji. Willa ma własny parametr wysokości piętra.
+- Zmieniono osie okien ogrodowych i wschodnich, dachy, zegar, zwieńczenie wieży, oprawę wykusza oraz wejścia boczne. Przeszklenia od dziedzińca, kształt lukarn, strona ogrodowa i narożniki są nadal uproszczone. Brakuje potwierdzenia aktualnej stolarki, dawnego tarasu i przebiegu niektórych ścian. Nie przywracano archiwalnych przejść na podstawie samego rysunku.
+
+### Co wiadomo o kondygnacjach
+
+Data porównania materiałów to 26.12.2026. Data nagrania spaceru nie jest ustalona. Wykorzystano [opis ujęć](Zrodla.md#filmy) zapisany wcześniej w projekcie. Brak pliku MP4 uniemożliwia ponowne prześledzenie wszystkich skrętów.
+
+| Poziom | Lokalizacja i trasa | Wymiary | Użytkowanie |
+| --- | --- | --- | --- |
+| Parter | Film 15–47 s i wskazówka użytkownika wspierają trasę portal → hol → w lewo przez przedsionek → Laguna oraz położenie flizów przy sekretariacie. Montaż przerywa drogę do biblioteki. | Obrys wg s. 20, proporcje pomieszczeń orientacyjne. Dla dawnej sali 18 PFU podaje 24,91 m². | Raport powiatu potwierdza adaptację sali 18 z zapleczem. W planie lekcji 2026 numer 18 występuje przy kilku przedmiotach, przepisy ruchu drogowego również przy 23. Nie ma podstaw do wskazania drzwi ani potwierdzenia zmiany numeracji. |
+| Piętro | Film 22–32 i 48–92 s oraz rzut s. 22 wspierają położenie klatek i salonu z wykuszem. Z holu modelu przechodzi się do niego naprzeciw wyjścia ze schodów. | Obrys z osobnej podziałki, otwory i podziały skrzydeł szacunkowe. | Historia, biologia, chemia i przedmioty skrzydeł na podstawie filmu. Przypisanie klas do drzwi jest robocze. |
+| Poddasze | Film 48–71 s wskazuje drogę prawą klatką. | Skosy dopasowano do dachu modelu. Brakuje współczesnego rzutu. | Angielski i informatyka wynikają z relacji filmowej. Liczba, kolejność i wyposażenie sal są przykładowe. |
+
+### Jak sprawdzić dopasowanie
+
+Po zmianach uruchom z katalogu głównego `python3 build_pages.py`. Opcjonalny test `node projekt3/test_walk.cjs --overlay` generuje [lokalne porównanie ścian z rzutami](../porownanie-lokalne.html). Potrzebuje dwóch JPG z katalogu `dokumentacja/rzuty` do wyświetlenia. Plik porównawczy i skany pozostają poza kompilacją spaceru oraz Gitem.
+
+Test bez opcji `--overlay` sprawdza punkty startowe, kondygnacje planu L, obecność osi skrzydeł, dostępność punktów pałacu z dziedzińca na siatce 20 cm oraz wybrane przejścia w obie strony co najwyżej co 3,5 cm. Obejmuje główną klatkę, obie boczne, poddasze i willę. Test potwierdza spójność ruchu w modelu. Do weryfikacji rzeczywistych tras nadal potrzeba ciągłych nagrań albo aktualnych rzutów z numerami.
 
 ## Zmiany w wersji 0.3
 

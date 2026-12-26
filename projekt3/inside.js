@@ -72,40 +72,49 @@ function wingPlan(){
  for(let b of [0,F]){
  // East wing, full-width former reception room, vaulted end rooms and stair landing.
  let end=b?6.56:11.35;
- wall(0,end,-30,-19,b,[[-20.31,1.31],[-27.33,1.28]]);
- if(b)wall(0,11.38,-30,-21.5,b,[[-22.7,1.27]]);
- wall(0,17.29,-30,-19,b,[[-20.31,1.3],[-27.62,1.26]]);
+ wall(0,end,-29.84,-19,b,[[-20.31,1.31],[-27.33,1.28]]);
+ if(b)wall(0,11.38,-29.84,-21.5,b,[[-22.7,1.27]]);
+ wall(0,17.29,-29.84,-19,b,[[-20.31,1.3],[-27.62,1.26]]);
  wall(1,-24.78,end,17.27,b,b?[[8.37],[14.12]]:[[14.4]]);
  wall(1,-21.5,end,17.27,b,b?[[8.42,1.28],[14.15,1.23]]:[[13.76]]);
- wall(0,22.3,-30,-19,b,[[-20.24,1.26],[-27.96,1.42]]);
+ wall(0,22.3,-29.84,-19,b,[[-20.24,1.26],[-27.96,1.42]]);
  wall(1,-23.29,22.3,29.3,b,[[25.64,1.21]]);
  wall(1,-26.73,17.29,22.3,b,[[19.46,1.21]]);
  // West wing, separate entrance at the corner and another under the domed roof.
- wall(0,6.51,11,22.2,b,[[12.33,1.27]]);
+ wall(0,6.51,11,21.65,b,[[12.33,1.27]]);
  wall(1,13.68,1.8,11.97,b,[[4],[9.42]]);
 
- wall(0,11.97,11,22.2,b,[[12.31,1.36]]);
+ wall(0,11.97,11.48,21.65,b,[[12.31,1.36]]);
  wall(1,13.68,12,17.36,b,[[14.8]]);
- wall(0,17.36,11,22.2,b,[[12.32,1.39],[20.33,1.25]]);
+ wall(0,17.36,11.48,21.65,b,[[12.32,1.39],[20.33,1.25]]);
  wall(1,19.12,12,17.34,b,[[14.71]]);
- wall(0,23.41,11,22.2,b,[[12.34,1.38],[20.51,1.31]]);
+ wall(0,23.41,11.48,21.65,b,[[12.34,1.38],[20.51,1.31]]);
  if(b)wall(1,18.43,23.41,29,b,[[26.4]]);
  }
  // Upper storey is inside the roof, with knees set back from the cornice.
  const b=2*F;
- splitSlab(11,22.2,1.8,29,15.2,18.54,18.17,22.47,b);
+ splitSlab(11.48,21.65,1.8,29,15.2,18.54,18.17,22.47,b);
+ // The transverse partitions stop at the roof lining, including above doors.
+ const centre=16.565,knee=3.93,flat=2.28,low=1.30,high=2.88;
+ const angle=Math.atan2(high-low,knee-flat);
  for(let s of [-1,1]){
- let a=16.6+s*3.93;
- wall(1,a,2.12,28.83,b,[],cream,1.76);
- box(16.6+s*3.16,b+2.25,15.5,2.18,.16,26.62,white,'wall',0,0,-s*.70)
+  wall(1,centre+s*knee,2.12,28.83,b,[],cream,low);
+  box(centre+s*(flat+knee)/2,b+(high+low)/2,15.48,Math.hypot(high-low,knee-flat)+.08,.12,26.8,white,'wall',0,0,-s*angle)
  }
- for(let z of [2.14,28.82])wall(0,z,12.67,20.53,b,[],cream,2.99);
- ceiling(16.6,15.5,5.04,26.72,b+3.01,false);
- wall(0,16.58,12.67,20.53,b,[[14.75,1.39]],cream,2.97);
- wall(0,23.15,12.67,20.53,b,[[14.75,1.39]],cream,2.97);
- wall(0,8.35,12.67,20.53,b,[[14.75,1.39]],cream,2.97);
+ ceiling(centre,15.48,2*flat+.08,26.8,b+high,false);
+ for(let z of [2.14,8.35,16.58,23.15,28.82]){
+  const open=z>3&&z<28?[[15.13,1.39]]:[];
+  wall(0,z,centre-flat,centre+flat,b,open,cream,high);
+  for(let s of [-1,1]){
+   const edge=centre+s*flat,outer=centre+s*knee;
+   wall(0,z,Math.min(edge,outer),Math.max(edge,outer),b,[],cream,low);
+   const triangle=new T.Shape();
+   triangle.moveTo(0,0);triangle.lineTo(s*(knee-flat),0);triangle.lineTo(0,high-low);
+   shape(new T.ExtrudeGeometry(triangle,{depth:.28,bevelEnabled:false}),edge,b+low,z-.14,1,1,1,cream,'wall')
+  }
+ }
  for(let f of flights)sideStairs(f)
- ceiling(-23.7,19.72,4.39,3.4,2*F-.14,false)
+
 }
 function wingRooms(){
  pedagogy();librarySuite();greatHall();
@@ -114,22 +123,22 @@ function wingRooms(){
  [-19,-11.25,-.45,6.46,F,'Pracownia chemiczna','lab'],
  [-11.25,-5.18,-5.35,1,F,'Biologia','bio'],
  [-19,-11.25,-5.35,-.45,F,'Laboratorium','lab'],
- [-30,-19,-5.35,-.45,F,'Pracownia krajobrazu','design',east],
- [-30,-19,-.45,6.56,F,'Język polski','school',east],
- [-30,-24.78,11.35,17.29,0,'Pracownia szkolna','school',east],
- [-30,-24.78,6.56,11.38,F,'Przedmioty zawodowe','log',east],
- [-30,-24.78,11.38,17.29,F,'Pracownia szkolna','school',east],
- [-30,-23.29,22.3,29.3,F,'Matematyka','school',east],
+ [-29.84,-19,-5.35,-.45,F,'Pracownia krajobrazu','design',east],
+ [-29.84,-19,-.45,6.56,F,'Język polski','school',east],
+ [-29.84,-24.78,11.35,17.29,0,'Pracownia szkolna','school',east],
+ [-29.84,-24.78,6.56,11.38,F,'Przedmioty zawodowe','log',east],
+ [-29.84,-24.78,11.38,17.29,F,'Pracownia szkolna','school',east],
+ [-29.84,-23.29,22.3,29.3,F,'Matematyka','school',east],
  [-23.29,-19,22.3,29.3,F,'Gabinet pielęgniarki','nurse',east],
  [13.68,19.12,12,17.36,0,'Przedmioty zawodowe','log',west],
- [11,22.2,23.41,29,0,'Zajęcia praktyczne','design',west],
- [13.68,22.2,1.8,6.51,F,'Pracownia językowa','lang',west],
- [13.68,22.2,6.51,11.97,F,'Język angielski','lang',west],
+ [11.48,21.65,23.41,29,0,'Zajęcia praktyczne','design',west],
+ [13.68,21.65,1.8,6.51,F,'Pracownia językowa','lang',west],
+ [13.68,21.65,6.51,11.97,F,'Język angielski','lang',west],
  [13.68,19.12,12,17.36,F,'Informatyka','pc',west],
- [11,18.43,23.41,29,F,'Pracownia komputerowa','pc',west],
- [12.67,20.53,2.14,8.35,2*F,'Informatyka','pc',west],
- [12.67,20.53,8.35,16.58,2*F,'Język angielski','lang',west],
- [12.67,20.53,23.15,28.82,2*F,'Pracownia językowa','lang',west]
+ [11.48,18.43,23.41,29,F,'Pracownia komputerowa','pc',west],
+ [12.635,20.495,2.14,8.35,2*F,'Informatyka','pc',west],
+ [12.635,20.495,8.35,16.58,2*F,'Język angielski','lang',west],
+ [12.635,20.495,23.15,28.82,2*F,'Pracownia językowa','lang',west]
  ]){
  if(type=='nurse'){
  zone(name,east+'　/　I piętro',x,u,z,v,b);table(-21.7,b,24.33);chair(-21.7,b,24.9);
@@ -138,21 +147,21 @@ function wingRooms(){
  }else classroom(x,u,z,v,b,name,type,wing)
  }
  for(let [a,b] of [[1.8,6.5],[6.5,11.97]]){
- zone('Bunkier',west+'　/　Przedmioty zawodowe',13.68,22.2,a,b);
- vault(17.94,(a+b)/2,8.37,b-a-.24,2.28,1.18,white,2);
+ zone('Bunkier',west+'　/　Przedmioty zawodowe',13.68,21.65,a,b);
+ vault(17.665,(a+b)/2,7.69,b-a-.24,2.28,1.18,white,2);
  for(let j=0;j<3;j++){table(16+j*2.17,0,a+1.76);chair(16+j*2.17,0,a+2.28);screen(16+j*2.17,1.08,a+1.76)}
  }
- zone('Toalety',west+'　/　Parter',19.12,22.2,12,17.36);
- for(let j=0;j<3;j++){let z=12.4+j*1.54;box(21.22,1,z,1.57,2,.075,white);ball(21.45,.46,z+.76,.67,.29,.45,white);box(21.89,.8,z+.76,.21,.65,.43,white)}
+ zone('Toalety',west+'　/　Parter',19.12,21.65,12,17.36);
+ for(let j=0;j<3;j++){let z=12.4+j*1.54;box(20.67,1,z,1.57,2,.075,white);ball(20.9,.46,z+.76,.67,.29,.45,white);box(21.34,.8,z+.76,.21,.65,.43,white)}
  for(let b of [0,F,2*F]){
  let title=b?b==F?'I piętro':'II piętro':'Parter';
- zone(west,title+'　/　Klatka schodowa',11,22.2,1.8,29,b);
+ zone(west,title+'　/　Klatka schodowa',11.48,21.65,1.8,29,b);
  let p=b==2*F?16.737:17.521,q=b==2*F?22.993:23.249;
  for(let z of [p,q])box(b==2*F?17.93:16.48,b+1.42,z,b==2*F?4.71:5.53,.81,.029,0xbe9d79,'wall');
  if(b==2*F){for(let j=0;j<3;j++)chair(16.2+j*.64,b,22.61,0xe3aa56);box(18.9,b+1.64,22.89,.74,.72,.24,0xbe211e)}
  for(let j=0;j<3;j++)solid(18.84+j*.47,b+.34,17.83,.41,.69,.34,0xe6e1d7)
  if(b>F)continue;
- zone(east,title+'　/　Klatka schodowa',-30,-19,11.36,29.3,b);
+ zone(east,title+'　/　Klatka schodowa',-29.84,-19,11.36,29.3,b);
  for(let a of [17.47,22.13]){
  box(-23.98,b+.76,a,5.52,1.49,.045,0xe5ca9e,'wall')
  if(b)for(let j=0;j<6;j++){
@@ -399,7 +408,7 @@ function sculptLion(){
 function librarySuite(){
  zone('Hol przy bibliotece','Pałac　/　Parter',-11.25,-5.18,-5.35,1);
  zone('Biblioteka','Pałac　/　Parter',-19,-11.25,-5.35,-.45);
- zone('Czytelnia','Pałac　/　Parter',-30,-19,-5.35,-.45);
+ zone('Czytelnia','Pałac　/　Parter',-29.84,-19,-5.35,-.45);
  floor(-11.25,-5.18,-5.35,1,.019,white,'checker');
  ceiling(-8.16,-2.17,5.76,6,3.53);
  box(-8.09,2.11,-5.121,2.64,1.99,.177,walnut,'wood');box(-8.09,2.11,-5.021,1.76,1.62,.054,0x902229);
@@ -422,7 +431,7 @@ function librarySuite(){
  for(let x of [-28,-25.5,-23]){table(x,0,-2.541,1.77,.91);chair(x,0,-1.856);chair(x+.56,0,-1.85)}
 }
 function greatHall(){
- zone('Sala z kominkiem','Lewe skrzydło　/　Parter',-30,-19,-.45,11.35);
+ zone('Sala z kominkiem','Lewe skrzydło　/　Parter',-29.84,-19,-.45,11.35);
  ceiling(-24.53,5.43,10.57,11.16,3.521);
  box(-24.5,3.265,5.73,10.77,.245,.21,ivory,'wall');solid(-24.57,1.65,5.73,.454,3.31,.454,white,'stone');
  box(-24.52,1.49,-.067,2.17,2.98,.49,ivory,'marble');box(-24.52,.69,.189,1.49,1.33,.047,ink);
@@ -432,7 +441,7 @@ function greatHall(){
 function pedagogy(){
  for(let [x,w] of [[-26.65,6.49],[-21.16,4.15]])vault(x,25.79,w,6.79,2.1,1.4,white,2);
  zone('Gabinet pedagogów','Lewe skrzydło　/　Parter',-23.29,-19,22.3,29.3);
- zone('Sala pod sklepieniem','Lewe skrzydło　/　Parter',-30,-23.29,22.3,29.3);
+ zone('Sala pod sklepieniem','Lewe skrzydło　/　Parter',-29.84,-23.29,22.3,29.3);
  for(let x of [-21.14,-26.66])for(let z of [24,27.28]){
  rod(x,3.159,z,.025,.5,brass);ball(x,2.886,z,.362,.294,.366,white,'glow');
  table(x-.64,0,z+.26,1.74,.84);chair(x-.61,0,z+.87,ink);screen(x-.36,1.074,z+.146);

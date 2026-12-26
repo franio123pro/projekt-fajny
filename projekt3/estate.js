@@ -1,13 +1,13 @@
 function villa(){
  // Local long axis follows the park, with an axial hall and a rounded stair bay.
- for(let b of [0,F]){
- wall(1,21.6,38.5,48.59,b,windows([41,46.6]),cream);
- wall(1,21.6,51.38,60.3,b,windows([52.92,57.4]),cream);
- wall(1,34.8,38.5,60.3,b,[...windows([40.8,44,47.26,53.51,57.8]),b?[50,1.51,'win']:[50,1.86]],cream);
- for(let z of [38.5,60.3])wall(0,z,21.57,34.85,b,windows([24.62,31.6]),cream);
- for(let z of [48.59,51.38])wall(0,z,21.65,34.82,b,[[26.92,1.36],[32.68]],cream)
- for(let z of [43.84,55.91])wall(0,z,21.64,34.8,b,[[26.3],[32.68]]);
- for(let [a,e] of [[38.5,48.59],[51.38,60.3]])wall(1,28.22,a,e,b,[[a+2.63],[e-2.27]]);
+ for(let b of [0,villaFloor]){
+ wall(1,21.6,38.5,48.59,b,windows([41,46.6]),cream,villaFloor);
+ wall(1,21.6,51.38,60.3,b,windows([52.92,57.4]),cream,villaFloor);
+ wall(1,34.8,38.5,60.3,b,[...windows([40.8,44,47.26,53.51,57.8]),b?[50,1.51,'win']:[50,1.86]],cream,villaFloor);
+ for(let z of [38.5,60.3])wall(0,z,21.57,34.85,b,windows([24.62,31.6]),cream,villaFloor);
+ for(let z of [48.59,51.38])wall(0,z,21.65,34.82,b,[[26.92,1.36],[32.68]],cream,villaFloor)
+ for(let z of [43.84,55.91])wall(0,z,21.64,34.8,b,[[26.3],[32.68]],plaster,villaFloor);
+ for(let [a,e] of [[38.5,48.59],[51.38,60.3]])wall(1,28.22,a,e,b,[[a+2.63],[e-2.27]],plaster,villaFloor);
  for(let j=0;j<4;j++){
  let a=[38.5,43.84,51.38,55.91][j],e=[43.84,48.59,55.91,60.3][j];
  for(let k=0;k<2;k++){
@@ -27,8 +27,8 @@ function villa(){
  }}
  zone('Willa pałacowa','Główna 2b',21.5,34.94,38.4,60.4,b);
  }
- floor(21.54,34.84,38.46,60.32,0);floor(21.54,34.84,38.46,48.59,F);floor(21.54,34.84,51.38,60.32,F);
- floor(25.46,34.84,48.59,51.38,F);
+ floor(21.54,34.84,38.46,60.32,0);floor(21.54,34.84,38.46,48.59,villaFloor);floor(21.54,34.84,51.38,60.32,villaFloor);
+ floor(25.46,34.84,48.59,51.38,villaFloor);
  ceiling(28.18,49.39,13.2,21.86,7.56,false);
  for(let [x,w,z,d] of [[28.17,13.13,43.53,10],[28.17,13.13,55.88,8.94],[30.17,9.12,49.98,2.77]])ceiling(x,z,w,d,3.55,false);
  for(let y of [.26,3.8,7.56])for(let x of [21.54,34.83]){
@@ -50,7 +50,7 @@ function villaRise(a,b,h){
  let u=a-21.6,v=b-49.985;
  if(Math.hypot(Math.min(u,0),v)<.194)return null;
  let t=u<0?villaRun+villaRad*Math.atan2(-u,v):v>0?villaRun-u:villaSpan-villaRun+u;
- return F*t/villaSpan
+ return villaFloor*t/villaSpan
 }
 function villaStairs(){
  const pos=(t,r=.73)=>{
@@ -61,8 +61,8 @@ function villaStairs(){
  for(let j=0;j<20;j++){
  let a=(j+.5)*PI/20,u=21.6-1.397*sin(a),v=49.985+1.397*cos(a);
  let win=j>=8&&j<12;
- for(let b of [0,F]){
- box(u,b+1.921,v,.231,3.85,.218,win?0xb7d2cb:cream,win?'glass':'wall',0,-a);
+ for(let b of [0,villaFloor]){
+ box(u,b+villaFloor/2,v,.231,villaFloor,.218,win?0xb7d2cb:cream,win?'glass':'wall',0,-a);
  if(win){
  for(let [y,h] of [[.476,.952],[3.47,.76]])box(u,b+y,v,.242,h,.231,cream,'wall',0,-a);
  for(let y of [.951,2.34,3.12])box(u,b+y,v,.245,.081,.271,walnut,'wood',0,-a);
@@ -71,10 +71,10 @@ function villaStairs(){
  }
  hit(u,v,.186,.183,0,7.68)
  }
- for(let b of [.01,2*F])rod(21.6,b-.12,49.985,2.75,.163,cream,'wall');
+ for(let b of [.01,2*villaFloor])rod(21.6,b-.12,49.985,2.75,.163,cream,'wall');
  let n=30;
  for(let j=0;j<n;j++){
- let t=(j+.5)*villaSpan/n,[u,v,a]=pos(t),h=F*(j+1)/n;
+ let t=(j+.5)*villaSpan/n,[u,v,a]=pos(t),h=villaFloor*(j+1)/n;
  let L=t>villaRun-.16&&t<villaSpan-villaRun+.16?.657:.357;
  box(u,h-.127,v,L,.227,1.31,0xb78148,'wood',0,-a);
  box(u,h-.024,v,L+.036,.055,1.334,0xf2bc82,'board',0,-a);
@@ -82,10 +82,10 @@ function villaStairs(){
  let [x,z]=pos(t,r),[x2,z2]=pos(t+villaSpan/n,r);
  rod(x,h+.427,z,j%5?.038:.065,.887,walnut,'wood');
  for(let y of [.136,.692])ball(x,h+y,z,.073,.102,.073,walnut,'wood');
- beam([x,h+.87,z],[x2,h+.87+F/n,z2],.081,walnut,'wood')
+ beam([x,h+.87,z],[x2,h+.87+villaFloor/n,z2],.081,walnut,'wood')
  }
  }
- for(let b of [0,F]){
+ for(let b of [0,villaFloor]){
  for(let x of [27.9,31.23,34.05])ball(x,b+3.281,49.994,.394,.154,.394,white,'glow');
  for(let z of [48.762,51.212]){
  for(let [x,d] of [[25.527,1.217],[29.825,4.118],[33.982,1.021]]){

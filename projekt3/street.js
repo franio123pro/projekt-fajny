@@ -125,13 +125,22 @@ function street(){
  const lane=(x,z,u,v,width,k='stone',c=0x706f72,y=-.036)=>{
  box((x+u)/2,y-.04,(z+v)/2,width,.08,Math.hypot(x-u,z-v)+.23,c,k,0,Math.atan2(u-x,v-z))
  }
- let road=[[-64.4,-164],[-64.4,-15],[-64.6,24.5],[-65,41.6],[-65.5,54.8],[-66.4,82.3],[-67.5,104.7],[-68.6,127],[-70.1,181]];
+ let road=[[-64.4,-245],[-64.4,-15],[-64.6,24.5],[-65,41.6],[-65.5,54.8],[-66.4,82.3],[-67.5,104.7],[-68.6,127],[-75,150],[-106,209],[-117,245]];
  for(let i=1;i<road.length;i++){
  let [x,z]=road[i-1],[u,v]=road[i];
  lane(x,z,u,v,6.83);lane(x+4.437,z,u+4.437,v,2.08,'paving',white,-.02);
  lane(x+3.46,z,u+3.46,v,.166,'stone',0xd1cdbf,-.004);
  lane(x-3.46,z,u-3.46,v,.14,'stone',0xb7b5af,-.009)
  }
+ // Ogrodowa, Dębowa, Zacisze and field tracks.
+ for(let [width,path] of [
+  [5.4,[[-64.4,-186],[15,-185],[119,-190],[340,-177]]],
+  [5.2,[[-64.4,-186],[-151,-193],[-222,-189],[-279,-155]]],
+  [4.6,[[-158,125],[-68.6,127],[-60,134.5]]],
+  [3.8,[[61,134.5],[136,134],[328,135]]],
+  [3,[[114,-35.5],[114,-19],[249,-20],[384,-19]]],
+  [3,[[245,-183],[249,-20]]]
+ ])for(let i=1;i<path.length;i++)lane(...path[i-1],...path[i],width,width<4?'sand':'stone',width<4?0xc1aa83:0x747274,-.029);
  for(let j=-4;j<=4;j++)box(-67.5+j*.727,-.027,104.7,.388,.02,3.9,white);
  floor(-96,-71,69.8,88,-.038,0xa49b90,'paving');
  for(let j=0;j<9;j++)box(-73-j*2.51,-.029,72.58,.077,.016,5.24,white);
@@ -163,8 +172,8 @@ function frontage(){
  box(x,-.009,z,.57,.021,.57,ink);
  for(let j=0;j<12;j++)box(x-.252+j*.046,.003,z,.019,.018,.504,greyColor)
  }
- for(let x of [-18.71,10.72])for(let z of [6.82,17.4,28.76])rod(x,3.86,z,.112,7.77,0x524438);
- for(let [x,z,s] of [[11,19.65,-1],[-19,19,1],[11,9.5,-1]]){
+ for(let x of [-18.71,11.2])for(let z of [6.82,17.4,28.76])rod(x,3.86,z,.112,7.77,0x524438);
+ for(let [x,z,s] of [[11.48,19.65,-1],[-19,19,1],[11.48,9.5,-1]]){
  let p=x+(z==19.65?1.09:.2)*s;
  for(let a of [-1,1]){
  box(p,1.41,z+a*.925,.31,2.91,.197,0xe0d5c4,'stone');
@@ -177,7 +186,7 @@ function frontage(){
  }
  box(-4.32,-.009,7.943,1.98,.026,1.145,0x393935,'stone')
  for(let z of [7.86,14.46,24.38]){
- let x=11.94;
+ let x=12.42;
  box(x,8.693,z,.197,.482,1.437,0x383a3f);
  for(let a of [-.565,-.29,0,.29,.565])box(x-.11,8.61,z+a,.053,.393,.032,0x978879);
  chain(t=>[x-.13,8.41+.691*sin(t*PI),z+.813*cos(t*PI)],24,.154,slate,'roof')
@@ -203,7 +212,7 @@ function frontage(){
 // Courtyard entrances. Hinged leaves open as the visitor approaches.
 const entries=[];
 function doors(){
- for(let [u,b,v,w,kind] of [[-19,0,19,1.6,0],[10.05,0,19.65,1.57,1],[10.85,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
+ for(let [u,b,v,w,kind] of [[-19,0,19,1.6,0],[10.53,0,19.65,1.57,1],[11.33,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
  let group=new T.Group();group.position.set(u,b,v);sc.add(group);
  let wings=[];
  for(let s of [-1,1]){
@@ -243,7 +252,7 @@ function swingSides(dt){
  let target=!air&&abs(d.b-y)<1.17&&Math.hypot(x-d.u,z-d.v)<2.57?1.545:0;
  if(abs(target-d.angle)<.0001)continue;
  d.angle=dt>.3?target:T.MathUtils.damp(d.angle,target,10,dt);
- for(let i=0;i<2;i++)d.wings[i].rotation.y=(d.u==10.05||d.u==10.85?-1:1)*(i*2-1)*d.angle;
+ for(let i=0;i<2;i++)d.wings[i].rotation.y=(d.u==10.53||d.u==11.33?-1:1)*(i*2-1)*d.angle;
  signal=true
  }
 }

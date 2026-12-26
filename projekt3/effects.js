@@ -48,7 +48,7 @@ function draw(){
  if(effects){
  renderer.getDrawingBufferSize(paint.uniforms.size.value);let {x:w,y:h}=paint.uniforms.size.value;
  if(rt.width!=w||rt.height!=h)rt.setSize(w,h)
- paint.uniforms.inside.value=!air&&zones.some(s=>s.x1<x&&s.x2>x&&s.z1<z&&s.z2>z&&s.name!='Plac jeździecki'&&s.name!='Boisko wielofunkcyjne')?1:0;
+ paint.uniforms.inside.value=!air&&zones.some(s=>s.x1<x&&s.x2>x&&s.z1<z&&s.z2>z&&!s.area.startsWith('Okolice')&&s.name!='Plac jeździecki'&&s.name!='Boisko wielofunkcyjne')?1:0;
  renderer.setRenderTarget(rt);renderer.render(sc,cam);renderer.setRenderTarget(null);renderer.render(post,eye)
  }else renderer.render(sc,cam)
 }

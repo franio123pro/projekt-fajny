@@ -42,7 +42,7 @@ function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
  }
  }else for(let s of [-1,1])light(X+s*W*.24,b,Z)
  let green=type=='lab'||type=='bio'||type=='log';
- let boardX=X+(title==='Matematyka'?1.36:b==2*F&&z1>3?.81:0);
+ let boardX=X+(title==='Matematyka'?1.36:b==2*F&&z1>3?1.26:0);
  let width=building.includes('skrzydło')?Math.max(3.05,Math.min(3.54,W-4.9)):W-.43;
  box(boardX,b+(b==2*F?1.32:1.82),z1+.176,width,b==2*F?2.16:3.54,.038,green?0xb5c279:type=='lang'?0xf8d099:white,'wall');
  box(boardX,b+1.83,z1+.25,2.95,1.52,.11,walnut,'wood');
@@ -53,7 +53,7 @@ function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
   if(type=='library'){for(let x of [x1+1.7,x2-1.7])bookcase(x,b,z1+.58,2.69);bookcase(X,b,z2-.72,W-.8);table(X,b,Z,2,.98);chair(X,b,Z+.61);return}
  let cols=W<4.2?1:W<6.4?2:3,rows=D<4.65?2:D>6.8?4:3;
  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){
- let x=X+(i-(cols-1)/2)*(W-1.55)/cols,z=z1+1.35+(D-2.52)*j/(rows-1),y=b+.817;
+ let x=X+(i-(cols-1)/2)*(W-1.55)/cols-(b===2*F&&i===0?.34:0),z=z1+1.35+(D-2.52)*j/(rows-1),y=b+.817;
  if(type=='hotel'){if(i==1&&j==1){table(x,b,z,1,1,white);ball(x,y+.13,z,.16,.28,.16,brass)}else if(j%2==0){table(x,b,z,1.56,.86,white);chair(x,b,z+.61,0x33404c);for(let s of [-1,1])rod(x+s*.33,y,z,.34,.024,ivory)}continue}
  if((b===2*F&&i===0&&(j===rows-1||j===0))||(title==='Matematyka'&&i===0&&j===rows-1))continue;
  table(x,b,z,Math.min(1.46,(W-2)/cols),.65,['pc','bio','lang','lab','design'].includes(type)?white:0xfce0b1);

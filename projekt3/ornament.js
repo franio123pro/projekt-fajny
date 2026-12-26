@@ -1,4 +1,5 @@
 function ornaments(){
+ ceilingReliefs();
  // Hall and tile corridor
  for(let s of [-1,1]){
  let a=s<0?-5.18:-2.03;
@@ -113,17 +114,17 @@ function parkDetails(){
  }
  // West wing doorway and faceted roof
  for(let z of [18.36,20.91]){
- box(10.43,3.83,z,.98,7.56,.36,plaster,'wall');
- for(let y of [.23,2.77,3.34,3.81,6.45,7.58])box(10.36,y,z,1.04,.21,.56,sill,'stone')
+ box(10.91,3.83,z,.98,7.56,.36,plaster,'wall');
+ for(let y of [.23,2.77,3.34,3.81,6.45,7.58])box(10.84,y,z,1.04,.21,.56,sill,'stone')
  }
- for(let y of [2.78,6.52])chain(t=>[9.91,y+.59*sin(PI*t),19.635+1.26*cos(PI*t)],18,.17,sill,'stone');
- box(10.46,3.54,19.65,1.22,.71,2.93,white,'stone');box(10.46,7.4,19.65,1.22,.97,2.93,plaster,'wall');
- for(let y of [3.83,7.72])box(10.49,y,19.65,1.46,.17,3.47,ivory,'stone');
- onion(10.87,19.65,7.78,2.04,4.35);
- for(let z of [18.9,19.65,20.4])box(10.06,5.27,z,.115,2.57,.108,walnut,'wood');
- box(10.06,5.36,19.65,.051,2.41,2.17,blue,'glass');
+ for(let y of [2.78,6.52])chain(t=>[10.39,y+.59*sin(PI*t),19.635+1.26*cos(PI*t)],18,.17,sill,'stone');
+ box(10.94,3.54,19.65,1.22,.71,2.93,white,'stone');box(10.94,7.4,19.65,1.22,.97,2.93,plaster,'wall');
+ for(let y of [3.83,7.72])box(10.97,y,19.65,1.46,.17,3.47,ivory,'stone');
+ onion(11.35,19.65,7.78,2.04,4.35);
+ for(let z of [18.9,19.65,20.4])box(10.54,5.27,z,.115,2.57,.108,walnut,'wood');
+ box(10.54,5.36,19.65,.051,2.41,2.17,blue,'glass');
  // clipped evergreen beds along side elevations
- for(let u of [-31.17,23.43]){
+ for(let u of [-31.17,22.88]){
  for(let j=0;j<6;j++){
  let z=1.62+j*4.68;
  box(u,.29,z,.99,.67,4.52,0x586637,'grass')
@@ -131,7 +132,35 @@ function parkDetails(){
  // Additional brickwork on the tower
  for(let j=-3;j<=3;j++)for(let s of [-1,1]){
  let a=13.45+s*2.85,z=-3.06+j*.81;
- if(j%2==0)box(a,21.08,z,.06,1.51,.27,0x734333,'brick')
- box(13.45+j*.815,24.25,-3.06+s*2.76,.42,.29,.27,0x825c48,'brick')
+ if(j%2==0)box(a,27.68,z,.06,1.51,.27,0x734333,'brick')
+ box(13.45+j*.815,31.31,-3.06+s*2.76,.42,.29,.27,0x825c48,'brick')
  }
+}
+
+// Stylised plaster outlines from the ceiling drawings, NID pp. 23, 25, 29–30.
+function ceilingReliefs(){
+ function frame(x,z,y,w,d,lobes,amount){
+  for(let offset of [0,.094]){
+   chain(t=>{
+    let a=t*TAU,r=1+amount*cos(lobes*a);
+    return [x+(w-offset)*cos(a)*r,y,z+(d-offset)*sin(a)*r]
+   },96,.047,offset?ivory:0xdec9a7)
+  }
+ }
+ // Reading room, former office and bay.
+ frame(-24.42,-2.9,3.51,2.44,.85,4,.17);
+ frame(1.34,-2.12,3.54,2.22,2.05,4,.12);
+ frame(1.05,-6.54,3.72,1.66,.92,4,.055);
+ // The salon has paired scrolls framing the central ornament.
+ for(let s of [-1,1]){
+  frame(1.2+s*2.52,-2.16,7.44,2.36,1.83,4,.054);
+  for(let side of [-1,1])for(let q of [-1,1]){
+   const x=1.2+s*2.52+q*1.83,z=-2.16+side*1.45;
+   chain(t=>[x+q*.5*(1-t)*cos(t*TAU),7.405,z+side*.4*(1-t)*sin(t*TAU)],25,.052,ivory);
+   for(let j=0;j<5;j++)ball(x+q*.22*cos(j*.58),7.39,z+side*.21*sin(j*.58),.21,.08,.092,cream,'wall',0,-q*side*j*.58)
+  }
+ }
+ frame(1.05,-6.54,7.57,1.47,.94,4,.1);
+ frame(-15.13,3,F+3.51,1.12,.54,4,.09);
+ frame(-26.565,25.8,F+3.51,2.05,2.24,8,.13)
 }

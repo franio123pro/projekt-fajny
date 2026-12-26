@@ -1,8 +1,9 @@
 const firstVideo='https://www.tiktok.com/@pzs1.krzyzowice/video/7237773466546556187';
 const notes=[
- ['Pałac','Karta NID z 2000 r. zawiera plany parteru i piętra, rysunki elewacji i opis wystroju. W modelu uproszczono ściany, część przejść i klatki boczne. Przypisania zwykłych klas są orientacyjne.', 'krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/23'],
+ ['Pałac','Karta NID z 2000 r. zawiera plany parteru i piętra, rysunki elewacji i opis wystroju. W modelu uproszczono ściany, część przejść i klatki boczne. Powiat potwierdził przebudowę sali nr 18 z zapleczem na parterze na pracownię przepisów ruchu drogowego. Errata wspomina magazynek pod schodami, ale nie identyfikuje klatki. Plan lekcji z 2026 r. łączy numer 18 m.in. z matematyką, a zajęcia z przepisów także z numerem 23. Nie potwierdza to zmiany numeracji.', 'https://www.powiatwroclawski.pl/files/file_add/download/1948_zrealizowane-dzialania-i-wskazniki-w-projekcie-7.2.2-czas-na-krzyzowice.pdf#page=1'],
+ ['Okolice','Zasięg pól, sad w rzędach, przebieg dróg i bryły za Główną oszacowano z widoku satelitarnego. Lokalizacja pojedynczych drzew i wysokość zabudowy są przybliżone.','https://www.google.com/maps/@50.9948904,16.8765862,17z'],
  ['Hol główny','Od portalu widać korytarz z flizami. Po lewej stronie za automatem znajduje się przedsionek prowadzący do Błękitnej Laguny. Boazerię, ladę i układ posadzki odtworzono na podstawie filmu szkoły i fotografii NID.',firstVideo],
- ['Sekretariat','Na filmie pokazano sekretariat i gabinet dyrekcji, okrągły stół oraz boazerię w wykuszu. Rzut z 2000 roku pokazuje połączenie dawnej kancelarii z przechodem. Dzisiejszy podział pomieszczeń pozostaje orientacyjny.',firstVideo],
+ ['Sekretariat','Na filmie pokazano sekretariat i gabinet dyrekcji, okrągły stół oraz boazerię w wykuszu. Rzut z 1983 r. w karcie opracowanej w 2000 r. pokazuje połączenie dawnej kancelarii z przechodem. Dzisiejszy podział pomieszczeń pozostaje orientacyjny.',firstVideo],
  ['Hol na piętrze','W filmie przy tej części pałacu wymieniono historię, biologię i chemię. Rozmieszczenie poszczególnych klas na piętrze wymaga potwierdzenia.',firstVideo],
  ['Bibliotek','Na filmie widać białe drzwi, stanowisko przy ladzie i regały. Lokalizacja biblioteki i połączenie z sąsiednimi pomieszczeniami w modelu są przybliżone.',firstVideo],
  ['Przystanek','Na filmie szkoły widać niebieską konstrukcję, znak i dwa kosze przy żółtym budynku. Położenie przy ulicy oszacowano, zestawiając kadr z ortofotomapą.',firstVideo],
@@ -25,6 +26,6 @@ const notes=[
 ];
 function info(){
  let n=notes.find((s,i)=>i>0&&id('where').textContent.toLowerCase().includes(s[0].toLowerCase()))||notes.find((s,i)=>i>0&&id('area').textContent.includes(s[0]))||notes[0];
- id('infotitle').textContent=n[0];id('infotext').textContent=n[1];id('ref').href=n[2].startsWith('https:')?n[2]:'https://zabytek.pl/pl/obiekty/'+n[2];
+ id('infotitle').textContent=n[0];id('infotext').textContent=n[1]+(inPalace(x,z)?' Sala lub przejście • '+approximate+'.':'');id('ref').href=n[2].startsWith('https:')?n[2]:'https://zabytek.pl/pl/obiekty/'+n[2];
  if(document.pointerLockElement)document.exitPointerLock();for(let key in keys)keys[key]=0;id('more').showModal()
 }
