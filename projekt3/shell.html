@@ -1,0 +1,34 @@
+<!doctype html><html lang="pl"><head><meta charset="UTF-8"><title>Krzyżowice — Pałac i park • PZS nr 1</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;font:14px/1.45 'Segoe UI',Arial,sans-serif;background:#1a261f;color:#faf8ec;user-select:none}canvas{display:block}button{color:inherit;cursor:pointer;font:inherit;border:0;background:none}header,footer,#go,#hint,#dot{position:fixed;z-index:2}header,#go,footer,#hint{background:#121c1be8;box-shadow:0 6px 28px #15231d25;backdrop-filter:blur(16px);border:1px solid #fff2;border-radius:12px}header{left:24px;top:24px;padding:13px 20px;display:flex;align-items:center;gap:15px;pointer-events:none}h1,h2,h3,p{margin:0;font-weight:normal}h1,h2{font:26px Georgia,serif}small{color:#ebc68c;letter-spacing:2px;font:600 10px Arial;text-transform:uppercase}#go{right:24px;top:24px;padding:13px 18px;font-size:15px}#go:hover,.entry:hover{background:#38483d}footer{left:50%;bottom:22px;transform:translateX(-50%);white-space:nowrap;padding:11px 16px;font-size:13px;pointer-events:none}kbd{font:600 12px Arial;color:#ffdfa8;display:inline-block;margin:0 5px 0 10px;border:1px solid #fff3;border-radius:4px;padding:2px 6px}#hint{bottom:86px;padding:10px 19px;left:50%;transform:translateX(-50%);background:#fff5da;color:#1c3025;font-weight:600;pointer-events:none}#dot{left:50%;top:50%;background:white;width:4px;height:4px;border-radius:100%;box-shadow:0 0 4px #000;pointer-events:none}dialog{border:1px solid #fff2;background:#172522f7;border-radius:18px;padding:26px;color:inherit;width:min(890px,93vw);max-height:90vh}dialog::backdrop{background:#141c1999;backdrop-filter:blur(6px)}h2{font-size:35px;margin:4px 0 10px}#list{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:18px 0}#list button{border:1px solid #fff2;border-radius:7px;padding:9px 10px;text-align:left}#list button span{color:#f1ce91;font:14px Georgia;padding-right:10px}#list button div{color:#b9c9bf;font-size:11px;margin-left:24px}#close{float:right;font-size:25px}p{color:#d7e0d9;font-size:13px;line-height:1.55}#loading{position:fixed;inset:0;background:#142e26;display:grid;place-content:center;text-align:center;z-index:5;gap:13px}body.clear .hud,[hidden]{display:none!important}@media(max-width:900px){footer{font-size:11px}kbd{margin:0 3px;padding:1px 3px}#list{grid-template-columns:repeat(2,1fr)}} 
+
+#planbox{padding:10px 0 0}#planbox svg{width:100%;height:min(57vh,550px);display:block;background:#efece2;border-radius:10px}
+#planbox svg text{font:500 .84px 'Segoe UI',Arial;fill:#40473e;text-anchor:middle;dominant-baseline:middle;pointer-events:none}
+#planbox svg .spot text{font-weight:600;fill:#163f35}
+#planbox svg .spot{cursor:pointer;outline:none}
+#planbox svg .spot:is(:hover,:focus) rect{fill:#f1cd90}
+#planbox svg .cap{fill:#897b66;letter-spacing:.11px;font-size:.81px;font-weight:600}
+#planbox p{padding:9px 0 1px;color:#dcdfd2}
+#legend{display:flex;flex-wrap:wrap;gap:12px;align-items:center;color:#c7cdbf;font-size:12px;margin:12px 0 5px}
+#legend i{display:inline-block;width:11px;height:11px;background:#b1d6c6;margin-right:5px;border-radius:2px;vertical-align:-1px}
+#views{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 4px}
+#views button{padding:7px 15px;border-radius:7px;color:#dfebdd;background:#ffffff0b}
+#views button.active{background:#e8c895;color:#18362e}
+#views button:hover,#close:hover{color:#f3cb8b;background:#324540}
+#guide{padding:20px 24px}
+#guide h2{font-size:29px}
+#list{margin-top:8px}#list .entry div{padding-top:2px}
+#close{padding:0 10px;position:sticky;top:0;background:#192a25;border-radius:7px;z-index:5}
+@media(max-height:760px){#guide h2{font-size:23px;margin:1px 0}#planbox svg{height:52vh}#planbox p,#legend{font-size:11px}#guide{padding:13px 20px}}
+</style></head><body>
+<div id="loading"><small>Dolny Śląsk　 /　 PZS nr 1</small><h2>Krzyżowice</h2><p id="loadtext">Przygotowuję materiały i oświetlenie…</p></div>
+<header class="hud"><svg width="48" height="50" viewBox="0 0 48 50" fill="none" stroke="#f4cf90" stroke-width="1.4"><path d="M2 45h44M5 45V31l8-6 7 6v14m0-14h14v14m-18-18 4-6h10M8 33h9m6 0h9M9 38h2v3H9zm5 0h2v3h-2zm10 7v-6a3 3 0 0 1 6 0v6m4-14V14h9v31M33 14l-2-3V4h3v3h3V4h3v3h3V4h3v7l-3 3M37 28v-4m3 4v-4"/><circle cx="38.5" cy="19" r="2.4"/></svg><div><small id="area">Krzyżowice</small><h1 id="where">Dziedziniec</h1></div></header>
+<button class="hud" id="go">Miejsca <kbd>M</kbd></button><div class="hud" id="dot"></div><div class="hud" id="hint" hidden></div>
+<footer class="hud"><kbd>WASD</kbd> spacer　<kbd>Shift</kbd> bieg　<kbd>V</kbd> lot　<kbd>F</kbd> zbliżenie　<kbd>H</kbd> ukryj panel　<kbd>I</kbd> o miejscu　<kbd>L</kbd> plan　<kbd>R</kbd> start　<kbd>Esc</kbd> kursor</footer>
+<dialog id="guide"><button id="close" aria-label="Zamknij">×</button><small>Krzyżowice　 /　 Powiatowy Zespół Szkół nr 1</small><h2 id="viewTitle">Wybierz miejsce</h2>
+<div id="views"><button>Wszystkie miejsca</button><button>Parter</button><button>I piętro</button><button>II piętro</button></div>
+<div id="allStops">
+<p>Wybierz punkt spaceru albo piętro pałacu. Kliknij obraz, żeby rozglądać się myszą. W locie użyj spacji i klawisza C do zmiany wysokości. Klawisz P przełącza tryb wydajności.</p>
+<div id="list"></div><p>Model łączy rzuty NID z 2000 roku, zdjęcia szkoły, szkolny film i ortofotomapę. Przydział klas, wyposażenie i wzory kafli są częściowo przybliżone. W willi można zwiedzić parter i piętro. Pozostałe obiekty pokazują wybrane wnętrza lub same elewacje.</p><p style="margin-top:12px;color:#b5bcaf">© OpenStreetMap contributors · GUGiK · NID · PZS nr 1 · Materiały CC0 z Poly Haven</p></div>
+<div id="planbox" hidden><div id="scheme"></div><div id="legend"><span><i></i>Przejdź do miejsca</span><span><i style="background:#e0d9c9"></i>Pozostałe sale</span><span><i style="border-radius:50%;background:#df552d"></i>Twoja pozycja w modelu</span></div><p id="planNote"></p></div></dialog>
+<dialog style="max-width:510px" id="more"><button id="closeInfo" style="float:right;font-size:25px" aria-label="Zamknij">×</button><small>O miejscu　/　Źródła</small><h2 id="infotitle"></h2><p id="infotext"></p><br><a id="ref" target="_blank" rel="noopener noreferrer" style="color:#f4cd8a">Zobacz dokumentację online ↗</a></dialog>

@@ -1,0 +1,126 @@
+# Krzyżowice. Źródła rekonstrukcji
+
+Najwięcej informacji o architekturze dały archiwalne karty ewidencyjne w serwisie Narodowego Instytutu Dziedzictwa. Autorką dokumentacji pałacu z 2000 roku jest Iwona Rybka-Ceglecka. Numery stron poniżej odpowiadają skanom w przeglądarce NID. Nowsze zdjęcia szkoły uzupełniają informacje o kolorach i wyposażeniu. Późniejsze przebudowy mogły zmienić dawny układ.
+
+## Pałac
+
+- [Karta pałacu, widok od strony dziedzińca](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/1)
+- [Strony 12–13. Hol, pokój holenderski, przechód, kancelaria, klatka schodowa i salon](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/12)
+- [Strona 19. Plan sytuacyjny z funkcjami budynków](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/19)
+- [Strona 23. Parter z lokalizacją reprezentacyjnych pomieszczeń](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/23)
+- [Strona 25. Piętro i salon z wykuszem](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/25)
+- [Strony 26–28. Rozwinięcia elewacji](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/26)
+- [Strona 39. Hol i pokój z kominkiem](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/39)
+- [Strona 40. Flizy pokoju holenderskiego i sufit](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/40)
+- [Strony 41–42. Boazeria i pojedyncze płytki korytarza](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/42)
+- [Strony 44–45. Schody i wystrój piętra](https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/45)
+- [Wikimedia Commons, fotografie pałacu](https://commons.wikimedia.org/wiki/Category:Palace_in_Krzy%C5%BCowice), w tym zdjęcia z Fotopolska o numerach 122253–122256 i 122258–122259. Posłużyły do porównania portalu, dachów i wieży.
+
+## Willa, sport i folwark
+
+- [Karta willi, strony 11–12. Rzuty parteru i piętra](https://zabytek.pl/pl/obiekty/g-250129/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161514/11)
+- [Karta zespołu, strony 7–8. Ujeżdżalnia przy Głównej 2d użytkowana jako sala gimnastyczna](https://zabytek.pl/pl/obiekty/g-259669/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161508/7)
+- [Strony 11–12. Dawna obora I, użytkowana jako stajnia](https://zabytek.pl/pl/obiekty/g-259669/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161508/11)
+- [Strona 23. Obszar zespołu i wykaz funkcji](https://zabytek.pl/pl/obiekty/g-259669/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161508/23)
+- [Strony 27–30. Zdjęcia sali gimnastycznej, internatu i stajni](https://zabytek.pl/pl/obiekty/g-259669/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161508/28)
+- [Karta pawilonu ogrodowego](https://zabytek.pl/pl/obiekty/g-240654/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161526/1)
+- [Oficjalna strona szkoły i zdjęcie lotnicze](https://www.pzs-krzyzowice.wroc.pl/)
+- [Internat i stołówka](https://www.pzs-krzyzowice.wroc.pl/internat/)
+- [Archiwum szkoły, turniej piłki siatkowej 25 stycznia 2022](https://archiwum.pzs-krzyzowice.wroc.pl/turniej-pilki-siatkowej/)
+- [Historia szkoły](https://archiwum.pzs-krzyzowice.wroc.pl/historia-szkoly/)
+- [Baza dydaktyczna szkoły](https://www.pzs-krzyzowice.wroc.pl/baza-dydaktyczna-szkoly/). Sprawdzone podstrony galerii obejmują poniższe obiekty i pracownie.
+  - [boisko wielofunkcyjne](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-boisko-wielofunkcyjne/)
+  - [laboratorium i gabinet zabiegowy](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-laboratorium-i-gabinet-zabiegowy/)
+  - [park maszynowy](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-park-maszynowy/)
+  - [park szkolny](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-park-szkolny/)
+  - [plac do nauki jazdy konnej](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-plac-do-nauki-jazdy-konnej/)
+  - [pracownia anatomiczno zootechniczna](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownia-anatomiczno-zootechniczna/)
+  - [pracownia architektury krajobrazu](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownia-architektury-krajobrazu/)
+  - [pracownia chemiczna](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownia-chemiczna/)
+  - [pracownia informatyczna](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownia-informatyczna/)
+  - [pracownia przepisow ruchu drogowego](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownia-przepisow-ruchu-drogowego/)
+  - [pracownie hotelarskie](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownie-hotelarskie/)
+  - [pracownie jezykowe](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownie-jezykowe/)
+  - [pracownie logistyczne](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-pracownie-logistyczne/)
+  - [sala gimnastyczna](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-sala-gimnastyczna/)
+  - [sala historyczna](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-sala-historyczna/)
+  - [stajnia](https://www.pzs-krzyzowice.wroc.pl/project/baza-dydaktyczne-stajnia/)
+
+Publiczny plan lekcji na stronie szkoły zawiera oznaczenia sal i przedmioty, ale nie przypisuje sal do współrzędnych na rzutach. Wskazówka użytkownika potwierdza usytuowanie dwóch wnętrz z kaflami. Fotografie NID i PZS służyły jako punkt odniesienia do samodzielnego modelowania.
+
+### Filmy
+
+[Archiwum filmowe szkoły](https://archiwum.pzs-krzyzowice.wroc.pl/filmy/) zawiera 13 osadzonych odnośników. Odszukano również link do [filmu o internacie](https://youtu.be/HXx4ugS3DNE). Usługa YouTube zwracała błąd 403. Tego filmu z YouTube nie udało się potwierdzić.
+
+Wersja 0.3 wykorzystuje [pierwszą część spaceru PZS](https://www.tiktok.com/@pzs1.krzyzowice/video/7237773466546556187) udostępnioną również jako plik MP4. Model zawiera samodzielnie zbudowaną geometrię. Nie dołączono nagrania, klatek ani dźwięku.
+
+| Czas filmu | Co widać i jak wykorzystano materiał |
+| --- | --- |
+| 0–14 s | Elewacja, szyld, przystanek, ogrodzenie i brama, brukowany dziedziniec oraz drzwi z metalową dekoracją. |
+| 15–21 s | Boazeria, automat, przedsionek, Błękitna Laguna, jasne stoliki, granatowe fotele i narożny kominek. |
+| 22–32 s | Marmurowe schody, witraż, lew z rogiem obfitości, hol i przedmioty na piętrze. |
+| 33–47 s | Przejście z flizami, kancelaria i wykusz, sztandar i biblioteka. Montaż filmu nie pokazuje ciągłej trasy do biblioteki. |
+| 48–71 s | Stopnie z ozdobnymi podstopnicami, wyjście, tzw. Bunkier, wejście do prawego skrzydła i drewniane schody. Na piętrach widnieją opisy pracowni. |
+| 72–92 s | Lewe skrzydło, gabinet pedagogów, schody i korytarz piętra. |
+
+W [drugiej części](https://www.tiktok.com/@pzs1.krzyzowice/video/7293258472861240609) dostępny był tylko ograniczony podgląd z widokiem dojścia do willi i popiersia konia. Pełny przebieg wnętrz willi wymaga sprawdzenia. Schody willi opracowano głównie według karty NID.
+
+Portal Google Maps nie wyświetlił wskazanej panoramy. Przebieg ulicy i dróg oszacowano z danych OSM i ortofotomapy, a wygląd ogrodzenia i przystanku z filmu. Informacje o braku roślin i ławek na dziedzińcu oraz o wiacie obok boiska pochodzą od osoby znającej szkołę. Położenie przystanku i wiaty oraz wygląd wiaty są przybliżone.
+
+## Dane przestrzenne i materiały
+
+- Dane © [autorzy OpenStreetMap](https://www.openstreetmap.org/copyright), ODbL 1.0. [Okolica szkoły](https://www.openstreetmap.org/way/1039058535). Obrysy porównano ze skalą rzutów i ortofotomapą, następnie uproszczono i wyrównano osie budynków.
+- Główny Urząd Geodezji i Kartografii, Geoportal, ortofotomapa WMS w układzie EPSG3857. [Rejon pałacu](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX=1878359.52,6620093.78,1879029.52,6620763.78&WIDTH=1750&HEIGHT=1750&FORMAT=image/jpeg) oraz [teren na północ](https://mapy.geoportal.gov.pl/wss/service/PZGIK/ORTO/WMS/StandardResolution?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=Raster&STYLES=&SRS=EPSG:3857&BBOX=1878359.52,6620534.2,1879029.52,6621204.2&WIDTH=1750&HEIGHT=1750&FORMAT=image/jpeg).
+- [Three.js](https://threejs.org/) r160, licencja MIT dołączona do projektu.
+- Materiały [Poly Haven](https://polyhaven.com/license) udostępnione na zasadach CC0. To uniwersalne odpowiedniki materiałów budowlanych i przyrodniczych.
+  - [bark_brown_02](https://polyhaven.com/a/bark_brown_02)
+  - [coast_sand_01](https://polyhaven.com/a/coast_sand_01)
+  - [cobblestone_floor_05](https://polyhaven.com/a/cobblestone_floor_05)
+  - [cobblestone_square](https://polyhaven.com/a/cobblestone_square)
+  - [dark_wood](https://polyhaven.com/a/dark_wood)
+  - [grass_ground](https://polyhaven.com/a/grass_ground)
+  - [herringbone_parquet](https://polyhaven.com/a/herringbone_parquet)
+  - [leafy_grass](https://polyhaven.com/a/leafy_grass)
+  - [marble_01](https://polyhaven.com/a/marble_01)
+  - [painted_plaster_wall](https://polyhaven.com/a/painted_plaster_wall)
+  - [plaster_grey_04](https://polyhaven.com/a/plaster_grey_04)
+  - [red_brick_03](https://polyhaven.com/a/red_brick_03)
+  - [roof_slates_02](https://polyhaven.com/a/roof_slates_02)
+  - [kloofendal_48d_partly_cloudy_puresky](https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky)
+  - [wood_table](https://polyhaven.com/a/wood_table)
+  - [wooden_floor_01](https://polyhaven.com/a/wooden_floor_01)
+
+## Portrety
+
+Reprodukcje historycznych wizerunków według Jana Matejki, domena publiczna, za Wikimedia Commons i artykułem [Poczet królów i książąt polskich](https://pl.wikipedia.org/wiki/Poczet_kr%C3%B3l%C3%B3w_i_ksi%C4%85%C5%BC%C4%85t_polskich).
+
+- [Mieszko I (274939) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Mieszko_I_%28274939%29_%28cropped%29.jpg)
+- [Dobrawa (274945).jpg](https://commons.wikimedia.org/wiki/File:Dobrawa_%28274945%29.jpg)
+- [Boleslaw I Chrobry (274954).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_I_Chrobry_%28274954%29.jpg)
+- [Mieszko II Lambert (274963).jpg](https://commons.wikimedia.org/wiki/File:Mieszko_II_Lambert_%28274963%29.jpg)
+- [Rycheza Lotarynska (274975).jpg](https://commons.wikimedia.org/wiki/File:Rycheza_Lotarynska_%28274975%29.jpg)
+- [Kazimierz I Odnowiciel (274971).jpg](https://commons.wikimedia.org/wiki/File:Kazimierz_I_Odnowiciel_%28274971%29.jpg)
+- [Boleslaw II Szczodry (274986).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_II_Szczodry_%28274986%29.jpg)
+- [Wladyslaw I Herman (274995).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_I_Herman_%28274995%29.jpg)
+- [Boleslaw Krzywousty (275002).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_Krzywousty_%28275002%29.jpg)
+- [Wladyslaw II Wygnaniec (275008).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_II_Wygnaniec_%28275008%29.jpg)
+- [Boleslaw IV Kedzierzawy (275016).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_IV_Kedzierzawy_%28275016%29.jpg)
+- [Mieszko III Stary (275028).jpg](https://commons.wikimedia.org/wiki/File:Mieszko_III_Stary_%28275028%29.jpg)
+- [Kazimierz II Sprawiedliwy (275038).jpg](https://commons.wikimedia.org/wiki/File:Kazimierz_II_Sprawiedliwy_%28275038%29.jpg)
+- [Leszek Bialy (275055).jpg](https://commons.wikimedia.org/wiki/File:Leszek_Bialy_%28275055%29.jpg)
+- [Wladyslaw III Laskonogi (275047).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_III_Laskonogi_%28275047%29.jpg)
+- [Konrad I mazowiecki (275073).jpg](https://commons.wikimedia.org/wiki/File:Konrad_I_mazowiecki_%28275073%29.jpg)
+- [Henryk I Brodaty (275070).jpg](https://commons.wikimedia.org/wiki/File:Henryk_I_Brodaty_%28275070%29.jpg)
+- [Boleslaw V Wstydliwy (275084).jpg](https://commons.wikimedia.org/wiki/File:Boleslaw_V_Wstydliwy_%28275084%29.jpg)
+- [Leszek Czarny (275099).jpg](https://commons.wikimedia.org/wiki/File:Leszek_Czarny_%28275099%29.jpg)
+- [Przemysl II (275108).jpg](https://commons.wikimedia.org/wiki/File:Przemysl_II_%28275108%29.jpg)
+- [Waclaw II (275117).jpg](https://commons.wikimedia.org/wiki/File:Waclaw_II_%28275117%29.jpg)
+- [Wladyslaw I Lokietek (275125).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_I_Lokietek_%28275125%29.jpg)
+- [Kazimierz III Wielki (275138).jpg](https://commons.wikimedia.org/wiki/File:Kazimierz_III_Wielki_%28275138%29.jpg)
+- [Ludwik Wegierski (275146).jpg](https://commons.wikimedia.org/wiki/File:Ludwik_Wegierski_%28275146%29.jpg)
+- [Jadwiga Andegawenska (275154).jpg](https://commons.wikimedia.org/wiki/File:Jadwiga_Andegawenska_%28275154%29.jpg)
+- [Wladyslaw II Jagiello (275169).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_II_Jagiello_%28275169%29.jpg)
+- [Wladyslaw III Warnenczyk (275177).jpg](https://commons.wikimedia.org/wiki/File:Wladyslaw_III_Warnenczyk_%28275177%29.jpg)
+- [Kazimierz IV Jagiellonczyk (275186).jpg](https://commons.wikimedia.org/wiki/File:Kazimierz_IV_Jagiellonczyk_%28275186%29.jpg)
+- [Jan I Olbracht (275201).jpg](https://commons.wikimedia.org/wiki/File:Jan_I_Olbracht_%28275201%29.jpg)
+- [Aleksander Jagiellonczyk (275208).jpg](https://commons.wikimedia.org/wiki/File:Aleksander_Jagiellonczyk_%28275208%29.jpg)
