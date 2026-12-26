@@ -63,7 +63,9 @@ Według [spisu ilustracji NID](https://zabytek.pl/pl/obiekty/krzyzowice-palac/do
 
 ## Dokumenty do dalszej pracy
 
-W repozytorium znajdują się odnośniki, sygnatury i wnioski. Do otwarcia oryginałów potrzebny jest internet. Materiały można odszukać po poniższych identyfikatorach także po zmianie adresu strony.
+[Lokalny wykaz dokumentacji](dokumentacja/README.md) prowadzi do kopii PDF i skanów JPG dostępnych w tym folderze projektu bez internetu. Zacznij od [raportu o wykonanych pracach](dokumentacja/powiat/05-realizacja.pdf), a następnie porównaj [parter](dokumentacja/rzuty/20-parter-1983.jpg) i [piętro](dokumentacja/rzuty/22-pietro-1983.jpg) z materiałami współczesnymi. Szczegóły zawiera [pełna karta pałacu](dokumentacja/nid/palac-161512.pdf).
+
+Kopie pozostają lokalne. Git przechowuje [adresy źródeł i sumy kontrolne](dokumentacja/zrodla.csv). Galerie internetowe, plan lekcji i film szkoły są podlinkowane osobno.
 
 ### Karta pałacu NID
 
