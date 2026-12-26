@@ -8,7 +8,7 @@ Celem projektu jest odwzorowanie w skali 1:1 rzeczywistego budynku Powiatowego Z
 - Nie wymyślaj detali, jeśli można je zweryfikować.
 - Wyraźnie oznaczaj elementy przybliżone i niepotwierdzone.
 - Nie poświęcaj wierności odwzorowania na rzecz estetyki ani optymalizacji bez uzgodnienia z użytkownikiem.
-- Szczegółowy plan projektu i lokalizacja znajdują się w [README.md](README.md#plan-projektu).
+- Lokalizacja i cel projektu znajdują się w [README.md](README.md#plan-projektu). Przed pracą nad modelem przeczytaj [plan zmian i wykaz dokumentów](PLAN_ZMIAN_MODELU.md). Odtwarzaj współczesny układ szkoły. Rzuty historyczne porównuj z materiałami po przebudowach.
 
 # Praca z Gitem
 
