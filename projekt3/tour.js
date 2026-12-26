@@ -68,7 +68,7 @@ function locate(){
  let ground=(x< -54&&x> -73&&z<128&&z> -245)?'Ulica Główna':abs(x+4)<16&&z>6&&z<38?'Dziedziniec':inPalace(x,z)?'Pałac':z>160?'Teren jeździecki':z>128?'Folwark':x< -73||x>120||z< -85?'Okolice szkoły':'Park szkolny';
  if(!air&&y<1&&x>105&&x<112&&z>10&&z<22)ground='Wiata';
  id('where').textContent=air?'Lot nad terenem':place?.name||ground;
- id('area').textContent=air?'Spacja ↑　 C ↓　 Shift • szybciej':place?.area||'Krzyżowice　/　PZS nr 1'
+ id('area').textContent=(renderer.software?'3D CPU • ':'')+(air?'Spacja ↑　 C ↓　 Shift • szybciej':place?.area||'Krzyżowice　/　PZS nr 1')
 }
 function jump(i){
  ({x,y,z,yaw,pitch}=stops[i]);air=false;signal=true;guide.close();swing(1);swingSides(1);locate()
@@ -118,7 +118,7 @@ onkeydown=e=>{
  if(guide.open)return
  keys[k]=1;
  if(e.repeat)return
- if(k=='KeyP'){effects=!effects;signal=true;
+ if(k=='KeyP'){effects=!effects;signal=true;renderer.quality?.(effects);
  renderer.shadowMap.enabled=effects;sx=-1000;renderer.setPixelRatio(effects?Math.min(1.45,devicePixelRatio):Math.min(.78,1080/innerWidth))}
  if(k=='KeyH')document.body.classList.toggle('clear')
  if(k=='KeyE'&&gateDistance()<6)manual=true;

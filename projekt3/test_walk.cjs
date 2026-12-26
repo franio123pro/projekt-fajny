@@ -15,8 +15,26 @@ const env={model:{},THREE,assert,console,document:{body:element,createElement:()
 THREE.TextureLoader=class{load(){return {image:true}}};
 env.setTimeout=noop;
 const read=name=>fs.readFileSync(__dirname+'/'+name+'.js','utf8');
-const code=['engine','detail','palace','rooms','estate','park','ornament','inside','street','notes'].map(read).join('\n');
-vm.runInNewContext(code+'\nshape=finish=()=>{};\n'+read('tour').split('function menu(')[0]+'\n'+read('layout')+ `
+if(process.argv.includes('--cpu')){
+ THREE.WebGLRenderer=class{constructor(){throw Error('WebGL disabled for test')}};
+ env.console={...console,warn:noop};
+ element.style={};
+ ctx.createImageData=(w,h)=>({data:new Uint8ClampedArray(w*h*4)});
+ ctx.putImageData=frame=>{env.pixels=frame.data};
+}
+const code=['software','engine','effects','detail','palace','rooms','estate','park','ornament','inside','street','notes'].map(read).join('\n');
+vm.runInNewContext(code+(process.argv.includes('--cpu')?'\n':'\nshape=finish=()=>{};\n')+read('tour').split('function menu(')[0]+'\n'+read('layout')+ `
+if(renderer.software){
+ for(const i of [0,2]){
+  jump(i);
+  cam.position.set(x,y+1.67,z);cam.rotation.set(pitch,yaw,0,'YXZ');
+  draw();
+  const middle=4*Math.floor(innerHeight/2)*innerWidth;
+  const row=pixels.slice(middle,middle+4*innerWidth);
+  assert(new Set(row.filter((_,i)=>i%4===0)).size>8,'empty scene '+i)
+ }
+ console.log('CPU fallback OK')
+}
 for(let [i,s] of stops.entries()){
  jump(i);
  const place=zones.find(q=>q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h);

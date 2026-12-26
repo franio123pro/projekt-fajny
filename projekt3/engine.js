@@ -5,7 +5,12 @@ function rand(){return (seed=seed*16807%2147483647)/2147483647}
 function pick(a){return a[Math.floor(rand()*a.length)]}
 const sc=new T.Scene,cam=new T.PerspectiveCamera(65,1,.045,580);
 let renderer;
-try{renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})}catch(e){id('loadtext').textContent='Przeglądarka wymaga WebGL. Włącz przyspieszenie sprzętowe i odśwież stronę.';throw e}
+try{
+ renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+}catch(error){
+ console.warn('WebGL niedostępny, uruchamiam tryb CPU.',error);
+ renderer=softwareRenderer()
+}
 const canvas=renderer.domElement;
 document.body.append(canvas);
 function resize(){renderer.setPixelRatio(Math.min(1.45,devicePixelRatio));renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()}
@@ -66,6 +71,7 @@ function ring(x,y,z,r,w,c,flat=false,rz=r){chain(t=>[x+r*cos(t*TAU),y+(flat?0:rz
 function finish(){
  for(let {g,k,arr} of batches.values()){
  let mesh=new T.InstancedMesh(g,mats[k],arr.length);
+ mesh.userData.surface=k;
  arr.forEach(([a,b],i)=>{mesh.setMatrixAt(i,a);mesh.setColorAt(i,b)});
  mesh.castShadow=!['glass','glow','shade','sunlit'].includes(k);mesh.receiveShadow=true;mesh.computeBoundingSphere();sc.add(mesh)
  }

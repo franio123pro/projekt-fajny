@@ -45,6 +45,7 @@ const paint=new T.ShaderMaterial({
 });
 post.add(new T.Mesh(new T.PlaneGeometry(2,2),paint));
 function draw(){
+ if(renderer.software)return renderer.render(sc,cam);
  if(effects){
  renderer.getDrawingBufferSize(paint.uniforms.size.value);let {x:w,y:h}=paint.uniforms.size.value;
  if(rt.width!=w||rt.height!=h)rt.setSize(w,h)

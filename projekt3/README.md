@@ -4,7 +4,7 @@ Interaktywny model pałacu, willi i folwarku. Wersja 0.4 na komputer, z polskim 
 
 ## Uruchomienie
 
-Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox z włączonym WebGL 2 i akceleracją graficzną. Wszystkie materiały są w pliku. Internet przydaje się wyłącznie do przeglądania źródeł.
+Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox lub we wbudowanej przeglądarce. Pełny wygląd wymaga WebGL 2. Jeśli WebGL jest niedostępny, oznaczenie **3D CPU** informuje o uproszczonym trybie bez tekstur i cieni. Sterowanie pozostaje takie samo. Klawisz P obniża rozdzielczość, co może poprawić płynność. Wszystkie materiały są w pliku. Internet przydaje się wyłącznie do przeglądania źródeł.
 
 | Klawisz | Działanie |
 | --- | --- |
@@ -104,7 +104,7 @@ Kod źródłowy jest w folderze `projekt3`. W tym folderze uruchom `python3 buil
 
 W lewym skrzydle do pracowni dochodzi się od strony korytarza. Na piętrze matematyka i gabinet pielęgniarki mają oddzielne wejścia od schodów. W prawym skrzydle WC w modelu ma wejście od spocznika na parterze. Piętro ma w tym miejscu większą salę informatyczną. Te podziały i funkcje są przybliżone. Szkoła potwierdza numer 1, parter i lewe skrzydło dla gabinetu pedagoga. [Podstawa i ograniczenia korekt](Zrodla.md#kontrola-drzwi-i-dojść-do-klas).
 
-Polecenie `node projekt3/test_walk.cjs` sprawdza przejście środkiem otworów w obu kierunkach, dojście do gabinetu od dziedzińca, trasy schodami oraz punkty spaceru. Wynik dotyczy geometrii modelu.
+Opcja `--cpu` dodatkowo wymusza brak WebGL i sprawdza obraz dziedzińca i Laguny. Polecenie `node projekt3/test_walk.cjs` sprawdza przejście środkiem otworów w obu kierunkach, dojście do gabinetu od dziedzińca, trasy schodami oraz punkty spaceru. Wynik dotyczy geometrii modelu.
 
 ## Wykusz i występy od dziedzińca
 
