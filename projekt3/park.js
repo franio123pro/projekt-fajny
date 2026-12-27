@@ -42,6 +42,11 @@ function park(){
  rod(x,h*.36,z,h*.058,h*.73,0x927c68,'bark');shadow(x,-.048,z,r*3.3,r*3.3);hit(x,z,.49,.49);
  for(let i=0;i<8;i++){
  let a=i*2.394,r2=rand()*.65*r+.13*r,u=x+cos(a)*r2,v=z+sin(a)*r2,w=h*(.55+rand()*.4);
+ // Branch tips by the end walls must stay outside the two wings. Keep
+ // the trunks fixed and account for the diagonal of each rotated leaf card.
+ const edge=x>=11.34-2*r&&x<=21.79+2*r?29.14:
+  x>=-29.98-2*r&&x<=-18.86+2*r?29.44:0;
+ if(edge&&z>edge)v=Math.max(v,edge+.45+Math.hypot(.84*r,.845*r));
  beam([x,h*.33,z],[u,w,v],h*.024,0x8d7060,'bark');
  let tint=tone.clone().multiplyScalar(.56+(w/h-.55)*1.48);
  for(let j=0;j<3;j++)shape(quad,u,w,v,r*1.68,r*1.69,1,tint,'leaf',j==2?-1.12:rand()*.61-.28,a+j*1.06,rand()*.48)

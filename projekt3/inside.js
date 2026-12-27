@@ -9,13 +9,8 @@ const attic = {
  level:F+19*.1684, centre:16.565, knee:4.085, flat:2.28, low:.80, high:2.88,
  near:8.35, far:27.88, walkingHalfWidth:3.15,
  northWall:17, southWall:22.385, passageX:14.52, servicesX:15.93,
- serviceSplit:20.89, serviceNorth:18.21
+ serviceSplit:20.89, serviceNorth:18.36
 };
-// NID pp. 20 and 22 and 2018 adaptation plan. The lower stair turns
-// towards the courtyard, while the independent upper stair is by the garden wall.
-// The tender specifies boarding over the collar ties and a ceiling hatch
-// from the corridor. Its footprint follows the current roof lining; the
-// exact hatch position, size and collar elevation are unmeasured.
 // Four bowed openings shared by the adaptation plan and the roof-framing
 // drawing. Their longitudinal axes are read against the stair risalit.
 const atticWindows=[
@@ -27,39 +22,51 @@ function atticLiningHeight(x){
  return attic.level+attic.high-(attic.high-attic.low)*
   Math.max(0,abs(x-attic.centre)-attic.flat)/(attic.knee-attic.flat);
 }
+// The tender specifies boarding over the collar ties and a ceiling hatch
+// from the corridor. The deck footprint, elevation and hatch size are estimates.
 const atticHatch={x:14.94,z:19.2,width:.66,length:.82};
 const atticTechnical={
  x1:attic.centre-attic.flat,x2:attic.centre+attic.flat,
  z1:attic.near,z2:attic.far,level:attic.level+attic.high+.06
 };
 const atticDoors=[
- {side:0,pos:attic.northWall,center:attic.passageX,hinge:1,open:1},
+ {side:0,pos:attic.northWall,center:attic.passageX,hinge:-1,open:-1},
  {side:0,pos:attic.southWall,center:attic.passageX,hinge:-1,open:1},
- {side:1,pos:attic.servicesX,center:17.58,hinge:-1,open:-1},
+ {side:1,pos:attic.centre,center:17.68,hinge:-1,open:-1},
  {side:1,pos:attic.servicesX,center:19.60,hinge:-1,open:-1},
  {side:1,pos:attic.servicesX,center:21.69,hinge:-1,open:-1}
 ];
-const rightFirst={cross:10.76,corridor:13.83,north:17.03,south:22.27,southDoor:13.35};
+const rightFirst={cross:10.76,corridor:13.83,north:17.03,south:22.27,southDoor:13.24};
+const firstDoors=[
+ {side:1,pos:rightFirst.corridor,center:8.04,hinge:-1,open:1},
+ {side:1,pos:rightFirst.corridor,center:14,hinge:1,open:1},
+ {side:0,pos:rightFirst.south,center:rightFirst.southDoor,hinge:1,open:1,width:.94,height:1.93}
+];
+// NID pp. 20 and 22 and the 2018 adaptation plan. Both flights turn
+// towards the courtyard, but their approaches run in opposite directions.
 const rightLower={
  start:18.72, turn:21.02, end:22.14, inner:15.91, outer:17.13, top:13.84,
  runs:[8,3,7]
 };
 const atticStair={
- topX:17.48, innerX:19.53, outerX:20.65, north:17.06, turn:18.21, bottom:20.94,
- lowerTreads:11, upperTreads:8
+ // Outside face 21.79 less the 38 cm masonry dimension, not the knee wall.
+ topX:18.21, innerX:20.11, outerX:21.41, north:attic.serviceNorth-1.30,
+ turn:attic.serviceNorth, bottom:attic.serviceNorth+1.60,
+ lowerTreads:6, winders:5, upperTreads:8
 };
 function insideAttic(x,z){
  return abs(x-attic.centre)<=attic.walkingHalfWidth&&z>=attic.near&&z<=attic.far;
 }
 function atticStairHeight(x,z,h){
  if(h<F-.02)return undefined;
- const {topX,innerX,outerX,north,turn,bottom,lowerTreads,upperTreads}=atticStair;
- const riser=(attic.level-F)/(lowerTreads+upperTreads);
+ const {topX,innerX,outerX,north,turn,bottom,lowerTreads,winders,upperTreads}=atticStair;
+ const riser=(attic.level-F)/(lowerTreads+winders+upperTreads);
  if(x>=innerX&&x<=outerX&&z>=north&&z<=bottom){
-  return F+lowerTreads*riser*Math.min(1,(bottom-z)/(bottom-turn))
+  if(z>=turn)return F+lowerTreads*riser*(bottom-z)/(bottom-turn);
+  return F+riser*(lowerTreads+winders*Math.atan2(turn-z,x-innerX)/(PI/2))
  }
  if(x>=topX&&x<innerX&&z>=north&&z<=turn){
-  return F+riser*(lowerTreads+upperTreads*(innerX-x)/(innerX-topX))
+  return F+riser*(lowerTreads+winders+upperTreads*(innerX-x)/(innerX-topX))
  }
  return undefined;
 }
@@ -73,6 +80,21 @@ function rightLowerHeight(x,z){
  }
  return undefined;
 }
+function winderPolygons(inner,outer,turn,end,winders){
+ // Intersect each radial line from the turn's inner corner with its rectangular footprint.
+ const corner=Math.atan2(abs(end-turn),outer-inner);
+ function turnEdge(angle){
+  const length=Math.min((outer-inner)/Math.cos(angle),abs(end-turn)/Math.sin(angle));
+  return [inner+length*Math.cos(angle),turn+Math.sign(end-turn)*length*Math.sin(angle)];
+ }
+ return Array.from({length:winders},(_,i)=>{
+  const a=i*PI/2/winders,b=(i+1)*PI/2/winders;
+  const outline=[[inner,turn],turnEdge(a)];
+  if(a<corner&&b>corner)outline.push([outer,end]);
+  outline.push(turnEdge(b));
+  return outline;
+ });
+}
 function buildRightLower(){
  const {start,turn,end,inner,outer,top,runs}=rightLower;
  const [lower,winders,upper]=runs,rise=F/(lower+winders+upper);
@@ -81,19 +103,8 @@ function buildRightLower(){
  for(let i=0;i<lower;i++)
   box((inner+outer)/2,(i+1)*rise-thickness/2,start+(i+.5)*firstGoing,
       outer-inner,thickness,firstGoing+.007,timber,'wood');
- // Intersect each radial line from the turn's inner corner with its rectangular footprint.
- const corner=Math.atan2(end-turn,outer-inner);
- function turnEdge(angle){
-  const length=Math.min((outer-inner)/Math.cos(angle),(end-turn)/Math.sin(angle));
-  return [inner+length*Math.cos(angle),turn+length*Math.sin(angle)];
- }
- for(let i=0;i<winders;i++){
-  const a=i*PI/2/winders,b=(i+1)*PI/2/winders;
-  const outline=[[inner,turn],turnEdge(a)];
-  if(a<corner&&b>corner)outline.push([outer,end]);
-  outline.push(turnEdge(b));
-  prism(outline,(lower+i+1)*rise-thickness,thickness,timber,'wood');
- }
+ winderPolygons(inner,outer,turn,end,winders).forEach((outline,i)=>
+  prism(outline,(lower+i+1)*rise-thickness,thickness,timber,'wood'));
  for(let i=0;i<upper;i++)
   box(inner-(i+.5)*lastGoing,(lower+winders+i+1)*rise-thickness/2,(turn+end)/2,
       lastGoing+.007,thickness,end-turn,timber,'wood');
@@ -134,7 +145,11 @@ function rightLandingSlabs(under){
 }
 function wingHeight(x,z,h){
  const upper=atticStairHeight(x,z,h);
- if(upper!==undefined&&(x>=atticStair.innerX||h>F+.26))return upper;
+ if(upper!==undefined){
+  if(x>=atticStair.innerX||h>F+.26)return upper;
+  // Below the upper run the visitor must fit underneath the tread.
+  if(upper-.18<F+1.82)return null;
+ }
  if(h>(F+attic.level)/2)return insideAttic(x,z)?attic.level:null;
  const lower=rightLowerHeight(x,z);
  if(lower!==undefined)return lower;
@@ -148,19 +163,41 @@ function wingHeight(x,z,h){
  return Math.round(h/F)*F
 }
 function buildAtticStairs(){
- const {topX,innerX,outerX,north,turn,bottom,lowerTreads,upperTreads}=atticStair;
- const riser=(attic.level-F)/(lowerTreads+upperTreads);
+ const {topX,innerX,outerX,north,turn,bottom,lowerTreads,winders,upperTreads}=atticStair;
+ const riser=(attic.level-F)/(lowerTreads+winders+upperTreads);
  const lowerGoing=(bottom-turn)/lowerTreads;
  const upperGoing=(innerX-topX)/upperTreads;
  for(let i=0;i<lowerTreads;i++){
   const rise=(i+1)*riser;
   box((innerX+outerX)/2,F+rise-.09,bottom-(i+.5)*lowerGoing,outerX-innerX,.18,lowerGoing+.012,walnut,'wood');
  }
- box((innerX+outerX)/2,F+lowerTreads*riser-.09,(north+turn)/2,outerX-innerX,.18,turn-north,walnut,'wood');
+ winderPolygons(innerX,outerX,turn,north,winders).forEach((outline,i)=>
+  prism(outline,F+(lowerTreads+i+1)*riser-.18,.18,walnut,'wood'));
  for(let i=0;i<upperTreads;i++){
-  const rise=(lowerTreads+i+1)*riser;
+  const rise=(lowerTreads+winders+i+1)*riser;
   box(innerX-(i+.5)*upperGoing,F+rise-.09,(north+turn)/2,upperGoing+.012,.18,turn-north,walnut,'wood');
  }
+ // The rail and string profiles are estimates. Tie both runs together at
+ // the inner newel and leave the approach at the foot of the stairs free.
+ const turnLow=F+lowerTreads*riser,turnHigh=turnLow+winders*riser;
+ const rail=(a,b,n)=>{
+  beam(a,b,.071,walnut,'wood');
+  for(let i=0;i<n;i++){
+   const t=i/n;
+   rod(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t-.46,a[2]+(b[2]-a[2])*t,.036,.92,walnut,'wood');
+  }
+ };
+ rail([innerX,F+.96,bottom],[innerX,turnLow+.96,turn],lowerTreads);
+ rail([innerX,turnHigh+.96,turn],[topX,attic.level+.96,turn],upperTreads);
+ solid(innerX,(F+turnHigh+1)/2,turn,.105,turnHigh+1-F,.105,walnut,'wood');
+ for(let i=0;i<lowerTreads;i++){
+  const h=(i+1)*riser;
+  hit(innerX,bottom-(i+.5)*lowerGoing,.05,lowerGoing,F,h+.96);
+ }
+ for(const x of [innerX+.05,outerX-.05])
+  beam([x,F,bottom],[x,turnLow-.11,turn],.14,walnut,'wood',boxGeo,.19);
+ for(const z of [north+.05,turn-.05])
+  beam([innerX,turnHigh-.11,z],[topX,attic.level-.11,z],.14,walnut,'wood',boxGeo,.19);
  const {centre,knee,near,far,level}=attic;
  const left=centre-knee,right=centre+knee;
  // Floor pieces leave the L-shaped stairwell open.
@@ -172,13 +209,16 @@ function buildAtticStairs(){
   floor(a,b,c,d,level,0xbfb9ad,'plain');
   ceiling((a+b)/2,(c+d)/2,b-a,d-c,level-.17,false);
  }
- for(const [a,b,c,d] of [[11.48,left,1.8,29],[right,21.65,1.8,29],
+ for(const [a,b,c,d] of [[11.48,left,1.8,29],[right,21.65,1.8,north],
+  [right,21.65,bottom,29],
   [left,right,1.8,near],[left,right,far,29]]){
   ceiling((a+b)/2,(c+d)/2,b-a,d-c,level-.17,false);
  }
- // Screen the well on the side shared with the corridor and service rooms.
- solid((topX+innerX)/2,level+.52,turn,innerX-topX,1.04,.08,walnut,'wood');
- solid(innerX,level+.52,(turn+bottom)/2,.08,1.04,bottom-turn,walnut,'wood');
+ // Part of the flight runs below the eaves. Stop the ceiling at the well,
+ // return it at knee height and close its ends down to the adjacent slab.
+ ceiling((right+21.65)/2,(north+bottom)/2,21.65-right,bottom-north,level+attic.low,false);
+ for(const z of [north,bottom])box((right+21.65)/2,level+.29,z,21.65-right,1.02,.08,cream,'wall');
+ box(21.54,level+.70,(north+bottom)/2,.11,.21,bottom-north,plaster,'wall');
 }
 function sideStairs(f){
  let {x,z,dx,dz,levels,left}=f;
@@ -250,13 +290,14 @@ function wingPlan(){
  const rightHeight=b?attic.level-F:F;
  wall(0,6.51,11,21.65,b,[[12.33,1.27]],plaster,rightHeight);
  if(b){
-  const {corridor,cross,north,south,southDoor}=rightFirst;
+  const {corridor,cross,north,south}=rightFirst;
+  const openings=firstDoors.map(({center,width=.90,height=2})=>[[center,width,'lowdoor',0,height]]);
   wall(1,13.68,1.8,6.51,b,[[4]],plaster,rightHeight);
-  wall(1,corridor,6.51,cross,b,[[8.04,.90,'lowdoor']],plaster,rightHeight,.12);
+  wall(1,corridor,6.51,cross,b,openings[0],plaster,rightHeight,.12);
   wall(0,cross,11.48,21.65,b,[[12.43,1.10]],plaster,rightHeight);
-  wall(1,corridor,cross,north,b,[[14.0,.90,'lowdoor']],plaster,rightHeight,.12);
+  wall(1,corridor,cross,north,b,openings[1],plaster,rightHeight,.12);
   wall(0,north,11.48,21.65,b,[[12.88,.96]],plaster,rightHeight);
-  wall(0,south,11.48,21.65,b,[[southDoor,.94,'lowdoor']],plaster,rightHeight);
+  wall(0,south,11.48,21.65,b,openings[2],plaster,rightHeight);
  }else{
   wall(1,13.68,1.8,11.97,b,[[4],[9.42]]);
   wall(0,11.97,11.48,21.65,b,[[12.31,1.36]]);
@@ -279,7 +320,11 @@ function buildAttic(){
  const lowOffset=knee-(sill-low)/slope,highOffset=knee-(sill+height-low)/slope;
  for(const side of [-1,1]){
   const kneeX=centre+side*knee,flatX=centre+side*flat;
-  wall(1,kneeX,near,far,level,[],cream,low);
+  if(side<0)wall(1,kneeX,near,far,level,[],cream,low);
+  else{
+   wall(1,kneeX,near,atticStair.north,level,[],cream,low);
+   wall(1,kneeX,atticStair.bottom,far,level,[],cream,low);
+  }
   const a=centre+side*lowOffset,b=centre+side*(highOffset-.12);
   const openings=atticWindows.filter(window=>window.side===side).map(({z})=>({
    x1:Math.min(a,b),x2:Math.max(a,b),z1:z-width/2-.06,z2:z+width/2+.06
@@ -304,12 +349,11 @@ function buildAttic(){
  box(hatch.x,level+high-.10,hatch.z-.24,.085,.025,.018,slate);
 
  const roofHeight=x=>high-(high-low)*Math.max(0,abs(x-centre)-flat)/(knee-flat);
- for(const z of [near,northWall,southWall,far]){
-  const hasDoor=z===northWall||z===southWall;
+ function crossWall(z,left,right,hasDoor=false){
   const openingLeft=passageX-.45,openingRight=passageX+.45;
   // Clip each sloping masonry face at the real opening. The left jamb
   // extends into the sloped part of the ceiling.
-  const breaks=[centre-knee,centre-flat,centre+flat,centre+knee];
+  const breaks=[left,right,...[centre-flat,centre+flat].filter(x=>left<x&&x<right)];
   if(hasDoor)breaks.push(openingLeft,openingRight);
   breaks.sort((a,b)=>a-b);
   for(let i=1;i<breaks.length;i++){
@@ -326,16 +370,19 @@ function buildAttic(){
   }
   if(hasDoor){
    palaceDoors.push({level,side:0,pos:z,center:passageX,w:.90,kind:'lowdoor'});
-   for(const x of [openingLeft,openingRight])box(x,level+1,z,.045,2.0,.165,walnut,'wood');
-   box(passageX,level+2.03,z,.99,.065,.185,walnut,'wood');
+   for(const x of [openingLeft,openingRight])box(x,level+1,z,.045,2.0,.165,greyColor);
+   box(passageX,level+2.03,z,.99,.065,.185,greyColor);
   }
  }
+ for(const z of [near,northWall,southWall,far])
+  crossWall(z,centre-knee,centre+knee,z===northWall||z===southWall);
  const serviceOuter=atticStair.innerX;
- const sideOpenings=atticDoors.filter(door=>door.side===1).map(door=>[door.center,.90,'lowdoor']);
- wall(1,servicesX,northWall,southWall,level,sideOpenings,cream,high,.12);
- wall(0,serviceNorth,servicesX,serviceOuter,level,[],cream,2.4,.12);
- wall(0,serviceSplit,servicesX,serviceOuter,level,[],cream,2.4,.12);
- wall(1,serviceOuter,serviceNorth,southWall,level,[],cream,2.25,.12);
+ // The fire door is recessed from the service-room fronts on the plan.
+ const sideOpenings=x=>atticDoors.filter(d=>d.side&&d.pos===x).map(d=>[d.center,.90,'metaldoor',0,2]);
+ wall(1,centre,northWall,serviceNorth,level,sideOpenings(centre),cream,high,.12);
+ wall(1,servicesX,serviceNorth,southWall,level,sideOpenings(servicesX),cream,high,.12);
+ for(const z of [serviceNorth,serviceSplit])crossWall(z,servicesX,serviceOuter);
+ wall(1,serviceOuter,serviceNorth,southWall,level,[],cream,roofHeight(serviceOuter),.12);
 }
 function wingRooms(){
  pedagogy();librarySuite();greatHall();
@@ -357,8 +404,8 @@ function wingRooms(){
  [rightFirst.corridor,21.65,6.51,rightFirst.cross,F,'Sala 1.22A','school',west],
  [rightFirst.corridor,21.65,rightFirst.cross,rightFirst.north,F,'Sala 1.22','school',west],
  [11.48,21.65,rightFirst.south,29,F,'Sala 1.21','school',west],
- [attic.centre-attic.knee,attic.centre+attic.knee,attic.near,attic.northWall,attic.level,'Sala dydaktyczna 14','school',west],
- [attic.centre-attic.knee,attic.centre+attic.knee,attic.southWall,attic.far,attic.level,'Sala dydaktyczna 18','school',west]
+ [attic.centre-attic.knee,attic.centre+attic.knee,attic.near,attic.northWall,attic.level,'Sala dydaktyczna • poz. 14','school',west],
+ [attic.centre-attic.knee,attic.centre+attic.knee,attic.southWall,attic.far,attic.level,'Sala dydaktyczna • poz. 18','school',west]
  ]){
  if(type=='nurse'){
  zone(name,east+'　/　I piętro',x,u,z,v,b);table(-21.7,b,24.33);chair(-21.7,b,24.9);
@@ -375,10 +422,12 @@ function wingRooms(){
  for(let j=0;j<3;j++){let z=12.4+j*1.54;box(20.67,1,z,1.57,2,.075,white);ball(20.9,.46,z+.76,.67,.29,.45,white);box(21.34,.8,z+.76,.21,.65,.43,white)}
  const {level,centre,knee,northWall,southWall,servicesX,serviceNorth,serviceSplit}=attic;
  zone('Korytarz poddasza',west+'　/　II piętro',centre-knee,servicesX,northWall,southWall,level);
- zone('Pomieszczenie gospodarcze 17',west+'　/　II piętro',servicesX,atticStair.innerX,serviceNorth,serviceSplit,level);
- zone('Pomieszczenie gospodarcze 16',west+'　/　II piętro',servicesX,atticStair.innerX,serviceSplit,southWall,level);
- zone('Schody na poddasze',west+'　/　II piętro',servicesX,atticStair.outerX,northWall,serviceNorth,level);
+ zone('Pomieszczenie gospodarcze • poz. 17',west+'　/　II piętro',servicesX,atticStair.innerX,serviceNorth,serviceSplit,level);
+ zone('Pomieszczenie gospodarcze • poz. 16',west+'　/　II piętro',servicesX,atticStair.innerX,serviceSplit,southWall,level);
+ zone('Korytarz poddasza',west+'　/　II piętro',servicesX,centre,northWall,serviceNorth,level);
+ zone('Schody na poddasze',west+'　/　II piętro',centre,atticStair.outerX,northWall,serviceNorth,level);
  zone('Korytarz przy salach 1.22 i 1.22A',west+'　/　I piętro',11.48,rightFirst.corridor,6.51,rightFirst.north,F);
+ zone('Schody na poddasze',west+'　/　I piętro',atticStair.topX,21.65,rightFirst.north,rightFirst.south,F);
  zone('Spocznik prawej klatki',west+'　/　I piętro',9.7,21.65,rightFirst.north,rightFirst.south,F);
  for(let b of [0,F]){
  let title=b?'I piętro':'Parter';

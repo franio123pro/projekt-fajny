@@ -34,6 +34,18 @@ if(renderer.software){
   assert(new Set(row.filter((_,i)=>i%4===0)).size>8,'empty scene '+i)
  }
  sc.updateMatrixWorld(true);
+ // Rotated foliage cards at the end of each wing must clear both rooms.
+ const matrix=new T.Matrix4(),bounds=new T.Box3();
+ const rooms=[new T.Box3(V(11.48,0,22.27),V(21.65,10,29)),
+  new T.Box3(V(-29.84,0,22.3),V(-19,7.7,29.3))];
+ for(const mesh of sc.children.filter(m=>m.userData.surface==='leaf')){
+  mesh.geometry.computeBoundingBox();
+  for(let i=0;i<mesh.count;i++){
+   mesh.getMatrixAt(i,matrix);
+   bounds.copy(mesh.geometry.boundingBox).applyMatrix4(matrix);
+   assert(!rooms.some(room=>room.intersectsBox(bounds)),'foliage inside a classroom');
+  }
+ }
  for(const window of atticWindows){
   const y=attic.level+atticGlazing.sill+atticGlazing.height/2;
   const ray=new T.Raycaster(V(attic.centre,y,window.z+.18),V(window.side,0,0),0,5.6);
@@ -49,6 +61,22 @@ for(let [i,s] of stops.entries()){
  if(s.name.startsWith('Sala dydaktyczna'))assert.equal(id('where').textContent,s.name);
  assert(Math.abs(y-s.y)<.001,s.name+' height');
  if(inPalace(x,z))assert(place,s.name+' outside zone');
+}
+// The leaves must hinge on the drawn jamb and open to the correct side.
+for(const [level,doors] of [[F,firstDoors],[attic.level,atticDoors]]){
+ const leaves=entries.filter(d=>d.b===level&&d.directions);
+ assert.equal(leaves.length,doors.length);
+ for(const {side,pos,center,width=.90,open,hinge} of doors){
+  x=side?pos:center;z=side?center:pos;y=level;
+  const leaf=leaves.find(d=>d.u===x&&d.v===z);
+  assert(leaf&&palaceDoors.some(d=>d.level===level&&d.side===side&&
+    d.pos===pos&&d.center===center&&d.w===width),'leaf does not match opening');
+  swingSides(1);
+  const pivot=leaf.wings[0];
+  const edge=pivot.localToWorld(V(-hinge*(width-.062),1,0));
+  const outward=side?x-edge.x:edge.z-z;
+  assert(outward*hinge*open>.8,'wrong swing at '+[x,z]);
+ }
 }
 const atticLeaves=entries.filter(d=>d.b===attic.level);
 assert.equal(atticLeaves.length,5,'shortage of attic door leaves');
@@ -92,8 +120,23 @@ const rightTurn=Array.from({length:24},(_,i)=>{
 });
 const right=[[13,19.65],[14.93,18.29],[16.49,18.29],[16.49,rightLower.turn],
  ...rightTurn,[13.12,21.60]];
-const upperRight=[[13.12,18.06],[18.98,18.06],[18.98,21.32],
- [20.08,21.32],[20.08,17.64],[16.65,17.64],[14.52,17.64]];
+const upperTurn=Array.from({length:24},(_,i)=>{
+ const angle=(i+1)*PI/48;
+ return [atticStair.innerX+.65*cos(angle),atticStair.turn-.65*sin(angle)];
+});
+const upperRight=[[13.12,19.65],[15.4,18.19],[18.3,18.19],[18.98,21.32],
+ [20.76,21.32],[20.76,atticStair.turn],...upperTurn,[16.65,17.71],[14.52,17.71]];
+assert(abs(atticStair.outerX-atticStair.innerX-1.30)<.00001);
+assert(abs(atticStair.turn-atticStair.north-1.30)<.00001);
+assert(abs(atticStair.bottom-atticStair.turn-1.60)<.00001);
+assert(abs(atticStair.innerX-atticStair.topX-1.90)<.00001);
+let lastTurnHeight=F+6*.1684;
+for(const [a,b] of upperTurn){
+ const h=atticStairHeight(a,b,lastTurnHeight);
+ assert(h>lastTurnHeight&&h-lastTurnHeight<.04,'non-continuous upper turn');
+ lastTurnHeight=h;
+}
+assert(abs(lastTurnHeight-F-11*.1684)<.00001);
 roundTrip(26,[[8,19.65],...right,[13.35,21.60],[13.35,22.91]],F);
 const firstCorridor=[[13.12,18.06],[12.88,18.06],[12.88,16.46],[12.55,16.46]];
 roundTrip(26,[[8,19.65],...right,...firstCorridor,[12.55,14.0],[14.48,14.0]],F);
@@ -103,6 +146,35 @@ assert(abs(attic.level-F-3.1996)<.00001);
 assert(abs(attic.southWall-attic.northWall-5.385)<.00001);
 roundTrip(26,[[8,19.65],...right,...upperRight,[14.52,22.95]],attic.level);
 roundTrip(27,[[14.52,22.95]],attic.level);
+for(const center of [19.60,21.69]){
+ roundTrip(27,[[14.5,center],[17.6,center]],attic.level);
+}
+assert.equal(heightAt(20,17.7,F),null,'walking under a low tread');
+assert(!blockedByBox(16.565,17.68,attic.level));
+assert(blockedByBox(16.565,18.16,attic.level));
+assert(!blockedByBox(15.93,17.68,attic.level));
+if(renderer.software){
+ // Sample the mesh independently of collision boxes. Measure from the top of
+ // each wooden tread rather than the interpolated walking ramp.
+ const stairSamples=[
+  ...Array.from({length:6},(_,i)=>[20.76,19.96-(i+.5)*1.6/6]),
+  ...upperTurn.filter((_,i)=>[1,6,11,16,21].includes(i)),
+  ...Array.from({length:8},(_,i)=>[20.11-(i+.5)*1.90/8,17.71])
+ ];
+ let minimum=Infinity;
+ for(const [i,[a,b]] of stairSamples.entries()){
+  const top=F+(i+1)*.1684;
+  const ray=new T.Raycaster(V(a,top+.19,b),V(0,-1,0),0,.40);
+  const tread=ray.intersectObjects(sc.children,true)[0];
+  assert(tread&&abs(tread.point.y-top)<.001,'wrong tread height '+(i+1));
+  ray.set(V(a,top+.01,b),V(0,1,0));
+  ray.far=5;
+  const above=ray.intersectObjects(sc.children,true)[0];
+  assert(above&&above.point.y-top>1.82,'low ceiling on tread '+(i+1));
+  minimum=Math.min(minimum,above.point.y-top);
+ }
+ console.log('Clearance over 19 treads at sampled points: '+minimum.toFixed(2)+' m minimum')
+}
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);
 assert.equal(cornerSolids.length,6);

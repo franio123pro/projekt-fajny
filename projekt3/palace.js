@@ -186,11 +186,15 @@ function palaceShell(){
  wall(1,-29.84,-5.35,29.3,b,windows(b?[-2.2,2,5.1,8.7,12.7,16,19.5,23.1,26.4]:[2,5.1,8.7,12.7,16,19.5,23.1,26.4]));
  wall(1,-19,6.4,29.3,b,[...windows([9,13,16.2,21.9,26.7]),b?[19,1.35,'win']:[19,1.6]]);
  wall(0,29.3,-29.84,-19,b,windows([-27,-23]));
- wall(1,21.65,1.8,29,b,windows([4,8.3,12,16,20,24,27]));
+ // First-floor window axes estimated from the adaptation plan. On the
+ // landing a single window lights the turning stair.
+ wall(1,21.65,1.8,29,b,b?[...windows([4,8.3]),[14.74,1.07,'win',.98,1.43],
+  [19.65,1.08,'win',.91,1.55],[24.58,.98,'win',1.11,1.32]]:windows([4,8.3,12,16,20,24,27]));
  wall(0,1.8,11,21.65,b,windows([14.6,18.8]));
- wall(1,11.48,6.4,17.35,b,[...windows([13.4,16.4]),b?[9.5,1.42,'win']:[9.5,1.55]]);
- wall(1,11.48,21.95,29,b,windows([23.2,26.6]));
- wall(0,29,11.48,21.65,b,windows([14,19.25]));
+ wall(1,11.48,6.4,17.35,b,b?[[8.7,1,'win',.98,1.37],[13.93,1.07,'win',.98,1.37]]:
+  [...windows([13.4,16.4]),[9.5,1.55]]);
+ wall(1,11.48,21.95,29,b,b?windows([25.06],1,1.03,1.36):windows([23.2,26.6]));
+ wall(0,29,11.48,21.65,b,b?[[14.67,.99,'win',1.08,1.27],[18.84,1,'win',1.06,1.27]]:windows([14,19.25]));
  const tower=b?towerFirst:towerGround;
  wall(1,11,-5.34,1.85,b,[[tower.door,tower.width]]);
  for(let s of [-1,1])for(let i=0;i<8;i++){

@@ -36,9 +36,9 @@ stop('Wiata','Park • przy boisku',102.92,0,10.22,-2.58,.086)
 stop('Schody willi','Willa • drewniana klatka schodowa',27.31,0,49.67,1.719,.19)
 stop('Matematyka','Lewe skrzydło • I piętro',-29.1,F,28.23,-.63,-.037)
 stop('Gabinet pielęgniarki','Lewe skrzydło • I piętro',-19.85,F,23.24,2.77,-.16)
-stop('Sala dydaktyczna 14','Prawe skrzydło • numeracja rysunku',15.22,attic.level,14.23,1.56,.075)
-stop('Sala dydaktyczna 18','Prawe skrzydło • numeracja rysunku',15.22,attic.level,25.09,1.56,.075)
-stop('Schody na poddasze','Prawe skrzydło • II piętro',16.62,attic.level,17.58,-PI/2,-.49)
+stop('Sala dydaktyczna • poz. 14','Prawe skrzydło • numeracja rysunku',15.22,attic.level,14.23,1.56,.075)
+stop('Sala dydaktyczna • poz. 18','Prawe skrzydło • numeracja rysunku',15.22,attic.level,25.09,1.56,.075)
+stop('Schody na poddasze','Prawe skrzydło • II piętro',17.66,attic.level,17.68,-PI/2,-.58)
 stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
 stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
 stop('Schody lewego skrzydła','Lewe skrzydło • parter',-21,0,18.89,PI/2)
@@ -60,8 +60,15 @@ stop('Sklepiona sala wieży','Pałac • parter • układ wg NID',14.89,0,-3.56
 const towerFirstStop=stops.length;
 stop('Klatka wieży','Pałac • I piętro • układ wg NID',14.48,F,-3.98,2.35,.02)
 const rightFirstSouthStop=stops.length;
-stop('Sala 1.21','Prawe skrzydło • oznaczenie z rzutu',13.35,F,22.91,2.7,-.08)
+stop('Sala 1.21','Prawe skrzydło • oznaczenie z rzutu',rightFirst.southDoor,F,23.79,-2.14,-.08)
 stop('Właz techniczny','Prawe skrzydło • sufit korytarza poddasza',14.94,attic.level,19.65,.03,1.21)
+const atticApproachStop=stops.length;
+stop('Schody na poddasze','Prawe skrzydło • początek na I piętrze',20.36,F,21.57,-.03,.18)
+const firstCorridorStop=stops.length;
+stop('Korytarz przy salach 1.22 i 1.22A','Prawe skrzydło • I piętro',12.46,F,16.26,-.32,-.06)
+const atticUtilityStops=stops.length;
+stop('Pomieszczenie gospodarcze • poz. 17','Prawe skrzydło • II piętro',17.68,attic.level,19.60,PI/2,-.08)
+stop('Pomieszczenie gospodarcze • poz. 16','Prawe skrzydło • II piętro',17.68,attic.level,21.69,PI/2,-.08)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate

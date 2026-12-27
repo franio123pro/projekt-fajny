@@ -28,6 +28,26 @@ function showView(which){
  label(a+w/2+offset,z+h/2,title,w-.62);
  if(active)svg+='</g>'
  }
+ function drawAtticStairs(){
+  const {topX,innerX,outerX,north,turn,bottom,lowerTreads,winders,upperTreads}=atticStair;
+  if(upper)svg+='<clipPath id="atticWell"><rect x="'+topX+'" y="'+north+'" width="'+(attic.centre+attic.knee-topX)+'" height="'+(bottom-north)+'"/></clipPath>';
+  svg+='<g class="spot" data-jump="'+(upper?39:atticApproachStop)+'" tabindex="0" role="button" aria-label="Schody na poddasze"'+(upper?' clip-path="url(#atticWell)"':'')+'>';
+  svg+='<path d="M'+topX+' '+north+'H'+outerX+'V'+bottom+'H'+innerX+'V'+turn+'H'+topX+'Z" fill="#b1d6c6"/>';
+  function line(a,c,f,t){
+   svg+='<path d="M'+a+' '+c+'L'+f+' '+t+'" fill="none" stroke="#527c70" stroke-width=".035"/>';
+  }
+  for(const [a,c] of winderPolygons(innerX,outerX,turn,north,winders))
+   line(...a,...c);
+  for(let i=0;i<upperTreads;i++){
+   const x=topX+(innerX-topX)*i/upperTreads;
+   line(x,north,x,turn)
+  }
+  for(let i=0;i<lowerTreads;i++){
+   const z=bottom-(bottom-turn)*i/lowerTreads;
+   line(innerX,z,outerX,z)
+  }
+  svg+='</g>'
+ }
  const paper='#fbfaf4';
  if(technical){
   const {x1,x2,z1,z2}=atticTechnical,{x,z,width,length}=atticHatch;
@@ -96,8 +116,7 @@ function showView(which){
  region(rightFirst.corridor,6.51,21.65,rightFirst.cross,'Sala 1.22A',49);
  region(rightFirst.corridor,rightFirst.cross,21.65,rightFirst.north,'Sala 1.22',8);
  region(11.48,rightFirst.south,21.65,29,'Sala 1.21',rightFirstSouthStop);
- rect(11.48,6.51,rightFirst.corridor-11.48,rightFirst.north-6.51,paper);
- label(12.54,10.5,'Korytarz',7,'cap',.66);
+ region(11.48,6.51,rightFirst.corridor,rightFirst.north,'Korytarz',firstCorridorStop);
 
  }
  svg+='<g clip-path="url(#stairsClip)">';
@@ -112,10 +131,8 @@ function showView(which){
  label((top+outer)/2,(turn+end)/2,'Schody',outer-top-.2,'',.61);
  svg+='</g>';
  if(b){
-  const upper=atticStair;
-  svg+='<path d="M'+upper.topX+' '+upper.north+'H'+upper.outerX+'V'+upper.bottom+
-       'H'+upper.innerX+'V'+upper.turn+'H'+upper.topX+'Z" fill="#c6ad89"/>';
-  label(18.9,18.85,'Na poddasze',3.3,'cap',.62);
+  drawAtticStairs();
+  label(18.64,20.72,'Na poddasze',3.3,'cap',.62);
  }
  label(-4.11,18.32,'DZIEDZINIEC',13.5,'cap',1.09);
  label(-4.11,20.36,'Północ ↓  •  prześwit 30,20 m',21.6,'cap',.77);
@@ -123,17 +140,21 @@ function showView(which){
  }else{
  const {centre,knee,near,far,walkingHalfWidth,northWall,southWall,
   servicesX,serviceNorth,serviceSplit}=attic;
- const {innerX,outerX,topX,north,turn,bottom}=atticStair;
+ const {innerX,topX}=atticStair;
  const left=centre-knee,right=centre+knee;
  rect(left,near,2*knee,far-near,paper);
- region(left,near,right,northWall,'Sala 14',37);
- region(left,southWall,right,far,'Sala 18',38);
+ region(left,near,right,northWall,'Sala|poz. 14',37);
+ region(left,southWall,right,far,'Sala|poz. 18',38);
  region(left,northWall,servicesX,southWall,'Korytarz',27);
- region(servicesX,northWall,topX,serviceNorth,'Schody',39);
- region(servicesX,serviceNorth,innerX,serviceSplit,'Gosp. 17');
- region(servicesX,serviceSplit,innerX,southWall,'Gosp. 16');
+ svg+='<g class="spot" data-jump="27" tabindex="0" role="button" aria-label="Korytarz poddasza">';
+ rect(servicesX-.13,northWall+.11,centre-servicesX+.02,serviceNorth-northWall-.22,'#b1d6c6');
+ svg+='</g>';
+ region(centre,northWall,topX,serviceNorth,'20',39);
+ region(servicesX,serviceNorth,innerX,serviceSplit,'Gosp. 17',atticUtilityStops);
+ region(servicesX,serviceSplit,innerX,southWall,'Gosp. 16',atticUtilityStops+1);
  rect(atticHatch.x-.14,atticHatch.z-.14,.28,.28,'#817052',.04);
- svg+='<path d="M'+topX+' '+north+'H'+outerX+'V'+bottom+'H'+innerX+'V'+turn+'H'+topX+'Z" fill="#c6ad89"/>';
+ drawAtticStairs();
+ svg+='<path d="M'+right+' '+atticStair.north+'V'+atticStair.bottom+'" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18" pointer-events="none"/>';
  for(const x of [centre-walkingHalfWidth,centre+walkingHalfWidth]){
   svg+='<path d="M'+x+' '+near+'V'+far+'" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18" pointer-events="none"/>';
  }
@@ -145,6 +166,12 @@ function showView(which){
  svg+='<path d="M'+a+' '+c+'L'+u+' '+v+'" stroke="'+(isWindow?'#8aaba4':'#43504b')+'" stroke-width="'+(isWindow?.105:.187)+'" fill="none" pointer-events="none"/>'
  }
 
+ // Show the swing arcs of the actual leaves, including the recessed stair door.
+ if(upper||b===F)for(const {side,pos,center,hinge,open,width=.90} of upper?atticDoors:firstDoors){
+  const u=side?pos:center,v=side?center:pos,r=width-.044;
+  svg+='<g transform="translate('+u+' '+v+') rotate('+(side?90:0)+') translate('+hinge*r/2+' 0) scale('+(-hinge)+' '+hinge*open+')" fill="none" stroke="#735638" pointer-events="none">';
+  svg+='<path d="M0 0V'+r+'" stroke-width=".054"/><path d="M'+r+' 0A'+r+' '+r+' 0 0 1 0 '+r+'" stroke-width=".028"/></g>';
+ }
  if(upper)for(const window of atticWindows){
   const x=attic.centre+window.side*attic.knee,w=atticGlazing.width;
   svg+='<path d="M'+x+' '+(window.z-w/2)+'v'+w+'" stroke="#739da9" stroke-width=".28"/>';
@@ -159,7 +186,7 @@ function showView(which){
  }
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
  'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
- 'Powiat wskazuje wejście na wieżę przez salę 16. Jej drzwi w obecnym układzie wymagają ustalenia. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
+ 'Powiat wymienia korytarz przy salach 12–14 w budynku głównym i wejście na wieżę przez salę 16. Przypisanie numerów do drzwi wymaga sprawdzenia. Oznaczenia 1.21, 1.22 i 1.22A pochodzą z rzutu prawego skrzydła.',
  'Układ według projektu prawego poddasza z przetargu ZP/3/2018. Numery pochodzą z rysunku. Szkoła w odpowiedzi do przetargu określiła pomieszczenia 16 i 17 jako gospodarcze. Stan powykonawczy wymaga potwierdzenia.'
  ][which-1]
 }

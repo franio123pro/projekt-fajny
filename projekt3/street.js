@@ -246,11 +246,11 @@ function doors(){
  }
  entries.push({u,b,v,wings,angle:0})
  }
- for(const {side,pos,center,hinge,open} of atticDoors){
-  const width=.90;
+ for(const [b,leaves] of [[F,firstDoors],[attic.level,atticDoors]])
+ for(const {side,pos,center,hinge,open,width=.90,height=2} of leaves){
   const u=side?pos:center,v=side?center:pos;
   const group=new T.Group();
-  group.position.set(u,attic.level,v);
+  group.position.set(u,b,v);
   group.rotation.y=side?-PI/2:0;
   sc.add(group);
   const pivot=new T.Group();
@@ -263,10 +263,15 @@ function doors(){
    part.receiveShadow=true;
    pivot.add(part);
   }
-  leafPart(.419,1.005,0,.838,1.98,.046,0xc0ad8e);
-  leafPart(.735,1.02,0,.069,.19,.055,0x666260);
-  for(const sign of [-1,1])leafPart(.714,1.057,sign*.044,.114,.028,.063,0xa7a39a);
-  entries.push({u,b:attic.level,v,wings:[pivot],directions:[open],angle:0})
+  const span=width-.062;
+  leafPart(span/2,height/2+.005,0,span,height-.02,.046,b===F?0xab7750:0xc0ad8e);
+  if(b===F)for(const y of [height*.25,height*.75]){
+   leafPart(span/2,y,0,span-.19,.80,.058,0x855536);
+   leafPart(span/2,y,0,span-.25,.74,.064,0xaf805b);
+  }
+  leafPart(span-.103,1.02,0,.069,.19,.055,0x666260);
+  for(const sign of [-1,1])leafPart(span-.124,1.057,sign*.044,.114,.028,.063,0xa7a39a);
+  entries.push({u,b,v,wings:[pivot],directions:[open],angle:0})
  }
 }
 function swingSides(dt){

@@ -11,7 +11,7 @@ Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox lub we wbudowanej przeg
 | Kliknięcie i mysz | Rozglądanie się. Gdy przeglądarka nie przechwytuje myszy, przytrzymaj lewy przycisk i przeciągnij. Działają też strzałki. |
 | W A S D i Shift | Spacer i bieg |
 | E | Wcześniejsze otwarcie drzwi głównych. Otwierają się też automatycznie. |
-| M | Lista 56 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
+| M | Lista 64 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
 | L | Interaktywny plan pałacu. Zmień piętro lub kliknij zielone pomieszczenie. |
 | I | Krótki opis i odnośnik do źródła dla wybranych obiektów |
 | F | Przytrzymaj, żeby zobaczyć detale |
@@ -48,7 +48,8 @@ Data porównania materiałów to 26.12.2026. Data nagrania spaceru nie jest usta
 | --- | --- | --- | --- |
 | Parter | Film 15–47 s i wskazówka użytkownika wspierają trasę portal → hol → w lewo przez przedsionek → Laguna oraz położenie flizów przy sekretariacie. Montaż przerywa drogę do biblioteki. | Obrys wg s. 20, proporcje pomieszczeń orientacyjne. Dla dawnej sali 18 PFU podaje 24,91 m². | Raport powiatu potwierdza adaptację sali 18 z zapleczem. W planie lekcji 2026 numer 18 występuje przy kilku przedmiotach, przepisy ruchu drogowego również przy 23. Nie ma podstaw do wskazania drzwi ani potwierdzenia zmiany numeracji. |
 | Piętro | Film 22–32 i 48–92 s oraz rzut s. 22 wspierają położenie klatek i salonu z wykuszem. Z holu modelu przechodzi się do niego naprzeciw wyjścia ze schodów. | Obrys z osobnej podziałki, otwory i podziały skrzydeł szacunkowe. | Historia, biologia, chemia i przedmioty skrzydeł na podstawie filmu. Przypisanie klas do drzwi jest robocze. |
-| Poddasze | Film 48–71 s wskazuje drogę prawą klatką. | Skosy dopasowano do dachu modelu. Brakuje współczesnego rzutu. | Angielski i informatyka wynikają z relacji filmowej. Liczba, kolejność i wyposażenie sal są przykładowe. |
+| Prawe poddasze | Film 48–71 s wskazuje drogę prawą klatką. Przetarg z 2018 r. obejmuje dwie sale i dwa pomieszczenia gospodarcze. | Rzut przewiduje 19 stopni na II piętro i 5,385 m między osiami ścian środkowej części. Nie ma pomiaru powykonawczego. | Numery 14–18 i 20 pochodzą z rysunku. Funkcje dydaktyczne i umeblowanie sal pozostają przykładowe. |
+| Nad prawym poddaszem | Właz z korytarza na podłogę nad jętkami. | Zasięg podłogi, rozmiar i lokalizacja włazu są szacunkowe. | Plan pokazuje przestrzeń techniczną. Brakuje materiałów potwierdzających pełny układ III piętra. |
 
 ### Jak sprawdzić dopasowanie
 
@@ -102,7 +103,7 @@ Kod źródłowy jest w folderze `projekt3`. W tym folderze uruchom `python3 buil
 
 ## Przejścia w obu skrzydłach
 
-W lewym skrzydle do pracowni dochodzi się od strony korytarza. Na piętrze matematyka i gabinet pielęgniarki mają oddzielne wejścia od schodów. W prawym skrzydle WC w modelu ma wejście od spocznika na parterze. Piętro ma w tym miejscu większą salę informatyczną. Te podziały i funkcje są przybliżone. Szkoła potwierdza numer 1, parter i lewe skrzydło dla gabinetu pedagoga. [Podstawa i ograniczenia korekt](Zrodla.md#kontrola-drzwi-i-dojść-do-klas).
+W lewym skrzydle do pracowni dochodzi się od strony korytarza. Na piętrze matematyka i gabinet pielęgniarki mają oddzielne wejścia od schodów. W prawym skrzydle WC w modelu ma wejście od spocznika na parterze. Na I piętrze w tej części jest pomieszczenie oznaczone na rzucie jako 1.22. Te podziały i funkcje są przybliżone. Szkoła potwierdza numer 1, parter i lewe skrzydło dla gabinetu pedagoga. [Podstawa i ograniczenia korekt](Zrodla.md#kontrola-drzwi-i-dojść-do-klas).
 
 Opcja `--cpu` dodatkowo wymusza brak WebGL i sprawdza obraz dziedzińca i Laguny. Polecenie `node projekt3/test_walk.cjs` sprawdza przejście środkiem otworów w obu kierunkach, dojście do gabinetu od dziedzińca, trasy schodami oraz punkty spaceru. Wynik dotyczy geometrii modelu.
 
@@ -123,6 +124,20 @@ Wartości w centymetrach opisują geometrię modelu. Piksel oryginalnego skanu o
 ## Prawe poddasze według projektu adaptacji
 
 Na II piętrze w modelu są dwie sale z osobnymi drzwiami z korytarza. Nazwy i numery 14–18 pochodzą z rysunku projektowego. Pomieszczenia 16 i 17 pozostają bez wyposażenia ze względu na różnicę między rysunkiem a zakresem zamówienia. Schody biegną przy zewnętrznej ścianie i skręcają ku korytarzowi. Układ wymaga porównania z dokumentacją powykonawczą. [Projekt i dokumenty przetargowe](../dokumentacja/README.md#adaptacja-prawego-poddasza-pałacu-z-2018-r).
+
+### Dojście prawą klatką
+
+Wybierz w menu M punkt 61, żeby zobaczyć początek schodów na I piętrze. Punkt 40 pokazuje zejście z II piętra. Punkt 62 prowadzi na korytarz klas 1.22 i 1.22A, a 63 i 64 do pomieszczeń gospodarczych. Na planach I i II piętra łuki przy ośmiu drzwiach pokazują kierunek otwierania.
+
+| Element | Wymiar z rysunku | W modelu |
+| --- | --- | --- |
+| Szerokość obu biegów na poddasze | 1,30 m | 1,30 m, poprzednio 1,12 i 1,15 m |
+| Proste odcinki przed i po skręcie | 1,60 i 1,90 m | 1,60 i 1,90 m |
+| Stopnie | 19 × 16,84 cm, głębokość nominalna 25 cm | 6 prostych po 26,7 cm, 5 zabiegowych i 8 prostych po 23,75 cm. Wysokość każdego 16,84 cm |
+| Otwory 1.21 oraz 1.22 i 1.22A | 94 × 193 cm oraz 90 × 200 cm | 94 × 193 cm oraz 90 × 200 cm |
+| Drzwi klatki na II piętrze | W osi środkowej, cofnięte względem gospodarczych | Cofnięcie o 63,5 cm oszacowane ze skanu |
+
+Podział stopni na odcinkach prostych, kształt zabiegu, profile balustrad i wykończenie pod okapem są przybliżone. Test CPU sprawdza rzędną każdego stopnia i prześwit nad wybranym punktem jego powierzchni. Najmniejszy wynik w tych 19 punktach modelu to 2,49 m. Do potwierdzenia wymiarów budynku potrzeba przekroju lub pomiaru na miejscu.
 
 ## Pomiar płynności spaceru
 
