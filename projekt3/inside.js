@@ -6,13 +6,28 @@ const flights=[
 // Adaptation drawings tendered in 2018. Coordinates are aligned to the
 // existing courtyard risalit. Room numbers below are drawing identifiers.
 const attic = {
- level:F+19*.1684, centre:16.565, knee:4.085, flat:2.28, low:1.30, high:2.88,
- near:8.35, far:27.88, walkingHalfWidth:3.30,
+ level:F+19*.1684, centre:16.565, knee:4.085, flat:2.28, low:.80, high:2.88,
+ near:8.35, far:27.88, walkingHalfWidth:3.15,
  northWall:17, southWall:22.385, passageX:14.52, servicesX:15.93,
  serviceSplit:20.89, serviceNorth:18.21
 };
 // NID pp. 20 and 22 and 2018 adaptation plan. The lower stair turns
 // towards the courtyard, while the independent upper stair is by the garden wall.
+// The tender specifies boarding over the collar ties and a ceiling hatch
+// from the corridor. Its footprint follows the current roof lining; the
+// exact hatch position, size and collar elevation are unmeasured.
+const atticHatch={x:14.94,z:19.2,width:.66,length:.82};
+const atticTechnical={
+ x1:attic.centre-attic.flat,x2:attic.centre+attic.flat,
+ z1:attic.near,z2:attic.far,level:attic.level+attic.high+.06
+};
+const atticDoors=[
+ {side:0,pos:attic.northWall,center:attic.passageX,hinge:1,open:1},
+ {side:0,pos:attic.southWall,center:attic.passageX,hinge:-1,open:1},
+ {side:1,pos:attic.servicesX,center:17.58,hinge:-1,open:-1},
+ {side:1,pos:attic.servicesX,center:19.60,hinge:-1,open:-1},
+ {side:1,pos:attic.servicesX,center:21.69,hinge:-1,open:-1}
+];
 const rightFirst={cross:10.76,corridor:13.83,north:17.03,south:22.27,southDoor:13.35};
 const rightLower={
  start:18.72, turn:21.02, end:22.14, inner:15.91, outer:17.13, top:13.84,
@@ -143,7 +158,7 @@ function buildAtticStairs(){
   [left,innerX,turn,bottom],[left,right,bottom,far]
  ];
  for(const [a,b,c,d] of slabs){
-  floor(a,b,c,d,level,white,'board');
+  floor(a,b,c,d,level,0xbfb9ad,'plain');
   ceiling((a+b)/2,(c+d)/2,b-a,d-c,level-.17,false);
  }
  for(const [a,b,c,d] of [[11.48,left,1.8,29],[right,21.65,1.8,29],
@@ -254,7 +269,22 @@ function buildAttic(){
   box(centre+sign*(flat+knee)/2,level+(high+low)/2,(near+far)/2,
       Math.hypot(high-low,knee-flat)+.08,.12,far-near,white,'wall',0,0,-sign*angle);
  }
- ceiling(centre,(near+far)/2,2*flat+.08,far-near,level+high,false);
+ const deck=atticTechnical,hatch=atticHatch;
+ const hatchLeft=hatch.x-hatch.width/2,hatchRight=hatch.x+hatch.width/2;
+ const hatchNear=hatch.z-hatch.length/2,hatchFar=hatch.z+hatch.length/2;
+ // Build the ceiling and the OSB deck with a shared opening.
+ for(const [a,b,c,d] of [[deck.x1,deck.x2,near,hatchNear],[deck.x1,deck.x2,hatchFar,far],
+  [deck.x1,hatchLeft,hatchNear,hatchFar],[hatchRight,deck.x2,hatchNear,hatchFar]]){
+  ceiling((a+b)/2,(c+d)/2,b-a,d-c,level+high,false);
+  box((a+b)/2,deck.level-.011,(c+d)/2,b-a,.022,d-c,0xbb965f,'board');
+ }
+ box(hatch.x,level+high-.041,hatch.z,hatch.width-.02,.085,hatch.length-.02,0xf2eee3,'wall');
+ for(const sign of [-1,1]){
+  box(hatch.x+sign*hatch.width/2,level+high-.085,hatch.z,.035,.025,hatch.length+.035,0xaaa18d);
+  box(hatch.x,level+high-.085,hatch.z+sign*hatch.length/2,hatch.width,.025,.035,0xaaa18d);
+ }
+ box(hatch.x,level+high-.10,hatch.z-.24,.085,.025,.018,slate);
+
  const roofHeight=x=>high-(high-low)*Math.max(0,abs(x-centre)-flat)/(knee-flat);
  for(const z of [near,northWall,southWall,far]){
   const hasDoor=z===northWall||z===southWall;
@@ -283,7 +313,8 @@ function buildAttic(){
   }
  }
  const serviceOuter=atticStair.innerX;
- wall(1,servicesX,northWall,southWall,level,[[17.58,.90,'lowdoor'],[19.60,.90,'lowdoor'],[21.69,.90,'lowdoor']],cream,high,.12);
+ const sideOpenings=atticDoors.filter(door=>door.side===1).map(door=>[door.center,.90,'lowdoor']);
+ wall(1,servicesX,northWall,southWall,level,sideOpenings,cream,high,.12);
  wall(0,serviceNorth,servicesX,serviceOuter,level,[],cream,2.4,.12);
  wall(0,serviceSplit,servicesX,serviceOuter,level,[],cream,2.4,.12);
  wall(1,serviceOuter,serviceNorth,southWall,level,[],cream,2.25,.12);
@@ -326,8 +357,8 @@ function wingRooms(){
  for(let j=0;j<3;j++){let z=12.4+j*1.54;box(20.67,1,z,1.57,2,.075,white);ball(20.9,.46,z+.76,.67,.29,.45,white);box(21.34,.8,z+.76,.21,.65,.43,white)}
  const {level,centre,knee,northWall,southWall,servicesX,serviceNorth,serviceSplit}=attic;
  zone('Korytarz poddasza',west+'　/　II piętro',centre-knee,servicesX,northWall,southWall,level);
- zone('Pomieszczenie pomocnicze 17',west+'　/　II piętro',servicesX,atticStair.innerX,serviceNorth,serviceSplit,level);
- zone('Pomieszczenie pomocnicze 16',west+'　/　II piętro',servicesX,atticStair.innerX,serviceSplit,southWall,level);
+ zone('Pomieszczenie gospodarcze 17',west+'　/　II piętro',servicesX,atticStair.innerX,serviceNorth,serviceSplit,level);
+ zone('Pomieszczenie gospodarcze 16',west+'　/　II piętro',servicesX,atticStair.innerX,serviceSplit,southWall,level);
  zone('Schody na poddasze',west+'　/　II piętro',servicesX,atticStair.outerX,northWall,serviceNorth,level);
  zone('Korytarz przy salach 1.22 i 1.22A',west+'　/　I piętro',11.48,rightFirst.corridor,6.51,rightFirst.north,F);
  zone('Spocznik prawej klatki',west+'　/　I piętro',9.7,21.65,rightFirst.north,rightFirst.south,F);
@@ -346,7 +377,7 @@ function wingRooms(){
  shape(quad,x,b+2.46,a+(a<19?.045:-.045),.44,.58,1,white,'portrait'+(j+4),0,a<19?0:PI)
  }
  }
- for(let z of [13,20,26])light(12.35,b,z)
+ for(let z of [13,20,26])light(12.35,b,z,b===F?attic.level-.30-b:3.55)
  }
 
 }

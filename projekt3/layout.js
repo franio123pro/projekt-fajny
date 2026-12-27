@@ -1,21 +1,17 @@
 // Plan of this reconstruction, generated from the same openings as the 3D walls.
 function showView(which){
- const missingFloor=which===4;
+ const technical=which===4;
  const viewButtons=id('views').querySelectorAll('button');
  viewButtons.forEach((v,i)=>{v.classList.toggle('active',i===which);v.setAttribute('aria-pressed',String(i===which))});
  guide.scrollTop=0;
  id('viewTitle').textContent=which?'Plan pałacu w modelu':'Wybierz miejsce';
  id('planbox').hidden=!which;id('allStops').hidden=!!which;
  if(!which)return;
- id('scheme').hidden=missingFloor;
- id('legend').hidden=missingFloor;
- if(missingFloor){
-  id('scheme').replaceChildren();
-  id('planNote').textContent='III piętro jest poza zweryfikowanym zakresem. Potrzebny jest współczesny rzut lub ciągłe nagranie pokazujące dojście, otwory i poziomy stropów.';
-  return;
- }
- const upper=which===3,b=upper?attic.level:(which-1)*F;
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(upper?'8 6 17 25':'-32 -9 56 41')+'" role="group" aria-label="Rzut pomieszczeń w modelu">';
+ id('scheme').hidden=false;
+ id('legend').hidden=technical;
+ const upper=which===3,b=technical?atticTechnical.level:upper?attic.level:(which-1)*F;
+ const viewBox=upper||technical?'8 6 17 25':'-32 -9 56 41';
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+viewBox+'" role="group" aria-label="Rzut pomieszczeń w modelu">';
  function rect(a,z,w,d,c,r=0){svg+='<rect x="'+a+'" y="'+z+'" width="'+w+'" height="'+d+'" fill="'+c+'" rx="'+r+'"/>'}
  function label(x,z,rows,w,kind='',h=.965){
  let names=rows.split('|');
@@ -33,6 +29,18 @@ function showView(which){
  if(active)svg+='</g>'
  }
  const paper='#fbfaf4';
+ if(technical){
+  const {x1,x2,z1,z2}=atticTechnical,{x,z,width,length}=atticHatch;
+  rect(x1,z1,x2-x1,z2-z1,'#e0d9c9');
+  svg+='<path d="M'+x1+' '+z1+'H'+x2+'V'+z2+'H'+x1+'Z" fill="none" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18"/>';
+  label((x1+x2)/2,13,'Podłoga|techniczna',x2-x1-.48);
+  rect(x-width/2,z-length/2,width,length,'#817052',.06);
+  label(x2-.2,z,'Właz',2.3,'cap',.76);
+  label((x1+x2)/2,z2+1,'Nad prawym poddaszem',11,'cap',.78);
+  id('scheme').innerHTML=svg+'</svg>';
+  id('planNote').textContent='Poziom techniczny nad II piętrem. Specyfikacja z 2018 r. podaje podłogę nad jętkami i właz z korytarza. Obrys i położenie włazu są przybliżone. Przestrzeń jest poza trasą spaceru.';
+  return;
+ }
  if(!upper){
  rect(-29.84,-5.35,40.84,11.8,paper);rect(-29.84,6.45,10.84,22.85,paper);rect(11,1.8,.48,4.65,paper);rect(11.48,1.8,10.17,27.2,paper);
  for(const outline of [bayOutline,stairOutline,portalOutline])
@@ -122,8 +130,9 @@ function showView(which){
  region(left,southWall,right,far,'Sala 18',38);
  region(left,northWall,servicesX,southWall,'Korytarz',27);
  region(servicesX,northWall,topX,serviceNorth,'Schody',39);
- region(servicesX,serviceNorth,innerX,serviceSplit,'Pom. 17');
- region(servicesX,serviceSplit,innerX,southWall,'Pom. 16');
+ region(servicesX,serviceNorth,innerX,serviceSplit,'Gosp. 17');
+ region(servicesX,serviceSplit,innerX,southWall,'Gosp. 16');
+ rect(atticHatch.x-.14,atticHatch.z-.14,.28,.28,'#817052',.04);
  svg+='<path d="M'+topX+' '+north+'H'+outerX+'V'+bottom+'H'+innerX+'V'+turn+'H'+topX+'Z" fill="#c6ad89"/>';
  for(const x of [centre-walkingHalfWidth,centre+walkingHalfWidth]){
   svg+='<path d="M'+x+' '+near+'V'+far+'" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18" pointer-events="none"/>';
@@ -146,7 +155,7 @@ function showView(which){
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
  'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
  'Powiat wskazuje wejście na wieżę przez salę 16. Jej drzwi w obecnym układzie wymagają ustalenia. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
- 'Układ według projektu prawego poddasza z przetargu ZP/3/2018. Numery pochodzą z rysunku. Funkcje pomieszczeń pomocniczych i stan powykonawczy wymagają potwierdzenia.'
+ 'Układ według projektu prawego poddasza z przetargu ZP/3/2018. Numery pochodzą z rysunku. Szkoła w odpowiedzi do przetargu określiła pomieszczenia 16 i 17 jako gospodarcze. Stan powykonawczy wymaga potwierdzenia.'
  ][which-1]
 }
 id('views').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>showView(i));

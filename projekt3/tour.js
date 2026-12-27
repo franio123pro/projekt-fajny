@@ -61,6 +61,7 @@ const towerFirstStop=stops.length;
 stop('Klatka wieży','Pałac • I piętro • układ wg NID',14.48,F,-3.98,2.35,.02)
 const rightFirstSouthStop=stops.length;
 stop('Sala 1.21','Prawe skrzydło • oznaczenie z rzutu',13.35,F,22.91,2.7,-.08)
+stop('Właz techniczny','Prawe skrzydło • sufit korytarza poddasza',14.94,attic.level,19.65,.03,1.21)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate

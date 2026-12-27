@@ -246,13 +246,36 @@ function doors(){
  }
  entries.push({u,b,v,wings,angle:0})
  }
+ for(const {side,pos,center,hinge,open} of atticDoors){
+  const width=.90;
+  const u=side?pos:center,v=side?center:pos;
+  const group=new T.Group();
+  group.position.set(u,attic.level,v);
+  group.rotation.y=side?-PI/2:0;
+  sc.add(group);
+  const pivot=new T.Group();
+  pivot.position.x=hinge*(width/2-.022);
+  group.add(pivot);
+  function leafPart(x,y,z,w,h,d,color){
+   const part=new T.Mesh(boxGeo,new T.MeshLambertMaterial({color}));
+   part.position.set(-hinge*x,y,z);
+   part.scale.set(w,h,d);
+   part.receiveShadow=true;
+   pivot.add(part);
+  }
+  leafPart(.419,1.005,0,.838,1.98,.046,0xc0ad8e);
+  leafPart(.735,1.02,0,.069,.19,.055,0x666260);
+  for(const sign of [-1,1])leafPart(.714,1.057,sign*.044,.114,.028,.063,0xa7a39a);
+  entries.push({u,b:attic.level,v,wings:[pivot],directions:[open],angle:0})
+ }
 }
 function swingSides(dt){
  for(let d of entries){
- let target=!air&&abs(d.b-y)<1.17&&Math.hypot(x-d.u,z-d.v)<2.57?1.545:0;
+ const openingDistance=d.directions?1.12:2.57;
+ let target=!air&&abs(d.b-y)<1.17&&Math.hypot(x-d.u,z-d.v)<openingDistance?1.545:0;
  if(abs(target-d.angle)<.0001)continue;
  d.angle=dt>.3?target:T.MathUtils.damp(d.angle,target,10,dt);
- for(let i=0;i<2;i++)d.wings[i].rotation.y=(d.u==9.92||d.u==11.33?-1:1)*(i*2-1)*d.angle;
+ for(let i=0;i<d.wings.length;i++)d.wings[i].rotation.y=(d.directions?.[i]??((d.u==9.92||d.u==11.33?-1:1)*(i*2-1)))*d.angle;
  signal=true
  }
 }

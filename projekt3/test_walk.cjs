@@ -43,6 +43,13 @@ for(let [i,s] of stops.entries()){
  assert(Math.abs(y-s.y)<.001,s.name+' height');
  if(inPalace(x,z))assert(place,s.name+' outside zone');
 }
+const atticLeaves=entries.filter(d=>d.b===attic.level);
+assert.equal(atticLeaves.length,5,'shortage of attic door leaves');
+jump(38);
+for(const door of atticLeaves){
+ const near=Math.hypot(x-door.u,z-door.v)<1.12;
+ assert.equal(door.angle,near?1.545:0, 'door opening distance');
+}
 function walk(points){
  for(const [a,b] of points){
   const u=x,v=z,n=Math.ceil(Math.hypot(a-x,b-z)/.035);
@@ -112,8 +119,9 @@ for(let floor=1;floor<=3;floor++){
  }
 }
 showView(4);
-assert(id('scheme').hidden&&id('legend').hidden);
-assert(id('planNote').textContent.startsWith('III piętro'));
+assert(!id('scheme').hidden&&id('legend').hidden);
+assert(!id('scheme').innerHTML.includes('data-jump'));
+assert(id('planNote').textContent.startsWith('Poziom techniczny'));
 showView(3);
 assert(!id('scheme').hidden&&!id('legend').hidden);
 assert.equal(heightAt(16.565,10,attic.level),attic.level);
