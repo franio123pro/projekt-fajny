@@ -226,6 +226,7 @@ function lobby(){
  zone('Schody marmurowe','Pałac　/　Wejście na schody',-2.56,-.39,2.17,3.06,0,.24);
  zone('Hol główny','Pałac　/　Parter',-6.3,4.81,1,6.6);
  zone('Przedsionek Laguny','Pałac　/　Parter',-11.25,-6.3,1,6.6);
+ zone('Pomieszczenie przy wieży','Pałac　/　I piętro',7.6,11,-5.35,1,F);
  zone('Hol na piętrze','Pałac　/　I piętro',-11.25,11,1,6.61,F);
  zone('Błękitna Laguna','Pałac　/　Pokój holenderski',-19,-11.25,-.45,6.5);
  zone('Korytarz z flizami','Pałac　/　Przy sekretariacie',-5.22,-2,-5.35,1);

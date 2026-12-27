@@ -42,12 +42,11 @@ function showView(which){
  svg+='<g clip-path="url(#bayClip)">';
  region(-.88,-7.6,3.48,-5.35,'Wykusz',b?45:21);
  svg+='</g>';
- if(b)region(11,-5.665,16.015,-.455,'Wieża|poza spacerem');
- else{
-  const {back,front,inner,outer,door,width}=towerGround;
+ {
+  const {back,front,inner,outer,door,width}=b?towerFirst:towerGround;
   rect(11,-5.665,5.015,5.21,'#b3aa99');
   rect(11,door-width/2,inner-11,width,paper);
-  region(inner,back,outer,front,'Sala|wieży',towerGroundStop);
+  region(inner,back,outer,front,b?'Klatka|wieży':'Sala|wieży',b?towerFirstStop:towerGroundStop);
  }
 
  if(!b){
@@ -77,6 +76,7 @@ function showView(which){
  region(-11.25,-5.35,-5.18,1,'Biologia',29);
 
  region(-5.18,-5.35,7.6,1,'Sala historyczna',5);
+ region(7.6,-5.35,11,1,'Przy|wieży');
  region(-29.84,-.45,-19,6.56,'Język polski',51);
  region(-19,-.45,-11.25,6.45,'Chemia',7);
  region(-11.25,1,-2.58,6.45,'Hol',23);region(2.58,1,11,6.45,'Hol',23);

@@ -57,6 +57,8 @@ stop('Ogrodowa','Skrzyżowanie z Główną',-64.4,0,-186,PI,.03)
 stop('Zacisze','Widok w stronę folwarku',-76,0,127,-1.69,.06)
 const towerGroundStop=stops.length;
 stop('Sklepiona sala wieży','Pałac • parter • układ wg NID',14.89,0,-3.56,2.02,.16)
+const towerFirstStop=stops.length;
+stop('Klatka wieży','Pałac • I piętro • układ wg NID',14.48,F,-3.98,2.35,.02)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate

@@ -74,7 +74,7 @@ W pałacu można wejść do obu skrzydeł z dziedzińca, przejść przez hol, za
 
 | Fragment | Podstawa rekonstrukcji | Granice dokładności |
 | --- | --- | --- |
-| Pałac | Rzuty parteru i piętra, skala na rysunkach, trzy elewacje NID, zdjęcia dziedzińca | Zachowano zasadniczy układ skrzydeł, holu i pokoi. Grubości ścian, przejścia, boczne klatki, dachy i wymiary są uproszczone. Poddasze jest dostępne w prawym skrzydle. Sklepione przyziemie wieży jest przybliżeniem na podstawie rysunku i opisu NID. Piwnice i wyższe kondygnacje wieży są poza spacerem. |
+| Pałac | Rzuty parteru i piętra, skala na rysunkach, trzy elewacje NID, zdjęcia dziedzińca | Zachowano zasadniczy układ skrzydeł, holu i pokoi. Grubości ścian, przejścia, boczne klatki, dachy i wymiary są uproszczone. Poddasze jest dostępne w prawym skrzydle. Sklepione przyziemie wieży jest przybliżeniem na podstawie rysunku i opisu NID. Na I piętrze dostępne są przejście i początek klatki wieży według rzutu z 1983 r. Piwnice i wyższe poziomy wieży są poza spacerem. |
 | Flizy | Zdjęcia 56–63 i opis w karcie NID, wskazówka użytkownika o lokalizacji | Trzy zestawy po 256 generowanych wariantów. Część motywów się powtarza. Motywy to m.in. zabudowania, łodzie, wiatraki i drzewa. Brakuje zdjęć wszystkich pól i ich kolejności. |
 | Schody i salon | Rzuty NID, XIX-wieczne detale opisane w karcie, zdjęcia szkoły | Uproszczone stopnie, rzeźba, witraż i sztukaterie. Portrety pochodzą z pocztu Matejki, dobór i kolejność są umowne. |
 | Willa | Osobna karta NID z rzutami obu kondygnacji | Zachowano kierunek sieni, orientacyjne wielkości traktów i położenie schodów. Ich przebieg, podział klas i wyposażenie są interpretacją. |

@@ -65,6 +65,7 @@ for(const {level,side,pos,center} of palaceDoors){
 }
 console.log(palaceDoors.length+' openings crossed both ways');
 roundTrip(towerGroundStop,[[14.0,towerGround.door],[10.13,towerGround.door],[10.13,-1.34],[7.05,-1.34]],0);
+roundTrip(towerFirstStop,[[14.10,towerFirst.door],[9.85,towerFirst.door],[9.85,-1.8],[7.12,-1.8]],F);
 roundTrip(24,[[-20.31,21.85],[-20.31,19],[-17,19]],0);
 roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
