@@ -3,7 +3,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const THREE={...require('./three.min.js')};
 const noop=()=>{};
 const ctx=new Proxy({measureText:()=>({width:30})},{get:(obj,key)=>obj[key]||(()=>ctx)});
-const element={append:noop,close:noop,querySelectorAll:()=>[],getContext:()=>ctx};
+const element={append:noop,close:noop,replaceChildren:noop,querySelectorAll:()=>[],getContext:()=>ctx};
 THREE.WebGLRenderer=class{domElement=element;shadowMap={};setPixelRatio(){} setSize(){}};
 const elements=new Map();
 function byId(key){
@@ -64,6 +64,7 @@ for(const {level,side,pos,center} of palaceDoors){
  walk([point(reach),point(-reach)]);
 }
 console.log(palaceDoors.length+' openings crossed both ways');
+roundTrip(towerGroundStop,[[14.0,towerGround.door],[10.13,towerGround.door],[10.13,-1.34],[7.05,-1.34]],0);
 roundTrip(24,[[-20.31,21.85],[-20.31,19],[-17,19]],0);
 roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
@@ -71,6 +72,9 @@ roundTrip(1,[[-4.34,2],[-1.32,2],[-1.32,6.6],...Array.from({length:36},(_,i)=>[-
 roundTrip(25,[[-16,19],[-21.45,18.89],[-25.25,18.89],[-25.25,20.55],[-21,20.55]],F);
 const right=[[16.035,17.8],[16.035,21.88],[17.705,21.88],[17.705,17.8]];
 roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...right,[15.13,17.8],[15.13,7.59]],2*F);
+// From the top landing, check both directions towards the modeled rooms.
+roundTrip(27,[[14.62,17.8],[15.13,17.8],[15.13,7.59]],2*F);
+roundTrip(27,[[14.62,22.74],[15.13,22.74],[15.13,23.61]],2*F);
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);
 assert.equal(cornerSolids.length,6);
@@ -93,6 +97,15 @@ for(let floor=1;floor<=3;floor++){
   assert(s.desc.includes(approximate),s.name);
  }
 }
+showView(4);
+assert(id('scheme').hidden&&id('legend').hidden);
+assert(id('planNote').textContent.startsWith('III piętro'));
+showView(3);
+assert(!id('scheme').hidden&&!id('legend').hidden);
+assert.equal(heightAt(16.565,3,2*F),2*F);
+assert.equal(heightAt(16.565,1.9,2*F),null);
+assert.equal(heightAt(20.2,12,2*F),null);
+assert.equal(heightAt(-8,3,2*F),null);
 for(const b of [0,F]){
  const axes=[...new Set(layoutWalls.filter(([level,side,p,f,t])=>level===b&&side&&f<=11&&t>=11).map(w=>w[2]))];
  for(const p of [-29.84,-19,11.48,21.65])assert(axes.includes(p),'Missing wing wall '+p);
@@ -127,13 +140,13 @@ for(const s of stops.filter(s=>inPalace(s.x,s.z))){
  const k=Math.round(s.x*5)*1000+Math.round(s.z*5)+Math.round(s.y/F)*1e6;
  assert([0,1,-1,1000,-1000].some(offset=>near.has(k+offset)),s.name+' unreachable')
 }
-Object.assign(model,{layoutWalls,F,profileEdges});
+Object.assign(model,{layoutWalls,F,profileEdges,palaceDoors});
 console.log(stops.length+' stops and round trips OK');
 `,env);
 if(process.argv.includes('--overlay')){
- const {layoutWalls,F,profileEdges}=env.model;
+ const {layoutWalls,F,profileEdges,palaceDoors}=env.model;
  const layers=[[20,'parter',2121,1757,1261,697,29.7,0,-.55],[22,'pietro',2034,1758,1169,710,29.1,F,.87]];
- let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%;display:block;max-height:85vh}button,label{font:inherit;padding:.45em;margin:.2em;cursor:pointer}button[aria-pressed=true]{background:#134a42;color:white}section{border-top:1px solid #ccc;padding-bottom:1em}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie prostych ścian i zewnętrzne lica występów, pomarańcz oznacza okna. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
+ let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%;display:block;max-height:85vh}button,label{font:inherit;padding:.45em;margin:.2em;cursor:pointer}button[aria-pressed=true]{background:#134a42;color:white}section{border-top:1px solid #ccc;padding-bottom:1em}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie prostych ścian i zewnętrzne lica występów, pomarańcz oznacza okna, a fiolet modelowane przejścia. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
  for(const [page,name,w,h,x,y,scale,b,angle] of layers){
   const jpg='dokumentacja/rzuty/'+page+'-'+name+'-1983.jpg';
   const views={
@@ -149,6 +162,11 @@ if(process.argv.includes('--overlay')){
   for(const [level,side,p,f,t,win] of layoutWalls){
    if(level!==b||t<=f)continue;
    html+='<path stroke="'+(win?'#fa7110':'#00bca3')+'" d="M'+(side?p:f)+' '+(side?f:p)+'L'+(side?p:t)+' '+(side?t:p)+'"/>';
+  }
+  for(const {level,side,pos,center,w} of palaceDoors){
+   if(level!==b)continue;
+   const a=center-w/2,c=center+w/2;
+   html+='<path stroke="#9534bf" stroke-dasharray=".15 .08" d="M'+(side?pos:a)+' '+(side?a:pos)+'L'+(side?pos:c)+' '+(side?c:pos)+'"/>';
   }
   for(const edge of profileEdges)html+='<polyline stroke="#00bca3" points="'+edge.join(' ')+'"/>';
   html+='<rect stroke="#00bca3" x="10.885" y="-5.665" width="5.13" height="5.21"/></g></svg></section>';

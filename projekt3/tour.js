@@ -55,6 +55,8 @@ stop('Pracownia krajobrazu','Lewe skrzydło • I piętro',-19.61,F,-2.8,1.57)
 stop('Sad','Za parkiem • lokalizacja przybliżona',138,0,-103,-1.64,.08)
 stop('Ogrodowa','Skrzyżowanie z Główną',-64.4,0,-186,PI,.03)
 stop('Zacisze','Widok w stronę folwarku',-76,0,127,-1.69,.06)
+const towerGroundStop=stops.length;
+stop('Sklepiona sala wieży','Pałac • parter • układ wg NID',14.89,0,-3.56,2.02,.16)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate
@@ -78,7 +80,7 @@ stops.forEach((s,i)=>{let b=document.createElement('button');b.className='entry'
 // Steps are sampled on the two straight runs and the turning flight.
 function heightAt(a,b,h){
  // Keep head clearance under both sloping sides of the attic.
- if(h>1.8*F&&b>=2.12&&b<=28.83&&a>12.5&&a<20.6&&abs(a-16.565)>3.30)return null;
+ if(h>1.8*F&&!insideAttic(a,b))return null;
  if(a>=-2.58&&a<=2.58&&b>3&&b<9.21){
  if(b<6.6&&abs(a)<.39)return null;
  let t=b>=6.6?mainRun+mainRadius*Math.atan2(b-6.6,-a):a<0?b-3:mainSpan-(b-3);

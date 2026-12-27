@@ -1,11 +1,19 @@
 // Plan of this reconstruction, generated from the same openings as the 3D walls.
 function showView(which){
+ const missingFloor=which===4;
  const viewButtons=id('views').querySelectorAll('button');
  viewButtons.forEach((v,i)=>{v.classList.toggle('active',i===which);v.setAttribute('aria-pressed',String(i===which))});
  guide.scrollTop=0;
  id('viewTitle').textContent=which?'Plan pałacu w modelu':'Wybierz miejsce';
  id('planbox').hidden=!which;id('allStops').hidden=!!which;
  if(!which)return;
+ id('scheme').hidden=missingFloor;
+ id('legend').hidden=missingFloor;
+ if(missingFloor){
+  id('scheme').replaceChildren();
+  id('planNote').textContent='III piętro jest poza zweryfikowanym zakresem. Potrzebny jest współczesny rzut lub ciągłe nagranie pokazujące dojście, otwory i poziomy stropów.';
+  return;
+ }
  let b=(which-1)*F,attic=which==3;
  let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(attic?'3 -1 28 33':'-32 -9 56 41')+'" role="group" aria-label="Rzut pomieszczeń w modelu">';
  function rect(a,z,w,d,c,r=0){svg+='<rect x="'+a+'" y="'+z+'" width="'+w+'" height="'+d+'" fill="'+c+'" rx="'+r+'"/>'}
@@ -34,7 +42,13 @@ function showView(which){
  svg+='<g clip-path="url(#bayClip)">';
  region(-.88,-7.6,3.48,-5.35,'Wykusz',b?45:21);
  svg+='</g>';
- region(11,-5.665,16.015,-.455,'Wieża');
+ if(b)region(11,-5.665,16.015,-.455,'Wieża|poza spacerem');
+ else{
+  const {back,front,inner,outer,door,width}=towerGround;
+  rect(11,-5.665,5.015,5.21,'#b3aa99');
+  rect(11,door-width/2,inner-11,width,paper);
+  region(inner,back,outer,front,'Sala|wieży',towerGroundStop);
+ }
 
  if(!b){
  region(-29.84,-5.35,-19,-.45,'Czytelnia',46);
@@ -85,11 +99,16 @@ function showView(which){
  label(-4.11,20.36,'Północ ↓  •  prześwit 30,20 m',21.6,'cap',.77);
  label(-24.5,30.77,'LEWE SKRZYDŁO',12,'cap');label(16.565,30.77,'PRAWE SKRZYDŁO',12,'cap');
  }else{
- rect(12.635,2.14,7.86,26.68,paper);
+ const {centre,knee,near,far,walkingHalfWidth}=attic;
+ rect(centre-knee,near,2*knee,far-near,paper);
+ label(centre,28.99,'Linia przerywana • granica dojścia w modelu',13,'cap',.62);
  region(12.635,2.14,20.495,8.35,'Informatyka',38);
  region(12.635,8.35,20.495,16.58,'Język angielski',37);
  region(12.635,23.15,20.495,28.82,'Pracownia|językowa',39);
  region(15.2,18.17,18.54,22.47,'Schody',27);
+ for(const x of [centre-walkingHalfWidth,centre+walkingHalfWidth]){
+  svg+='<path d="M'+x+' '+near+'V'+far+'" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18" pointer-events="none"/>';
+ }
  label(16.565,30.33,'PRAWE SKRZYDŁO',12,'cap')
  }
  for(let [height,side,p,f,t,isWindow] of layoutWalls){
@@ -107,8 +126,8 @@ function showView(which){
  }
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
  'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
- 'Film potwierdza przedmioty na piętrze w poszczególnych częściach pałacu. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
- 'Na filmie widać piętro z pracowniami informatyki i angielskiego w prawym skrzydle. Liczba, kolejność i wymiary sal na poddaszu są umowne.'
+ 'Powiat wskazuje wejście na wieżę przez salę 16. Jej drzwi w obecnym układzie wymagają ustalenia. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
+ 'Rzut II piętra wymaga potwierdzenia. Film pokazuje schody prawego skrzydła oraz opisy pracowni. Powiat planował adaptację poddasza. Położenie sal, ich drzwi i wymiary w tym modelu są przybliżone.'
  ][which-1]
 }
 id('views').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>showView(i));

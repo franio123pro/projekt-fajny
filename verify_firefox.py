@@ -95,14 +95,24 @@ def check(browser, page, stops):
         browser.js(f"document.querySelectorAll('#views button')[{i}].click()")
         browser.wait("document.querySelector('#scheme svg .spot')!==null")
         browser.capture("02-" + name)
+    browser.js("document.querySelectorAll('#views button')[4].click()")
+    browser.wait("document.querySelector('#scheme').hidden && document.querySelector('#planNote').textContent.startsWith('III piętro')")
+    browser.capture("02-trzecie-pietro-zakres")
     browser.js("document.querySelectorAll('#views button')[1].click();document.querySelector('#scheme [data-jump=\"2\"]').dispatchEvent(new MouseEvent('click'))")
     browser.wait("document.querySelector('#where').textContent==='Błękitna Laguna' && !document.querySelector('#guide').open")
     browser.capture("03-laguna")
     for number in stops:
         browser.js("document.getElementById('go').click()")
-        browser.js(f"document.querySelectorAll('#list .entry')[{number-1}].click()")
+        selected = browser.js(f"""
+          const button=Array.from(document.querySelectorAll('#list .entry'))
+            .find(item=>Number(item.firstElementChild.textContent)==={number});
+          if(!button)throw new Error('Nie ma miejsca {number} w menu');
+          const name=button.childNodes[1].textContent;
+          button.click();
+          return name;
+        """)
         browser.wait("!document.querySelector('#guide').open")
-        print(number, browser.js("return document.querySelector('#where').textContent"))
+        print(number, selected, "→", browser.js("return document.querySelector('#where').textContent"))
         browser.capture(f"miejsce-{number:02d}")
     if mode != "WebGL 2" or not all(item["ok"] for item in gl):
         raise RuntimeError("Brak działającego WebGL 1/2 lub spacer uruchomił tryb awaryjny")

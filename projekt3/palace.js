@@ -88,6 +88,28 @@ function projections(){
   for(const s of [-1,1])box(bayX+s*1.93,y,-5.86,.59,.19,1.05,sill,'stone')
  }
 }
+// Ground-floor room and connecting passage on NID plan p. 20.
+const towerGround = {
+ back:-4.54, front:-1.86, inner:12.74, outer:15.30,
+ door:-2.52, width:.86, top:2.55
+};
+function towerBase(){
+ const {back,front,inner,outer,door,width,top}=towerGround;
+ const west=10.885,east=16.015,north=-5.665,south=-.455;
+ function masonry(x1,x2,z1,z2,y1=0,y2=F){
+  solid((x1+x2)/2,(y1+y2)/2,(z1+z2)/2,x2-x1,y2-y1,z2-z1,0xc7b598,'stone');
+ }
+ masonry(west,east,north,back);
+ masonry(west,east,front,south);
+ masonry(outer,east,back,front);
+ masonry(west,inner,back,door-width/2);
+ masonry(west,inner,door+width/2,front);
+ masonry(west,inner,door-width/2,door+width/2,top,F);
+ floor(west,east,north,south,0,white,'stone');
+ vault((inner+outer)/2,(back+front)/2,outer-inner,front-back,2.38,.94,cream,1);
+ box((inner+outer)/2,3.04,(back+front)/2,.28,.14,.28,ivory,'glow');
+ zone('Sklepiona sala wieży','Pałac　/　Parter',west,east,back,front,0);
+}
 function palaceShell(){
  projections();
  // NID 1983, p. 20. Wall axes offset 0.14 m from dimensioned faces.
@@ -104,7 +126,7 @@ function palaceShell(){
  wall(1,11.48,6.4,17.35,b,[...windows([13.4,16.4]),b?[9.5,1.42,'win']:[9.5,1.55]]);
  wall(1,11.48,21.95,29,b,windows([23.2,26.6]));
  wall(0,29,11.48,21.65,b,windows([14,19.25]));
- wall(1,11,-5.34,1.85,b);
+ wall(1,11,-5.34,1.85,b,b?[]:[[towerGround.door,towerGround.width]]);
  for(let s of [-1,1])for(let i=0;i<8;i++){
   for(let z of [6.67,8.15])box(s*2.58,b+.25+i*.49,z,.27,.3,.28,i%2?white:burg,'wall')
  }
@@ -160,7 +182,8 @@ function palaceShell(){
  beam([x,3,6.61],[x,2.86,7.23],.055,ink);rod(x,2.76,7.23,.38,.09,ink);rod(x,2.53,7.23,.24,.39,0xffdb94,'glow');rod(x,2.29,7.23,.28,.08,ink)
  }
  // Tower on the garden elevation
- solid(13.45,13.2,-3.06,5.13,26.4,5.21,0xc7b598,'stone');
+ towerBase();
+ solid(13.45,(26.4+F)/2,-3.06,5.13,26.4-F,5.21,0xc7b598,'stone');
  for(let s of [-1,1])for(let j of [-1,1])for(let i=0;i<30;i++)box(13.45+s*2.44,.41+i*.87,-3.06+2.47*j,.42,.64,.41,0x9e886e,'brick');
  box(13.45,28.55,-3.06,5.68,5.1,5.68,0xb86a51,'brick');
  for(let i=-3;i<=3;i++)for(let s of [-1,1]){

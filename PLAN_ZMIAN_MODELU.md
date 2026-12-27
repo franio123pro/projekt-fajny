@@ -96,3 +96,7 @@ W tym samym katalogu są też willa (`Proj. 903/1`), pawilon ogrodowy (`Proj. 90
 ## Otwarte pytanie
 
 Czy dostępny jest aktualny rzut szkoły, choćby jednej kondygnacji, z numerami sal? W przejrzanych materiałach publicznych brakuje takiego dokumentu. Bez niego trzeba weryfikować poszczególne trasy i pomieszczenia osobno.
+
+## Kontrola II i III piętra
+
+[Informacja powiatu o planowanych remontach, s. 10](https://powiatwroclawski.bip.net.pl/?action=save&bar_id=2054&id=12796&p=document#page=10) wskazuje rzeczywiste powiązanie sali 16 z wieżą. Ustalić poziom wejścia do tej sali, wymiary otworu i poziomy stropów wieży. Osobna pozycja dokumentu dotyczy planowanej adaptacji poddasza. Sprawdzić jej stan realizacji oraz rozróżnić poddasze prawego skrzydła od kondygnacji wieży. Dla II i III piętra potrzebne są podpisane rzuty powykonawcze albo ciągły materiał z przejścia od schodów do wszystkich drzwi. Źródła i rozbieżności zestawiono w [opisie wyższych kondygnacji](projekt3/Zrodla.md#kontrola-wyższych-kondygnacji).

@@ -4,6 +4,15 @@ const flights=[
  {x:-21.55,z:18.05,dx:-1,dz:0,levels:1,left:true},
  {x:15.2,z:18.17,dx:0,dz:1,levels:2,left:false}
 ];
+// The modeled upper floor is modeled only over the right wing. The outer slab
+// extends under the eaves, where the headroom is insufficient for walking.
+const attic = {
+ centre:16.565, knee:3.93, flat:2.28, low:1.30, high:2.88,
+ near:2.14, far:28.82, walkingHalfWidth:3.30
+};
+function insideAttic(x,z){
+ return abs(x-attic.centre)<=attic.walkingHalfWidth&&z>=attic.near&&z<=attic.far;
+}
 function wingHeight(x,z,h){
  for(let f of flights){
  let u=(x-f.x)*f.dx+(z-f.z)*f.dz,v=(x-f.x)*f.dz-(z-f.z)*f.dx;
@@ -95,14 +104,14 @@ function wingPlan(){
  const b=2*F;
  splitSlab(11.48,21.65,1.8,29,15.2,18.54,18.17,22.47,b);
  // The transverse partitions stop at the roof lining, including above doors.
- const centre=16.565,knee=3.93,flat=2.28,low=1.30,high=2.88;
+ const {centre,knee,flat,low,high,near,far}=attic;
  const angle=Math.atan2(high-low,knee-flat);
  for(let s of [-1,1]){
   wall(1,centre+s*knee,2.12,28.83,b,[],cream,low);
   box(centre+s*(flat+knee)/2,b+(high+low)/2,15.48,Math.hypot(high-low,knee-flat)+.08,.12,26.8,white,'wall',0,0,-s*angle)
  }
  ceiling(centre,15.48,2*flat+.08,26.8,b+high,false);
- for(let z of [2.14,8.35,16.58,23.15,28.82]){
+ for(let z of [near,8.35,16.58,23.15,far]){
   const open=z>3&&z<28?[[15.13,1.39]]:[];
   wall(0,z,centre-flat,centre+flat,b,open,cream,high);
   for(let s of [-1,1]){
@@ -214,6 +223,7 @@ function notice(x,y,z,w,h,ang=0){
 function lobby(){
  mosaic();
  zone('Schody marmurowe','Pałac　/　Ryzalit od dziedzińca',-2.56,2.56,3.06,10.27,0,7);
+ zone('Schody marmurowe','Pałac　/　Wejście na schody',-2.56,-.39,2.17,3.06,0,.24);
  zone('Hol główny','Pałac　/　Parter',-6.3,4.81,1,6.6);
  zone('Przedsionek Laguny','Pałac　/　Parter',-11.25,-6.3,1,6.6);
  zone('Hol na piętrze','Pałac　/　I piętro',-11.25,11,1,6.61,F);
@@ -367,9 +377,9 @@ function offices(){
  zone('Gabinet dyrekcji','Pałac　/　Parter',4.81,11,-5.35,1);
  zone('Pokój nauczycielski','Pałac　/　Parter',4.81,11,1,6.47);
  for(let [a,b] of [[-5.22,-3.66],[-2.08,.88]])panels(1,5,a,b,0,3.53);
- panels(1,10.8,-5.17,.84,0,3.53);
+ for(const [a,b] of [[-5.17,towerGround.door-.55],[towerGround.door+.55,.84]])panels(1,10.8,a,b,0,3.53);
  for(let u of [5.67,7.99,10.12])box(u,3.446,-2.16,.22,.21,6.18,walnut,'wood')
- table(8.67,0,-2.57,2.71,1.08);screen(8.55,1.05,-2.77);chair(8.67,0,-1.77);plant(5.71,0,-4.41,1.2);
+ table(7.92,0,-2.57,2.71,1.08);screen(7.80,1.05,-2.77);chair(7.92,0,-1.77);plant(5.71,0,-4.41,1.2);
  table(8,0,3.89,3.14,1.07);bookcase(9.12,0,1.45,2.95);
  for(let x of [6.9,7.93,9.12])chair(x,0,4.72)
 }
