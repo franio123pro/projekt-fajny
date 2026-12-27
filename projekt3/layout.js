@@ -14,8 +14,8 @@ function showView(which){
   id('planNote').textContent='III piętro jest poza zweryfikowanym zakresem. Potrzebny jest współczesny rzut lub ciągłe nagranie pokazujące dojście, otwory i poziomy stropów.';
   return;
  }
- let b=(which-1)*F,attic=which==3;
- let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(attic?'3 -1 28 33':'-32 -9 56 41')+'" role="group" aria-label="Rzut pomieszczeń w modelu">';
+ const upper=which===3,b=upper?attic.level:(which-1)*F;
+ let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="'+(upper?'8 6 17 25':'-32 -9 56 41')+'" role="group" aria-label="Rzut pomieszczeń w modelu">';
  function rect(a,z,w,d,c,r=0){svg+='<rect x="'+a+'" y="'+z+'" width="'+w+'" height="'+d+'" fill="'+c+'" rx="'+r+'"/>'}
  function label(x,z,rows,w,kind='',h=.965){
  let names=rows.split('|');
@@ -33,7 +33,7 @@ function showView(which){
  if(active)svg+='</g>'
  }
  const paper='#fbfaf4';
- if(!attic){
+ if(!upper){
  rect(-29.84,-5.35,40.84,11.8,paper);rect(-29.84,6.45,10.84,22.85,paper);rect(11,1.8,.48,4.65,paper);rect(11.48,1.8,10.17,27.2,paper);
  for(const outline of [bayOutline,stairOutline,portalOutline])
   svg+='<polygon points="'+outline.join(' ')+'" fill="'+paper+'"/>';
@@ -86,7 +86,7 @@ function showView(which){
  region(-23.29,22.3,-19,29.3,'Gabinet|pielęgniarki',36);
  region(13.68,1.8,21.65,6.51,'Pracownia|językowa',48);
  region(13.68,6.51,21.65,11.97,'Język angielski',49);
- region(13.68,11.97,21.65,17.36,'Informatyka',8);
+ region(13.68,11.97,21.65,firstFloorNorthLanding,'Informatyka',8);
  region(11.48,23.41,18.43,29,'Pracownia|komputerowa')
  }
  svg+='<g clip-path="url(#stairsClip)">';
@@ -99,24 +99,29 @@ function showView(which){
  label(-4.11,20.36,'Północ ↓  •  prześwit 30,20 m',21.6,'cap',.77);
  label(-24.5,30.77,'LEWE SKRZYDŁO',12,'cap');label(16.565,30.77,'PRAWE SKRZYDŁO',12,'cap');
  }else{
- const {centre,knee,near,far,walkingHalfWidth}=attic;
- rect(centre-knee,near,2*knee,far-near,paper);
- label(centre,28.99,'Linia przerywana • granica dojścia w modelu',13,'cap',.62);
- region(12.635,2.14,20.495,8.35,'Informatyka',38);
- region(12.635,8.35,20.495,16.58,'Język angielski',37);
- region(12.635,23.15,20.495,28.82,'Pracownia|językowa',39);
- region(15.2,18.17,18.54,22.47,'Schody',27);
+ const {centre,knee,near,far,walkingHalfWidth,northWall,southWall,
+  servicesX,serviceNorth,serviceSplit}=attic;
+ const {innerX,outerX,topX,north,turn,bottom}=atticStair;
+ const left=centre-knee,right=centre+knee;
+ rect(left,near,2*knee,far-near,paper);
+ region(left,near,right,northWall,'Sala 14',37);
+ region(left,southWall,right,far,'Sala 18',38);
+ region(left,northWall,servicesX,southWall,'Korytarz',27);
+ region(servicesX,northWall,topX,serviceNorth,'Schody',39);
+ region(servicesX,serviceNorth,innerX,serviceSplit,'Pom. 17');
+ region(servicesX,serviceSplit,innerX,southWall,'Pom. 16');
+ svg+='<path d="M'+topX+' '+north+'H'+outerX+'V'+bottom+'H'+innerX+'V'+turn+'H'+topX+'Z" fill="#c6ad89"/>';
  for(const x of [centre-walkingHalfWidth,centre+walkingHalfWidth]){
   svg+='<path d="M'+x+' '+near+'V'+far+'" stroke="#796b57" stroke-width=".08" stroke-dasharray=".22 .18" pointer-events="none"/>';
  }
- label(16.565,30.33,'PRAWE SKRZYDŁO',12,'cap')
+ label(16.565,29.3,'PRAWE SKRZYDŁO',12,'cap')
  }
  for(let [height,side,p,f,t,isWindow] of layoutWalls){
  if(height!==b||t<=f)continue;
  let a=side?p:f,c=side?f:p,u=side?p:t,v=side?t:p;
  svg+='<path d="M'+a+' '+c+'L'+u+' '+v+'" stroke="'+(isWindow?'#8aaba4':'#43504b')+'" stroke-width="'+(isWindow?.105:.187)+'" fill="none" pointer-events="none"/>'
  }
- if(!air&&Math.round(y/F)*F==b&&x>-29.84&&x<21.65&&z>=-7.9&&z<31){
+ if(!air&&palaceFloor(y)===which-1&&x>-29.84&&x<21.65&&z>=-7.9&&z<31){
  svg+='<g pointer-events="none" transform="translate('+x+' '+z+') rotate('+(-yaw*180/PI)+')"><path d="M-.62 -.43 L0 -1.72 L.62 -.43Z" fill="#df552d"/><circle fill="#df552d" stroke="#fff" stroke-width=".15" r=".5"/></g>'
  }
  id('scheme').innerHTML=svg+'</svg>';
@@ -127,7 +132,7 @@ function showView(which){
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
  'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
  'Powiat wskazuje wejście na wieżę przez salę 16. Jej drzwi w obecnym układzie wymagają ustalenia. Poszczególne klasy przypisano do pomieszczeń orientacyjnie. Przerwy w ścianach oznaczają przejścia w modelu.',
- 'Rzut II piętra wymaga potwierdzenia. Film pokazuje schody prawego skrzydła oraz opisy pracowni. Powiat planował adaptację poddasza. Położenie sal, ich drzwi i wymiary w tym modelu są przybliżone.'
+ 'Układ według projektu prawego poddasza z przetargu ZP/3/2018. Numery pochodzą z rysunku. Funkcje pomieszczeń pomocniczych i stan powykonawczy wymagają potwierdzenia.'
  ][which-1]
 }
 id('views').querySelectorAll('button').forEach((el,i)=>el.onclick=()=>showView(i));

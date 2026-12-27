@@ -2,26 +2,81 @@
 // Local axes run up the first flight and across the half-landing.
 const flights=[
  {x:-21.55,z:18.05,dx:-1,dz:0,levels:1,left:true},
- {x:15.2,z:18.17,dx:0,dz:1,levels:2,left:false}
+ {x:15.2,z:18.17,dx:0,dz:1,levels:1,left:false}
 ];
-// The modeled upper floor is modeled only over the right wing. The outer slab
-// extends under the eaves, where the headroom is insufficient for walking.
+// Adaptation drawings tendered in 2018. Coordinates are aligned to the
+// existing courtyard risalit. Room numbers below are drawing identifiers.
 const attic = {
- centre:16.565, knee:3.93, flat:2.28, low:1.30, high:2.88,
- near:2.14, far:28.82, walkingHalfWidth:3.30
+ level:F+19*.1684, centre:16.565, knee:4.085, flat:2.28, low:1.30, high:2.88,
+ near:8.35, far:27.88, walkingHalfWidth:3.30,
+ northWall:17, southWall:22.385, passageX:14.52, servicesX:15.93,
+ serviceSplit:20.89, serviceNorth:18.21
+};
+const firstFloorNorthLanding=17.03;
+const atticStair={
+ topX:17.48, innerX:19.53, outerX:20.65, north:17.06, turn:18.21, bottom:20.94,
+ lowerTreads:11, upperTreads:8
 };
 function insideAttic(x,z){
  return abs(x-attic.centre)<=attic.walkingHalfWidth&&z>=attic.near&&z<=attic.far;
 }
+function atticStairHeight(x,z,h){
+ if(h<F-.02)return undefined;
+ const {topX,innerX,outerX,north,turn,bottom,lowerTreads,upperTreads}=atticStair;
+ const riser=(attic.level-F)/(lowerTreads+upperTreads);
+ if(x>=innerX&&x<=outerX&&z>=north&&z<=bottom){
+  return F+lowerTreads*riser*Math.min(1,(bottom-z)/(bottom-turn))
+ }
+ if(x>=topX&&x<innerX&&z>=north&&z<=turn){
+  return F+riser*(lowerTreads+upperTreads*(innerX-x)/(innerX-topX))
+ }
+ return undefined;
+}
 function wingHeight(x,z,h){
+ const upper=atticStairHeight(x,z,h);
+ if(upper!==undefined&&(x>=atticStair.innerX||h>F+.26))return upper;
+ if(h>(F+attic.level)/2)return insideAttic(x,z)?attic.level:null;
  for(let f of flights){
- let u=(x-f.x)*f.dx+(z-f.z)*f.dz,v=(x-f.x)*f.dz-(z-f.z)*f.dx;
- if(u<=0||v<0||u>4.3||v>3.34)continue;
- if(u<3.12&&abs(v-1.67)<.15)return null;
- let y=F*.5*(u>=3.12?1:v<1.67?u/3.12:2-u/3.12);
- return y+F*T.MathUtils.clamp(Math.round((h-y)/F),0,f.levels-1)
+  let u=(x-f.x)*f.dx+(z-f.z)*f.dz,v=(x-f.x)*f.dz-(z-f.z)*f.dx;
+  if(u<=0||v<0||u>4.3||v>3.34)continue;
+  if(u<3.12&&abs(v-1.67)<.15)return null;
+  let y=F*.5*(u>=3.12?1:v<1.67?u/3.12:2-u/3.12);
+  return y;
  }
  return Math.round(h/F)*F
+}
+function buildAtticStairs(){
+ const {topX,innerX,outerX,north,turn,bottom,lowerTreads,upperTreads}=atticStair;
+ const riser=(attic.level-F)/(lowerTreads+upperTreads);
+ const lowerGoing=(bottom-turn)/lowerTreads;
+ const upperGoing=(innerX-topX)/upperTreads;
+ for(let i=0;i<lowerTreads;i++){
+  const rise=(i+1)*riser;
+  box((innerX+outerX)/2,F+rise-.09,bottom-(i+.5)*lowerGoing,outerX-innerX,.18,lowerGoing+.012,walnut,'wood');
+ }
+ box((innerX+outerX)/2,F+lowerTreads*riser-.09,(north+turn)/2,outerX-innerX,.18,turn-north,walnut,'wood');
+ for(let i=0;i<upperTreads;i++){
+  const rise=(lowerTreads+i+1)*riser;
+  box(innerX-(i+.5)*upperGoing,F+rise-.09,(north+turn)/2,upperGoing+.012,.18,turn-north,walnut,'wood');
+ }
+ const {centre,knee,near,far,level}=attic;
+ const left=centre-knee,right=centre+knee;
+ // Floor pieces leave the L-shaped stairwell open.
+ const slabs=[
+  [left,right,near,north],[left,topX,north,turn],
+  [left,innerX,turn,bottom],[left,right,bottom,far]
+ ];
+ for(const [a,b,c,d] of slabs){
+  floor(a,b,c,d,level,white,'board');
+  ceiling((a+b)/2,(c+d)/2,b-a,d-c,level-.17,false);
+ }
+ for(const [a,b,c,d] of [[11.48,left,1.8,29],[right,21.65,1.8,29],
+  [left,right,1.8,near],[left,right,far,29]]){
+  ceiling((a+b)/2,(c+d)/2,b-a,d-c,level-.17,false);
+ }
+ // Screen the well on the side shared with the corridor and service rooms.
+ solid((topX+innerX)/2,level+.52,turn,innerX-topX,1.04,.08,walnut,'wood');
+ solid(innerX,level+.52,(turn+bottom)/2,.08,1.04,bottom-turn,walnut,'wood');
 }
 function sideStairs(f){
  let {x,z,dx,dz,levels,left}=f;
@@ -89,41 +144,64 @@ function wingPlan(){
  wall(0,22.3,-29.84,-19,b,[[-20.24,1.26],[-27.96,1.42]]);
  wall(1,-23.29,22.3,29.3,b,b?[]:[[25.64,1.21]]);
  wall(1,-27.18,17.29,22.3,b,[[19.46,1.21]]);
- // West wing, separate entrance at the corner and another under the domed roof.
- wall(0,6.51,11,21.65,b,[[12.33,1.27]]);
- wall(1,13.68,1.8,11.97,b,[[4],[9.42]]);
-
- wall(0,11.97,11.48,21.65,b,[[12.31,1.36]]);
- wall(1,13.68,11.97,17.36,b,[[14.8]]);
- wall(0,17.36,11.48,21.65,b,b?[[12.32,1.39]]:[[12.32,1.39],[20.33,1.25]]);
+ // The adapted part of the west wing has its own floor-to-floor height.
+ const rightHeight=b?attic.level-F:F;
+ wall(0,6.51,11,21.65,b,[[12.33,1.27]],plaster,rightHeight);
+ wall(1,13.68,1.8,11.97,b,[[4],[9.42]],plaster,rightHeight);
+ wall(0,11.97,11.48,21.65,b,[[12.31,1.36]],plaster,rightHeight);
+ const northLanding=b?firstFloorNorthLanding:17.36;
+ wall(1,13.68,11.97,northLanding,b,[[14.8]],plaster,rightHeight);
+ wall(0,northLanding,11.48,21.65,b,b?[[12.32,1.39]]:[[12.32,1.39],[20.33,1.25]],plaster,rightHeight);
  if(!b)wall(1,19.12,11.97,17.36,b);
- wall(0,23.41,11.48,21.65,b,[[12.34,1.38],[20.51,1.31]]);
- if(b)wall(1,18.43,23.41,29,b,[[26.4]]);
+ wall(0,23.41,11.48,21.65,b,[[12.34,1.38],[20.51,1.31]],plaster,rightHeight);
+ if(b)wall(1,18.43,23.41,29,b,[[26.4]],plaster,rightHeight);
  }
- // Upper storey is inside the roof, with knees set back from the cornice.
- const b=2*F;
- splitSlab(11.48,21.65,1.8,29,15.2,18.54,18.17,22.47,b);
- // The transverse partitions stop at the roof lining, including above doors.
- const {centre,knee,flat,low,high,near,far}=attic;
+ buildAttic();
+ for(let f of flights)sideStairs(f);
+}
+function buildAttic(){
+ buildAtticStairs();
+ const {level,centre,knee,flat,low,high,near,far,northWall,southWall,
+  passageX,servicesX,serviceSplit,serviceNorth}=attic;
  const angle=Math.atan2(high-low,knee-flat);
- for(let s of [-1,1]){
-  wall(1,centre+s*knee,2.12,28.83,b,[],cream,low);
-  box(centre+s*(flat+knee)/2,b+(high+low)/2,15.48,Math.hypot(high-low,knee-flat)+.08,.12,26.8,white,'wall',0,0,-s*angle)
+ for(const sign of [-1,1]){
+  wall(1,centre+sign*knee,near,far,level,[],cream,low);
+  box(centre+sign*(flat+knee)/2,level+(high+low)/2,(near+far)/2,
+      Math.hypot(high-low,knee-flat)+.08,.12,far-near,white,'wall',0,0,-sign*angle);
  }
- ceiling(centre,15.48,2*flat+.08,26.8,b+high,false);
- for(let z of [near,8.35,16.58,23.15,far]){
-  const open=z>3&&z<28?[[15.13,1.39]]:[];
-  wall(0,z,centre-flat,centre+flat,b,open,cream,high);
-  for(let s of [-1,1]){
-   const edge=centre+s*flat,outer=centre+s*knee;
-   wall(0,z,Math.min(edge,outer),Math.max(edge,outer),b,[],cream,low);
-   const triangle=new T.Shape();
-   triangle.moveTo(0,0);triangle.lineTo(s*(knee-flat),0);triangle.lineTo(0,high-low);
-   shape(new T.ExtrudeGeometry(triangle,{depth:.28,bevelEnabled:false}),edge,b+low,z-.14,1,1,1,cream,'wall')
+ ceiling(centre,(near+far)/2,2*flat+.08,far-near,level+high,false);
+ const roofHeight=x=>high-(high-low)*Math.max(0,abs(x-centre)-flat)/(knee-flat);
+ for(const z of [near,northWall,southWall,far]){
+  const hasDoor=z===northWall||z===southWall;
+  const openingLeft=passageX-.45,openingRight=passageX+.45;
+  // Clip each sloping masonry face at the real opening. The left jamb
+  // extends into the sloped part of the ceiling.
+  const breaks=[centre-knee,centre-flat,centre+flat,centre+knee];
+  if(hasDoor)breaks.push(openingLeft,openingRight);
+  breaks.sort((a,b)=>a-b);
+  for(let i=1;i<breaks.length;i++){
+   const a=breaks[i-1],b=breaks[i],mid=(a+b)/2;
+   const lower=hasDoor&&mid>openingLeft&&mid<openingRight?2:0;
+   const solidHeight=Math.min(roofHeight(a),roofHeight(b));
+   if(!lower)wall(0,z,a,b,level,[],cream,solidHeight,.12);
+   const from=lower||solidHeight;
+   const panel=new T.Shape();
+   panel.moveTo(a,from);panel.lineTo(b,from);
+   panel.lineTo(b,roofHeight(b));panel.lineTo(a,roofHeight(a));
+   if(Math.max(roofHeight(a),roofHeight(b))>from+.001)
+    shape(new T.ExtrudeGeometry(panel,{depth:.12,bevelEnabled:false}),0,level,z-.06,1,1,1,cream,'wall')
+  }
+  if(hasDoor){
+   palaceDoors.push({level,side:0,pos:z,center:passageX,w:.90,kind:'lowdoor'});
+   for(const x of [openingLeft,openingRight])box(x,level+1,z,.045,2.0,.165,walnut,'wood');
+   box(passageX,level+2.03,z,.99,.065,.185,walnut,'wood');
   }
  }
- for(let f of flights)sideStairs(f)
-
+ const serviceOuter=atticStair.innerX;
+ wall(1,servicesX,northWall,southWall,level,[[17.58,.90,'lowdoor'],[19.60,.90,'lowdoor'],[21.69,.90,'lowdoor']],cream,high,.12);
+ wall(0,serviceNorth,servicesX,serviceOuter,level,[],cream,2.4,.12);
+ wall(0,serviceSplit,servicesX,serviceOuter,level,[],cream,2.4,.12);
+ wall(1,serviceOuter,serviceNorth,southWall,level,[],cream,2.25,.12);
 }
 function wingRooms(){
  pedagogy();librarySuite();greatHall();
@@ -143,11 +221,10 @@ function wingRooms(){
  [11.48,21.65,23.41,29,0,'Zajęcia praktyczne','design',west],
  [13.68,21.65,1.8,6.51,F,'Pracownia językowa','lang',west],
  [13.68,21.65,6.51,11.97,F,'Język angielski','lang',west],
- [13.68,21.65,11.97,17.36,F,'Informatyka','pc',west],
+ [13.68,21.65,11.97,firstFloorNorthLanding,F,'Informatyka','pc',west],
  [11.48,18.43,23.41,29,F,'Pracownia komputerowa','pc',west],
- [12.635,20.495,2.14,8.35,2*F,'Informatyka','pc',west],
- [12.635,20.495,8.35,16.58,2*F,'Język angielski','lang',west],
- [12.635,20.495,23.15,28.82,2*F,'Pracownia językowa','lang',west]
+ [attic.centre-attic.knee,attic.centre+attic.knee,attic.near,attic.northWall,attic.level,'Sala dydaktyczna 14','school',west],
+ [attic.centre-attic.knee,attic.centre+attic.knee,attic.southWall,attic.far,attic.level,'Sala dydaktyczna 18','school',west]
  ]){
  if(type=='nurse'){
  zone(name,east+'　/　I piętro',x,u,z,v,b);table(-21.7,b,24.33);chair(-21.7,b,24.9);
@@ -162,14 +239,16 @@ function wingRooms(){
  }
  zone('Toalety',west+'　/　Parter',19.12,21.65,11.97,17.36);
  for(let j=0;j<3;j++){let z=12.4+j*1.54;box(20.67,1,z,1.57,2,.075,white);ball(20.9,.46,z+.76,.67,.29,.45,white);box(21.34,.8,z+.76,.21,.65,.43,white)}
- for(let b of [0,F,2*F]){
- let title=b?b==F?'I piętro':'II piętro':'Parter';
+ const {level,centre,knee,northWall,southWall,servicesX,serviceNorth,serviceSplit}=attic;
+ zone('Korytarz poddasza',west+'　/　II piętro',centre-knee,servicesX,northWall,southWall,level);
+ zone('Pomieszczenie pomocnicze 17',west+'　/　II piętro',servicesX,atticStair.innerX,serviceNorth,serviceSplit,level);
+ zone('Pomieszczenie pomocnicze 16',west+'　/　II piętro',servicesX,atticStair.innerX,serviceSplit,southWall,level);
+ zone('Schody na poddasze',west+'　/　II piętro',servicesX,atticStair.outerX,northWall,serviceNorth,level);
+ for(let b of [0,F]){
+ let title=b?'I piętro':'Parter';
  zone(west,title+'　/　Klatka schodowa',11.48,21.65,1.8,29,b);
- let p=b==2*F?16.737:17.521,q=b==2*F?22.993:23.249;
- for(let z of [p,q])box(b==2*F?17.93:16.48,b+1.42,z,b==2*F?4.71:5.53,.81,.029,0xbe9d79,'wall');
- if(b==2*F){for(let j=0;j<3;j++)chair(16.2+j*.64,b,22.61,0xe3aa56);box(18.9,b+1.64,22.89,.74,.72,.24,0xbe211e)}
- for(let j=0;j<3;j++)solid(18.84+j*.47,b+.34,17.83,.41,.69,.34,0xe6e1d7)
- if(b>F)continue;
+ for(const z of [b?firstFloorNorthLanding+.16:17.521,23.249])box(16.48,b+1.42,z,5.53,.81,.029,0xbe9d79,'wall');
+ if(!b)for(let j=0;j<3;j++)solid(18.84+j*.47,b+.34,17.83,.41,.69,.34,0xe6e1d7)
  zone(east,title+'　/　Klatka schodowa',-29.84,-19,17.29,22.3,b);
  zone("Korytarz",east+"　/　"+title,-24.78,-19,b?6.56:11.35,17.29,b);
  for(let a of [17.47,22.13]){

@@ -291,7 +291,7 @@ function plan(){
  else splitSlab(x,u,z,e,l,r,s,t,F);
  }
  if(left&&b)ceiling((x+u)/2,(z+e)/2,u-x,e-z,2*F-.24,false);
- else splitSlab(x,u,z,e,l,r,s,t,b+F,true);
+ else if(!b)splitSlab(x,u,z,e,l,r,s,t,F,true);
  }
  }
  wall(1,-6.3,1,6.45,0,[[3.64,1.7]]);

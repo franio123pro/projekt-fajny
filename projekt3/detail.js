@@ -119,7 +119,7 @@ function wall(side,pos,a,b,y=0,open=[],color=plaster,height=F,th=.28,planPos=pos
  for(let [u,w=1.46,type='door',bot=.88,H=2.01] of open.sort((a,b)=>a[0]-b[0])){
  let start=u-w/2,end=u+w/2;
  part(last,start,0,height);last=end;
- let z=type=='win'?bot:0,h=type=='win'?H:type=='gate'?3.26:type=='wide'?height-.2:2.64;
+ let z=type=='win'?bot:0,h=type=='win'?H:type=='gate'?3.26:type=='wide'?height-.2:type=='lowdoor'?2:2.64;
  part(start,end,0,z);part(start,end,z+h,height-h-z);
  if(type=='wide')continue
  let is=type=='win',f=is?walnut:0x98633e,k='wood',dep=th+.085;

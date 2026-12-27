@@ -39,6 +39,7 @@ for(let [i,s] of stops.entries()){
  jump(i);
  const place=zones.find(q=>q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h);
  assert(move(x,z),s.name+' blocked');
+ if(s.name.startsWith('Sala dydaktyczna'))assert.equal(id('where').textContent,s.name);
  assert(Math.abs(y-s.y)<.001,s.name+' height');
  if(inPalace(x,z))assert(place,s.name+' outside zone');
 }
@@ -59,7 +60,7 @@ function roundTrip(i,points,level){
 // A reachable destination can still have a blocked second door.
 for(const {level,side,pos,center} of palaceDoors){
  const point=t=>side?[pos+t,center]:[center,pos+t];
- const reach=level===2*F&&pos===23.15?.41:.62;
+ const reach=.62;
  [x,z]=point(-reach);y=level;
  walk([point(reach),point(-reach)]);
 }
@@ -72,10 +73,12 @@ roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
 roundTrip(1,[[-4.34,2],[-1.32,2],[-1.32,6.6],...Array.from({length:36},(_,i)=>[-1.32*cos((i+1)*PI/36),6.6+1.32*sin((i+1)*PI/36)]),[1.32,2],[1.32,-6.18]],F);
 roundTrip(25,[[-16,19],[-21.45,18.89],[-25.25,18.89],[-25.25,20.55],[-21,20.55]],F);
 const right=[[16.035,17.8],[16.035,21.88],[17.705,21.88],[17.705,17.8]];
-roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...right,[15.13,17.8],[15.13,7.59]],2*F);
-// From the top landing, check both directions towards the modeled rooms.
-roundTrip(27,[[14.62,17.8],[15.13,17.8],[15.13,7.59]],2*F);
-roundTrip(27,[[14.62,22.74],[15.13,22.74],[15.13,23.61]],2*F);
+const upperRight=[[18.98,17.78],[18.98,21.32],[20.08,21.32],[20.08,17.64],[16.65,17.64],[14.52,17.64]];
+roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...upperRight,[14.52,15.96]],attic.level);
+assert(abs(attic.level-F-3.1996)<.00001);
+assert(abs(attic.southWall-attic.northWall-5.385)<.00001);
+roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...upperRight,[14.52,22.95]],attic.level);
+roundTrip(27,[[14.52,22.95]],attic.level);
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);
 assert.equal(cornerSolids.length,6);
@@ -94,7 +97,7 @@ for(let floor=1;floor<=3;floor++){
  assert(links.length>0);
  for(const [,index] of links){
   const s=stops[index];
-  assert.equal(s.y,(floor-1)*F,s.name);
+  assert.equal(s.y,floor===3?attic.level:(floor-1)*F,s.name);
   assert(s.desc.includes(approximate),s.name);
  }
 }
@@ -103,10 +106,10 @@ assert(id('scheme').hidden&&id('legend').hidden);
 assert(id('planNote').textContent.startsWith('III piętro'));
 showView(3);
 assert(!id('scheme').hidden&&!id('legend').hidden);
-assert.equal(heightAt(16.565,3,2*F),2*F);
-assert.equal(heightAt(16.565,1.9,2*F),null);
-assert.equal(heightAt(20.2,12,2*F),null);
-assert.equal(heightAt(-8,3,2*F),null);
+assert.equal(heightAt(16.565,10,attic.level),attic.level);
+assert.equal(heightAt(16.565,1.9,attic.level),null);
+assert.equal(heightAt(20.2,12,attic.level),null);
+assert.equal(heightAt(-8,3,attic.level),null);
 for(const b of [0,F]){
  const axes=[...new Set(layoutWalls.filter(([level,side,p,f,t])=>level===b&&side&&f<=11&&t>=11).map(w=>w[2]))];
  for(const p of [-29.84,-19,11.48,21.65])assert(axes.includes(p),'Missing wing wall '+p);
@@ -134,11 +137,11 @@ for(let pos=0;pos<queue.length;pos++){
   seen.add(k);
   if(cells.get(Math.floor(a)*100+Math.floor(b))?.some(([X,Z,w,d,B,H])=>t+1.82>B&&t+.16<H&&abs(a-X)<w&&abs(b-Z)<d))continue;
   queue.push([i,j,t]);
-  near.add(i*1000+j+Math.round(t/F)*1e6)
+  near.add(i*1000+j+palaceFloor(t)*1e6)
  }
 }
 for(const s of stops.filter(s=>inPalace(s.x,s.z))){
- const k=Math.round(s.x*5)*1000+Math.round(s.z*5)+Math.round(s.y/F)*1e6;
+ const k=Math.round(s.x*5)*1000+Math.round(s.z*5)+palaceFloor(s.y)*1e6;
  assert([0,1,-1,1000,-1000].some(offset=>near.has(k+offset)),s.name+' unreachable')
 }
 Object.assign(model,{layoutWalls,F,profileEdges,palaceDoors});

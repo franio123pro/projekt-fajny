@@ -7,7 +7,7 @@ stop('Schody marmurowe','Pałac • ryzalit',-1.33,0,2.24,PI,.37)
 stop('Sala historyczna','Pałac • piętro',1.31,F,-.16,.26,.12)
 stop('Biblioteka','Pałac • parter',-11.85,0,-2.97,1.56,0)
 stop('Pracownia chemiczna','Pałac • I piętro',-11.79,F,5.66,.94,-.08)
-stop('Informatyka','Prawe skrzydło • I piętro',14.15,F,16.75,-.53,-.14)
+stop('Informatyka','Prawe skrzydło • I piętro',14.15,F,16.50,-.53,-.14)
 stop('Willa pałacowa','Główna 2b • wejście',54,0,51,1.54,.18)
 stop('Willa • wnętrze','Przykładowa sala hotelarska',29.14,0,47.7,-.93,-.06)
 stop('Sala gimnastyczna','Główna 2d • siatkówka',-47.86,0,60.21,PI,.126)
@@ -26,7 +26,7 @@ stop('Hol na piętrze','Pałac • I piętro',1.31,F,2.56,1.42,.025)
 stop('Gabinet pedagoga nr 1','Lewe skrzydło • parter',-20.47,0,22.94,2.92,-.074)
 stop('Lewe skrzydło','Wejście z dziedzińca',-12.4,0,18.42,1.66,.17)
 stop('Prawe skrzydło','Drewniane schody',12.13,0,19.65,-1.74,.015)
-stop('Poddasze','Prawe skrzydło • II piętro',14.62,2*F,20.65,-.42,.014)
+stop('Poddasze','Prawe skrzydło • II piętro',14.50,attic.level,19.65,-.42,.014)
 stop('Bunkier','Prawe skrzydło • parter',14.45,0,9.52,-1.57,.087)
 stop('Biologia','Pałac • I piętro',-6.02,F,.26,.58,-.06)
 stop('Hol przy bibliotece','Pałac • parter',-8.26,0,.24,0,.014)
@@ -36,9 +36,9 @@ stop('Wiata','Park • przy boisku',102.92,0,10.22,-2.58,.086)
 stop('Schody willi','Willa • drewniana klatka schodowa',27.31,0,49.67,1.719,.19)
 stop('Matematyka','Lewe skrzydło • I piętro',-29.1,F,28.23,-.63,-.037)
 stop('Gabinet pielęgniarki','Lewe skrzydło • I piętro',-19.85,F,23.24,2.77,-.16)
-stop('Angielski na poddaszu','Prawe skrzydło • II piętro',14.76,2*F,15.72,-.34,-.086)
-stop('Informatyka na poddaszu','Prawe skrzydło • II piętro',14.66,2*F,7.59,-.36,-.084)
-stop('Pracownia językowa','Prawe skrzydło • II piętro',19.66,2*F,28.36,.63,-.12)
+stop('Sala dydaktyczna 14','Prawe skrzydło • numeracja rysunku',14.52,attic.level,15.96,-.54,-.075)
+stop('Sala dydaktyczna 18','Prawe skrzydło • numeracja rysunku',14.52,attic.level,22.95,-2.62,-.09)
+stop('Schody na poddasze','Prawe skrzydło • II piętro',16.62,attic.level,17.58,-PI/2,-.49)
 stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
 stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
 stop('Schody lewego skrzydła','Lewe skrzydło • parter',-21,0,18.89,PI/2)
@@ -68,7 +68,10 @@ function inPalace(a,b){
 }
 const keys={},guide=id('guide');let x,y,z,yaw,pitch,air=false,back,look=false,tick=0,rendered=false,signal=true,readyFlag=false;
 function locate(){
- let place=zones.find(q=>q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h);
+ let place;
+ for(const q of zones){
+  if(q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h&&(!place||q.b>place.b))place=q;
+ }
  let ground=(x< -54&&x> -73&&z<128&&z> -245)?'Ulica Główna':abs(x+4)<16&&z>6&&z<38?'Dziedziniec':inPalace(x,z)?'Pałac':z>160?'Teren jeździecki':z>128?'Folwark':x< -73||x>120||z< -85?'Okolice szkoły':'Park szkolny';
  if(!air&&y<1&&x>105&&x<112&&z>10&&z<22)ground='Wiata';
  id('where').textContent=air?'Lot nad terenem':place?.name||ground;
@@ -80,9 +83,10 @@ function jump(i){
 jump(0);
 stops.forEach((s,i)=>{let b=document.createElement('button');b.className='entry';b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s.name+'<div>'+s.desc+'</div>';b.onclick=()=>jump(i);id('list').append(b)})
 // Steps are sampled on the two straight runs and the turning flight.
+function palaceFloor(y){
+ return y>(F+attic.level)/2?2:Math.min(1,Math.round(y/F))
+}
 function heightAt(a,b,h){
- // Keep head clearance under both sloping sides of the attic.
- if(h>1.8*F&&!insideAttic(a,b))return null;
  if(a>=-2.58&&a<=2.58&&b>3&&b<9.21){
  if(b<6.6&&abs(a)<.39)return null;
  let t=b>=6.6?mainRun+mainRadius*Math.atan2(b-6.6,-a):a<0?b-3:mainSpan-(b-3);
@@ -118,7 +122,7 @@ onkeydown=e=>{
  if(!guide.open&&e.code=='KeyI'&&!e.repeat){info();return}
  let k=e.code;
  if(k=='KeyM'&&!e.repeat){menu();return}
- if(k=='KeyL'&&!e.repeat){menu(1+(air?0:Math.min(2,Math.round(y/F))));return}
+ if(k=='KeyL'&&!e.repeat){menu(1+(air?0:palaceFloor(y)));return}
  if(guide.open)return
  keys[k]=1;
  if(e.repeat)return

@@ -119,3 +119,7 @@ W [lokalnym porównaniu](../porownanie-lokalne.html) wybierz **Wykusz**, **Schod
 | Wejście do prawego skrzydła | 460 cm u nasady, 288 cm z przodu | Profilowane narożniki, oś drzwi przy X = 9,92 m |
 
 Wartości w centymetrach opisują geometrię modelu. Piksel oryginalnego skanu odpowiada około 3,37 cm na parterze i 3,44 cm na piętrze. Grubość kreski, deformacja papieru i różnice między arkuszami zwiększają błąd. Do potwierdzenia dokładności 1 cm potrzebny jest aktualny pomiar obu lic murów, narożników i otworów, np. z inwentaryzacji geodezyjnej.
+
+## Prawe poddasze według projektu adaptacji
+
+Na II piętrze w modelu są dwie sale z osobnymi drzwiami z korytarza. Nazwy i numery 14–18 pochodzą z rysunku projektowego. Pomieszczenia 16 i 17 pozostają bez wyposażenia ze względu na różnicę między rysunkiem a zakresem zamówienia. Schody biegną przy zewnętrznej ścianie i skręcają ku korytarzowi. Układ wymaga porównania z dokumentacją powykonawczą. [Projekt i dokumenty przetargowe](../dokumentacja/README.md#adaptacja-prawego-poddasza-pałacu-z-2018-r).
