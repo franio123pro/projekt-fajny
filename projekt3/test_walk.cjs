@@ -52,7 +52,15 @@ if(renderer.software){
   const hits=ray.intersectObjects(sc.children,true);
   assert.equal(hits[0]?.object.userData.surface,'glass','blocked attic window at '+window.z);
  }
- console.log('CPU fallback and four attic window openings OK')
+ for(const {dx,dy} of westEyes){
+  for(const sign of [-1,1]){
+   const from=sign===1?27.2:30;
+   const ray=new T.Raycaster(V(attic.centre+dx+.12,eave+dy,from),V(0,0,sign),0,3);
+   const closest=ray.intersectObjects(sc.children,true)[0];
+   assert.equal(closest?.object.userData.surface,'glass','obstructed gable eye '+dx+' from '+from);
+  }
+ }
+ console.log('CPU fallback, four roof windows and three gable openings OK')
 }
 for(let [i,s] of stops.entries()){
  jump(i);
@@ -145,7 +153,7 @@ roundTrip(26,[[8,19.65],...right,...upperRight,[14.52,15.96]],attic.level);
 assert(abs(attic.level-F-3.1996)<.00001);
 assert(abs(attic.southWall-attic.northWall-5.385)<.00001);
 roundTrip(26,[[8,19.65],...right,...upperRight,[14.52,22.95]],attic.level);
-roundTrip(27,[[14.52,22.95]],attic.level);
+roundTrip(27,[[14.52,22.95],[14.52,23.14],[attic.centre,23.14]],attic.level);
 for(const center of [19.60,21.69]){
  roundTrip(27,[[14.5,center],[17.6,center]],attic.level);
 }
@@ -201,6 +209,9 @@ showView(4);
 assert(!id('scheme').hidden&&id('legend').hidden);
 assert(!id('scheme').innerHTML.includes('data-jump'));
 assert(id('planNote').textContent.startsWith('Poziom techniczny'));
+assert(id('scheme').innerHTML.includes('Okno szczytowe'));
+assert.equal(layoutWalls.filter(([level,side,z,a,b,win])=>level===attic.level&&!side&&z===attic.far&&win).length,2);
+assert(blockedByBox(attic.centre+2.34,attic.far,attic.level));
 showView(3);
 assert(!id('scheme').hidden&&!id('legend').hidden);
 assert.equal(heightAt(16.565,10,attic.level),attic.level);

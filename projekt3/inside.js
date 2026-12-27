@@ -374,8 +374,22 @@ function buildAttic(){
    box(passageX,level+2.03,z,.99,.065,.185,greyColor);
   }
  }
- for(const z of [near,northWall,southWall,far])
-  crossWall(z,centre-knee,centre+knee,z===northWall||z===southWall);
+ for(const z of [near,northWall,southWall])
+  crossWall(z,centre-knee,centre+knee,z!==near);
+ // Two ovals light room 18. The third is above the ceiling, in the roof void.
+ const end=new T.Shape();
+ end.moveTo(-knee,0);end.lineTo(knee,0);end.lineTo(knee,low);
+ end.lineTo(flat,high);end.lineTo(-flat,high);end.lineTo(-knee,low);end.closePath();
+ const eyes=westEyes.filter(o=>eave+o.dy<level+high).map(o=>({...o,dy:eave+o.dy-level}));
+ cutOvals(end,eyes);
+ shape(new T.ExtrudeGeometry(end,{depth:.12,bevelEnabled:false}),centre,level,far-.06,1,1,1,cream,'wall');
+ hit(centre,far,knee*2,.12,level,high);
+ let start=centre-knee;
+ for(const {dx,rx} of eyes){
+  layoutWalls.push([level,0,far,start,centre+dx-rx,false],[level,0,far,centre+dx-rx,centre+dx+rx,true]);
+  start=centre+dx+rx;
+ }
+ layoutWalls.push([level,0,far,start,centre+knee,false]);
  const serviceOuter=atticStair.innerX;
  // The fire door is recessed from the service-room fronts on the plan.
  const sideOpenings=x=>atticDoors.filter(d=>d.side&&d.pos===x).map(d=>[d.center,.90,'metaldoor',0,2]);

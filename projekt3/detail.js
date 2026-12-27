@@ -178,7 +178,14 @@ function pitchedPanels(x1,x2,z1,z2,height,openings,thickness,color,material){
   panel(start,x2,c,d);
  }
 }
-function roof(x,z,w,d,y,H,across=false,col=slate,openings=[]){
+function cutOvals(panel,windows){
+ for(const {dx,dy,rx,ry} of windows){
+  const hole=new T.Path();
+  hole.absellipse(dx,dy,rx,ry,0,TAU,true);
+  panel.holes.push(hole);
+ }
+}
+function roof(x,z,w,d,y,H,across=false,col=slate,openings=[],endWindows=[]){
  let a=(across?w:d)/2+.36,r=Math.atan2(H,a),l=Math.hypot(H,a);
  for(let s of [-1,1]){
  if(across&&openings.length){
@@ -190,6 +197,13 @@ function roof(x,z,w,d,y,H,across=false,col=slate,openings=[]){
  }
  box(x,y+H,z,across?.22:w+.8,.22,across?d+.8:.22,col,'roof');
  for(let s of [-1,1]){
+ if(across&&s===1&&endWindows.length){
+  const face=new T.Shape();
+  face.moveTo(-a,0);face.lineTo(a,0);face.lineTo(0,H);face.closePath();
+  cutOvals(face,endWindows);
+  shape(new T.ExtrudeGeometry(face,{depth:.07,bevelEnabled:false}),x,y,z+d/2,1,1,1,white,'wall');
+  continue
+ }
  let g=new T.BufferGeometry,pts=[[-a,0],[a,0],[0,H]];
  let pos=pts.flatMap(([u,v])=>across?[x+u,y+v,z+s*d/2]:[x+s*w/2,y+v,z+u]);g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
  let m=new T.Mesh(g,new T.MeshLambertMaterial({color:white,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;sc.add(m)
@@ -199,11 +213,26 @@ function onion(x,z,y,r,h){
  let geo=new T.LatheGeometry(path.map(([a,b])=>new T.Vector2(a*r,b*h)),8);shape(geo,x,y,z,1,1,1,0x897d72,'roof',0,PI/8);
  ball(x,y+h,z,.31,.36,.31,brass);rod(x,y+h+.42,z,.055,.8,ink)
 }
-function gable(x,z,y,r){
+function gable(x,z,y,r,windows=[]){
  const burg=0xb6a792;
  let sh=new T.Shape();sh.moveTo(-r,0);sh.lineTo(r,0);sh.lineTo(r,.16*r);
  sh.bezierCurveTo(.4*r,.18*r,.4*r,r*.74,.28*r,r*.78);sh.lineTo(.18*r,.78*r);sh.quadraticCurveTo(0,r*1.08,-r*.18,r*.78);sh.lineTo(-r*.28,.78*r);sh.bezierCurveTo(-.4*r,.74*r,-.4*r,.18*r,-r,.16*r);sh.closePath();
+ cutOvals(sh,windows);
  let g=new T.ExtrudeGeometry(sh,{depth:.26,bevelEnabled:false});shape(g,x,y,z,1,1,1,white,'wall');
+ if(windows.length){
+  // The lower pilasters on the west gable flank the rectangular centre field.
+  for(const sign of [-1,1]){
+   box(x+sign*1.07,y+1.50,z+.29,.20,3,.12,burg,'stone');
+   box(x+sign*1.61,y+3.68,z+.29,.19,1.42,.12,burg,'stone');
+   for(const [u,v] of [[4.65,.98],[1.68,4.27]]){
+    rod(x+sign*u,y+v+.25,z+.18,.115,.50,ink);
+    ball(x+sign*u,y+v+.53,z+.18,.20,.27,.20,burg);
+   }
+  }
+  for(const [v,w] of [[0,2*r+.1],[2.98,3.98],[4.36,3.57]])
+   box(x,y+v,z+.29,w,.16,.13,burg,'stone');
+  return
+ }
  for(let s of [-1,1]){
  let a=x+r*s*.37;
  box(a,y+.36*r,z+.28,.14,.72*r,.14,burg,'stone');

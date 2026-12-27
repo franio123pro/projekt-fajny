@@ -133,6 +133,32 @@ function towerStorey(level, dimensions){
  }
  zone('Klatka wieży','Pałac　/　I piętro',west,east,back,front,level);
 }
+// End-wall openings on NID elevation 26 and photo 48 (card p. 37).
+// Their vertical registration with the model's eaves is approximate.
+const westEyes=[
+ {dx:-2.34,dy:1.40,rx:.47,ry:.31},
+ {dx: 2.34,dy:1.40,rx:.47,ry:.31},
+ {dx:0,dy:3.66,rx:.47,ry:.31}
+];
+function westGlazing(){
+ for(const {dx,dy,rx,ry} of westEyes){
+  const x=attic.centre+dx,y=eave+dy,back=dx?attic.far+.06:29.07;
+  function ellipse(ax,ay,z,depth,color,kind,hole=false){
+   const outline=new T.Shape();
+   outline.absellipse(0,0,ax,ay,0,TAU,false);
+   if(hole)cutOvals(outline,[{dx:0,dy:0,rx,ry}]);
+   shape(new T.ExtrudeGeometry(outline,{depth,bevelEnabled:false}),x,y,z,1,1,1,color,kind);
+  }
+  if(dx)ellipse(rx+.04,ry+.04,back,29-back,ivory,'wall',true);
+  ellipse(rx+.04,ry+.04,29.07,.09,ivory,'wall',true);
+  ellipse(rx+.19,ry+.15,29.41,.08,0xa18e7c,'stone',true);
+  ellipse(rx,ry,28.96,.025,0xb4cbd6,'glass');
+  for(const u of [-.235,0,.235]){
+   const h=2*ry*Math.sqrt(1-(u/rx)**2);
+   box(x+u,y,28.97,.043,h,.077,walnut,'wood')
+  }
+ }
+}
 function rightRoof(){
  const x=attic.centre,span=10.17,rise=5.65,run=span/2+.36;
  const roofY=u=>eave+rise*(1-abs(u-x)/run);
@@ -173,7 +199,8 @@ function rightRoof(){
    box((front+insideTop)/2,sillY+height/2,z+sign*(width/2+.033),abs(front-insideTop),
        height+.10,.041,ivory,'wall');
  }
- roof(x,15.4,span,27.2,eave,rise,true,slate,openings);
+ roof(x,15.4,span,27.2,eave,rise,true,slate,openings,westEyes);
+ westGlazing();
 }
 function palaceShell(){
  projections();
@@ -220,7 +247,7 @@ function palaceShell(){
  onion(bayX,-6.02,eave,2.39,5.04);
  for(let x of [.63,1.89])for(let b of [0,F])
   chain(t=>[x+.53*cos(PI*t),b+2.91+.32*sin(PI*t),-7.65],18,.1,ivory,'stone');
- gable(-24.42,29.46,eave,5.56);gable(16.565,29.16,eave,5.23);
+ gable(-24.42,29.46,eave,5.56);gable(attic.centre,29.16,eave,5.23,westEyes);
  for(let x of [-14.45,-7.62,5.52]){
  box(x,8.9,5.27,2.8,2.45,2.4,plaster,'wall');
  gable(x,6.35,9.65,1.57);box(x,8.91,6.5,1.74,1.84,.13,walnut,'wood');

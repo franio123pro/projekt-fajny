@@ -11,7 +11,7 @@ Otwórz **Krzyzowice-3.html** w Chrome, Edge lub Firefox lub we wbudowanej przeg
 | Kliknięcie i mysz | Rozglądanie się. Gdy przeglądarka nie przechwytuje myszy, przytrzymaj lewy przycisk i przeciągnij. Działają też strzałki. |
 | W A S D i Shift | Spacer i bieg |
 | E | Wcześniejsze otwarcie drzwi głównych. Otwierają się też automatycznie. |
-| M | Lista 64 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
+| M | Lista 65 punktów. Po wybraniu miejsca kliknij ponownie w obraz. |
 | L | Interaktywny plan pałacu. Zmień piętro lub kliknij zielone pomieszczenie. |
 | I | Krótki opis i odnośnik do źródła dla wybranych obiektów |
 | F | Przytrzymaj, żeby zobaczyć detale |
@@ -138,6 +138,10 @@ Wybierz w menu M punkt 61, żeby zobaczyć początek schodów na I piętrze. Pun
 | Drzwi klatki na II piętrze | W osi środkowej, cofnięte względem gospodarczych | Cofnięcie o 63,5 cm oszacowane ze skanu |
 
 Podział stopni na odcinkach prostych, kształt zabiegu, profile balustrad i wykończenie pod okapem są przybliżone. Test CPU sprawdza rzędną każdego stopnia i prześwit nad wybranym punktem jego powierzchni. Najmniejszy wynik w tych 19 punktach modelu to 2,49 m. Do potwierdzenia wymiarów budynku potrzeba przekroju lub pomiaru na miejscu.
+
+### Okna w szczycie prawego skrzydła
+
+Punkt M 39 pokazuje wnętrze sali z dwoma owalnymi oknami. W punkcie M 65 widać z zewnątrz cały układ trzech otworów, w tym okno ponad sufitem sali. W modelu prześwit każdego owalu ma 94 × 62 cm, a rozstaw osi dolnej pary wynosi 4,68 m. To przybliżenie z proporcji elewacji. Obecne położenie ściany wewnętrznej i zewnętrznej daje głębokie wnęki. Ich głębokość oraz poziom gzymsu względem podłogi wymagają pomiaru.
 
 ## Pomiar płynności spaceru
 

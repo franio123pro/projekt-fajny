@@ -56,9 +56,13 @@ function showView(which){
   label((x1+x2)/2,13,'Podłoga|techniczna',x2-x1-.48);
   rect(x-width/2,z-length/2,width,length,'#817052',.06);
   label(x2-.2,z,'Właz',2.3,'cap',.76);
-  label((x1+x2)/2,z2+1,'Nad prawym poddaszem',11,'cap',.78);
+  const topEye=westEyes.find(o=>eave+o.dy>atticTechnical.level);
+  if(topEye){
+   rect(attic.centre+topEye.dx-topEye.rx,29,2*topEye.rx,.16,'#739da9');
+   label(attic.centre,29.89,'Okno szczytowe',9,'cap',.68);
+  }
   id('scheme').innerHTML=svg+'</svg>';
-  id('planNote').textContent='Poziom techniczny nad II piętrem. Specyfikacja z 2018 r. podaje podłogę nad jętkami i właz z korytarza. Obrys i położenie włazu są przybliżone. Przestrzeń jest poza trasą spaceru.';
+  id('planNote').textContent='Poziom techniczny nad II piętrem. Specyfikacja z 2018 r. podaje podłogę nad jętkami i właz z korytarza. Górne okno widać na zdjęciu NID. Obrys, wysokość względem okna i położenie włazu są przybliżone. Przestrzeń jest poza trasą spaceru.';
   return;
  }
  if(!upper){
