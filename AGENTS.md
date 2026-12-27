@@ -13,8 +13,8 @@ Celem projektu jest odwzorowanie w skali 1:1 rzeczywistego budynku Powiatowego Z
 # Praca z Gitem
 
 - Katalog główny projektu ma być lokalnym repozytorium Git. Jeśli repozytorium jeszcze nie istnieje, utwórz je tutaj poleceniem `git init -b main`.
-- Pracuj bezpośrednio na gałęzi `main`. Po zakończeniu i sprawdzeniu zadania utwórz lokalny commit z krótkim opisem zmian. Uwzględnij tylko zmiany związane z zadaniem.
-- Do czasu wyraźnego polecenia użytkownika nie dodawaj zdalnego repozytorium, nie wykonuj `git push` i nie publikuj projektu na GitHubie.
+- Pracuj bezpośrednio na gałęzi `main`. Po każdej ukończonej i sprawdzonej zmianie utwórz osobny commit z krótkim opisem. Uwzględnij tylko własne zmiany związane z zadaniem.
+- Zaraz po każdym commicie wykonaj `git push origin main` i sprawdź wynik. Jeśli push się nie powiedzie, zachowaj lokalny commit i zgłoś przyczynę. Nie używaj wymuszonego pushowania ani nie dodawaj nowego zdalnego repozytorium bez wyraźnego polecenia użytkownika.
 
 # Weryfikacja postępów w Firefoksie
 
