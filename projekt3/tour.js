@@ -24,7 +24,7 @@ stop('Sekretariat','Parter • stolarka i wykusz',-.97,0,-3.23,-.619,.11)
 stop('Lew z rogiem obfitości','Schody • półpiętro',-.71,F*(mainRun+mainRadius*Math.atan2(1.71,.71))/mainSpan,8.31,-.54,.236)
 stop('Hol na piętrze','Pałac • I piętro',1.31,F,2.56,1.42,.025)
 stop('Gabinet pedagoga nr 1','Lewe skrzydło • parter',-20.47,0,22.94,2.92,-.074)
-stop('Lewe skrzydło','Wejście z dziedzińca',-12.4,0,18.42,1.66,.17)
+stop('Lewe skrzydło','Wejście z dziedzińca',-12.4,0,eastHall.entry-.58,1.66,.17)
 stop('Prawe skrzydło','Drewniane schody',12.13,0,19.65,-1.74,.015)
 stop('Poddasze','Prawe skrzydło • II piętro',14.50,attic.level,19.65,-.42,.014)
 stop('Bunkier','Prawe skrzydło • parter',14.45,0,9.52,-1.57,.087)
@@ -41,8 +41,8 @@ stop('Sala dydaktyczna • poz. 18','Prawe skrzydło • numeracja rysunku',atti
 stop('Schody na poddasze','Prawe skrzydło • II piętro',17.66,attic.level,17.68,-PI/2,-.58)
 stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
 stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
-stop('Schody lewego skrzydła','Lewe skrzydło • parter',-21,0,18.89,PI/2)
-stop('Schody lewego skrzydła','Lewe skrzydło • I piętro',-21,F,20.55,PI/2)
+stop('Schody lewego skrzydła','Lewe skrzydło • parter',-23.35,0,21.79,.10,.08)
+stop('Schody lewego skrzydła','Lewe skrzydło • I piętro',-20.45,F,18.14,PI/2,-.54)
 stop('Schody prawego skrzydła','Prawe skrzydło • I piętro',13.08,F,21.59,-PI/2,-.38)
 stop('Wykusz salonu','Pałac • I piętro',1.08,F,-6.18,PI,.03)
 stop('Czytelnia','Lewe skrzydło • parter',-20.04,0,-2.8,1.57)
@@ -71,6 +71,8 @@ stop('Pomieszczenie gospodarcze • poz. 17','Prawe skrzydło • II piętro',17
 stop('Pomieszczenie gospodarcze • poz. 16','Prawe skrzydło • II piętro',17.68,attic.level,21.69,PI/2,-.08)
 zone('Szczyt prawego skrzydła','Dziedziniec　/　Pałac',15.8,17.4,32.1,34.4,0);
 stop('Szczyt prawego skrzydła','Widok z zewnątrz • owalne okna',16.565,0,33.35,0,1.10)
+const eastWCStop=stops.length;
+stop('Toaleta dostępna','Lewe skrzydło • I piętro',-26.11,F,19.83,.87,-.37)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate

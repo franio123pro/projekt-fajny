@@ -1,8 +1,3 @@
-// The turns are shared by the rendered steps and the walking surface.
-// Local axes run up the first flight and across the half-landing.
-const flights=[
- {x:-21.55,z:18.05,dx:-1,dz:0,levels:1,left:true}
-];
 // Adaptation drawings tendered in 2018. Coordinates are aligned to the
 // existing courtyard risalit. Room numbers below are drawing identifiers.
 const attic = {
@@ -37,13 +32,24 @@ const atticDoors=[
  {side:1,pos:attic.servicesX,center:21.69,hinge:-1,open:-1}
 ];
 const rightFirst={cross:10.76,corridor:13.83,north:17.03,south:22.27,southDoor:13.24};
-const firstDoors=[
+// East wing. County report confirms the storey and wing only. The WC
+// partition and door within the room next to the stairs are provisional.
+const eastHall={entry:20.76,partition:-24.88,sideDoor:21.05};
+const eastWC={side:0,pos:20.32,center:-26.05,width:1,hinge:1,open:-1};
+const westDoors=[
  {side:1,pos:rightFirst.corridor,center:8.04,hinge:-1,open:1},
  {side:1,pos:rightFirst.corridor,center:14,hinge:1,open:1},
  {side:0,pos:rightFirst.south,center:rightFirst.southDoor,hinge:1,open:1,width:.94,height:1.93}
 ];
+const firstDoors=[...westDoors,eastWC];
 // NID pp. 20 and 22 and the 2018 adaptation plan. Both flights turn
 // towards the courtyard, but their approaches run in opposite directions.
+// East stair measured from the adjoining walls on both NID plans.
+// The count of treads and riser heights remain estimates.
+const leftLower={
+ start:20.10, turn:18.82, end:17.47, inner:-23.35, outer:-24.71, top:-21.14,
+ runs:[5,5,9]
+};
 const rightLower={
  start:18.72, turn:21.02, end:22.14, inner:15.91, outer:17.13, top:13.84,
  runs:[8,3,7]
@@ -70,22 +76,23 @@ function atticStairHeight(x,z,h){
  }
  return undefined;
 }
-function rightLowerHeight(x,z){
- const {start,turn,end,inner,outer,top,runs}=rightLower;
+function lowerStairHeight(x,z,{start,turn,end,inner,outer,top,runs}){
  const [lower,winders,upper]=runs,rise=F/(lower+winders+upper);
- if(x>=inner&&x<=outer&&z>=start&&z<turn)return rise*lower*(z-start)/(turn-start);
- if(z>=turn&&z<=end){
-  if(x>=inner&&x<=outer)return rise*(lower+winders*Math.atan2(z-turn,x-inner)/(PI/2));
-  if(x>=top&&x<inner)return rise*(lower+winders+upper*(inner-x)/(inner-top));
+ const u=(x-inner)/(outer-inner),v=(z-turn)/(end-turn);
+ if(u>=0&&u<=1){
+  const approach=(z-start)/(turn-start);
+  if(approach>=0&&approach<1)return rise*lower*approach;
+  if(v>=0&&v<=1)return rise*(lower+winders*Math.atan2(abs(z-turn),abs(x-inner))/(PI/2));
  }
- return undefined;
+ if(v>=0&&v<=1&&u<0&&(x-inner)/(top-inner)<=1)
+  return rise*(lower+winders+upper*(x-inner)/(top-inner));
 }
 function winderPolygons(inner,outer,turn,end,winders){
  // Intersect each radial line from the turn's inner corner with its rectangular footprint.
- const corner=Math.atan2(abs(end-turn),outer-inner);
+ const corner=Math.atan2(abs(end-turn),abs(outer-inner));
  function turnEdge(angle){
-  const length=Math.min((outer-inner)/Math.cos(angle),abs(end-turn)/Math.sin(angle));
-  return [inner+length*Math.cos(angle),turn+Math.sign(end-turn)*length*Math.sin(angle)];
+  const length=Math.min(abs(outer-inner)/Math.cos(angle),abs(end-turn)/Math.sin(angle));
+  return [inner+Math.sign(outer-inner)*length*Math.cos(angle),turn+Math.sign(end-turn)*length*Math.sin(angle)];
  }
  return Array.from({length:winders},(_,i)=>{
   const a=i*PI/2/winders,b=(i+1)*PI/2/winders;
@@ -95,23 +102,36 @@ function winderPolygons(inner,outer,turn,end,winders){
   return outline;
  });
 }
-function buildRightLower(){
- const {start,turn,end,inner,outer,top,runs}=rightLower;
+function buildLowerStair(stair){
+ const {start,turn,end,inner,outer,top,runs}=stair;
+ const east=stair===leftLower,dir=Math.sign(outer-inner);
  const [lower,winders,upper]=runs,rise=F/(lower+winders+upper);
  const firstGoing=(turn-start)/lower,lastGoing=(inner-top)/upper;
- const timber=0x9c6137,thickness=.16;
+ const timber=east?0x94562c:0x9c6137,thickness=east?rise:.16;
+ function tread(x,y,z,w,d,alongZ){
+  box(x,y-thickness/2,z,w,thickness,d,timber,'wood');
+  if(!east)return;
+  // Ornament on the risers, retained from the film-based reconstruction.
+  const a=alongZ?x:x-w/2,b=alongZ?z+d/2:z;
+  box(a,y-.015,b,alongZ?w:.032,.032,alongZ?.032:d,0xd4b586,'wood');
+  for(let i=-3;i<=3;i++){
+   const u=a+(alongZ?i*.17:0),v=b+(alongZ?0:i*.17);
+   for(const [size,color] of [[.073,ivory],[.038,burg]])
+    ball(u,y-rise*.55,v,alongZ?size:.02,size,alongZ?.02:size,color);
+  }
+ }
  for(let i=0;i<lower;i++)
-  box((inner+outer)/2,(i+1)*rise-thickness/2,start+(i+.5)*firstGoing,
-      outer-inner,thickness,firstGoing+.007,timber,'wood');
+  tread((inner+outer)/2,(i+1)*rise,start+(i+.5)*firstGoing,
+        abs(outer-inner),abs(firstGoing)+.007,true);
  winderPolygons(inner,outer,turn,end,winders).forEach((outline,i)=>
   prism(outline,(lower+i+1)*rise-thickness,thickness,timber,'wood'));
  for(let i=0;i<upper;i++)
-  box(inner-(i+.5)*lastGoing,(lower+winders+i+1)*rise-thickness/2,(turn+end)/2,
-      lastGoing+.007,thickness,end-turn,timber,'wood');
- // At the first-floor opening, leave the top of the flight open towards x < top.
+  tread(inner-(i+.5)*lastGoing,(lower+winders+i+1)*rise,(turn+end)/2,
+        abs(lastGoing)+.007,abs(end-turn),false);
+ // Guard all edges of the well except the exit into the first-floor hall.
  const rail=(x1,z1,x2,z2)=>{
   const w=x2-x1,d=z2-z1;
-  hit((x1+x2)/2,(z1+z2)/2,Math.max(w,.046),Math.max(d,.046),F,1.04);
+  hit((x1+x2)/2,(z1+z2)/2,Math.max(abs(w),.046),Math.max(abs(d),.046),F,1.04);
   for(let i=0,n=Math.ceil(Math.hypot(w,d)/.26);i<=n;i++)
    rod(x1+w*i/n,F+.47,z1+d*i/n,.041,.94,timber,'wood');
   beam([x1,F+.99,z1],[x2,F+.99,z2],.085,timber,'wood');
@@ -119,28 +139,48 @@ function buildRightLower(){
  rail(top,turn,inner,turn);
  rail(inner,start,inner,turn);
  rail(inner,start,outer,start);
- rail(outer,start,outer,end);
- rail(top,end,outer,end);
+ if(!east){
+  rail(outer,start,outer,end);
+  rail(top,end,outer,end);
+ }
  // Treads bear on two timber strings, continued around the turn.
  const turnLow=lower*rise,turnHigh=(lower+winders)*rise;
- for(const x of [inner+.045,outer-.045])
+ for(const x of [inner+dir*.045,outer-dir*.045])
   beam([x,rise-.14,start],[x,turnLow-.14,turn],.16,timber,'wood',boxGeo,.19);
- for(const z of [turn+.045,end-.045])
+ for(const z of [turn+dir*.045,end-dir*.045])
   beam([inner,turnHigh-.14,z],[top,F-.14,z],.16,timber,'wood',boxGeo,.19);
- beam([outer-.045,turnLow-.14,turn],[outer-.045,turnHigh-.14,end],.15,timber,'wood',boxGeo,.18);
- beam([outer-.045,turnHigh-.14,end],[inner,turnHigh-.14,end],.15,timber,'wood',boxGeo,.18);
- // Handrail rises with the first flight and continues along the return.
- beam([outer,.96,start],[outer,lower*rise+.96,turn],.071,timber,'wood');
- beam([inner,(lower+winders)*rise+.96,end],[top,F+.96,end],.071,timber,'wood');
- for(let i=0;i<=lower;i++)rod(outer,.46+i*rise,start+i*firstGoing,.036,.92,timber,'wood');
+ beam([outer-dir*.045,turnLow-.14,turn],[outer-dir*.045,turnHigh-.14,end],.15,timber,'wood',boxGeo,.18);
+ beam([outer-dir*.045,turnHigh-.14,end],[inner,turnHigh-.14,end],.15,timber,'wood',boxGeo,.18);
+ if(east){
+  // The outside follows the wall. The two open edges meet at a newel.
+  const railX=inner-.064,railZ=turn-.064;
+  solid(railX,(turnHigh+1)/2,railZ,.119,turnHigh+1,.119,timber,'wood');
+  // Return the skirt around the winders at the wall.
+  box(outer+.024,turnHigh/2,(turn+end)/2,.048,turnHigh,turn-end,timber,'wood');
+  box((outer+inner)/2,turnHigh/2,end+.024,inner-outer,turnHigh,.048,timber,'wood');
+  function baluster(x,z,h){
+   rod(x,h+.48,z,.041,.96,timber,'wood');
+   for(const y of [.22,.64,.78])ball(x,h+y,z,.08,.12,.08,timber,'wood');
+  }
+  for(let i=0;i<lower;i++)baluster(railX,start+i*firstGoing,i*rise);
+  for(let i=1;i<=upper;i++)baluster(inner-i*lastGoing,railZ,turnHigh+i*rise);
+  beam([railX,.96,start],[railX,turnLow+.96,railZ],.078,timber,'wood');
+  beam([railX,turnHigh+.96,railZ],[top,F+.96,railZ],.078,timber,'wood');
+  hit(railX,(start+turn)/2,.05,abs(start-turn),0,turnLow+1);
+ }else{
+  beam([outer,.96,start],[outer,lower*rise+.96,turn],.071,timber,'wood');
+  beam([inner,(lower+winders)*rise+.96,end],[top,F+.96,end],.071,timber,'wood');
+  for(let i=0;i<=lower;i++)rod(outer,.46+i*rise,start+i*firstGoing,.036,.92,timber,'wood');
+ }
 }
-function rightLandingSlabs(under){
- const {start,turn,end,inner,outer,top}=rightLower;
- const slabs=[[11.48,21.65,1.8,start],[11.48,inner,start,turn],
-  [outer,21.65,start,end],[11.48,top,turn,end],[11.48,21.65,end,29]];
+function landingSlabs({start,turn,end,inner,outer,top},x1,x2,z1,z2){
+ // Coordinates run from the courtyard edge across the wing, in the
+ // direction of ascent. The same void cuts both faces of the slab.
+ const slabs=[[x1,x2,z1,start],[x1,inner,start,turn],
+  [outer,x2,start,end],[x1,top,turn,end],[x1,x2,end,z2]];
  for(const [a,b,c,d] of slabs){
-  if(under)ceiling((a+b)/2,(c+d)/2,b-a,d-c,F-.24,false);
-  else floor(a,b,c,d,F,white,'stone')
+  ceiling((a+b)/2,(c+d)/2,abs(b-a),abs(d-c),F-.24,false);
+  floor(Math.min(a,b),Math.max(a,b),Math.min(c,d),Math.max(c,d),F,white,'stone')
  }
 }
 function wingHeight(x,z,h){
@@ -151,16 +191,7 @@ function wingHeight(x,z,h){
   if(upper-.18<F+1.82)return null;
  }
  if(h>(F+attic.level)/2)return insideAttic(x,z)?attic.level:null;
- const lower=rightLowerHeight(x,z);
- if(lower!==undefined)return lower;
- for(let f of flights){
-  let u=(x-f.x)*f.dx+(z-f.z)*f.dz,v=(x-f.x)*f.dz-(z-f.z)*f.dx;
-  if(u<=0||v<0||u>4.3||v>3.34)continue;
-  if(u<3.12&&abs(v-1.67)<.15)return null;
-  let y=F*.5*(u>=3.12?1:v<1.67?u/3.12:2-u/3.12);
-  return y;
- }
- return Math.round(h/F)*F
+ return lowerStairHeight(x,z,leftLower)??lowerStairHeight(x,z,rightLower)??Math.round(h/F)*F
 }
 function buildAtticStairs(){
  const {topX,innerX,outerX,north,turn,bottom,lowerTreads,winders,upperTreads}=atticStair;
@@ -220,60 +251,6 @@ function buildAtticStairs(){
  for(const z of [north,bottom])box((right+21.65)/2,level+.29,z,21.65-right,1.02,.08,cream,'wall');
  box(21.54,level+.70,(north+bottom)/2,.11,.21,bottom-north,plaster,'wall');
 }
-function sideStairs(f){
- let {x,z,dx,dz,levels,left}=f;
- let P=(u,v,h)=>[x+dx*u+dz*v,h,z+dz*u-dx*v];
- function B(u,v,h,w,d,H,c,k,block=false){
- let a=P(u,v,h);(block?solid:box)(...a,dx?w:d,H,dx?d:w,c,k)
- }
- const shade=left?0x94562c:0xab7045;
- for(let b=0;b<levels*F;b+=F){
- let c=b?0xf9cd89:shade,k=b?'board':'wood';
- B(3.71,1.67,b+F/2-.086,1.18,3.34,.164,c,k);
- for(let i=0;i<2;i++){
- let v=i?2.505:.835;
- for(let j=0;j<11;j++){
- let u=(j+.5)*3.12/11,h=b+F/22*(i?22-j:j+1);
- B(u,v,h-.111,.29,1.66,.196,c,k);
- B(u,v,h-.022,.32,1.68,.045,c,k);
- B(u+(i?.135:-.135),v,h+.003,.038,1.64,.009,left?0xd4b586:0xf6c041);
- if(left)for(let q=-4;q<=4;q++){
- let a=P(u+(i?.146:-.146),v+q*.17,h-.11);
- ball(...a,.012,.064,.064,ivory);ball(a[0]-.008,a[1],a[2],.013,.032,.032,burg)
- }
- }
- let end=i?2:0;
- for(let side of [0,1]){
- let a=v+(side?.79:-.79);
- let H=u=>b+F/2*(end+(i?-1:1)*u/3.12);
- for(let j=0;j<15;j++){
- let u=3.12*j/14,ht=H(u);
- rod(...P(u,a,ht+.5),j%7?.041:.108,1,c,k)
- for(let t of [.22,.64,.78])ball(...P(u,a,ht+t),.08,.12,.08,c,k);
- }
- for(let delta of [.09,.96])beam(P(0,a,H(0)+delta),P(3.12,a,H(3.12)+delta),.099,c,k)
- }
- }
- // The guardrail is open. The timber skirt follows the treads.
- for(let v of [.025,3.315]){
- let p=P(2.15,v,b);
- hit(p[0],p[2],dx?4.3:.075,dx?.075:4.3,b,F);
- }
- if(!b)for(let j=0;j<21;j++){
- let u=.1+.2*j,h=Math.min(3.12,u)*F/6.24;
- B(u,.081,h/2,.207,.12,h,shade,'wood');
- B(u,.012,h/2,.163,.034,Math.max(.06,h-.13),0xb77241,'wood')
- }
- for(let a of [.07,.23])beam(P(0,.038,a),P(3.12,.038,F/2+a),.091,c,k,boxGeo);
- B(4.29,1.67,b+F*.5,.068,3.35,F,cream,'wall',true);
- let p=P(1.56,1.67,b);hit(p[0],p[2],dx?3.12:.088,dx?.088:3.12,b,F);
-  if(!b)B(0,2.52,b+.47,.08,1.6,.94,shade,'wood',b===0);
- if(!b)for(let v of [2.41,3.13])B(-.05,v,.51,.04,.62,.71,0x854d31,'wood')
- }
- for(let [u,v,w,d] of [[0,.82,.078,1.67],[2.15,.04,4.3,.078],[2.15,3.31,4.3,.078],[4.26,1.67,.078,3.34]]){
- B(u,v,levels*F+.55,w,d,1.1,cream,'wall',true);B(u,v,levels*F+1.12,w+.045,d+.045,.092,shade,'wood')
- }
-}
 function wingPlan(){
  for(let b of [0,F]){
  // East wing, full-width former reception room, vaulted end rooms and stair landing.
@@ -285,13 +262,14 @@ function wingPlan(){
  wall(1,-21.5,end,17.27,b,b?[[8.42,1.28],[14.15,1.23]]:[[13.76]]);
  wall(0,22.3,-29.84,-19,b,[[-20.24,1.26],[-27.96,1.42]]);
  wall(1,-23.29,22.3,29.3,b,b?[]:[[25.64,1.21]]);
- wall(1,-27.18,17.29,22.3,b,[[19.46,1.21]]);
+ wall(1,eastHall.partition,17.29,22.3,b,[[eastHall.sideDoor,1.21]]);
+ if(b)wall(0,eastWC.pos,-29.84,eastHall.partition,b,[[eastWC.center,eastWC.width,'lowdoor',0,2]],plaster,F,.12);
  // The adapted part of the west wing has its own floor-to-floor height.
  const rightHeight=b?attic.level-F:F;
  wall(0,6.51,11,21.65,b,[[12.33,1.27]],plaster,rightHeight);
  if(b){
   const {corridor,cross,north,south}=rightFirst;
-  const openings=firstDoors.map(({center,width=.90,height=2})=>[[center,width,'lowdoor',0,height]]);
+  const openings=westDoors.map(({center,width=.90,height=2})=>[[center,width,'lowdoor',0,height]]);
   wall(1,13.68,1.8,6.51,b,[[4]],plaster,rightHeight);
   wall(1,corridor,6.51,cross,b,openings[0],plaster,rightHeight,.12);
   wall(0,cross,11.48,21.65,b,[[12.43,1.10]],plaster,rightHeight);
@@ -307,9 +285,9 @@ function wingPlan(){
   wall(0,23.41,11.48,21.65,b,[[12.34,1.38],[20.51,1.31]]);
  }
  }
- buildRightLower();
+ buildLowerStair(leftLower);
+ buildLowerStair(rightLower);
  buildAttic();
- for(let f of flights)sideStairs(f);
 }
 function buildAttic(){
  buildAtticStairs();
@@ -424,6 +402,8 @@ function wingRooms(){
  if(type=='nurse'){
  zone(name,east+'　/　I piętro',x,u,z,v,b);table(-21.7,b,24.33);chair(-21.7,b,24.9);
  solid(-21.75,b+.59,27.7,2.16,.19,.85,0xb1d1cb);box(-22.4,b+.81,27.7,.58,.23,.69,white);
+ for(const dx of [-.92,.92])for(const dz of [-.33,.33])
+  rod(-21.75+dx,b+.25,27.7+dz,.052,.5,greyColor);
  box(-19.33,b+1.53,26.62,.081,.61,.61,white);for(let i of [1,-1])box(-19.39,b+1.53,26.62,.036,i>0?.48:.12,i>0?.12:.48,0xb33133)
  }else classroom(x,u,z,v,b,name,type,wing)
  }
@@ -432,6 +412,24 @@ function wingRooms(){
  vault(17.665,(a+b)/2,7.69,b-a-.24,2.28,1.18,white,2);
  for(let j=0;j<3;j++){table(16+j*2.17,0,a+1.76);chair(16+j*2.17,0,a+2.28);screen(16+j*2.17,1.08,a+1.76)}
  }
+ zone('Toaleta dostępna',east+'　/　I piętro • lokalizacja przybliżona',-29.84,eastHall.partition,17.29,eastWC.pos,F);
+ // Illustrative equipment only, separate from the route to the classroom.
+ floor(-29.69,eastHall.partition-.15,17.44,eastWC.pos-.07,F+.008,white,'stone');
+ solid(-28.45,F+.45,17.61,.53,.9,.28,white);
+ rod(-28.45,F+.14,17.92,.3,.28,white);
+ ball(-28.45,F+.31,18,.46,.31,.72,white);
+ ball(-28.45,F+.45,18.05,.47,.064,.66,ivory);
+ ball(-28.45,F+.48,18.05,.34,.018,.49,greyColor);
+ hit(-28.45,18,.46,.72,F,.5);
+ for(const x of [-28.89,-28.01]){
+  beam([x,F+.78,17.45],[x,F+.78,18.42],.047,greyColor);
+  rod(x,F+.65,17.61,.044,.26,greyColor)
+ }
+ solid(-25.31,F+.77,18.46,.6,.17,.72,white);
+ ball(-25.36,F+.85,18.46,.4,.024,.56,0xc3cece);
+ box(-25.04,F+1.43,18.46,.03,.87,.7,0xb4cbd0,'glass');
+ rod(-25.17,F+.92,18.46,.048,.2,greyColor);
+ beam([-25.17,F+1,18.46],[-25.34,F+1,18.46],.045,greyColor);
  zone('Toalety',west+'　/　Parter',19.12,21.65,11.97,17.36);
  for(let j=0;j<3;j++){let z=12.4+j*1.54;box(20.67,1,z,1.57,2,.075,white);ball(20.9,.46,z+.76,.67,.29,.45,white);box(21.34,.8,z+.76,.21,.65,.43,white)}
  const {level,centre,knee,northWall,southWall,servicesX,serviceNorth,serviceSplit}=attic;
@@ -451,9 +449,9 @@ function wingRooms(){
  zone(east,title+'　/　Klatka schodowa',-29.84,-19,17.29,22.3,b);
  zone("Korytarz",east+"　/　"+title,-24.78,-19,b?6.56:11.35,17.29,b);
  for(let a of [17.47,22.13]){
- box(-23.98,b+.76,a,5.52,1.49,.045,0xe5ca9e,'wall')
- if(b)for(let j=0;j<6;j++){
- let x=-26.11+j*.84;
+ box(-22.95,b+.76,a,3.54,1.49,.045,0xe5ca9e,'wall')
+ if(b)for(let j=0;j<4;j++){
+ let x=-24.22+j*.84;
  box(x,b+2.46,a,.51,.66,.08,burg);
  shape(quad,x,b+2.46,a+(a<19?.045:-.045),.44,.58,1,white,'portrait'+(j+4),0,a<19?0:PI)
  }

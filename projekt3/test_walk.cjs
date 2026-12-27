@@ -117,11 +117,25 @@ for(const {level,side,pos,center} of palaceDoors){
 console.log(palaceDoors.length+' openings crossed both ways');
 roundTrip(towerGroundStop,[[14.0,towerGround.door],[10.13,towerGround.door],[10.13,-1.34],[7.05,-1.34]],0);
 roundTrip(towerFirstStop,[[14.10,towerFirst.door],[9.85,towerFirst.door],[9.85,-1.8],[7.12,-1.8]],F);
-roundTrip(24,[[-20.31,21.85],[-20.31,19],[-17,19]],0);
+roundTrip(24,[[-20.31,21.85],[-20.31,20.76],[-17,20.76]],0);
 roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
 roundTrip(1,[[-4.34,2],[-1.32,2],[-1.32,6.6],...Array.from({length:36},(_,i)=>[-1.32*cos((i+1)*PI/36),6.6+1.32*sin((i+1)*PI/36)]),[1.32,2],[1.32,-6.18]],F);
-roundTrip(25,[[-16,19],[-21.45,18.89],[-25.25,18.89],[-25.25,20.55],[-21,20.55]],F);
+const leftTurn=Array.from({length:24},(_,i)=>{
+ const angle=(i+1)*PI/48;
+ return [leftLower.inner-.68*cos(angle),leftLower.turn-.68*sin(angle)];
+});
+const left=[[-16,20.76],[-24.03,20.76],[-24.03,18.82],...leftTurn,[-20.31,18.14]];
+roundTrip(25,[...left,[-20.31,16.3]],F);
+roundTrip(25,[...left,[-20.24,21],[-20.24,23.2]],F);
+const toSideRoom=[...left,[-20.31,21.05],[-26.05,21.05]];
+roundTrip(25,[...toSideRoom,[-27.96,21.05],[-27.96,23]],F);
+roundTrip(25,[...toSideRoom,[-26.05,19.65]],F);
+roundTrip(25,[[-16,20.76],[-24.03,21.05],[-27.96,21.05],[-27.96,23]],0);
+assert(entries.some(d=>d.u===-19&&d.v===eastHall.entry&&d.b===0),'misplaced courtyard door');
+assert(heightAt(-24.03,20.10,0)===0);
+assert(abs(heightAt(-21.14,18.14,F)-F)<.00001);
+assert.equal(heightAt(-22.5,20.55,F),F,'old stairwell still open');
 const rightTurn=Array.from({length:24},(_,i)=>{
  const angle=(i+1)*PI/48;
  return [rightLower.inner+.58*cos(angle),rightLower.turn+.58*sin(angle)];
@@ -164,24 +178,31 @@ assert(!blockedByBox(15.93,17.68,attic.level));
 if(renderer.software){
  // Sample the mesh independently of collision boxes. Measure from the top of
  // each wooden tread rather than the interpolated walking ramp.
+ const leftSamples=[
+  ...Array.from({length:5},(_,i)=>[-24.03,20.10-(i+.5)*1.28/5]),
+  ...leftTurn.filter((_,i)=>[1,6,11,16,21].includes(i)),
+  ...Array.from({length:9},(_,i)=>[-23.35+(i+.5)*2.21/9,18.14])
+ ];
  const stairSamples=[
   ...Array.from({length:6},(_,i)=>[20.76,19.96-(i+.5)*1.6/6]),
   ...upperTurn.filter((_,i)=>[1,6,11,16,21].includes(i)),
   ...Array.from({length:8},(_,i)=>[20.11-(i+.5)*1.90/8,17.71])
  ];
+ for(const [samples,base,rise,wing] of [[leftSamples,0,F/19,'east'],[stairSamples,F,.1684,'west attic']]){
  let minimum=Infinity;
- for(const [i,[a,b]] of stairSamples.entries()){
-  const top=F+(i+1)*.1684;
+ for(const [i,[a,b]] of samples.entries()){
+  const top=base+(i+1)*rise;
   const ray=new T.Raycaster(V(a,top+.19,b),V(0,-1,0),0,.40);
   const tread=ray.intersectObjects(sc.children,true)[0];
   assert(tread&&abs(tread.point.y-top)<.001,'wrong tread height '+(i+1));
   ray.set(V(a,top+.01,b),V(0,1,0));
-  ray.far=5;
+  ray.far=2*F;
   const above=ray.intersectObjects(sc.children,true)[0];
   assert(above&&above.point.y-top>1.82,'low ceiling on tread '+(i+1));
   minimum=Math.min(minimum,above.point.y-top);
  }
- console.log('Clearance over 19 treads at sampled points: '+minimum.toFixed(2)+' m minimum')
+ console.log('Clearance over '+wing+' treads at sampled points: '+minimum.toFixed(2)+' m minimum')
+ }
 }
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);
@@ -252,11 +273,11 @@ for(const s of stops.filter(s=>inPalace(s.x,s.z))){
  const k=Math.round(s.x*5)*1000+Math.round(s.z*5)+palaceFloor(s.y)*1e6;
  assert([0,1,-1,1000,-1000].some(offset=>near.has(k+offset)),s.name+' unreachable')
 }
-Object.assign(model,{layoutWalls,F,profileEdges,palaceDoors});
+Object.assign(model,{layoutWalls,F,profileEdges,palaceDoors,leftLower,rightLower});
 console.log(stops.length+' stops and round trips OK');
 `,env);
 if(process.argv.includes('--overlay')){
- const {layoutWalls,F,profileEdges,palaceDoors}=env.model;
+ const {layoutWalls,F,profileEdges,palaceDoors,leftLower,rightLower}=env.model;
  const layers=[[20,'parter',2121,1757,1261,697,29.7,0,-.55],[22,'pietro',2034,1758,1169,710,29.1,F,.87]];
  let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%;display:block;max-height:85vh}button,label{font:inherit;padding:.45em;margin:.2em;cursor:pointer}button[aria-pressed=true]{background:#134a42;color:white}section{border-top:1px solid #ccc;padding-bottom:1em}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie prostych ścian i zewnętrzne lica występów, pomarańcz oznacza okna, a fiolet modelowane przejścia. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
  for(const [page,name,w,h,x,y,scale,b,angle] of layers){
@@ -265,6 +286,7 @@ if(process.argv.includes('--overlay')){
    'Cały rzut':[0,0,w,h],
    'Wykusz':[page===20?1180:1100,page===20?250:265,220,145],
    'Schody główne':[x-145,y-85,290,240],
+   'Schody wschodnie':[x-31*scale,y+9*scale,13*scale,9*scale],
    'Wejście boczne':[x+210,y+scale*13.2-135,280,270]
   };
   html+='<section><h2>NID s. '+page+' • '+scale+' px/m</h2>';
@@ -280,6 +302,8 @@ if(process.argv.includes('--overlay')){
    const a=center-w/2,c=center+w/2;
    html+='<path stroke="#9534bf" stroke-dasharray=".15 .08" d="M'+(side?pos:a)+' '+(side?a:pos)+'L'+(side?pos:c)+' '+(side?c:pos)+'"/>';
   }
+  for(const {start,turn,end,inner,outer,top} of [leftLower,rightLower])
+   html+='<path stroke="#007b58" d="M'+inner+' '+start+'H'+outer+'V'+end+'H'+top+'V'+turn+'H'+inner+'Z"/>';
   for(const edge of profileEdges)html+='<polyline stroke="#00bca3" points="'+edge.join(' ')+'"/>';
   html+='<rect stroke="#00bca3" x="10.885" y="-5.665" width="5.13" height="5.21"/></g></svg></section>';
  }

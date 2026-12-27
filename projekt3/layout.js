@@ -114,6 +114,7 @@ function showView(which){
  region(-11.25,1,-2.58,6.45,'Hol',23);region(2.58,1,11,6.45,'Hol',23);
  region(-29.84,6.56,-24.78,11.38,'Przedmioty|zawodowe');
  region(-29.84,11.38,-24.78,17.29,'Pracownia');
+ region(-29.84,17.29,eastHall.partition,eastWC.pos,'WC',eastWCStop);
  region(-29.84,22.3,-23.29,29.3,'Matematyka',35);
  region(-23.29,22.3,-19,29.3,'Gabinet|pielęgniarki',36);
  region(13.68,1.8,21.65,6.51,'Pracownia|językowa',48);
@@ -127,13 +128,14 @@ function showView(which){
  region(-2.54,3,2.54,10.27,'Schody|z lwem',b?23:4);
  svg+='</g>';
  for(const edge of profileEdges)svg+='<polyline points="'+edge.join(' ')+'" stroke="#43504b" stroke-width=".187" fill="none" pointer-events="none"/>';
- region(-25.85,18.05,-21.55,21.39,'Schody',b?43:42);
- const {start,turn,end,inner,outer,top}=rightLower;
- const lowerStop=b?44:26;
- svg+='<g class="spot" data-jump="'+lowerStop+'" tabindex="0" role="button" aria-label="Przejdź do dolnej klatki prawego skrzydła">';
- svg+='<path d="M'+inner+' '+start+'H'+outer+'V'+end+'H'+top+'V'+turn+'H'+inner+'Z" fill="#b1d6c6"/>';
- label((top+outer)/2,(turn+end)/2,'Schody',outer-top-.2,'',.61);
- svg+='</g>';
+ for(const [stair,stopIndex] of [[leftLower,b?43:42],[rightLower,b?44:26]]){
+  const {start,turn,end,inner,outer,top}=stair;
+  const title=stops[stopIndex].name+' • '+approximate;
+  svg+='<g class="spot" data-jump="'+stopIndex+'" tabindex="0" role="button" aria-label="'+title+'"><title>'+title+'</title>';
+  svg+='<path d="M'+inner+' '+start+'H'+outer+'V'+end+'H'+top+'V'+turn+'H'+inner+'Z" fill="#b1d6c6"/>';
+  label((top+outer)/2,(turn+end)/2,'Schody',Math.abs(outer-top)-.2,'',.61);
+  svg+='</g>';
+ }
  if(b){
   drawAtticStairs();
   label(18.64,20.72,'Na poddasze',3.3,'cap',.62);

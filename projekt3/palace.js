@@ -210,8 +210,8 @@ function palaceShell(){
  wall(0,6.45,2.62,11.48,b,[...windows([4.3,7.1,9.55])]);
  wall(0,-5.35,-29.84,-.88,b,[...windows(b?[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9,-6.1]:[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9]),...(b?windows([-3.61]):[[-3.61,1.98,'win',.12,2.77]])]);
  wall(0,-5.35,3.48,11,b,windows([5.85,9]));
- wall(1,-29.84,-5.35,29.3,b,windows(b?[-2.2,2,5.1,8.7,12.7,16,19.5,23.1,26.4]:[2,5.1,8.7,12.7,16,19.5,23.1,26.4]));
- wall(1,-19,6.4,29.3,b,[...windows([9,13,16.2,21.9,26.7]),b?[19,1.35,'win']:[19,1.6]]);
+ wall(1,-29.84,-5.35,29.3,b,windows(b?[-2.2,2,5.1,8.7,12.7,16,19.12,23.56,26.4]:[2,5.1,8.7,12.7,16,19.12,23.56,26.4]));
+ wall(1,-19,6.4,29.3,b,[...windows([9,14.55,25.9]),b?[eastHall.entry,1.35,'win']:[eastHall.entry,1.6]]);
  wall(0,29.3,-29.84,-19,b,windows([-27,-23]));
  // First-floor window axes estimated from the adaptation plan. On the
  // landing a single window lights the turning stair.
@@ -359,12 +359,10 @@ function plan(){
  if(!b){
   floor(-29.84,-19,6.48,29.32,0);
   floor(11.48,21.65,1.8,29,0);
-  splitSlab(-29.84,-19,6.48,29.32,-25.85,-21.55,18.05,21.39,F,true);
-  rightLandingSlabs(true);
+  landingSlabs(leftLower,-19,-29.84,29.32,6.48);
+  landingSlabs(rightLower,11.48,21.65,1.8,29);
  }else{
-  splitSlab(-29.84,-19,6.48,29.32,-25.85,-21.55,18.05,21.39,F);
   ceiling(-24.42,17.9,10.84,22.84,2*F-.24,false);
-  rightLandingSlabs(false);
  }
  }
  wall(1,-6.3,1,6.45,0,[[3.64,1.7]]);
@@ -374,10 +372,4 @@ function plan(){
  wall(1,-5.18,-5.37,1,F,[[-1.63]]);
  wall(1,7.6,-5.37,1,F,[[-1.8]]);
  staircase();wingPlan()
-}
-function splitSlab(x,u,z,e,l,r,s,t,h,under=false){
- for(let [a,b,c,d] of [[x,l,z,e],[r,u,z,e],[l,r,z,s],[l,r,t,e]]){
- if(under)ceiling((a+b)/2,(c+d)/2,b-a,d-c,h-.24,false);
- else floor(a,b,c,d,h,white,'stone')
- }
 }
