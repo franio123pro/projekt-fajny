@@ -7,7 +7,7 @@ stop('Schody marmurowe','Pałac • ryzalit',-1.33,0,2.24,PI,.37)
 stop('Sala historyczna','Pałac • piętro',1.31,F,-.16,.26,.12)
 stop('Biblioteka','Pałac • parter',-11.85,0,-2.97,1.56,0)
 stop('Pracownia chemiczna','Pałac • I piętro',-11.79,F,5.66,.94,-.08)
-stop('Informatyka','Prawe skrzydło • I piętro',14.15,F,16.50,-.53,-.14)
+stop('Sala 1.22','Prawe skrzydło • oznaczenie z rzutu',14.48,F,14.01,-PI/2,-.08)
 stop('Willa pałacowa','Główna 2b • wejście',54,0,51,1.54,.18)
 stop('Willa • wnętrze','Przykładowa sala hotelarska',29.14,0,47.7,-.93,-.06)
 stop('Sala gimnastyczna','Główna 2d • siatkówka',-47.86,0,60.21,PI,.126)
@@ -43,12 +43,12 @@ stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
 stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
 stop('Schody lewego skrzydła','Lewe skrzydło • parter',-21,0,18.89,PI/2)
 stop('Schody lewego skrzydła','Lewe skrzydło • I piętro',-21,F,20.55,PI/2)
-stop('Schody prawego skrzydła','Prawe skrzydło • I piętro',16,F,17.78,PI)
+stop('Schody prawego skrzydła','Prawe skrzydło • I piętro',13.08,F,21.59,-PI/2,-.38)
 stop('Wykusz salonu','Pałac • I piętro',1.08,F,-6.18,PI,.03)
 stop('Czytelnia','Lewe skrzydło • parter',-20.04,0,-2.8,1.57)
 stop('Sala z kominkiem','Lewe skrzydło • parter',-20.2,0,3.44,1.23)
 stop('Pracownia językowa','Prawe skrzydło • I piętro',14.21,F,4,-1.57)
-stop('Język angielski','Prawe skrzydło • I piętro',14.21,F,9.42,-1.57)
+stop('Sala 1.22A','Prawe skrzydło • oznaczenie z rzutu',14.48,F,8.04,-PI/2,-.08)
 stop('Laboratorium','Pałac • I piętro',-11.78,F,-2.9,1.57)
 stop('Język polski','Lewe skrzydło • I piętro',-19.61,F,3.46,1.57)
 stop('Pracownia krajobrazu','Lewe skrzydło • I piętro',-19.61,F,-2.8,1.57)
@@ -59,6 +59,8 @@ const towerGroundStop=stops.length;
 stop('Sklepiona sala wieży','Pałac • parter • układ wg NID',14.89,0,-3.56,2.02,.16)
 const towerFirstStop=stops.length;
 stop('Klatka wieży','Pałac • I piętro • układ wg NID',14.48,F,-3.98,2.35,.02)
+const rightFirstSouthStop=stops.length;
+stop('Sala 1.21','Prawe skrzydło • oznaczenie z rzutu',13.35,F,22.91,2.7,-.08)
 const approximate='lokalizacja przybliżona';
 for(let s of stops){
  if(inPalace(s.x,s.z))s.desc+=' • '+approximate

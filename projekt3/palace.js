@@ -283,15 +283,15 @@ function plan(){
  if(b)ceiling(-9.42,.63,40.84,11.89,b+F-.05,false);else{ceiling(-9.42,-1.2,40.84,8.35,F-.21,false);ceiling(-16.21,4.76,27.26,3.54,F-.21,false);ceiling(6.78,4.76,8.44,3.54,F-.21,false)}
  floor(11,11.48,1.8,6.45,b);
  ceiling(11.24,4.125,.48,4.65,b+F-.24,false);
- for(let left of [true,false]){
- let x=left?-29.84:11.48,u=left?-19:21.65,z=left?6.48:1.82,e=left?29.32:29;
- let [l,r,s,t]=left?[-25.85,-21.55,18.05,21.39]:[15.2,18.54,18.17,22.47];
- for(let level of b?[F]:[0]){
- if(!level)floor(x,u,z,e,0);
- else splitSlab(x,u,z,e,l,r,s,t,F);
- }
- if(left&&b)ceiling((x+u)/2,(z+e)/2,u-x,e-z,2*F-.24,false);
- else if(!b)splitSlab(x,u,z,e,l,r,s,t,F,true);
+ if(!b){
+  floor(-29.84,-19,6.48,29.32,0);
+  floor(11.48,21.65,1.8,29,0);
+  splitSlab(-29.84,-19,6.48,29.32,-25.85,-21.55,18.05,21.39,F,true);
+  rightLandingSlabs(true);
+ }else{
+  splitSlab(-29.84,-19,6.48,29.32,-25.85,-21.55,18.05,21.39,F);
+  ceiling(-24.42,17.9,10.84,22.84,2*F-.24,false);
+  rightLandingSlabs(false);
  }
  }
  wall(1,-6.3,1,6.45,0,[[3.64,1.7]]);

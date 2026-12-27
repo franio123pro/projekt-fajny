@@ -72,12 +72,22 @@ roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
 roundTrip(1,[[-4.34,2],[-1.32,2],[-1.32,6.6],...Array.from({length:36},(_,i)=>[-1.32*cos((i+1)*PI/36),6.6+1.32*sin((i+1)*PI/36)]),[1.32,2],[1.32,-6.18]],F);
 roundTrip(25,[[-16,19],[-21.45,18.89],[-25.25,18.89],[-25.25,20.55],[-21,20.55]],F);
-const right=[[16.035,17.8],[16.035,21.88],[17.705,21.88],[17.705,17.8]];
-const upperRight=[[18.98,17.78],[18.98,21.32],[20.08,21.32],[20.08,17.64],[16.65,17.64],[14.52,17.64]];
-roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...upperRight,[14.52,15.96]],attic.level);
+const rightTurn=Array.from({length:24},(_,i)=>{
+ const angle=(i+1)*PI/48;
+ return [rightLower.inner+.58*cos(angle),rightLower.turn+.58*sin(angle)];
+});
+const right=[[13,19.65],[14.93,18.29],[16.49,18.29],[16.49,rightLower.turn],
+ ...rightTurn,[13.12,21.60]];
+const upperRight=[[13.12,18.06],[18.98,18.06],[18.98,21.32],
+ [20.08,21.32],[20.08,17.64],[16.65,17.64],[14.52,17.64]];
+roundTrip(26,[[8,19.65],...right,[13.35,21.60],[13.35,22.91]],F);
+const firstCorridor=[[13.12,18.06],[12.88,18.06],[12.88,16.46],[12.55,16.46]];
+roundTrip(26,[[8,19.65],...right,...firstCorridor,[12.55,14.0],[14.48,14.0]],F);
+roundTrip(26,[[8,19.65],...right,...firstCorridor,[12.55,8.04],[14.48,8.04]],F);
+roundTrip(26,[[8,19.65],...right,...upperRight,[14.52,15.96]],attic.level);
 assert(abs(attic.level-F-3.1996)<.00001);
 assert(abs(attic.southWall-attic.northWall-5.385)<.00001);
-roundTrip(26,[[8,19.65],[13,19.65],[14.5,17.8],...right,...upperRight,[14.52,22.95]],attic.level);
+roundTrip(26,[[8,19.65],...right,...upperRight,[14.52,22.95]],attic.level);
 roundTrip(27,[[14.52,22.95]],attic.level);
 roundTrip(28,[[12.5,9.5],[8,9.5]],0);
 roundTrip(34,[[26.5,50.715],[21.6,50.715],...Array.from({length:36},(_,i)=>[21.6-.73*sin((i+1)*PI/36),49.985+.73*cos((i+1)*PI/36)]),[26.5,49.255]],villaFloor);

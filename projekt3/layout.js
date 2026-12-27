@@ -85,16 +85,30 @@ function showView(which){
  region(-29.84,22.3,-23.29,29.3,'Matematyka',35);
  region(-23.29,22.3,-19,29.3,'Gabinet|pielęgniarki',36);
  region(13.68,1.8,21.65,6.51,'Pracownia|językowa',48);
- region(13.68,6.51,21.65,11.97,'Język angielski',49);
- region(13.68,11.97,21.65,firstFloorNorthLanding,'Informatyka',8);
- region(11.48,23.41,18.43,29,'Pracownia|komputerowa')
+ region(rightFirst.corridor,6.51,21.65,rightFirst.cross,'Sala 1.22A',49);
+ region(rightFirst.corridor,rightFirst.cross,21.65,rightFirst.north,'Sala 1.22',8);
+ region(11.48,rightFirst.south,21.65,29,'Sala 1.21',rightFirstSouthStop);
+ rect(11.48,6.51,rightFirst.corridor-11.48,rightFirst.north-6.51,paper);
+ label(12.54,10.5,'Korytarz',7,'cap',.66);
+
  }
  svg+='<g clip-path="url(#stairsClip)">';
  region(-2.54,3,2.54,10.27,'Schody|z lwem',b?23:4);
  svg+='</g>';
  for(const edge of profileEdges)svg+='<polyline points="'+edge.join(' ')+'" stroke="#43504b" stroke-width=".187" fill="none" pointer-events="none"/>';
  region(-25.85,18.05,-21.55,21.39,'Schody',b?43:42);
- region(15.2,18.17,18.54,22.47,'Schody',b?44:26);
+ const {start,turn,end,inner,outer,top}=rightLower;
+ const lowerStop=b?44:26;
+ svg+='<g class="spot" data-jump="'+lowerStop+'" tabindex="0" role="button" aria-label="Przejdź do dolnej klatki prawego skrzydła">';
+ svg+='<path d="M'+inner+' '+start+'H'+outer+'V'+end+'H'+top+'V'+turn+'H'+inner+'Z" fill="#b1d6c6"/>';
+ label((top+outer)/2,(turn+end)/2,'Schody',outer-top-.2,'',.61);
+ svg+='</g>';
+ if(b){
+  const upper=atticStair;
+  svg+='<path d="M'+upper.topX+' '+upper.north+'H'+upper.outerX+'V'+upper.bottom+
+       'H'+upper.innerX+'V'+upper.turn+'H'+upper.topX+'Z" fill="#c6ad89"/>';
+  label(18.9,18.85,'Na poddasze',3.3,'cap',.62);
+ }
  label(-4.11,18.32,'DZIEDZINIEC',13.5,'cap',1.09);
  label(-4.11,20.36,'Północ ↓  •  prześwit 30,20 m',21.6,'cap',.77);
  label(-24.5,30.77,'LEWE SKRZYDŁO',12,'cap');label(16.565,30.77,'PRAWE SKRZYDŁO',12,'cap');

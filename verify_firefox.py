@@ -54,10 +54,18 @@ class Marionette:
             time.sleep(.15)
 
     def capture(self, name):
-        # jump() changes the caption immediately, but the scene on the next frame.
+        # jump() changes the caption immediately. Render once even if Firefox
+        # throttles animation frames while its window is in the background.
+        self.js("""const page = window.wrappedJSObject || window;
+          if (!document.querySelector('#guide').open && typeof page.render==='function') page.render();
+        """)
         self.call("WebDriver:ExecuteAsyncScript", args=[], newSandbox=True, script="""
           const done=arguments[arguments.length-1];
-          requestAnimationFrame(()=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))));
+          const timer=setTimeout(()=>done(true),500);
+          requestAnimationFrame(()=>requestAnimationFrame(()=>{
+            clearTimeout(timer);
+            done(true);
+          }));
         """)
         data = self.call("WebDriver:TakeScreenshot", full=False)["value"]
         png = base64.b64decode(data)
