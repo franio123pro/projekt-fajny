@@ -15,3 +15,10 @@ Celem projektu jest odwzorowanie w skali 1:1 rzeczywistego budynku Powiatowego Z
 - Katalog główny projektu ma być lokalnym repozytorium Git. Jeśli repozytorium jeszcze nie istnieje, utwórz je tutaj poleceniem `git init -b main`.
 - Pracuj bezpośrednio na gałęzi `main`. Po zakończeniu i sprawdzeniu zadania utwórz lokalny commit z krótkim opisem zmian. Uwzględnij tylko zmiany związane z zadaniem.
 - Do czasu wyraźnego polecenia użytkownika nie dodawaj zdalnego repozytorium, nie wykonuj `git push` i nie publikuj projektu na GitHubie.
+
+# Weryfikacja postępów w Firefoksie
+
+- Do oceny wyglądu i działania spaceru domyślnie używaj systemowego Firefoksa (Flatpak `org.mozilla.firefox`) na hoście. Po istotnych zmianach wizualnych i przed zapisaniem zmian modelu uruchom w katalogu głównym `python3 verify_firefox.py`. W Distrobox skrypt korzysta z `distrobox-host-exec`. Potrzebuje dostępu do sesji graficznej i lokalnego gniazda poza piaskownicą.
+- Skrypt buduje stronę, otwiera osobne okno z tymczasowym profilem, sprawdza WebGL 1 i 2, tryb renderowania spaceru, plany trzech kondygnacji i przejście do Laguny. Zamyka własną instancję. Dołącz miejsca objęte zmianą według numerów z menu M, np. `python3 verify_firefox.py --miejsca 2 5 6` dla holu, schodów i sali historycznej.
+- Obejrzyj aktualne zrzuty PNG z `weryfikacja-firefox/` i porównaj zmieniony fragment z materiałami źródłowymi. Sprawdź, czy obraz odpowiada podpisowi i czy widać właściwe ściany, otwory i wyposażenie. Zrzuty pozostają lokalne. Przy zmianach geometrii lub sterowania uruchom też `node projekt3/test_walk.cjs` i `node projekt3/test_walk.cjs --cpu`.
+- Jeśli test Firefoksa się nie powiedzie, podaj przyczynę i zakres niewykonanej kontroli. Tryb CPU w przeglądarce Codex jest dodatkowym testem awaryjnym. Nie potwierdza działania WebGL.
