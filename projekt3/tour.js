@@ -36,8 +36,8 @@ stop('Wiata','Park • przy boisku',102.92,0,10.22,-2.58,.086)
 stop('Schody willi','Willa • drewniana klatka schodowa',27.31,0,49.67,1.719,.19)
 stop('Matematyka','Lewe skrzydło • I piętro',-29.1,F,28.23,-.63,-.037)
 stop('Gabinet pielęgniarki','Lewe skrzydło • I piętro',-19.85,F,23.24,2.77,-.16)
-stop('Sala dydaktyczna 14','Prawe skrzydło • numeracja rysunku',14.52,attic.level,15.96,-.54,-.075)
-stop('Sala dydaktyczna 18','Prawe skrzydło • numeracja rysunku',14.52,attic.level,22.95,-2.62,-.09)
+stop('Sala dydaktyczna 14','Prawe skrzydło • numeracja rysunku',15.22,attic.level,14.23,1.56,.075)
+stop('Sala dydaktyczna 18','Prawe skrzydło • numeracja rysunku',15.22,attic.level,25.09,1.56,.075)
 stop('Schody na poddasze','Prawe skrzydło • II piętro',16.62,attic.level,17.58,-PI/2,-.49)
 stop('Kafle z bliska','Korytarz przy sekretariacie',-3.32,0,-1.082,-1.83,.29)
 stop('Bunkier • druga sala','Prawe skrzydło • parter',14.45,0,4,-1.57)
@@ -77,8 +77,10 @@ function locate(){
  }
  let ground=(x< -54&&x> -73&&z<128&&z> -245)?'Ulica Główna':abs(x+4)<16&&z>6&&z<38?'Dziedziniec':inPalace(x,z)?'Pałac':z>160?'Teren jeździecki':z>128?'Folwark':x< -73||x>120||z< -85?'Okolice szkoły':'Park szkolny';
  if(!air&&y<1&&x>105&&x<112&&z>10&&z<22)ground='Wiata';
- id('where').textContent=air?'Lot nad terenem':place?.name||ground;
- id('area').textContent=(renderer.software?'3D CPU • ':'')+(air?'Spacja ↑　 C ↓　 Shift • szybciej':place?.area||'Krzyżowice　/　PZS nr 1')
+ const title=air?'Lot nad terenem':place?.name||ground;
+ const area=(renderer.software?'3D CPU • ':'')+(air?'Spacja ↑　 C ↓　 Shift • szybciej':place?.area||'Krzyżowice　/　PZS nr 1');
+ if(title!==id('where').textContent)id('where').textContent=title;
+ if(area!==id('area').textContent)id('area').textContent=area
 }
 function jump(i){
  ({x,y,z,yaw,pitch}=stops[i]);air=false;signal=true;guide.close();swing(1);swingSides(1);locate()
@@ -105,7 +107,7 @@ function move(a,b){
  if(a< -176||a>260||b< -214||b>343)return false;
  let h=heightAt(a,b,y);
  if(h===null||abs(y-h)>.26)return false;
- if(colliders.some(([u,v,w,d,B,H])=>h+1.82>B&&h+.16<H&&abs(a-u)<w&&abs(b-v)<d))return false;
+ if(blockedByBox(a,b,h))return false;
  x=a;y=h;z=b;return true
 }
 function menu(floorIndex=0){
@@ -143,9 +145,11 @@ onkeyup=e=>keys[e.code]=0;onblur=()=>{for(let k in keys)keys[k]=0}
 let sx=-1000,sz=-1000,fly;
 function render(){
  cam.position.set(x,y+1.67,z);cam.rotation.set(pitch,yaw,0,'YXZ');
- cam.far=effects||air?580:102;
+ const far=effects||air?580:102,fov=keys.KeyF?27:65;
  sc.fog.density=effects||air?.0044:.014;
- cam.fov=keys.KeyF?27:65;cam.updateProjectionMatrix();
+ if(cam.far!==far||cam.fov!==fov){
+  cam.far=far;cam.fov=fov;cam.updateProjectionMatrix();
+ }
  if(Math.hypot(sx-x,sz-z)>26||fly!==air){
  sx=x;sz=z;fly=air;
  let r=air?152:60;
@@ -154,9 +158,14 @@ function render(){
  sun.position.set(x-47*k,78*k,z+47*k);renderer.shadowMap.needsUpdate=true
  }
  draw();locate();
- id('hint').hidden=look||air||x!=stops[0].x||z!=stops[0].z;
- id('hint').textContent='Kliknij i rozejrzyj się　·　M otwiera listę miejsc';
- if(!air&&gateDistance()<6&&gateDistance()>3.37&&y<1&&gateAngle<.1){id('hint').hidden=false;id('hint').textContent='E　 Otwórz drzwi'}
+ const distance=gateDistance();
+ const gateHint=!air&&distance<6&&distance>3.37&&y<1&&gateAngle<.1;
+ const hint=id('hint'),hide=!gateHint&&(look||air||x!=stops[0].x||z!=stops[0].z);
+ if(hint.hidden!==hide)hint.hidden=hide;
+ if(!hide){
+  const message=gateHint?'E　 Otwórz drzwi':'Kliknij i rozejrzyj się　·　M otwiera listę miejsc';
+  if(hint.textContent!==message)hint.textContent=message;
+ }
  signal=false
 }
 function frame(t){

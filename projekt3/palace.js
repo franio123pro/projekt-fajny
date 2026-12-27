@@ -133,6 +133,48 @@ function towerStorey(level, dimensions){
  }
  zone('Klatka wieży','Pałac　/　I piętro',west,east,back,front,level);
 }
+function rightRoof(){
+ const x=attic.centre,span=10.17,rise=5.65,run=span/2+.36;
+ const roofY=u=>eave+rise*(1-abs(u-x)/run);
+ const {width,height,sill,hoodWidth}=atticGlazing;
+ const sillY=attic.level+sill;
+ const glassOffset=run-(sillY-eave-.055)*run/rise;
+ const rearOffset=2.57;
+ const openings=[];
+ for(const {side,z} of atticWindows){
+  const front=x+side*glassOffset,rear=x+side*rearOffset;
+  const half=hoodWidth/2;
+  openings.push({side,x1:Math.min(front,rear),x2:Math.max(front,rear),z1:z-half,z2:z+half});
+  // The roof-framing plan shows curved hoods. Across the opening their
+  // rise follows an arch, which tapers into the main roof towards the ridge.
+  for(let i=0,n=28;i<n;i++){
+   const part=(i+.5)/n*2-1;
+   const at=z+part*half;
+   const cap=roofY(front)+.76*Math.max(0,Math.cos(part*PI/2))**1.8;
+   const slope=Math.atan2(roofY(rear)-cap,rear-front);
+   box((front+rear)/2,(cap+roofY(rear))/2,at,
+    Math.hypot(rear-front,roofY(rear)-cap),.10,hoodWidth/n+.004,slate,'roof',0,0,slope);
+   const from=abs(at-z)<width/2?sillY+height:roofY(front)-.08;
+   if(cap>from)box(front,(cap+from)/2,at,.105,cap-from,hoodWidth/n+.004,plaster,'wall');
+  }
+  const cy=sillY+height/2;
+  box(front,cy,z,.035,height,width,0xaccfe4,'glass');
+  for(const distance of [-width/2,0,width/2])box(front,cy,z+distance,.083,height+.074,.046,walnut,'wood');
+  for(const y of [sillY,sillY+height])box(front,y,z,.086,.041,width+.065,walnut,'wood');
+  // The reveal is open from the room through both roof skins.
+  const inside=x+side*(attic.knee-(sill+.03-attic.low)*(attic.knee-attic.flat)/(attic.high-attic.low));
+  const depth=abs(front-inside)+.23;
+  box((front+inside)/2,sillY-.036,z,depth,.067,width+.12,ivory,'wall');
+  // Pale returns screen the exposed underside of the roof covering.
+  const insideTop=x+side*(attic.knee-(sill+height+.05-attic.low)*
+    (attic.knee-attic.flat)/(attic.high-attic.low));
+  box((front+insideTop)/2,sillY+height+.051,z,abs(front-insideTop)+.045,.055,width+.14,ivory,'wall');
+  for(const sign of [-1,1])
+   box((front+insideTop)/2,sillY+height/2,z+sign*(width/2+.033),abs(front-insideTop),
+       height+.10,.041,ivory,'wall');
+ }
+ roof(x,15.4,span,27.2,eave,rise,true,slate,openings);
+}
 function palaceShell(){
  projections();
  // NID 1983, p. 20. Wall axes offset 0.14 m from dimensioned faces.
@@ -169,7 +211,7 @@ function palaceShell(){
  box(x,y,z,w,.19,d,c,'stone');
  if(y>1)box(x,y-.145,z,w+.055,.087,d+.055,sill,'stone')
  }}
- roof(-9.18,.55,41.32,11.8,eave,6.05);roof(-24.42,11.975,10.84,34.65,eave,5.8,true);roof(16.565,15.4,10.17,27.2,eave,5.65,true);
+ roof(-9.18,.55,41.32,11.8,eave,6.05);roof(-24.42,11.975,10.84,34.65,eave,5.8,true);rightRoof();
  // Garden bay, NID p. 27. The octagonal cap meets the main roof.
  onion(bayX,-6.02,eave,2.39,5.04);
  for(let x of [.63,1.89])for(let b of [0,F])

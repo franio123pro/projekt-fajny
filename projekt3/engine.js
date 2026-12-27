@@ -57,7 +57,29 @@ function shape(g,x,y,z,w,h,d,c,k='plain',rx=0,ry=0,rz=0){
  batches.get(tag).arr.push([tmp.matrix.clone(),new T.Color(c)])
 }
 function box(x,y,z,w,h,d,c,k,rx,ry,rz){shape(boxGeo,x,y,z,w,h,d,c,k,rx,ry,rz)}
-function hit(x,z,w,d,b=0,h=3){colliders.push([x,z,w/2+.205,d/2+.205,b,b+h])}
+// Static collision boxes are shared with the walk tests. The spatial index
+// limits each movement check to local boxes while retaining exact bounds.
+const collisionCellSize=4, collisionCells=new Map(), largeColliders=[];
+function collisionCell(x,z){return Math.floor(x/collisionCellSize)*65536+Math.floor(z/collisionCellSize)}
+function hit(x,z,w,d,b=0,h=3){
+ const halfWidth=w/2+.205,halfDepth=d/2+.205;
+ const bounds=[x,z,halfWidth,halfDepth,b,b+h];
+ colliders.push(bounds);
+ const left=Math.floor((x-halfWidth)/collisionCellSize),right=Math.floor((x+halfWidth)/collisionCellSize);
+ const near=Math.floor((z-halfDepth)/collisionCellSize),far=Math.floor((z+halfDepth)/collisionCellSize);
+ if((right-left+1)*(far-near+1)>64){largeColliders.push(bounds);return}
+ for(let i=left;i<=right;i++)for(let j=near;j<=far;j++){
+  const key=i*65536+j;
+  if(!collisionCells.has(key))collisionCells.set(key,[]);
+  collisionCells.get(key).push(bounds);
+ }
+}
+function blockedByBox(x,z,y){
+ function overlaps([u,v,w,d,b,t]){
+  return y+1.82>b&&y+.16<t&&abs(x-u)<w&&abs(z-v)<d
+ }
+ return !!collisionCells.get(collisionCell(x,z))?.some(overlaps)||largeColliders.some(overlaps);
+}
 function solid(x,y,z,w,h,d,c,k){box(x,y,z,w,h,d,c,k);hit(x,z,w,d,y-h/2,h)}
 function ball(x,y,z,w,h,d,c,k,rx,ry,rz){shape(round,x,y,z,w,h,d,c,k,rx,ry,rz)}
 function rod(x,y,z,w,h,c,k){shape(cyl,x,y,z,w,h,w,c,k)}

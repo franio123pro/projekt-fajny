@@ -33,7 +33,14 @@ if(renderer.software){
   const row=pixels.slice(middle,middle+4*innerWidth);
   assert(new Set(row.filter((_,i)=>i%4===0)).size>8,'empty scene '+i)
  }
- console.log('CPU fallback OK')
+ sc.updateMatrixWorld(true);
+ for(const window of atticWindows){
+  const y=attic.level+atticGlazing.sill+atticGlazing.height/2;
+  const ray=new T.Raycaster(V(attic.centre,y,window.z+.18),V(window.side,0,0),0,5.6);
+  const hits=ray.intersectObjects(sc.children,true);
+  assert.equal(hits[0]?.object.userData.surface,'glass','blocked attic window at '+window.z);
+ }
+ console.log('CPU fallback and four attic window openings OK')
 }
 for(let [i,s] of stops.entries()){
  jump(i);

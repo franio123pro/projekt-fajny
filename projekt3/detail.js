@@ -152,10 +152,35 @@ function panels(side,p,a,b,y,h=1.1,tone=0xca905d){
  }
  for(let v of [.08,h-.08,h])B((a+b)/2,v,b-a,.075,.17)
 }
-function roof(x,z,w,d,y,H,across=false,col=slate){
+// Split only the affected stretches of a sloping plane. The openings
+// leave real gaps in the roof mesh for the room-side reveals.
+function pitchedPanels(x1,x2,z1,z2,height,openings,thickness,color,material){
+ const edges=[z1,z2,...openings.flatMap(o=>[o.z1,o.z2])].sort((a,b)=>a-b);
+ function panel(a,b,c,d){
+  if(b-a<.0001||d-c<.0001)return;
+  const h1=height(a),h2=height(b),slope=Math.atan2(h2-h1,b-a);
+  box((a+b)/2,(h1+h2)/2,(c+d)/2,Math.hypot(b-a,h2-h1),thickness,d-c,
+      color,material,0,0,slope);
+ }
+ for(let i=1;i<edges.length;i++){
+  const c=edges[i-1],d=edges[i],mid=(c+d)/2;
+  const slots=openings.filter(o=>o.z1<mid&&mid<o.z2).sort((a,b)=>a.x1-b.x1);
+  let start=x1;
+  for(const slot of slots){
+   panel(start,slot.x1,c,d);
+   start=slot.x2;
+  }
+  panel(start,x2,c,d);
+ }
+}
+function roof(x,z,w,d,y,H,across=false,col=slate,openings=[]){
  let a=(across?w:d)/2+.36,r=Math.atan2(H,a),l=Math.hypot(H,a);
  for(let s of [-1,1]){
- if(across)box(x+s*a*.5,y+H/2,z,l,.18,d+.74,col,'roof',0,0,-r*s)
+ if(across&&openings.length){
+  const edge=x+s*a;
+  pitchedPanels(Math.min(x,edge),Math.max(x,edge),z-(d+.74)/2,z+(d+.74)/2,
+   u=>y+H*(1-abs(u-x)/a),openings.filter(o=>o.side===s),.18,col,'roof');
+ }else if(across)box(x+s*a*.5,y+H/2,z,l,.18,d+.74,col,'roof',0,0,-r*s)
  else box(x,y+H/2,z+s*a*.5,w+.74,.18,l,col,'roof',s*r)
  }
  box(x,y+H,z,across?.22:w+.8,.22,across?d+.8:.22,col,'roof');

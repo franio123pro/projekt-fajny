@@ -123,3 +123,9 @@ Wartości w centymetrach opisują geometrię modelu. Piksel oryginalnego skanu o
 ## Prawe poddasze według projektu adaptacji
 
 Na II piętrze w modelu są dwie sale z osobnymi drzwiami z korytarza. Nazwy i numery 14–18 pochodzą z rysunku projektowego. Pomieszczenia 16 i 17 pozostają bez wyposażenia ze względu na różnicę między rysunkiem a zakresem zamówienia. Schody biegną przy zewnętrznej ścianie i skręcają ku korytarzowi. Układ wymaga porównania z dokumentacją powykonawczą. [Projekt i dokumenty przetargowe](../dokumentacja/README.md#adaptacja-prawego-poddasza-pałacu-z-2018-r).
+
+## Pomiar płynności spaceru
+
+`python3 verify_firefox.py --pomiar` odtwarza tę samą trasę od wejścia przez hol do Błękitnej Laguny i z powrotem. Raportuje rozdzielczość okna, średnią liczbę klatek na sekundę, 95. percentyl czasu klatki i średni czas aktualizacji pozycji. Trasa wymaga drożnych przejść i uruchamia pełne renderowanie WebGL. Wynik dotyczy tej trasy i danego komputera.
+
+Na RTX 3060 w systemowym Firefoksie przy oknie 1280 × 887 próba 425 klatek dała 60,38 kl./s przed zmianą i 59,93 kl./s po zmianie. 95. percentyl pozostał na 17 ms. Średni czas aktualizacji pozycji spadł z 0,117 ms do 0,016 ms po sprawdzaniu kolizji w lokalnych komórkach.

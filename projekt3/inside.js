@@ -16,6 +16,17 @@ const attic = {
 // The tender specifies boarding over the collar ties and a ceiling hatch
 // from the corridor. Its footprint follows the current roof lining; the
 // exact hatch position, size and collar elevation are unmeasured.
+// Four bowed openings shared by the adaptation plan and the roof-framing
+// drawing. Their longitudinal axes are read against the stair risalit.
+const atticWindows=[
+ {side:-1,z:14.18},{side:1,z:14.93},
+ {side:-1,z:25.04},{side:1,z:24.27}
+];
+const atticGlazing={width:.90,height:.45,sill:1.70,hoodWidth:2.38};
+function atticLiningHeight(x){
+ return attic.level+attic.high-(attic.high-attic.low)*
+  Math.max(0,abs(x-attic.centre)-attic.flat)/(attic.knee-attic.flat);
+}
 const atticHatch={x:14.94,z:19.2,width:.66,length:.82};
 const atticTechnical={
  x1:attic.centre-attic.flat,x2:attic.centre+attic.flat,
@@ -263,11 +274,18 @@ function buildAttic(){
  buildAtticStairs();
  const {level,centre,knee,flat,low,high,near,far,northWall,southWall,
   passageX,servicesX,serviceSplit,serviceNorth}=attic;
- const angle=Math.atan2(high-low,knee-flat);
- for(const sign of [-1,1]){
-  wall(1,centre+sign*knee,near,far,level,[],cream,low);
-  box(centre+sign*(flat+knee)/2,level+(high+low)/2,(near+far)/2,
-      Math.hypot(high-low,knee-flat)+.08,.12,far-near,white,'wall',0,0,-sign*angle);
+ const {sill,height,width}=atticGlazing;
+ const slope=(high-low)/(knee-flat);
+ const lowOffset=knee-(sill-low)/slope,highOffset=knee-(sill+height-low)/slope;
+ for(const side of [-1,1]){
+  const kneeX=centre+side*knee,flatX=centre+side*flat;
+  wall(1,kneeX,near,far,level,[],cream,low);
+  const a=centre+side*lowOffset,b=centre+side*(highOffset-.12);
+  const openings=atticWindows.filter(window=>window.side===side).map(({z})=>({
+   x1:Math.min(a,b),x2:Math.max(a,b),z1:z-width/2-.06,z2:z+width/2+.06
+  }));
+  pitchedPanels(Math.min(kneeX,flatX),Math.max(kneeX,flatX),near,far,
+   atticLiningHeight,openings,.12,white,'wall');
  }
  const deck=atticTechnical,hatch=atticHatch;
  const hatchLeft=hatch.x-hatch.width/2,hatchRight=hatch.x+hatch.width/2;

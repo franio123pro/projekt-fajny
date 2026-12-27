@@ -144,6 +144,11 @@ function showView(which){
  let a=side?p:f,c=side?f:p,u=side?p:t,v=side?t:p;
  svg+='<path d="M'+a+' '+c+'L'+u+' '+v+'" stroke="'+(isWindow?'#8aaba4':'#43504b')+'" stroke-width="'+(isWindow?.105:.187)+'" fill="none" pointer-events="none"/>'
  }
+
+ if(upper)for(const window of atticWindows){
+  const x=attic.centre+window.side*attic.knee,w=atticGlazing.width;
+  svg+='<path d="M'+x+' '+(window.z-w/2)+'v'+w+'" stroke="#739da9" stroke-width=".28"/>';
+ }
  if(!air&&palaceFloor(y)===which-1&&x>-29.84&&x<21.65&&z>=-7.9&&z<31){
  svg+='<g pointer-events="none" transform="translate('+x+' '+z+') rotate('+(-yaw*180/PI)+')"><path d="M-.62 -.43 L0 -1.72 L.62 -.43Z" fill="#df552d"/><circle fill="#df552d" stroke="#fff" stroke-width=".15" r=".5"/></g>'
  }
