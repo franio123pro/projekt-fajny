@@ -12,7 +12,7 @@ Status: the plan data is corrected and checked. **The Blender model, the room gr
 | `data/processed/plans/palace_ground_corrected.json` | Ground floor walls, partitions, openings, rooms |
 | `data/processed/plans/palace_first_corrected.json` | First floor, same structure |
 | [`qa_palace_ground_corrected.png`](../plany/qa_palace_ground_corrected.png), [`qa_palace_first_corrected.png`](../plany/qa_palace_first_corrected.png) | The data drawn over the scans, for checking by eye |
-| [`preview_palace_ground_corrected.png`](../plany/preview_palace_ground_corrected.png) | Test build of the ground floor walls in Blender, cut open at the top |
+| `preview_palace_ground_corrected.png` (usunięty z tej gałęzi) | Test build of the ground floor walls in Blender, cut open at the top |
 | `scripts/07c_correct_palace_plans.py` | Regenerates the two JSON files and the two QA images |
 | `tests/test_palace_plans_corrected.py` | 11 checks on the data |
 
@@ -34,7 +34,7 @@ Red: walls. Purple: thin partitions. Dark green (E1-E8): entrances. Light green:
 
 **Ground floor walls, test build in Blender**
 
-![Ground floor walls in 3D](../plany/preview_palace_ground_corrected.png)
+(Render usunięty z tej gałęzi.)
 
 ## 2. What changed from Gemini's data
 
