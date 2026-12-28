@@ -1,0 +1,551 @@
+"""
+Faza 4B: Modelowanie 1:1 pozostałych budynków kampusu PZS Nr 1 w Krzyżowicach w Blenderze 5.3
+(Etap 2 i 3: Willa W11-W15, Sala Gimnastyczna SG ze sklepieniem łukowym, Stajnia KZ ze sklepieniami krzyżowymi,
+Internat z 8 lukarnami i Stołówką, Oficyny GZ/CKM, Spichlerz, Park Maszynowy, Pawilon Parkowy).
+
+Tworzy:
+  - blender/04_campus_buildings.blend
+  - app/public/models/campus_buildings.glb
+  - app/public/models/campus_doors.json
+"""
+import json
+import math
+import sys
+from pathlib import Path
+import bpy
+import bmesh
+from mathutils import Vector
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from blender_materials import create_material_palette
+
+PROC_DIR = ROOT / "data" / "processed"
+MODELS_OUT = ROOT / "app" / "public" / "models"
+MODELS_OUT.mkdir(parents=True, exist_ok=True)
+
+
+class LocalBoxFrame:
+    """Oriented local (u, v, z) frame centered at a building's LiDAR/BDOT10k centroid & principal axis."""
+    def __init__(self, b: dict, yaw_override_deg: float | None = None):
+        self.cx, self.cy = b["centroid"]
+        self.zg = b["z_ground"]
+        ang = math.radians(yaw_override_deg if yaw_override_deg is not None else b["angle_deg"])
+        self.theta = ang
+        self.ca, self.sa = math.cos(ang), math.sin(ang)
+
+    def pt(self, u: float, v: float, z: float) -> Vector:
+        return Vector((
+            self.cx + u * self.ca - v * self.sa,
+            self.cy + u * self.sa + v * self.ca,
+            self.zg + z,
+        ))
+
+
+def add_box(bm, fr: LocalBoxFrame, u0, v0, z0, u1, v1, z1, mat_idx=0, uv_tile=2.2):
+    if abs(u1 - u0) < 1e-4 or abs(v1 - v0) < 1e-4 or abs(z1 - z0) < 1e-4:
+        return
+    ua, ub = min(u0, u1), max(u0, u1)
+    va, vb = min(v0, v1), max(v0, v1)
+    za, zb = min(z0, z1), max(z0, z1)
+    cs = [
+        fr.pt(ua, va, za), fr.pt(ub, va, za), fr.pt(ub, vb, za), fr.pt(ua, vb, za),
+        fr.pt(ua, va, zb), fr.pt(ub, va, zb), fr.pt(ub, vb, zb), fr.pt(ua, vb, zb),
+    ]
+    vs = [bm.verts.new(c) for c in cs]
+    uv_layer = bm.loops.layers.uv.verify()
+    for idxs, (w, h) in [
+        ((0, 3, 2, 1), (ub - ua, vb - va)), ((4, 5, 6, 7), (ub - ua, vb - va)),
+        ((0, 1, 5, 4), (ub - ua, zb - za)), ((2, 3, 7, 6), (ub - ua, zb - za)),
+        ((1, 2, 6, 5), (vb - va, zb - za)), ((3, 0, 4, 7), (vb - va, zb - za)),
+    ]:
+        f = bm.faces.new([vs[i] for i in idxs])
+        f.material_index = mat_idx
+        su, sv = w / uv_tile, h / uv_tile
+        for loop, uv in zip(f.loops, [(0, 0), (su, 0), (su, sv), (0, sv)]):
+            loop[uv_layer].uv = uv
+
+
+def add_cyl(bm, fr: LocalBoxFrame, uc, vc, z0, z1, r_bot, r_top, segs=16, mat_idx=0, uv_tile=2.0):
+    uv_layer = bm.loops.layers.uv.verify()
+    bot = [bm.verts.new(fr.pt(uc + r_bot * math.cos(2 * math.pi * i / segs),
+                              vc + r_bot * math.sin(2 * math.pi * i / segs), z0)) for i in range(segs)]
+    top = [bm.verts.new(fr.pt(uc + r_top * math.cos(2 * math.pi * i / segs),
+                              vc + r_top * math.sin(2 * math.pi * i / segs), z1)) for i in range(segs)]
+    for i in range(segs):
+        j = (i + 1) % segs
+        f = bm.faces.new([bot[i], bot[j], top[j], top[i]])
+        f.material_index = mat_idx
+        u0, u1 = i / segs * 4.0, (i + 1) / segs * 4.0
+        v1 = (z1 - z0) / uv_tile
+        for loop, uv in zip(f.loops, [(u0, 0), (u1, 0), (u1, v1), (u0, v1)]):
+            loop[uv_layer].uv = uv
+    if r_top > 0.02:
+        ft = bm.faces.new(top)
+        ft.material_index = mat_idx
+    if r_bot > 0.02:
+        fb = bm.faces.new(list(reversed(bot)))
+        fb.material_index = mat_idx
+
+
+def add_pitched_roof(bm, fr: LocalBoxFrame, u0, v0, u1, v1, z_eave, z_ridge, mat_roof, mat_gable, overhang=0.45):
+    uv_layer = bm.loops.layers.uv.verify()
+    ua, ub = u0 - overhang, u1 + overhang
+    va, vb = v0 - overhang, v1 + overhang
+    vm = 0.5 * (v0 + v1)
+    p00 = bm.verts.new(fr.pt(ua, va, z_eave))
+    p10 = bm.verts.new(fr.pt(ub, va, z_eave))
+    p01 = bm.verts.new(fr.pt(ua, vb, z_eave))
+    p11 = bm.verts.new(fr.pt(ub, vb, z_eave))
+    rw = bm.verts.new(fr.pt(ua, vm, z_ridge))
+    re = bm.verts.new(fr.pt(ub, vm, z_ridge))
+    sl = math.hypot(vm - va, z_ridge - z_eave) / 2.2
+    sp = (ub - ua) / 2.2
+    for verts in [(p00, p10, re, rw), (p11, p01, rw, re)]:
+        f = bm.faces.new(verts)
+        f.material_index = mat_roof
+        for loop, uv in zip(f.loops, [(0, 0), (sp, 0), (sp, sl), (0, sl)]):
+            loop[uv_layer].uv = uv
+    for verts in [(p01, p00, rw), (p10, p11, re)]:
+        f = bm.faces.new(verts)
+        f.material_index = mat_gable
+
+
+def add_wall_with_door(bm, fr, axis, fixed, t, s0, s1, z0, z1, door_c, door_w, door_h, mat_idx, z_door_base=0.25):
+    """Build wall segment with a clean walkable doorway opening."""
+    da, db = door_c - door_w * 0.5, door_c + door_w * 0.5
+    if axis == "u":
+        add_box(bm, fr, s0, fixed - t * 0.5, z0, da, fixed + t * 0.5, z1, mat_idx)
+        add_box(bm, fr, db, fixed - t * 0.5, z0, s1, fixed + t * 0.5, z1, mat_idx)
+        add_box(bm, fr, da, fixed - t * 0.5, z_door_base + door_h, db, fixed + t * 0.5, z1, mat_idx)
+    else:
+        add_box(bm, fr, fixed - t * 0.5, s0, z0, fixed + t * 0.5, da, z1, mat_idx)
+        add_box(bm, fr, fixed - t * 0.5, db, z0, fixed + t * 0.5, s1, z1, mat_idx)
+        add_box(bm, fr, fixed - t * 0.5, da, z_door_base + door_h, fixed + t * 0.5, db, z1, mat_idx)
+
+
+def add_quad_fit(bm, fr: LocalBoxFrame, p00, p10, p11, p01, mat_idx=0):
+    vs = [bm.verts.new(fr.pt(*p)) for p in (p00, p10, p11, p01)]
+    f = bm.faces.new(vs)
+    f.material_index = mat_idx
+    uv_l = bm.loops.layers.uv.verify()
+    for loop, uv in zip(f.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
+        loop[uv_l].uv = uv
+
+
+def add_ogee_cap(bm, fr: LocalBoxFrame, uc, vc, r_base, z_base, height, mat_dome, mat_finial, segs=20):
+    profile = [(0.0, 1.06), (0.14, 1.02), (0.30, 0.86), (0.48, 0.64), (0.68, 0.38), (0.86, 0.18), (1.0, 0.03)]
+    uv_l = bm.loops.layers.uv.verify()
+    rings = [[bm.verts.new(fr.pt(uc + r_base * sc * math.cos(2 * math.pi * i / segs),
+                                 vc + r_base * sc * math.sin(2 * math.pi * i / segs),
+                                 z_base + height * fz)) for i in range(segs)] for fz, sc in profile]
+    for r in range(len(rings) - 1):
+        for i in range(segs):
+            j = (i + 1) % segs
+            f = bm.faces.new([rings[r][i], rings[r][j], rings[r + 1][j], rings[r + 1][i]])
+            f.material_index = mat_dome
+            f.smooth = True
+            for loop, uv in zip(f.loops, [(i / segs * 4, r * 0.4), ((i + 1) / segs * 4, r * 0.4),
+                                          ((i + 1) / segs * 4, (r + 1) * 0.4), (i / segs * 4, (r + 1) * 0.4)]):
+                loop[uv_l].uv = uv
+    add_cyl(bm, fr, uc, vc, z_base + height, z_base + height + 1.25, 0.05, 0.015, 8, mat_finial, 1.0)
+
+
+def add_windows_row(bm, fr, axis, coord, s_positions, z_bot, z_top, w, out_sign, mat_frame, mat_glass, mat_sand):
+    for sc in s_positions:
+        zm = z_bot + (z_top - z_bot) * 0.64
+        if axis == "u":
+            y = coord + out_sign * 0.24
+            add_box(bm, fr, sc - w * 0.5 - 0.14, y - 0.10, z_bot - 0.12, sc + w * 0.5 + 0.14, y + 0.10, z_bot + 0.02, mat_sand, 1.0)
+            add_box(bm, fr, sc - w * 0.5 - 0.12, y - 0.08, z_top, sc + w * 0.5 + 0.12, y + 0.08, z_top + 0.14, mat_sand, 1.0)
+            add_box(bm, fr, sc - w * 0.5, y - 0.05, z_bot, sc + w * 0.5, y + 0.05, z_top, mat_frame, 1.0)
+            add_box(bm, fr, sc - w * 0.44, y + out_sign * 0.02 - 0.02, z_bot + 0.07, sc + w * 0.44, y + out_sign * 0.02 + 0.02, z_top - 0.07, mat_glass, 1.5)
+            # Cross mullions
+            add_box(bm, fr, sc - 0.03, y + out_sign * 0.03 - 0.02, z_bot + 0.05, sc + 0.03, y + out_sign * 0.03 + 0.02, z_top - 0.05, mat_frame, 1.0)
+            add_box(bm, fr, sc - w * 0.46, y + out_sign * 0.03 - 0.02, zm - 0.025, sc + w * 0.46, y + out_sign * 0.03 + 0.02, zm + 0.025, mat_frame, 1.0)
+        else:
+            x = coord + out_sign * 0.24
+            add_box(bm, fr, x - 0.10, sc - w * 0.5 - 0.14, z_bot - 0.12, x + 0.10, sc + w * 0.5 + 0.14, z_bot + 0.02, mat_sand, 1.0)
+            add_box(bm, fr, x - 0.08, sc - w * 0.5 - 0.12, z_top, x + 0.08, sc + w * 0.5 + 0.12, z_top + 0.14, mat_sand, 1.0)
+            add_box(bm, fr, x - 0.05, sc - w * 0.5, z_bot, x + 0.05, sc + w * 0.5, z_top, mat_frame, 1.0)
+            add_box(bm, fr, x + out_sign * 0.02 - 0.02, sc - w * 0.44, z_bot + 0.07, x + out_sign * 0.02 + 0.02, sc + w * 0.44, z_top - 0.07, mat_glass, 1.5)
+            add_box(bm, fr, x + out_sign * 0.03 - 0.02, sc - 0.03, z_bot + 0.05, x + out_sign * 0.03 + 0.02, sc + 0.03, z_top - 0.05, mat_frame, 1.0)
+            add_box(bm, fr, x + out_sign * 0.03 - 0.02, sc - w * 0.46, zm - 0.025, x + out_sign * 0.03 + 0.02, sc + w * 0.46, zm + 0.025, mat_frame, 1.0)
+
+
+def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
+    mat_list = [
+        mats["plaster_cream"],      # 0
+        mats["plaster_villa"],      # 1
+        mats["plaster_gym"],        # 2
+        mats["plaster_white"],      # 3
+        mats["plaster_logistics"],  # 4
+        mats["sandstone"],          # 5
+        mats["brick_gothic"],       # 6
+        mats["roof_slate"],         # 7
+        mats["roof_terracotta"],    # 8
+        mats["window_frame_white"], # 9
+        mats["glass_window"],       # 10
+        mats["parquet_oak"],        # 11
+        mats["gym_parquet"],        # 12
+        mats["stolowka_tiles"],     # 13
+        mats["cobble_granite"],     # 14
+        mats["oak_dark"],           # 15
+        mats["wood_desk"],          # 16
+        mats["wrought_iron"],       # 17
+        mats["lamp_warm"],          # 18
+        mats["mat_gym_green"],      # 19
+        mats["chair_green"],        # 20
+        mats["chair_orange"],       # 21
+        mats["chair_red"],          # 22
+        mats["steel_lab"],          # 23
+        mats["stable_blue"],        # 24
+        mats["chalkboard_green"],   # 25
+        mats["whiteboard"],         # 26
+        mats["copper_aged"],        # 27
+        mats["spichlerz_plaster"],  # 28 - Real weathered Spichlerz plaster photo!
+        mats["logistics_charts"],   # 29 - Real Logistics wall charts photo!
+        mats["brick_vault"],        # 30 - Real red-brick vault masonry (TikTok)!
+        mats["window_frame_wood"],  # 31 - Authentic dark brown heritage window frames!
+    ]
+    b_map = {b["uid"]: b for b in buildings}
+    bm = bmesh.new()
+    doors = []
+
+    def reg_door(did, label, fr: LocalBoxFrame, u, v, z, yaw_off, w=1.5, h=2.5, double=True):
+        p = fr.pt(u, v, z)
+        doors.append({
+            "id": did, "label": label,
+            "hinge_world": [round(p.x, 3), round(p.y, 3), round(p.z, 3)],
+            "yaw_rad": round(fr.theta + yaw_off, 4),
+            "width_m": w, "height_m": h, "double": double,
+        })
+
+    # =========================================================================
+    # 1. WILLA PAŁACOWA (bldg_067, ul. Główna 2c — W11..W15 + Round Corner Turret!)
+    #    Matches yt_qotwLqKQLmM frame_10 & frame_11: pale-yellow neo-baroque villa!
+    # =========================================================================
+    bw = b_map["bldg_067"]
+    fw = LocalBoxFrame(bw)
+    hl, hw = bw["length_m"] * 0.5, bw["width_m"] * 0.5  # ~10.56 x 7.61 m
+    he, hr = bw["h_eave_m"], bw["h_ridge_m"]            # ~7.6m eave, 12.9m ridge
+    # Walkable Ground & First Floor Slabs
+    add_box(bm, fw, -hl, -hw, -0.5, hl, hw, 0.30, 11, 2.2)
+    add_box(bm, fw, -hl + 0.3, -hw + 0.3, 3.80, hl - 0.3, hw - 0.3, 4.05, 11, 2.2)
+    # Leave stairwell slot on First Floor (u in [-2.0, 2.0], v in [2.5, 6.8]) — add staircase steps!
+    for i in range(18):
+        add_box(bm, fw, -1.6 + i * 0.18, 4.5, 0.30 + i * 0.20, -1.40 + i * 0.18, 6.6, 0.50 + i * 0.20, 15, 1.2)
+    # Outer walls with walkable main doorway facing courtyard/East!
+    add_wall_with_door(bm, fw, "u", -hw, 0.42, -hl, hl, -0.5, he, 0.0, 1.8, 2.6, 1, 0.30)
+    reg_door("door_willa_main", "Wejście do Willi (Sale W11–W15)", fw, -0.9, -hw, 0.30, 0.0, 1.8, 2.6, True)
+    add_box(bm, fw, -hl, hw - 0.42, -0.5, hl, hw, he, 1, 2.8)
+    add_box(bm, fw, -hl, -hw, -0.5, -hl + 0.42, hw, he, 1, 2.8)
+    add_box(bm, fw, hl - 0.42, -hw, -0.5, hl, hw, he, 1, 2.8)
+    # Sandstone plinth & cornices
+    add_box(bm, fw, -hl - 0.12, -hw - 0.12, -0.5, hl + 0.12, hw + 0.12, 0.65, 5, 2.0)
+    add_box(bm, fw, -hl - 0.18, -hw - 0.18, he - 0.22, hl + 0.18, hw + 0.18, he + 0.12, 5, 2.0)
+    # Windows on all 4 faces
+    win_u = [-7.2, -3.6, 3.6, 7.2]
+    add_windows_row(bm, fw, "u", -hw, win_u, 1.15, 2.85, 1.35, -1.0, 9, 10, 5)
+    add_windows_row(bm, fw, "u", -hw, win_u, 4.85, 6.55, 1.35, -1.0, 9, 10, 5)
+    add_windows_row(bm, fw, "u", hw, win_u, 1.15, 2.85, 1.35, 1.0, 9, 10, 5)
+    add_windows_row(bm, fw, "u", hw, win_u, 4.85, 6.55, 1.35, 1.0, 9, 10, 5)
+    # Iconic Round Corner Turret with Smooth Contoured Baroque Ogee Cupola + Copper Spire (yt_qotwLqKQLmM frame_11!)
+    add_cyl(bm, fw, -hl + 0.4, -hw + 0.4, -0.5, he + 0.4, 2.35, 2.35, 22, 1, 2.4)
+    add_ogee_cap(bm, fw, -hl + 0.4, -hw + 0.4, 2.45, he + 0.4, 3.65, 7, 27, segs=22)
+    # Hipped/Gabled dark slate roof
+    add_pitched_roof(bm, fw, -hl, -hw, hl, hw, he, hr, 7, 1, 0.55)
+    # Walkable Interiors inside Willa:
+    # - W11 Hotel Reception Desk + checkered hospitality accent column (14_pracownie_hotelarskie_02!)
+    add_box(bm, fw, -8.5, -5.5, 0.30, -4.5, -4.6, 1.35, 15, 1.2)  # Hotel reception desk
+    add_box(bm, fw, -3.0, -3.5, 0.30, -2.3, -2.8, 3.80, 17, 1.0)  # Checkered accent pillar
+    # - W14/W15 Logistics classrooms on 1st floor with forest-green walls + REAL logistics charts photo!
+    add_box(bm, fw, -hl + 0.45, -hw + 0.45, 4.05, hl - 0.45, -hw + 0.55, he - 0.1, 4, 2.2)
+    add_quad_fit(bm, fw, (-7.0, -hw + 0.58, 5.2), (-2.2, -hw + 0.58, 5.2), (-2.2, -hw + 0.58, 6.6), (-7.0, -hw + 0.58, 6.6), 29)
+    add_quad_fit(bm, fw, (2.2, -hw + 0.58, 5.2), (7.0, -hw + 0.58, 5.2), (7.0, -hw + 0.58, 6.6), (2.2, -hw + 0.58, 6.6), 29)
+    for dx in (-6.5, -2.5, 2.5, 6.0):
+        for dy in (-4.5, -1.5, 1.5):
+            add_box(bm, fw, dx - 0.7, dy - 0.35, 1.04, dx + 0.7, dy + 0.35, 1.10, 16, 1.2)
+            add_box(bm, fw, dx - 0.7, dy - 0.35, 4.78, dx + 0.7, dy + 0.35, 4.84, 16, 1.2)
+    add_box(bm, fw, -2.0, -hw + 0.58, 5.1, 2.0, -hw + 0.65, 6.4, 26, 1.5)  # Whiteboard
+    for lu in (-5.0, 0.0, 5.0):
+        add_box(bm, fw, lu - 0.8, 0.0, 3.68, lu + 0.8, 0.25, 3.76, 18, 1.0)
+        add_box(bm, fw, lu - 0.8, 0.0, he - 0.22, lu + 0.8, 0.25, he - 0.14, 18, 1.0)
+
+    # =========================================================================
+    # 2. SALA GIMNASTYCZNA (bldg_066, SG — ICONIC BARREL-VAULTED ARCHED CEILING!)
+    #    Matches 5_sala_gimnastyczna_01_600x500.jpg & yt_Px1U7wt6xeY frame_08/13!
+    # =========================================================================
+    bg = b_map["bldg_066"]
+    fg = LocalBoxFrame(bg)
+    gl, gw = bg["length_m"] * 0.5, bg["width_m"] * 0.5  # ~14.5 x 5.1 m
+    ge, gr = bg["h_eave_m"], bg["h_ridge_m"]            # ~7.24m eave, 9.31m ridge
+    # Sports parquet floor (with red/white court boundary stripes!)
+    add_box(bm, fg, -gl, -gw, -0.5, gl, gw, 0.25, 12, 2.4)
+    add_box(bm, fg, -gl + 1.5, -gw + 1.0, 0.255, gl - 1.5, -gw + 1.08, 0.262, 22, 1.0)
+    add_box(bm, fg, -gl + 1.5, gw - 1.08, 0.255, gl - 1.5, gw - 1.0, 0.262, 22, 1.0)
+    add_box(bm, fg, -0.05, -gw + 1.0, 0.255, 0.05, gw - 1.0, 0.262, 3, 1.0)
+    # Outer cream/warm-yellow walls with wide entrance door facing courtyard (West side!)
+    add_wall_with_door(bm, fg, "u", -gw, 0.42, -gl, gl, -0.5, ge, -4.0, 2.2, 2.7, 2, 0.25)
+    reg_door("door_gym_main", "Wejście do Sali Gimnastycznej (SG)", fg, -5.1, -gw, 0.25, 0.0, 2.2, 2.7, True)
+    add_box(bm, fg, -gl, gw - 0.42, -0.5, gl, gw, ge, 2, 2.8)
+    add_box(bm, fg, -gl, -gw, -0.5, -gl + 0.42, gw, gr - 0.3, 2, 2.8)
+    add_box(bm, fg, gl - 0.42, -gw, -0.5, gl, gw, gr - 0.3, 2, 2.8)
+    # Iconic Interior Barrel-Vaulted Ceiling + 6 Transverse Arched Structural Ribs (5_sala_gimnastyczna_01!)
+    n_arch = 12
+    uv_l = bm.loops.layers.uv.verify()
+    z_spring = 4.6
+    r_vault = gw - 0.42
+    for seg in range(n_arch):
+        a0 = math.pi * seg / n_arch
+        a1 = math.pi * (seg + 1) / n_arch
+        v0, z0 = -r_vault * math.cos(a0), z_spring + r_vault * 0.72 * math.sin(a0)
+        v1, z1 = -r_vault * math.cos(a1), z_spring + r_vault * 0.72 * math.sin(a1)
+        p0 = bm.verts.new(fg.pt(-gl + 0.42, v0, z0))
+        p1 = bm.verts.new(fg.pt(gl - 0.42, v0, z0))
+        p2 = bm.verts.new(fg.pt(gl - 0.42, v1, z1))
+        p3 = bm.verts.new(fg.pt(-gl + 0.42, v1, z1))
+        f = bm.faces.new([p0, p3, p2, p1])  # inward facing barrel vault shell
+        f.material_index = 2
+        f.smooth = True
+        for loop, uv in zip(f.loops, [(0, 0), (0, 1), (8, 1), (8, 0)]):
+            loop[uv_l].uv = uv
+    # Transverse ribs along barrel vault (sandstone/cream contrast, NOT blinding white!) + lamps
+    for ru in [-10.0, -5.0, 0.0, 5.0, 10.0]:
+        for seg in range(n_arch):
+            a = math.pi * (seg + 0.5) / n_arch
+            vc = -r_vault * 0.96 * math.cos(a)
+            zc = z_spring + r_vault * 0.68 * math.sin(a)
+            add_box(bm, fg, ru - 0.16, vc - 0.25, zc - 0.18, ru + 0.16, vc + 0.25, zc + 0.18, 5, 1.0)
+        add_box(bm, fg, ru - 0.55, -0.22, z_spring + r_vault * 0.66, ru + 0.55, 0.22, z_spring + r_vault * 0.72, 18, 1.0)
+    # Dark green protective wall mats along both ends + wooden gymnastic wall bars (drabinki) + basketball hoops + volleyball net!
+    add_box(bm, fg, -gl + 0.44, -gw + 0.8, 0.25, -gl + 0.54, gw - 0.8, 2.25, 19, 1.5)
+    add_box(bm, fg, gl - 0.54, -gw + 0.8, 0.25, gl - 0.44, gw - 0.8, 2.25, 19, 1.5)
+    # Basketball backboards & hoops at both ends
+    for sgn in (-1.0, 1.0):
+        bx = sgn * (gl - 1.1)
+        add_box(bm, fg, bx - 0.06, -0.95, 2.95, bx + 0.06, 0.95, 4.05, 3, 1.0)
+        add_box(bm, fg, bx - sgn * 0.48, -0.24, 3.02, bx, 0.24, 3.09, 22, 0.5)
+    # Wooden wall bars (drabinki) along side wall
+    for wu in [-8.5, -6.5, -4.5, 4.5, 6.5, 8.5]:
+        add_box(bm, fg, wu - 0.45, gw - 0.60, 0.30, wu - 0.38, gw - 0.45, 2.90, 16, 1.0)
+        add_box(bm, fg, wu + 0.38, gw - 0.60, 0.30, wu + 0.45, gw - 0.45, 2.90, 16, 1.0)
+        for rz in [0.55 + r * 0.24 for r in range(10)]:
+            add_box(bm, fg, wu - 0.40, gw - 0.56, rz, wu + 0.40, gw - 0.50, rz + 0.04, 16, 0.5)
+    # Volleyball net across center
+    add_box(bm, fg, -0.04, -gw + 1.2, 0.25, 0.04, -gw + 1.32, 2.55, 17, 1.0)
+    add_box(bm, fg, -0.04, gw - 1.32, 0.25, 0.04, gw - 1.2, 2.55, 17, 1.0)
+    add_box(bm, fg, -0.02, -gw + 1.3, 1.45, 0.02, gw - 1.3, 2.38, 3, 1.0)
+    add_windows_row(bm, fg, "u", -gw, [-10, -6, 0, 4, 8, 11], 2.4, 4.6, 1.6, -1.0, 9, 10, 5)
+    add_windows_row(bm, fg, "u", gw, [-10, -6, -2, 2, 6, 10], 2.4, 4.6, 1.6, 1.0, 9, 10, 5)
+    add_pitched_roof(bm, fg, -gl, -gw, gl, gw, ge, gr, 7, 0, 0.45)
+
+    # =========================================================================
+    # 3. STAJNIA SZKOLNA / OBORA I (bldg_055, dz. 82/39 — KZ)
+    #    Matches 15_stajnia_600x500.jpg: Cross-vaulted central cobble aisle on heavy square pillars!
+    # =========================================================================
+    bs = b_map["bldg_055"]
+    fs = LocalBoxFrame(bs)
+    sl, sw = bs["length_m"] * 0.5, bs["width_m"] * 0.5  # ~25.0 x 7.7 m
+    se, sr = bs["h_eave_m"], bs["h_ridge_m"]            # ~6.57m eave, 9.37m ridge
+    zf_st = 0.72  # Raised cleanly above slight 50m terrain slope so zero NMT clips into aisle!
+    add_box(bm, fs, -sl, -sw, -0.5, sl, sw, zf_st, 14, 1.8)  # Cobblestone stable floor
+    add_wall_with_door(bm, fs, "v", -sl, 0.50, -sw, sw, -0.5, se, 0.0, 3.0, 3.2, 0, zf_st)
+    reg_door("door_stajnia_main", "Wrota Główne Stajni Szkolnej (KZ)", fs, -sl, -1.5, zf_st, math.pi * 0.5, 3.0, 3.2, True)
+    # Gentle cobble approach ramp outside stable doors
+    add_box(bm, fs, -sl - 1.8, -2.0, -0.4, -sl, 2.0, zf_st - 0.25, 14, 1.5)
+    add_box(bm, fs, sl - 0.50, -sw, -0.5, sl, sw, se, 0, 3.0)
+    add_box(bm, fs, -sl, -sw, -0.5, sl, -sw + 0.50, se, 0, 3.0)
+    add_box(bm, fs, -sl, sw - 0.50, -0.5, sl, sw, se, 0, 3.0)
+    add_box(bm, fs, -sl + 0.5, -sw + 0.5, 5.10, sl - 0.5, sw - 0.5, 5.35, 30, 2.5)  # Authentic brick-vault ceiling!
+    # Iconic 2 rows of heavy square pillars + arched transverse vault ribs + wooden/blue horse box stalls!
+    for pu in [-20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0]:
+        for pv in (-2.4, 2.4):
+            add_box(bm, fs, pu - 0.42, pv - 0.42, zf_st, pu + 0.42, pv + 0.42, 5.10, 0, 1.8)
+            add_box(bm, fs, pu - 0.52, pv - 0.52, 4.70, pu + 0.52, pv + 0.52, 5.10, 5, 1.0)
+        # Curved segmental masonry arch rib across stable aisle
+        for ai in range(7):
+            ang = math.pi * (ai + 0.5) / 7.0
+            av = -2.4 + 4.8 * (ai + 0.5) / 7.0
+            az = 4.35 + 0.68 * math.sin(ang)
+            add_box(bm, fs, pu - 0.22, av - 0.38, az - 0.14, pu + 0.22, av + 0.38, 5.10, 5, 1.5)
+        add_box(bm, fs, pu - 0.35, -0.25, 4.50, pu + 0.35, 0.25, 4.60, 18, 1.0)
+    # Horse box wooden partitions & blue-trimmed stable doors on both sides of central aisle!
+    for bu in [-22.5, -17.5, -12.5, -7.5, -2.5, 2.5, 7.5, 12.5, 17.5, 22.5]:
+        for side in (-1.0, 1.0):
+            # Side divider between stalls
+            add_box(bm, fs, bu - 0.08, side * 2.5, zf_st, bu + 0.08, side * (sw - 0.55), zf_st + 1.95, 15, 1.5)
+            # Front stall wall facing aisle with dark wood + signature blue trim (15_stajnia!)
+            if bu < 20.0:
+                add_box(bm, fs, bu + 0.2, side * 2.42 - 0.08, zf_st, bu + 4.8, side * 2.42 + 0.08, zf_st + 1.25, 15, 1.5)
+                add_box(bm, fs, bu + 0.2, side * 2.42 - 0.06, zf_st + 1.25, bu + 4.8, side * 2.42 + 0.06, zf_st + 2.05, 24, 1.2)
+    add_windows_row(bm, fs, "u", -sw, [-18, -12, -6, 0, 6, 12, 18], 2.2, 3.5, 1.4, -1.0, 9, 10, 5)
+    add_windows_row(bm, fs, "u", sw, [-18, -12, -6, 0, 6, 12, 18], 2.2, 3.5, 1.4, 1.0, 9, 10, 5)
+    add_pitched_roof(bm, fs, -sl, -sw, sl, sw, se, sr, 8, 6, 0.45)
+
+    # =========================================================================
+    # 4. INTERNAT I STOŁÓWKA (bldg_010 + bldg_104 — 65m long, 8 dormers, checkered Stołówka!)
+    #    Matches internat_02/03/12.jpg & stolowka1/2/3.jpg!
+    # =========================================================================
+    bi = b_map["bldg_010"]
+    fi = LocalBoxFrame(bi)
+    il, iw = bi["length_m"] * 0.5, bi["width_m"] * 0.5  # ~32.5 x 6.5 m
+    ie, ir = bi["h_eave_m"], bi["h_ridge_m"]            # ~7.3m eave, 12.03m ridge
+    # Ground floor (Stołówka on South half + Dormitory corridor/rooms on North half)
+    add_box(bm, fi, -il, -iw, -0.5, il, iw, 0.28, 13, 1.8)  # Checkered beige/brown Stołówka floor
+    add_box(bm, fi, -il + 0.4, -iw + 0.4, 3.65, il - 0.4, iw - 0.4, 3.90, 11, 2.2)  # 1st floor
+    add_box(bm, fi, -il + 0.4, -iw + 0.4, ie - 0.15, il - 0.4, iw - 0.4, ie + 0.10, 11, 2.2)  # Attic floor
+    # Outer walls with walkable main entrance facing courtyard!
+    add_wall_with_door(bm, fi, "u", -iw, 0.42, -il, il, -0.5, ie, 12.0, 2.0, 2.6, 0, 0.28)
+    reg_door("door_internat_main", "Wejście Główne do Internatu i Stołówki", fi, 11.0, -iw, 0.28, 0.0, 2.0, 2.6, True)
+    add_box(bm, fi, -il, iw - 0.42, -0.5, il, iw, ie, 0, 3.0)
+    add_box(bm, fi, -il, -iw, -0.5, -il + 0.42, iw, ie, 0, 3.0)
+    add_box(bm, fi, il - 0.42, -iw, -0.5, il, iw, ie, 0, 3.0)
+    # 13 Window bays on BOTH long facades (exact match to internat_12.jpg!)
+    win_int = [-27 + i * 4.5 for i in range(13)]
+    add_windows_row(bm, fi, "u", -iw, win_int, 1.10, 2.65, 1.45, -1.0, 9, 10, 5)
+    add_windows_row(bm, fi, "u", -iw, win_int, 4.55, 6.10, 1.45, -1.0, 9, 10, 5)
+    add_windows_row(bm, fi, "u", iw, win_int, 1.10, 2.65, 1.45, 1.0, 9, 10, 5)
+    add_windows_row(bm, fi, "u", iw, win_int, 4.55, 6.10, 1.45, 1.0, 9, 10, 5)
+    add_pitched_roof(bm, fi, -il, -iw, il, iw, ie, ir, 7, 0, 0.45)
+    # Iconic Row of 8 Roof Dormers on BOTH sides of Internat roof (clearly visible on Orto 2025 & internat_02.jpg!)
+    for du in [-24.5 + i * 7.0 for i in range(8)]:
+        for side in (-1.0, 1.0):
+            dv = side * (iw - 1.1)
+            add_box(bm, fi, du - 1.05, dv - 1.1, ie + 0.3, du + 1.05, dv + 1.1, ie + 2.4, 0, 2.0)
+            add_box(bm, fi, du - 0.7, dv + side * 1.12 - 0.05, ie + 0.7, du + 0.7, dv + side * 1.12 + 0.05, ie + 2.0, 9, 1.0)
+            add_box(bm, fi, du - 1.2, dv - 1.25, ie + 2.4, du + 1.2, dv + 1.25, ie + 2.95, 7, 1.5)
+    # Stołówka Interior (matching stolowka1/2/3.jpg: gold-cream columns + tables + colorful green/orange/red chairs!)
+    for cu in (4.0, 10.0, 16.0, 22.0):
+        add_cyl(bm, fi, cu, 0.0, 0.28, 3.65, 0.22, 0.22, 12, 2, 1.5)
+    for tu in (6.0, 10.5, 15.0, 19.5, 24.0):
+        for tv in (-3.2, 2.8):
+            add_box(bm, fi, tu - 0.85, tv - 0.65, 1.00, tu + 0.85, tv + 0.65, 1.07, 16, 1.0)
+            add_box(bm, fi, tu - 0.1, tv - 0.1, 0.28, tu + 0.1, tv + 0.1, 1.00, 17, 1.0)
+            for ci, (cx, cy) in enumerate([(-0.5, -0.9), (0.5, -0.9), (-0.5, 0.9), (0.5, 0.9)]):
+                cmat = [20, 21, 22][int(abs(tu) + ci) % 3]
+                add_box(bm, fi, tu + cx - 0.2, tv + cy - 0.2, 0.72, tu + cx + 0.2, tv + cy + 0.2, 0.78, cmat, 1.0)
+        add_box(bm, fi, tu - 0.5, -0.25, 3.55, tu + 0.5, 0.25, 3.64, 18, 1.0)
+    # Internat Dorm Rooms partition wall & sample furnished rooms on North half (u < 0)
+    add_wall_with_door(bm, fi, "v", 0.0, 0.28, -iw + 0.4, iw - 0.4, 0.28, 3.65, 0.0, 1.6, 2.4, 0, 0.28)
+    for du in (-24.0, -16.0, -8.0):
+        add_box(bm, fi, du - 0.12, 0.8, 0.28, du + 0.12, iw - 0.4, 3.65, 3, 2.5)
+        add_box(bm, fi, du + 1.0, 2.2, 0.28, du + 3.0, 3.2, 0.78, 22, 1.2)  # Dorm bed
+        add_box(bm, fi, du + 4.5, 2.2, 0.28, du + 6.5, 3.2, 0.78, 22, 1.2)
+        add_box(bm, fi, du + 3.2, 4.4, 1.02, du + 4.8, 5.4, 1.08, 16, 1.0)  # Room table
+
+    # =========================================================================
+    # 5. OFICYNY GZ (bldg_023) & CKM (bldg_061) + INTERNAT ANNEX (bldg_104)
+    # =========================================================================
+    for uid, door_id, door_lbl, furn_type in [
+        ("bldg_023", "door_gz_main", "Gabinet Zabiegowy i Laboratorium Wet. (GZ)", "vet"),
+        ("bldg_061", "door_ckm_main", "Pracownia CKM / Służba Pięter", "hotel"),
+        ("bldg_104", "door_int_annex", "Przybudówka Internatu", "none"),
+    ]:
+        bo = b_map[uid]
+        fo = LocalBoxFrame(bo)
+        ol, ow = bo["length_m"] * 0.5, bo["width_m"] * 0.5
+        oe, orid = bo["h_eave_m"], bo["h_ridge_m"]
+        add_box(bm, fo, -ol, -ow, -0.5, ol, ow, 0.28, 11, 2.0)
+        add_wall_with_door(bm, fo, "u", -ow, 0.40, -ol, ol, -0.5, oe, 0.0, 1.6, 2.5, 0, 0.28)
+        reg_door(door_id, door_lbl, fo, -0.8, -ow, 0.28, 0.0, 1.6, 2.5, True)
+        add_box(bm, fo, -ol, ow - 0.40, -0.5, ol, ow, oe, 0, 2.8)
+        add_box(bm, fo, -ol, -ow, -0.5, -ol + 0.40, ow, oe, 0, 2.8)
+        add_box(bm, fo, ol - 0.40, -ow, -0.5, ol, ow, oe, 0, 2.8)
+        add_box(bm, fo, -ol + 0.4, -ow + 0.4, 3.65, ol - 0.4, ow - 0.4, 3.85, 3, 2.5)
+        add_windows_row(bm, fo, "u", -ow, [-ol * 0.55, ol * 0.55], 1.1, 2.6, 1.3, -1.0, 9, 10, 5)
+        add_windows_row(bm, fo, "u", ow, [-ol * 0.55, 0.0, ol * 0.55], 1.1, 2.6, 1.3, 1.0, 9, 10, 5)
+        add_pitched_roof(bm, fo, -ol, -ow, ol, ow, oe, orid, 8 if uid == "bldg_023" else 7, 0, 0.45)
+        if furn_type == "vet":
+            # Stainless steel vet exam tables + lab counter (GZ!)
+            for tx in (-2.5, 2.5):
+                add_box(bm, fo, tx - 0.9, -1.0, 1.05, tx + 0.9, 0.2, 1.14, 23, 1.0)
+                add_box(bm, fo, tx - 0.15, -0.5, 0.28, tx + 0.15, -0.2, 1.05, 23, 1.0)
+            add_box(bm, fo, -4.5, ow - 1.3, 0.28, 4.5, ow - 0.45, 1.15, 3, 1.5)
+            add_box(bm, fo, -1.5, -0.5, 3.55, 1.5, 0.5, 3.64, 18, 1.0)
+        elif furn_type == "hotel":
+            add_box(bm, fo, -3.5, -1.5, 0.28, 3.5, -0.5, 1.35, 15, 1.2)
+            add_box(bm, fo, -1.5, 1.5, 0.28, 1.5, 3.6, 0.85, 22, 1.2)
+            add_box(bm, fo, -1.5, -0.5, 3.55, 1.5, 0.5, 3.64, 18, 1.0)
+
+    # =========================================================================
+    # 6. REMAINING HISTORIC & FARM CAMPUS BUILDINGS (Spichlerz, Ujeżdżalnia, Garaże, Pawilon, Kaplica)
+    # =========================================================================
+    secondary = [
+        ("bldg_012", 28, 8, True),  # Spichlerz (tall 16.6m historic granary with real weathered ochre plaster & stepped gable!)
+        ("bldg_057", 0, 7, False),  # Kryta ujeżdżalnia / stodoła
+        ("bldg_064", 0, 7, False),  # Budynek gospodarczy / zaplecze
+        ("bldg_137", 6, 7, False),  # Park maszynowy / garaże
+        ("bldg_138", 6, 7, False),  # Park maszynowy / garaże
+        ("bldg_139", 6, 7, False),  # Park maszynowy / garaże
+        ("bldg_071", 1, 8, False),  # Pawilon parkowy / dom ogrodnika
+        ("bldg_027", 6, 7, False),  # Kaplica grobowa w parku!
+        ("bldg_031", 0, 7, False),
+        ("bldg_006", 0, 7, False),
+    ]
+    for uid, w_mat, r_mat, stepped_gable in secondary:
+        if uid not in b_map:
+            continue
+        bx = b_map[uid]
+        fx = LocalBoxFrame(bx)
+        xl, xw = bx["length_m"] * 0.5, bx["width_m"] * 0.5
+        xe, xr = bx["h_eave_m"], bx["h_ridge_m"]
+        add_box(bm, fx, -xl, -xw, -0.5, xl, xw, xe, w_mat, 3.0)
+        add_pitched_roof(bm, fx, -xl, -xw, xl, xw, xe, xr, r_mat, w_mat, 0.35)
+        if stepped_gable:
+            # Iconic stepped gable of historic Krzyżowice Granary (Krzyżowice6.k.o.JPG!)
+            for step_i, (zf, wf) in enumerate([(0.0, 1.0), (0.33, 0.72), (0.66, 0.42)]):
+                za = xe + (xr - xe) * zf
+                zb = xe + (xr - xe) * (zf + 0.36)
+                add_box(bm, fx, -xl - 0.35, -xw * wf, za, -xl + 0.15, xw * wf, zb, w_mat, 2.5)
+                add_box(bm, fx, xl - 0.15, -xw * wf, za, xl + 0.35, xw * wf, zb, w_mat, 2.5)
+        # Windows on larger farm/park buildings
+        if xl > 6.0 and xe > 4.0:
+            n_w = max(2, int(xl / 3.5))
+            pos = [-xl * 0.75 + i * (1.5 * xl / max(1, n_w - 1)) for i in range(n_w)]
+            add_windows_row(bm, fx, "u", -xw, pos, 1.4, min(xe - 0.6, 2.9), 1.2, -1.0, 9, 10, 5)
+            add_windows_row(bm, fx, "u", xw, pos, 1.4, min(xe - 0.6, 2.9), 1.2, 1.0, 9, 10, 5)
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("Campus_Buildings_1to1")
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new("Campus_Buildings_1to1", mesh)
+    for m in mat_list:
+        obj.data.materials.append(m)
+    col.objects.link(obj)
+    print(f"  [BLENDER] Built Campus_Buildings_1to1 ({len(mesh.polygons):,} faces, {len(doors)} doors)")
+    return obj, doors
+
+
+def main():
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.context.scene.unit_settings.system = "METRIC"
+    bpy.context.scene.unit_settings.scale_length = 1.0
+
+    buildings = json.loads((PROC_DIR / "campus_buildings_measured.json").read_text(encoding="utf-8"))
+    mats = create_material_palette()
+    col = bpy.data.collections.new("Campus_Buildings")
+    bpy.context.scene.collection.children.link(col)
+
+    _, doors = build_all_campus_buildings(buildings, mats, col)
+    bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "04_campus_buildings.blend"))
+
+    glb_path = MODELS_OUT / "campus_buildings.glb"
+    bpy.ops.export_scene.gltf(
+        filepath=str(glb_path),
+        export_format="GLB",
+        export_texcoords=True,
+        export_normals=True,
+        export_materials="EXPORT",
+        export_image_format="JPEG",
+        export_image_quality=88,
+        export_yup=True,
+    )
+    (MODELS_OUT / "campus_doors.json").write_text(json.dumps(doors, indent=2, ensure_ascii=False), encoding="utf-8")
+    print(f"  [GLB] Exported {glb_path.name} ({glb_path.stat().st_size / 1e6:.2f} MB)")
+    print("[DONE] Phase 4B campus buildings complete!")
+
+
+if __name__ == "__main__":
+    main()

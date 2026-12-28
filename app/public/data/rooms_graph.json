@@ -1,0 +1,2192 @@
+{
+  "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (Blueprint-Digitized v2)",
+  "palace_transform": {
+    "origin_world": [
+      -27.647,
+      -8.994,
+      0.263
+    ],
+    "theta_deg": -10.074,
+    "theta_rad": -0.175827,
+    "vx": [
+      0.984582,
+      -0.174923
+    ],
+    "vy": [
+      0.174923,
+      0.984582
+    ],
+    "span_u_m": 51.58,
+    "span_v_m": 35.18,
+    "eave_h_m": 7.12,
+    "ridge_h_m": 15.09,
+    "tower_world": [
+      -19.77,
+      -8.03
+    ],
+    "tower_uv": [
+      8.7,
+      2.33
+    ],
+    "tower_height_m": 29.86
+  },
+  "stats": {
+    "total_nodes": 61,
+    "timetable_rooms_covered": 26,
+    "palace_rooms": 42,
+    "campus_interior_rooms": 13,
+    "outdoor_landmarks": 6,
+    "bfs_reachable_from_gate": 61
+  },
+  "rooms": [
+    {
+      "id": "palac_g_sien",
+      "code": "HALL-0",
+      "name": "Sień Główna (Wielki Hall Parteru)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        22.4,
+        6.2,
+        28.2,
+        12.1
+      ],
+      "size_m": [
+        5.8,
+        5.9,
+        3.58
+      ],
+      "world_spawn": [
+        0.349,
+        -4.624,
+        0.613
+      ],
+      "ceiling_type": "beamed_oak",
+      "floor_material": "marble_checker",
+      "wall_style": "oak_paneling",
+      "furniture_preset": "grand_vestibule",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard",
+        "palac_g_klatka_glowna",
+        "palac_g_przesionek_ogrod",
+        "palac_g_delft",
+        "palac_g_korytarz_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_klatka_glowna",
+      "code": "SCHODY-G",
+      "name": "Reprezentacyjna Marmurowa Klatka Schodowa",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        18.2,
+        11.6,
+        23.2,
+        15.7
+      ],
+      "size_m": [
+        5.0,
+        4.1,
+        3.58
+      ],
+      "world_spawn": [
+        -3.979,
+        -0.402,
+        0.613
+      ],
+      "ceiling_type": "turquoise_dome",
+      "floor_material": "marble_white",
+      "wall_style": "marble_plaster",
+      "furniture_preset": "grand_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien",
+        "palac_f1_hall"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_delft",
+      "code": "DELFT",
+      "name": "Pokój Holenderski (Jadalnia z Kaflami z Delft)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        28.2,
+        6.2,
+        33.6,
+        12.1
+      ],
+      "size_m": [
+        5.4,
+        5.9,
+        3.58
+      ],
+      "world_spawn": [
+        2.629,
+        -6.654,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "delft_panel_wall",
+      "furniture_preset": "delft_dining_room",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien",
+        "palac_g_salon_wsch",
+        "palac_g_s05"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_salon_wsch",
+      "code": "SAL-E0",
+      "name": "Salon Narożny ze Sztukaterią (Skrzydło Śr.)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        33.6,
+        6.2,
+        40.4,
+        12.1
+      ],
+      "size_m": [
+        6.8,
+        5.9,
+        3.58
+      ],
+      "world_spawn": [
+        10.383,
+        -6.457,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_delft",
+        "palac_g_sala_kominkowa",
+        "palac_g_sekretariat"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_korytarz_w",
+      "code": "KOR-0W",
+      "name": "Przejście Zachodnie (Parter)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        15.8,
+        6.2,
+        22.4,
+        11.6
+      ],
+      "size_m": [
+        6.6,
+        5.4,
+        3.58
+      ],
+      "world_spawn": [
+        -7.285,
+        -3.572,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien",
+        "palac_g_wc_parter",
+        "palac_g_gabinet_wykusz",
+        "palac_g_gabinet_belkowy"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_wc_parter",
+      "code": "WC-0",
+      "name": "Sanitariaty Parteru (po przebudowie 2023)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        10.3,
+        6.2,
+        15.8,
+        12.1
+      ],
+      "size_m": [
+        5.5,
+        5.9,
+        3.58
+      ],
+      "world_spawn": [
+        -13.198,
+        -2.268,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "restroom",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_korytarz_w",
+        "palac_g_s07"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_przesionek_ogrod",
+      "code": "OGROD-0",
+      "name": "Sień Ogrodowa z Kaflami z Delft",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        23.0,
+        0.4,
+        26.8,
+        6.2
+      ],
+      "size_m": [
+        3.8,
+        5.8,
+        3.58
+      ],
+      "world_spawn": [
+        -2.554,
+        -10.1,
+        0.613
+      ],
+      "ceiling_type": "flat_stucco",
+      "floor_material": "marble_checker",
+      "wall_style": "delft_full_wall",
+      "furniture_preset": "vestibule_delft",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien",
+        "ext_park_parterre",
+        "palac_g_gabinet_wykusz",
+        "palac_g_s05"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_gabinet_wykusz",
+      "code": "GAB-DYR",
+      "name": "Gabinet Dyrektora z Wykuszem (Boazeria i Sztukateria)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        16.5,
+        0.4,
+        23.0,
+        6.2
+      ],
+      "size_m": [
+        6.5,
+        5.8,
+        3.58
+      ],
+      "world_spawn": [
+        -9.111,
+        -9.85,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "honey_oak_paneling",
+      "furniture_preset": "director_study",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_przesionek_ogrod",
+        "palac_g_korytarz_w",
+        "palac_g_gabinet_belkowy"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_gabinet_belkowy",
+      "code": "GAB-W0",
+      "name": "Gabinet Zachodni (Sufit Belkowy — Przejście do Wieży)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        10.3,
+        0.4,
+        16.5,
+        6.2
+      ],
+      "size_m": [
+        6.2,
+        5.8,
+        3.58
+      ],
+      "world_spawn": [
+        -13.876,
+        -8.089,
+        0.613
+      ],
+      "ceiling_type": "beamed_white",
+      "floor_material": "parquet_oak",
+      "wall_style": "oak_paneling",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_gabinet_wykusz",
+        "palac_g_korytarz_w",
+        "palac_g_wieza_baza"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_wieza_baza",
+      "code": "WIEZA-0",
+      "name": "Przyziemie Wieży Neogotyckiej (Sklepienie Krzyżowe)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        6.1,
+        0.5,
+        10.0,
+        5.2
+      ],
+      "size_m": [
+        3.9,
+        4.7,
+        3.58
+      ],
+      "world_spawn": [
+        -19.223,
+        -7.596,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "tower_stairs",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_gabinet_belkowy",
+        "palac_tower_top"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_s05",
+      "code": "5",
+      "name": "Sala 5 (Matematyka / Chemia — Sztukateria Sufitu)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        26.8,
+        0.4,
+        34.4,
+        6.2
+      ],
+      "size_m": [
+        7.6,
+        5.8,
+        3.58
+      ],
+      "world_spawn": [
+        3.058,
+        -11.098,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Chemia",
+        "Chów i hodowla koni T",
+        "Język polski",
+        "Matematyka",
+        "Produkcja roślinna T",
+        "Przepisy ruchu drogowego T"
+      ],
+      "connected_to": [
+        "palac_g_przesionek_ogrod",
+        "palac_g_delft",
+        "palac_g_sekretariat"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_g_sekretariat",
+      "code": "SEKR",
+      "name": "Sekretariat Szkoły (Medaljon Sufitowy)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        34.4,
+        0.4,
+        40.4,
+        6.2
+      ],
+      "size_m": [
+        6.0,
+        5.8,
+        3.58
+      ],
+      "world_spawn": [
+        9.754,
+        -12.287,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_s05",
+        "palac_g_salon_wsch",
+        "palac_g_biblioteka"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_biblioteka",
+      "code": "BIBL",
+      "name": "Biblioteka Szkolna (Sufit z Czteroliściem)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        40.4,
+        0.3,
+        51.4,
+        6.4
+      ],
+      "size_m": [
+        11.0,
+        6.1,
+        3.58
+      ],
+      "world_spawn": [
+        18.131,
+        -13.725,
+        0.613
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "library",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sekretariat",
+        "palac_g_sala_kominkowa"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sala_kominkowa",
+      "code": "KOMINK",
+      "name": "Wielka Sala Kominkowa z Filarem (Skrzydło Wsch.)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        40.4,
+        6.4,
+        51.4,
+        16.6
+      ],
+      "size_m": [
+        11.0,
+        10.2,
+        3.58
+      ],
+      "world_spawn": [
+        19.286,
+        -4.941,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "stone_tile",
+      "wall_style": "ballroom_pilaster",
+      "furniture_preset": "grand_fireplace_hall",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_salon_wsch",
+        "palac_g_biblioteka",
+        "palac_g_s12",
+        "palac_g_s13"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_s12",
+      "code": "12",
+      "name": "Sala 12 (Biologia / Geografia / BHP)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        40.4,
+        16.6,
+        45.9,
+        22.2
+      ],
+      "size_m": [
+        5.5,
+        5.6,
+        3.58
+      ],
+      "world_spawn": [
+        18.231,
+        2.559,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_science",
+      "subjects": [
+        "Bezpieczeństwo i higiena pracy T",
+        "Biologia",
+        "Biznes i zarządzanie",
+        "Geografia",
+        "Historia",
+        "Język polski",
+        "Kultura zawodu T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_g_sala_kominkowa",
+        "palac_g_schody_e"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_g_s13",
+      "code": "13",
+      "name": "Sala 13 (Pracownia Zootechniczna i Hodowli)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        45.9,
+        16.6,
+        51.4,
+        22.2
+      ],
+      "size_m": [
+        5.5,
+        5.6,
+        3.58
+      ],
+      "world_spawn": [
+        23.646,
+        1.597,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Chów i hodowla zwierząt T",
+        "Historia",
+        "Język angielski",
+        "Pracownia zootechniczna P",
+        "Produkcja roślinna T",
+        "Produkcja zwierzęca T",
+        "Religia",
+        "Szkolenie i użytkowanie koni T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_g_sala_kominkowa",
+        "palac_g_schody_e"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_g_schody_e",
+      "code": "SCHODY-E",
+      "name": "Klatka Schodowa Skrzydła Wschodniego",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        40.4,
+        22.2,
+        51.4,
+        27.6
+      ],
+      "size_m": [
+        11.0,
+        5.4,
+        3.58
+      ],
+      "world_spawn": [
+        19.26,
+        8.064,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "side_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_s12",
+        "palac_g_s13",
+        "palac_g_s14",
+        "palac_g_sklepiona_e",
+        "palac_f1_schody_e",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_s14",
+      "code": "14",
+      "name": "Sala 14 (Sklepiona Trójprzęsłowo — Matematyka)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        40.4,
+        27.6,
+        45.6,
+        34.9
+      ],
+      "size_m": [
+        5.2,
+        7.3,
+        3.58
+      ],
+      "world_spawn": [
+        20.156,
+        14.252,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Matematyka",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_g_schody_e",
+        "palac_g_sklepiona_e"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sklepiona_e",
+      "code": "SKLEP-E",
+      "name": "Komnata ze Sklepieniem Krzyżowym (Narożnik NE)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        45.6,
+        27.6,
+        51.4,
+        34.9
+      ],
+      "size_m": [
+        5.8,
+        7.3,
+        3.58
+      ],
+      "world_spawn": [
+        25.572,
+        13.29,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_schody_e",
+        "palac_g_s14"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_s07",
+      "code": "7",
+      "name": "Sala 7 (Sklepienia Krzyżowe — Matematyka / Angielski)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        0.2,
+        7.8,
+        10.3,
+        15.6
+      ],
+      "size_m": [
+        10.1,
+        7.8,
+        3.58
+      ],
+      "world_spawn": [
+        -20.431,
+        1.607,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Chemia",
+        "Edukacja zdrowotna",
+        "Język angielski",
+        "Matematyka",
+        "Prace w obiektach małej architektury krajobrazu P",
+        "Pracownia inseminacyjna P"
+      ],
+      "connected_to": [
+        "palac_g_wc_parter",
+        "palac_g_sien_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sien_w",
+      "code": "KOR-W0",
+      "name": "Sień Przelotowa Skrzydła Zachodniego",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        0.2,
+        15.6,
+        10.3,
+        18.8
+      ],
+      "size_m": [
+        10.1,
+        3.2,
+        3.58
+      ],
+      "world_spawn": [
+        -19.469,
+        7.022,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_s07",
+        "palac_g_sklepiona_w",
+        "palac_g_schody_w"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_sklepiona_w",
+      "code": "SKLEP-W",
+      "name": "Komnata Sklepiona (Skrzydło Zachodnie)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        0.2,
+        18.8,
+        10.3,
+        24.0
+      ],
+      "size_m": [
+        10.1,
+        5.2,
+        3.58
+      ],
+      "world_spawn": [
+        -18.735,
+        11.158,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien_w",
+        "palac_g_schody_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_schody_w",
+      "code": "SCHODY-W",
+      "name": "Klatka Schodowa Skrzydła Zachodniego (z Wykuszem)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        0.2,
+        24.0,
+        10.3,
+        29.6
+      ],
+      "size_m": [
+        10.1,
+        5.6,
+        3.58
+      ],
+      "world_spawn": [
+        -15.476,
+        16.063,
+        0.613
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "side_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien_w",
+        "palac_g_sklepiona_w",
+        "palac_g_s08",
+        "palac_f1_schody_w",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_s08",
+      "code": "8",
+      "name": "Sala 8 (Diagnostyka wet. / Historia / Polski)",
+      "building": "palac",
+      "floor": 0,
+      "local_uv_box": [
+        0.2,
+        29.6,
+        10.3,
+        34.8
+      ],
+      "size_m": [
+        10.1,
+        5.2,
+        3.58
+      ],
+      "world_spawn": [
+        -16.845,
+        21.791,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Diagnostyka weterynaryjna T",
+        "Edukacja dla bezpieczeństwa",
+        "Historia",
+        "Język polski",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_g_schody_w"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_hall",
+      "code": "HALL-1",
+      "name": "Wielki Hall Piętra (Galeria Reprezentacyjna)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        10.3,
+        6.2,
+        28.6,
+        12.1
+      ],
+      "size_m": [
+        18.3,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        -1.915,
+        -4.221,
+        4.413
+      ],
+      "ceiling_type": "flat_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "grand_hall_f1",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_klatka_glowna",
+        "palac_f1_historyczna",
+        "palac_f1_s15",
+        "palac_f1_s16",
+        "palac_f1_s18",
+        "palac_f1_s20"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_historyczna",
+      "code": "HIST",
+      "name": "Sala Historyczna (Salon Neorokokowy z Wykuszem)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        14.4,
+        0.3,
+        26.8,
+        6.2
+      ],
+      "size_m": [
+        12.4,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        -7.374,
+        -10.361,
+        4.413
+      ],
+      "ceiling_type": "coffered_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "sala_historyczna",
+      "furniture_preset": "sala_historyczna",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_s15",
+        "palac_f1_s16"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s16",
+      "code": "16",
+      "name": "Sala 16 (Historia / Edukacja Obywatelska)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        10.3,
+        0.3,
+        14.4,
+        6.2
+      ],
+      "size_m": [
+        4.1,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        -14.919,
+        -7.954,
+        4.413
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chów i hodowla zwierząt T",
+        "Edukacja obywatelska",
+        "Historia",
+        "Język polski",
+        "Rozród i inseminacja zwierząt T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_historyczna",
+        "palac_f1_s20"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_s15",
+      "code": "15",
+      "name": "Sala 15 (Biologia / Higiena Zwierząt)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        26.8,
+        0.3,
+        33.4,
+        6.2
+      ],
+      "size_m": [
+        6.6,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        2.557,
+        -11.059,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_science",
+      "subjects": [
+        "Biologia",
+        "Higiena zwierząt rzeźnych T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_historyczna",
+        "palac_f1_s17",
+        "palac_f1_s18"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_s17",
+      "code": "17",
+      "name": "Sala 17 (Pracownia Chemiczna z Dygestorium)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        33.4,
+        0.3,
+        40.4,
+        6.2
+      ],
+      "size_m": [
+        7.0,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        9.253,
+        -12.249,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_chemistry",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chemia",
+        "Edukacja zdrowotna",
+        "Fizyka",
+        "Planowanie i nadzorowanie produkcji roślinnej T",
+        "Produkcja roślinna T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_s15",
+        "palac_f1_s24",
+        "palac_f1_s23"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s18",
+      "code": "18",
+      "name": "Sala 18 (Język Polski / Hodowla Koni)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        28.6,
+        6.2,
+        33.4,
+        12.1
+      ],
+      "size_m": [
+        4.8,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        4.476,
+        -5.408,
+        4.413
+      ],
+      "ceiling_type": "flat_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Chów i hodowla koni T",
+        "Chów i hodowla zwierząt T",
+        "Edukacja zdrowotna",
+        "Język polski",
+        "Matematyka",
+        "Pracownia organizacji produkcji roślinnej P",
+        "Pracownia organizacji produkcji zwierzęcej P",
+        "Rozród i inseminacja zwierząt T"
+      ],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_s15",
+        "palac_f1_s24"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s24",
+      "code": "24",
+      "name": "Sala 24 (Salon Sztukateryjny / Anatomia i Fizjologia)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        33.4,
+        6.2,
+        40.4,
+        12.1
+      ],
+      "size_m": [
+        7.0,
+        5.9,
+        3.6
+      ],
+      "world_spawn": [
+        10.285,
+        -6.44,
+        4.413
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Administracja weterynaryjna T",
+        "Analityka weterynaryjna T",
+        "Anatomia i fizjologia zwierząt T",
+        "Choroby i pielęgnacja zwierząt T",
+        "Język angielski",
+        "Język polski",
+        "Matematyka",
+        "Pracownia anatomiczna P",
+        "Pracownia kontroli i nadzoru wet. P"
+      ],
+      "connected_to": [
+        "palac_f1_s18",
+        "palac_f1_s17",
+        "palac_f1_inf",
+        "palac_f1_s23"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s23",
+      "code": "23",
+      "name": "Sala 23 (Geografia / Ekonomika w Rolnictwie)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        40.4,
+        0.3,
+        51.4,
+        6.4
+      ],
+      "size_m": [
+        11.0,
+        6.1,
+        3.6
+      ],
+      "world_spawn": [
+        18.131,
+        -13.725,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chemia",
+        "Ekonomika w rolnictwie T",
+        "Geografia",
+        "Język angielski",
+        "Język polski",
+        "Matematyka",
+        "Planowanie i nadzorowanie produkcji zwierzęcej T",
+        "Pracownia produkcji i techniki rolniczej P",
+        "Przepisy ruchu drogowego T",
+        "Rozród i inseminacja zwierząt T",
+        "Technika w rolnictwie T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_s17",
+        "palac_f1_s24",
+        "palac_f1_inf"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_inf",
+      "code": "INF",
+      "name": "Pracownia Informatyczna (24 Laptopy i Drukarka 3D)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        40.4,
+        6.4,
+        51.4,
+        13.5
+      ],
+      "size_m": [
+        11.0,
+        7.1,
+        3.6
+      ],
+      "world_spawn": [
+        19.286,
+        -7.226,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_computer",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s23",
+        "palac_f1_s24",
+        "palac_f1_s25",
+        "palac_f1_schody_e"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s25",
+      "code": "25",
+      "name": "Sala 25 (Język Angielski Zawodowy / Hotelarstwo)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        45.2,
+        13.5,
+        51.4,
+        22.0
+      ],
+      "size_m": [
+        6.2,
+        8.5,
+        3.6
+      ],
+      "world_spawn": [
+        23.013,
+        0.034,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
+      "subjects": [
+        "Bezpieczeństwo i higiena pracy w hotelarstwie T",
+        "Edukacja zdrowotna",
+        "Język angielski",
+        "Język angielski zawodowy w branży logistycznej T"
+      ],
+      "connected_to": [
+        "palac_f1_inf",
+        "palac_f1_schody_e"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_schody_e",
+      "code": "SCHODY-E1",
+      "name": "Korytarz i Klatka Schodowa I Piętra (Skrzydło Wsch.)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        40.4,
+        13.5,
+        45.2,
+        27.4
+      ],
+      "size_m": [
+        4.8,
+        13.9,
+        3.6
+      ],
+      "world_spawn": [
+        18.866,
+        8.134,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_schody_e",
+        "palac_f1_inf",
+        "palac_f1_s25",
+        "palac_f1_nauczycielski"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_nauczycielski",
+      "code": "PN",
+      "name": "Pokój Nauczycielski (Sztukateria i Zabytkowe Piece)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        40.4,
+        27.4,
+        51.4,
+        34.9
+      ],
+      "size_m": [
+        11.0,
+        7.5,
+        3.6
+      ],
+      "world_spawn": [
+        22.994,
+        13.647,
+        4.413
+      ],
+      "ceiling_type": "rococo_stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "staff_room_stoves",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_schody_e"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s20",
+      "code": "20",
+      "name": "Sala 20 (Pracownia Architektury Krajobrazu)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        0.2,
+        7.8,
+        10.3,
+        13.6
+      ],
+      "size_m": [
+        10.1,
+        5.8,
+        3.6
+      ],
+      "world_spawn": [
+        -20.606,
+        0.623,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_computer",
+      "subjects": [
+        "Obiekty małej architektury krajobrazu T",
+        "Prace w obiektach małej architektury krajobrazu P",
+        "Projekty obiektów małej architektury krajobrazu P"
+      ],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_s16",
+        "palac_f1_s21"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s21",
+      "code": "21",
+      "name": "Sala 21 (Pracownia Diagnostyki Wet. / EDB)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        0.2,
+        13.6,
+        10.3,
+        18.8
+      ],
+      "size_m": [
+        10.1,
+        5.2,
+        3.6
+      ],
+      "world_spawn": [
+        -19.644,
+        6.038,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_lime",
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Diagnostyka weterynaryjna T",
+        "Edukacja dla bezpieczeństwa",
+        "Edukacja obywatelska",
+        "Historia",
+        "Informatyka",
+        "Pracownia informatyczna w hotelarstwie P",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_s20",
+        "palac_f1_s22"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s22",
+      "code": "22",
+      "name": "Sala 22 (Pracownia Językowa ze Słuchawkami)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        0.2,
+        18.8,
+        10.3,
+        24.4
+      ],
+      "size_m": [
+        10.1,
+        5.6,
+        3.6
+      ],
+      "world_spawn": [
+        -18.7,
+        11.355,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
+      "subjects": [
+        "Bezpieczeństwo i higiena pracy T",
+        "Historia",
+        "Język angielski",
+        "Język angielski w hotelarstwie T",
+        "Język angielski zawodowy T",
+        "Język polski"
+      ],
+      "connected_to": [
+        "palac_f1_s21",
+        "palac_f1_schody_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_schody_w",
+      "code": "SCHODY-W1",
+      "name": "Podest I Piętra — Skrzydło Zachodnie",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        0.2,
+        24.4,
+        10.3,
+        29.8
+      ],
+      "size_m": [
+        10.1,
+        5.4,
+        3.6
+      ],
+      "world_spawn": [
+        -15.476,
+        16.063,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_schody_w",
+        "palac_f1_s22",
+        "palac_f1_s22a"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_s22a",
+      "code": "22a",
+      "name": "Sala 22a (Pracownia Języków Zawodowych)",
+      "building": "palac",
+      "floor": 1,
+      "local_uv_box": [
+        0.2,
+        29.8,
+        10.3,
+        34.9
+      ],
+      "size_m": [
+        10.1,
+        5.1,
+        3.6
+      ],
+      "world_spawn": [
+        -16.819,
+        21.939,
+        4.413
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
+      "subjects": [
+        "Język angielski",
+        "Język angielski zawodowy T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_schody_w"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_tower_top",
+      "code": "WIEZA-TOP",
+      "name": "Taras Widokowy Wieży Neogotyckiej (+28 m)",
+      "building": "palac",
+      "floor": 4,
+      "local_uv_box": [
+        6.1,
+        0.5,
+        10.0,
+        5.2
+      ],
+      "size_m": [
+        3.9,
+        4.7,
+        3.0
+      ],
+      "world_spawn": [
+        -19.77,
+        -8.03,
+        28.46
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "stone_tile",
+      "wall_style": "brick_gothic",
+      "furniture_preset": "tower_belvedere",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_wieza_baza"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "willa_hall",
+      "code": "W-HALL",
+      "name": "Willa Pałacowa — Hol Wejściowy",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 0,
+      "size_m": [
+        6.0,
+        5.0,
+        3.4
+      ],
+      "world_spawn": [
+        -23.63,
+        47.86,
+        0.65
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard",
+        "willa_w11",
+        "willa_w12",
+        "willa_w13",
+        "willa_w14",
+        "willa_w15"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "willa_w11",
+      "code": "W11",
+      "name": "Sala W11 (Pracownia Hotelarska i Recepcja)",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 0,
+      "size_m": [
+        7.0,
+        6.5,
+        3.4
+      ],
+      "world_spawn": [
+        -27.63,
+        42.86,
+        0.65
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "hotel_checker",
+      "furniture_preset": "classroom_hotel",
+      "subjects": [
+        "Język polski",
+        "Obsługa gości w recepcji T",
+        "Obsługa konsumenta T",
+        "Pracownia obsługi  konsumenta P",
+        "Pracownia obsługi gościa w recepcji P",
+        "Pracownia usług dodatkowych",
+        "Usługi żywieniowe w hotelarstwie T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "willa_hall"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "willa_w12",
+      "code": "W12",
+      "name": "Sala W12 (Języki Obce / Biznes)",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 0,
+      "size_m": [
+        6.5,
+        6.5,
+        3.4
+      ],
+      "world_spawn": [
+        -19.63,
+        42.86,
+        0.65
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Język angielski zawodowy T",
+        "Język niemiecki",
+        "Język polski",
+        "Rozród i inseminacja zwierząt T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "willa_hall"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "willa_w13",
+      "code": "W13",
+      "name": "Sala W13 (Język Niemiecki / Polski)",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 1,
+      "size_m": [
+        6.5,
+        6.5,
+        3.3
+      ],
+      "world_spawn": [
+        -27.63,
+        52.36,
+        4.35
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Edukacja zdrowotna",
+        "Język niemiecki",
+        "Język polski",
+        "Planowanie i nadzorowanie produkcji roślinnej T",
+        "Planowanie i nadzorowanie produkcji zwierzęcej T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "willa_hall"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "willa_w14",
+      "code": "W14",
+      "name": "Sala W14 (Pracownia Logistyki i Magazynowania)",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 1,
+      "size_m": [
+        7.5,
+        6.5,
+        3.3
+      ],
+      "world_spawn": [
+        -20.13,
+        52.36,
+        4.35
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "logistics_green",
+      "furniture_preset": "classroom_logistics",
+      "subjects": [
+        "Pracownia organizacji prac i procesów magazynowych P",
+        "Pracownia organizacji procesów transportowych P",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "willa_hall"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "willa_w15",
+      "code": "W15",
+      "name": "Sala W15 (Pracownia Dokumentacji Transportu)",
+      "building": "willa",
+      "bldg_uid": "bldg_067",
+      "floor": 1,
+      "size_m": [
+        7.0,
+        6.0,
+        3.3
+      ],
+      "world_spawn": [
+        -23.63,
+        42.86,
+        4.35
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "logistics_green",
+      "furniture_preset": "classroom_logistics",
+      "subjects": [
+        "Higiena zwierząt rzeźnych T",
+        "Logistyka transportu T",
+        "Matematyka",
+        "Pracownia dokumentacji realizacji procesów transportowych P",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "willa_hall"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "sg_main",
+      "code": "SG",
+      "name": "Sala Gimnastyczna (Sklepienie Łukowe)",
+      "building": "sala_gimnastyczna",
+      "bldg_uid": "bldg_066",
+      "floor": 0,
+      "size_m": [
+        27.5,
+        9.4,
+        7.6
+      ],
+      "world_spawn": [
+        55.59,
+        56.91,
+        0.2
+      ],
+      "ceiling_type": "barrel_vault",
+      "floor_material": "gym_parquet",
+      "wall_style": "gym_cream",
+      "furniture_preset": "gymnasium",
+      "subjects": [
+        "Wychowanie fizyczne"
+      ],
+      "connected_to": [
+        "ext_main_gate",
+        "ext_courtyard",
+        "gz_wet"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "gz_wet",
+      "code": "GZ",
+      "name": "Gabinet Zabiegowy, Laboratorium i Prosektorium Wet.",
+      "building": "oficyna_gz",
+      "bldg_uid": "bldg_023",
+      "floor": 0,
+      "size_m": [
+        13.5,
+        11.0,
+        3.5
+      ],
+      "world_spawn": [
+        62.27,
+        77.79,
+        0.25
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "vet_clinic",
+      "subjects": [
+        "Diagnostyka weterynaryjna T",
+        "Pracownia diagnostyczna P",
+        "Pracownia inseminacyjna P",
+        "Pracownia laboratoryjna P",
+        "Pracownia zabiegowa P",
+        "Pracownia zootechniczna P"
+      ],
+      "connected_to": [
+        "ext_main_gate",
+        "sg_main",
+        "ckm_hotel"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "ckm_hotel",
+      "code": "CKM",
+      "name": "CKM — Pracownia Służby Pięter i Hotelarstwa",
+      "building": "oficyna_ckm",
+      "bldg_uid": "bldg_061",
+      "floor": 0,
+      "size_m": [
+        17.5,
+        11.0,
+        3.5
+      ],
+      "world_spawn": [
+        66.56,
+        94.3,
+        0.25
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "parquet_oak",
+      "wall_style": "hotel_checker",
+      "furniture_preset": "classroom_hotel",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chów i hodowla koni T",
+        "Marketing w hotelarstwie T",
+        "Organizacja pracy służby pięter T",
+        "Podstawy hotelarstwa T",
+        "Pracownia chowu i hodowli koni P",
+        "Pracownia obsługi gościa w recepcji P",
+        "Pracownia szkolenia i użytkowania koni P",
+        "Pracownia służby pięter P",
+        "Usługi dodatkowe w obiekcie hotelarskim",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "ext_main_gate",
+        "gz_wet"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "kz_stajnia",
+      "code": "KZ",
+      "name": "Stajnia Szkolna (Sklepienia Krzyżowe na Filarach)",
+      "building": "stajnia",
+      "bldg_uid": "bldg_055",
+      "floor": 0,
+      "size_m": [
+        47.0,
+        14.0,
+        5.2
+      ],
+      "world_spawn": [
+        79.05,
+        -4.06,
+        -0.07
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "cobble_granite",
+      "wall_style": "plaster_whitewash",
+      "furniture_preset": "horse_stables",
+      "subjects": [
+        "Pracownia chowu i hodowli koni P",
+        "Pracownia organizacji produkcji zwierzęcej P",
+        "Pracownia rekreacji i turystyki konnej P",
+        "Pracownia szkolenia i użytkowania koni P",
+        "Rekreacja i turystyka konna T"
+      ],
+      "connected_to": [
+        "ext_main_gate",
+        "ext_riding_arena"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "internat_stolowka",
+      "code": "INT-STOL",
+      "name": "Stołówka Szkolna w Internacie",
+      "building": "internat",
+      "bldg_uid": "bldg_010",
+      "floor": 0,
+      "size_m": [
+        11.5,
+        20.0,
+        3.4
+      ],
+      "world_spawn": [
+        -29.71,
+        83.31,
+        0.46
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "stolowka_tiles",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "cafeteria",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard",
+        "internat_pokoje",
+        "internat_swietlica"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "internat_pokoje",
+      "code": "INT-POK",
+      "name": "Internat — Korytarz i Pokoje Wychowanków",
+      "building": "internat",
+      "bldg_uid": "bldg_010",
+      "floor": 0,
+      "size_m": [
+        11.5,
+        36.0,
+        3.2
+      ],
+      "world_spawn": [
+        -29.71,
+        107.31,
+        0.46
+      ],
+      "ceiling_type": "flat_plaster",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "dormitory",
+      "subjects": [],
+      "connected_to": [
+        "internat_stolowka",
+        "internat_swietlica"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "internat_swietlica",
+      "code": "INT-SW",
+      "name": "Świetlica Poddasza Internatu (Więźba)",
+      "building": "internat",
+      "bldg_uid": "bldg_010",
+      "floor": 2,
+      "size_m": [
+        11.0,
+        26.0,
+        3.5
+      ],
+      "world_spawn": [
+        -29.71,
+        97.31,
+        6.96
+      ],
+      "ceiling_type": "attic_truss",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "lounge_attic",
+      "subjects": [],
+      "connected_to": [
+        "internat_stolowka",
+        "internat_pokoje"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "ext_main_gate",
+      "code": "BRAMA",
+      "name": "Brama Główna PZS Nr 1 (ul. Główna 2)",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        48.0,
+        22.0,
+        0.0
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard",
+        "sg_main",
+        "gz_wet",
+        "ckm_hotel",
+        "kz_stajnia",
+        "ext_riding_arena"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "ext_courtyard",
+      "code": "DZIEDZ",
+      "name": "Dziedziniec Pałacowy (Kostka Granitowa 2025/2026)",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        5.694,
+        18.599,
+        0.263
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "ext_main_gate",
+        "palac_g_sien",
+        "palac_g_schody_w",
+        "palac_g_schody_e",
+        "willa_hall",
+        "internat_stolowka",
+        "sg_main",
+        "ext_boisko"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "ext_park_parterre",
+      "code": "PARK",
+      "name": "Zabytkowy Park Pałacowy i Parter Bukszpanowy",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        -5.831,
+        -29.12,
+        0.263
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_przesionek_ogrod",
+        "ext_boisko",
+        "ext_zss"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "ext_boisko",
+      "code": "BOISKO",
+      "name": "Boisko Wielofunkcyjne i Siłownia Plenerowa",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        -82.0,
+        15.0,
+        0.2
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard",
+        "ext_park_parterre",
+        "ext_zss"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "ext_riding_arena",
+      "code": "UJEZDZ",
+      "name": "Plac do Nauki Jazdy Konnej i Ujeżdżalnia",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        70.0,
+        105.0,
+        -0.1
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "ext_main_gate",
+        "kz_stajnia"
+      ],
+      "verification": "lidar_verified"
+    },
+    {
+      "id": "ext_zss",
+      "code": "ZSS-2026",
+      "name": "Nowy Zespół Szkół Specjalnych (ul. Ogrodowa, stan 2025/2026)",
+      "building": "exterior",
+      "floor": 0,
+      "size_m": [
+        20.0,
+        20.0,
+        20.0
+      ],
+      "world_spawn": [
+        -125.0,
+        -35.0,
+        0.6
+      ],
+      "ceiling_type": "open_sky",
+      "floor_material": "cobble_granite",
+      "wall_style": "exterior",
+      "furniture_preset": "outdoor",
+      "subjects": [],
+      "connected_to": [
+        "ext_boisko",
+        "ext_park_parterre"
+      ],
+      "verification": "lidar_verified"
+    }
+  ]
+}

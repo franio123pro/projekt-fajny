@@ -1,0 +1,93 @@
+[
+  {
+    "id": "door_willa_main",
+    "label": "Wejście do Willi (Sale W11–W15)",
+    "hinge_world": [
+      -16.161,
+      46.123,
+      0.601
+    ],
+    "yaw_rad": 1.46,
+    "width_m": 1.8,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_gym_main",
+    "label": "Wejście do Sali Gimnastycznej (SG)",
+    "hinge_world": [
+      51.987,
+      63.166,
+      0.198
+    ],
+    "yaw_rad": -1.8347,
+    "width_m": 2.2,
+    "height_m": 2.7,
+    "double": true
+  },
+  {
+    "id": "door_stajnia_main",
+    "label": "Wrota Główne Stajni Szkolnej (KZ)",
+    "hinge_world": [
+      66.413,
+      -2.116,
+      -0.135
+    ],
+    "yaw_rad": 1.3324,
+    "width_m": 3.0,
+    "height_m": 3.2,
+    "double": true
+  },
+  {
+    "id": "door_internat_main",
+    "label": "Wejście Główne do Internatu i Stołówki",
+    "hinge_world": [
+      -37.571,
+      87.237,
+      0.437
+    ],
+    "yaw_rad": -1.6998,
+    "width_m": 2.0,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_gz_main",
+    "label": "Gabinet Zabiegowy i Laboratorium Wet. (GZ)",
+    "hinge_world": [
+      56.47,
+      80.188,
+      0.227
+    ],
+    "yaw_rad": -1.835,
+    "width_m": 1.6,
+    "height_m": 2.5,
+    "double": true
+  },
+  {
+    "id": "door_ckm_main",
+    "label": "Pracownia CKM / Służba Pięter",
+    "hinge_world": [
+      60.78,
+      96.616,
+      0.232
+    ],
+    "yaw_rad": -1.823,
+    "width_m": 1.6,
+    "height_m": 2.5,
+    "double": true
+  },
+  {
+    "id": "door_int_annex",
+    "label": "Przybudówka Internatu",
+    "hinge_world": [
+      -34.272,
+      66.449,
+      -0.25
+    ],
+    "yaw_rad": -0.1363,
+    "width_m": 1.6,
+    "height_m": 2.5,
+    "double": true
+  }
+]

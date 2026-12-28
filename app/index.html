@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PZS Nr 1 w Krzyżowicach — Spacer 3D 1:1</title>
+  </head>
+  <body>
+    <div id="canvas-root"></div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay">
+      <div class="loading-card">
+        <div class="badge-top">CYFROWY BLIŹNIAK 1:1 • STAN 2025/2026</div>
+        <h1>Powiatowy Zespół Szkół Nr 1<br />w Krzyżowicach</h1>
+        <p class="subtitle">Zabytkowy Zespół Pałacowo-Parkowy • ul. Główna 2 • LiDAR + Biała Karta 1:200</p>
+        <div class="progress-track">
+          <div id="loading-bar" class="progress-fill"></div>
+        </div>
+        <div id="loading-status">Inicjalizacja sceny 3D...</div>
+      </div>
+    </div>
+
+    <!-- Center Crosshair & Interaction Prompt -->
+    <div id="crosshair" class="hidden"></div>
+    <div id="interact-prompt" class="hidden"></div>
+
+    <!-- Top-Left Room / Location HUD -->
+    <div id="hud-location" class="glass-panel">
+      <div class="loc-header">
+        <span id="loc-code" class="loc-code">DZIEDZ</span>
+        <span id="loc-badge" class="loc-badge">LiDAR 1:1</span>
+      </div>
+      <div id="loc-name" class="loc-name">Dziedziniec Pałacowy</div>
+      <div id="loc-meta" class="loc-meta">Zespół Pałacowo-Parkowy • Parter / Teren</div>
+      <div id="loc-subjects" class="loc-subjects"></div>
+    </div>
+
+    <!-- Top-Right Quick Controls & Telemetry -->
+    <div id="hud-controls" class="glass-panel">
+      <div class="ctrl-row">
+        <button id="btn-walk" class="ctrl-btn active" title="Widok 1. osoby z kolizjami i schodami">🚶 Spacer FPP</button>
+        <button id="btn-fly" class="ctrl-btn" title="Swobodny lot dronem (V)">🛸 Dron (V)</button>
+        <button id="btn-map" class="ctrl-btn accent" title="Mapa kampusu, rzuty i teleportacja (M)">🗺️ Mapa / Sale (M)</button>
+      </div>
+      <div class="ctrl-row time-row">
+        <button class="time-btn" data-preset="morning" title="Poranek (1)">🌅 1</button>
+        <button class="time-btn active" data-preset="noon" title="Południe (2)">☀️ 2</button>
+        <button class="time-btn" data-preset="golden" title="Złota godzina (3)">🌇 3</button>
+        <button class="time-btn" data-preset="night" title="Noc (4)">🌙 4</button>
+        <button id="btn-flashlight" class="time-btn" title="Latarka (F)">🔦 F</button>
+        <button id="btn-audio" class="time-btn" title="Dźwięk otoczenia i kroków (U)">🔇 U</button>
+      </div>
+      <div id="telemetry" class="telemetry">X: 0.0m • Y: 0.0m • Z: 1.7m | 60 FPS</div>
+    </div>
+
+    <!-- Bottom Controls Hint -->
+    <div id="hud-hint" class="glass-panel">
+      <b>Kliknij scenę</b> aby rozglądać się myszką • <b>WASD</b> ruch • <b>Shift</b> bieg • <b>Ctrl</b> kucanie •
+      <b>E</b> otwórz drzwi • <b>V</b> dron • <b>M</b> mapa i teleportacja • <b>Esc</b> kursor
+    </div>
+
+    <!-- Interactive Map & Room Directory Drawer (M / Tab) -->
+    <div id="map-modal" class="hidden">
+      <div class="map-shell glass-panel">
+        <div class="map-header">
+          <div>
+            <h2>Mapa Kampusu, Rzuty 1:200 i Spis Sal (61 stref)</h2>
+            <p>Kliknij wybraną salę z listy lub pinezkę na mapie, aby natychmiast się tam przenieść.</p>
+          </div>
+          <button id="btn-close-map" class="close-btn">✕ Zamknij (M / Esc)</button>
+        </div>
+        <div class="map-body">
+          <div class="map-canvas-col">
+            <div class="map-layer-tabs">
+              <button class="layer-btn active" data-layer="orto">🛰️ Ortofotomapa 2025 (Kampus)</button>
+              <button class="layer-btn" data-layer="bp0">📐 Biała Karta 1:200 — Parter</button>
+              <button class="layer-btn" data-layer="bp1">📐 Biała Karta 1:200 — I Piętro</button>
+            </div>
+            <div class="map-canvas-wrap">
+              <canvas id="minimap-canvas" width="640" height="640"></canvas>
+            </div>
+          </div>
+          <div class="map-list-col">
+            <input id="room-search" type="text" placeholder="Szukaj sali (np. Delft, Kominkowa, Historyczna, Piece, SG, Stajnia)..." />
+            <div class="filter-pills" id="building-filters">
+              <button class="pill active" data-bldg="all">Wszystkie</button>
+              <button class="pill" data-bldg="palac_0">Pałac Parter</button>
+              <button class="pill" data-bldg="palac_1">Pałac I Piętro</button>
+              <button class="pill" data-bldg="willa">Willa W11-15</button>
+              <button class="pill" data-bldg="campus">SG / Stajnia / Internat</button>
+              <button class="pill" data-bldg="exterior">Okolica 2026</button>
+            </div>
+            <div id="rooms-list" class="rooms-list"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

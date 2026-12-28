@@ -1,0 +1,548 @@
+[
+  {
+    "id": "door_palace_main",
+    "label": "Wejście Główne do Pałacu (Portal)",
+    "hinge_world": [
+      -1.665,
+      -1.27,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 2.2,
+    "height_m": 2.85,
+    "double": true
+  },
+  {
+    "id": "door_palace_garden",
+    "label": "Wyjście do Parku (Sień Ogrodowa)",
+    "hinge_world": [
+      -3.886,
+      -12.911,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 2.1,
+    "height_m": 2.85,
+    "double": true
+  },
+  {
+    "id": "door_palace_west_yard",
+    "label": "Wejście Boczne — Skrzydło Zachodnie",
+    "hinge_world": [
+      -12.545,
+      16.843,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.5,
+    "height_m": 2.55,
+    "double": true
+  },
+  {
+    "id": "door_palace_east_yard",
+    "label": "Wejście Boczne — Skrzydło Wschodnie",
+    "hinge_world": [
+      16.377,
+      7.845,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.5,
+    "height_m": 2.55,
+    "double": true
+  },
+  {
+    "id": "door_g_gab_w",
+    "label": "Gabinet Zachodni (Sufit Belkowy)",
+    "hinge_world": [
+      -13.709,
+      -5.173,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_gab_dyr",
+    "label": "Gabinet Dyrektora z Wykuszem",
+    "hinge_world": [
+      -8.195,
+      -6.153,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": true
+  },
+  {
+    "id": "door_g_s05_delft",
+    "label": "Sala 5 / Pokój Holenderski",
+    "hinge_world": [
+      3.226,
+      -8.182,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_g_sekr_sal",
+    "label": "Sekretariat / Salon Wschodni",
+    "hinge_world": [
+      9.33,
+      -9.266,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_g_wc",
+    "label": "Sanitariaty Parteru",
+    "hinge_world": [
+      -10.682,
+      -3.827,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.25,
+    "height_m": 2.35,
+    "double": false
+  },
+  {
+    "id": "door_g_delft",
+    "label": "Pokój Holenderski (Kafle z Delft)",
+    "hinge_world": [
+      1.562,
+      -5.799,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.55,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_g_sal_e0",
+    "label": "Salon Narożny ze Sztukaterią",
+    "hinge_world": [
+      6.879,
+      -6.744,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.45,
+    "height_m": 2.55,
+    "double": true
+  },
+  {
+    "id": "door_g_tower",
+    "label": "Przyziemie Wieży Neogotyckiej",
+    "hinge_world": [
+      -17.094,
+      -8.477,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.25,
+    "height_m": 2.35,
+    "double": false
+  },
+  {
+    "id": "door_g_gab_link",
+    "label": "Gabinet Dyrektora / Gabinet Zach.",
+    "hinge_world": [
+      -10.972,
+      -9.463,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_ogrod_w",
+    "label": "Gabinet Dyrektora (od Sieni Ogrodowej)",
+    "hinge_world": [
+      -4.572,
+      -10.6,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_s05",
+    "label": "Sala 5 (od Sieni Ogrodowej)",
+    "hinge_world": [
+      -0.831,
+      -11.265,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_sekr",
+    "label": "Sekretariat Szkoły",
+    "hinge_world": [
+      6.652,
+      -12.594,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_west_wing",
+    "label": "Skrzydło Zachodnie — Sala 7",
+    "hinge_world": [
+      -16.092,
+      -2.84,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.5,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_g_bibl",
+    "label": "Biblioteka Szkolna",
+    "hinge_world": [
+      12.577,
+      -13.545,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": true
+  },
+  {
+    "id": "door_g_komink",
+    "label": "Wielka Sala Kominkowa z Filarem",
+    "hinge_world": [
+      13.574,
+      -7.933,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.65,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_g_bibl_komink",
+    "label": "Biblioteka / Sala Kominkowa",
+    "hinge_world": [
+      17.661,
+      -10.543,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.7,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_g_s12",
+    "label": "Sala 12",
+    "hinge_world": [
+      17.057,
+      -0.076,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_s13",
+    "label": "Sala 13",
+    "hinge_world": [
+      22.374,
+      -1.021,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_s14",
+    "label": "Sala 14 (Sklepiona)",
+    "hinge_world": [
+      18.809,
+      10.785,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.4,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_sklep_e",
+    "label": "Komnata Sklepiona NE",
+    "hinge_world": [
+      24.298,
+      9.81,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_g_kor_w0",
+    "label": "Sień Skrzydła Zach.",
+    "hinge_world": [
+      -17.775,
+      5.096,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_g_sklep_w",
+    "label": "Komnata Sklepiona Zach.",
+    "hinge_world": [
+      -17.215,
+      8.247,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_g_schody_w",
+    "label": "Klatka Schodowa Zach.",
+    "hinge_world": [
+      -16.271,
+      13.564,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_g_s08",
+    "label": "Sala 8",
+    "hinge_world": [
+      -15.326,
+      18.881,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.45,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_f1_s16",
+    "label": "Sala 16",
+    "hinge_world": [
+      -15.087,
+      -4.928,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_f1_hist",
+    "label": "Sala Historyczna (Salon Neorokokowy)",
+    "hinge_world": [
+      -7.186,
+      -6.332,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.9,
+    "height_m": 2.7,
+    "double": true
+  },
+  {
+    "id": "door_f1_s15",
+    "label": "Sala 15",
+    "hinge_world": [
+      2.438,
+      -8.042,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_f1_s17",
+    "label": "Sala 17 — Pracownia Chemiczna",
+    "hinge_world": [
+      8.937,
+      -9.196,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_f1_s18",
+    "label": "Sala 18",
+    "hinge_world": [
+      1.974,
+      -5.771,
+      4.413
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.55,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_f1_s24",
+    "label": "Sala 24 — Salon Sztukateryjny",
+    "hinge_world": [
+      6.7,
+      -6.61,
+      4.413
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.55,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_f1_s23",
+    "label": "Sala 23",
+    "hinge_world": [
+      12.581,
+      -13.521,
+      4.413
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.4,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_f1_inf",
+    "label": "Pracownia Informatyczna (INF)",
+    "hinge_world": [
+      13.578,
+      -7.909,
+      4.413
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.6,
+    "height_m": 2.6,
+    "double": true
+  },
+  {
+    "id": "door_f1_s25",
+    "label": "Sala 25",
+    "hinge_world": [
+      19.839,
+      -0.108,
+      4.413
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.35,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "door_f1_pn",
+    "label": "Pokój Nauczycielski (Sztukateria i Piece)",
+    "hinge_world": [
+      18.774,
+      10.588,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.6,
+    "height_m": 2.55,
+    "double": true
+  },
+  {
+    "id": "door_f1_s21",
+    "label": "Sala 21 — Diagnostyka Wet.",
+    "hinge_world": [
+      -17.731,
+      3.057,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_f1_s22",
+    "label": "Sala 22 — Pracownia Językowa",
+    "hinge_world": [
+      -16.821,
+      8.177,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_f1_schody_w1",
+    "label": "Podest I Piętra (Zach.)",
+    "hinge_world": [
+      -15.842,
+      13.691,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  },
+  {
+    "id": "door_f1_s22a",
+    "label": "Sala 22a",
+    "hinge_world": [
+      -14.897,
+      19.008,
+      4.413
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.35,
+    "height_m": 2.5,
+    "double": false
+  }
+]
