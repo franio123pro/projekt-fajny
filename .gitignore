@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 .venv/
@@ -19,3 +19,8 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Codex branch outputs
+/Krzyzowice-3.html
+/porownanie-lokalne.html
+/weryfikacja-firefox/
