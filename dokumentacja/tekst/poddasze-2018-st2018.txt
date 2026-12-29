@@ -1,0 +1,2654 @@
+
+=== STRONA 1 ===
+SPECYFIKACJE TECHNICZNE WYKONANIA I ODBIORU ROBÓT
+BUDOWLANYCH
+NAZWA ZAMÓWIENIA
+REMONT I PRZEBUDOWA POMIESZCZEŃ ZESPOŁU SZKÓŁ NR 1 W KRZYŻOWICACH
+KODY I NAZWY:
+Grupy robót:
+45100000-8
+Przygotowanie terenu pod budowę
+45200000-9
+Roboty budowlane w zakresie wznoszenia kompletnych obiektów
+budowlanych lub ich części oraz roboty w zakresie inżynierii
+lądowej i wodnej
+45300000-0
+Roboty instalacyjne w budynkach
+45400000-1
+Roboty wykończeniowe w zakresie obiektów budowlanych
+Klasy robót: 
+45110000-1
+Roboty w zakresie burzenia i rozbiórki obiektów budowlanych;
+roboty ziemne
+45210000-2
+Roboty budowlane w zakresie budynków
+45310000-3
+Roboty instalacyjne elektryczne
+Kategorie robót:
+45111100-9
+Roboty w zakresie burzenia
+45262500-6
+Roboty murowe
+45310000-3
+Instalowanie okablowania komputerowego
+45311000-0
+Roboty w zakresie okablowania oraz instalacji elektrycznych
+45314310-7
+Układanie kabli
+45315700-5
+Instalowanie stacji rozdzielczych
+45331210-1
+Instalowanie wentylacji
+45331220-4
+Instalowanie urządzeń klimatyzacyjnych
+45332300-6
+Roboty instalacyjne kanalizacyjne
+45410000-4
+Tynkowanie
+=== STRONA 2 ===
+45421000-4
+Roboty w zakresie stolarki budowlanej
+45421141-4
+Instalowanie przegród
+45432100-5
+Kładzenie i wykładanie podłóg
+45442100-8
+Roboty malarskie
+NAZWA I ADRES OBIEKTU:
+Pałac w Krzyżowicach ul. 
+NAZWA I ADRES ZAMAWIAJĄCEGO:
+Zespół Szkół Nr 1 w Krzyżowicach 
+55-040 Krzyżowice, ul. Główna 2
+NAZWA I ADRES WYKONAWCY:
+Anita Turowicz, ul. Górecka 151c, 54-060 Wrocław
+OPRACOWAŁA:
+Mgr inż. arch. Anita Turowicz
+Page 2
+2
+SPIS ZAWARTOŚCI OPRACOWANIA:
+1. SPECYFIKACJA TECHNICZNA ST-0
+– WYMAGANIA OGÓLNE ....................................................................................................str. nr 3
+2. SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA SST-1
+– ROBOTY W ZAKRESIE BURZENIA ...............................................................................str. nr 13
+3. SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA SST-2
+– ROBOTY BUDOWLANO-WYKOŃCZENIOWE : ..........................................................str. nr 16
+- SST-2.1 Roboty murowe
+- SST-2.2 Instalowanie przegród
+- SST-2.3 Roboty w zakresie stolarki budowlanej
+- SST-2.4 Tynkowanie
+- SST-2.5 Kładzenie i wykładanie podłóg
+- SST-2.6 Roboty malarskie
+- SST-2.7 Instalowanie zabudowanych mebli
+4. SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA SST-3
+– ROBOTY SANITARNE: ....................................................................................................str. nr 39
+- SST-3.1 Instalowanie urządzeń klimatyzacyjnych
+- SST-3.2 Instalowanie wentylacji
+- SST-3.3 Roboty instalacyjne kanalizacyjne
+5. SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA SST-4
+– ROBOTY ELEKTRYCZNE: ..............................................................................................str. nr 57
+- SST-4.1 Roboty w zakresie okablowania oraz instalacji elektrycznych
+Instalowanie stacji rozdzielczych
+Układanie kabli
+Roboty w zakresie burzenia
+=== STRONA 3 ===
+- SST-4.2 Instalowanie okablowania komputerowego
+Page 3
+SPECYFIKACJA TECHNICZNA WYKONANIA I ODBIORU ROBÓT ST-0
+WYMAGANIA OGÓLNE
+1. CZĘŚĆ OGÓLNA
+1.1 Przedmiot Specyfikacji Technicznej
+Specyfikacja Techniczna ST-0 “Wymagania Ogólne” odnosi się do wymagań technicznych 
+dotyczących wykonania i odbioru Robót, które zostaną wykonane w ramach zadania pt. Remont i 
+przebudowa pomieszczeń Zespołu Szkół Nr 1 w Krzyżowicach- przebudowa poddasza 
+nieużytkowego na dwie sale lekcyjne ,dwa pomieszczenia gospodarcze oraz komunikację 
+(schody i korytarzy), ul. Główna 2, 55-040 Krzyżowice
+1.2 Zakres stosowania ST
+Specyfikację Techniczną jako część Dokumentów Przetargowych i Kontraktowych, należy 
+odczytywać i rozumieć w odniesieniu do zlecenia wykonania Robót opisanych w pkt. 1.3.
+Wymagania Ogólne należy rozumieć i stosować w powiązaniu z niżej wymienionymi 
+Szczegółowymi
+Specyfikacjami Technicznymi:
+SST-1 Roboty rozbiórkowe
+SST-2 Roboty budowlano –wykończeniowe
+SST-3 Roboty sanitarne
+SST-4 Roboty elektryczne
+1.3 Zakres Robót objętych ST
+Zakres robót 
+obejmuje:
+ROBOTY ROZBIÓRKOWE:
+- demontaż tymczasowej ścianki działowej drewnianej wraz z ościeżnicą,
+- miejscowe skucie skorodowanych i uszkodzonych tynków ze ścian klatki schodowej,
+- rozbiórka schodów na poddasze.
+- rozbiórka fragmentu stropu nad parterem nad biegiem schodowym,
+- rozbiórka fragmentu balustrady w ww. miejscu.
+ROBOTY BUDOWLANE STANU SUROWEGO
+W ramach prac stanu surowego przewiduje się następujące roboty:
+- wykonanie deskowania nad jętkami z płyty OSB gr. 22mm, wraz z konstrukcją izolowanego 
+termicznie włazu od strony korytarza, właz powinien być obity podwójną płytą GKF i zlicowany 
+z powierzchnią sufitu.
+- Wycięcie w kalenicy ( na całej długości budynku) w deskowaniu dachu 3-4 cm szczeliny w celu 
+umożliwienia wentylacji termoizolacji (wylotu powietrza). Należy w pokryciu dachowym 
+umieścić elementy wentylacyjne do pokrycia łupkowego np. firmy Dimos, w ilości 
+przewidzianej przez producenta,
+- Wykonanie otworów wlotowych do wentylacji połaci w poziomie okapu dachu poprzez wykucie 
+w gzymsie otworów o powierzchni 200cm2 i osiatkowanie ich. Otwory należy wykonać w 
+stałych odstępach odpowiadających rozstawowi krokwi w sposób najmniej wpływający na 
+elewację budynku. Wymiary otworów należy dobrać w zależności od konstrukcji gzymsu,
+- ułożenie folii paroprzepuszczalnej wraz ze szczeliną wentylacyjną, poprzez obustronne przybicie 
+do krokwi (w odległości od deskowania ok. 3-4 cm) listew drewnianych i zamocowanie do nich 
+napiętej folii paroizolacyjnej systemowej (Rockwool, Isover), 
+- termoizolacja połaci dachowej wełną mineralną min gr. 200mm, na wieszakach ES,
+=== STRONA 4 ===
+- wykonanie rusztu pod obudowę poddasza z profili CD,
+- ułożenie folii paroizolacyjnej systemowej (Rockwool, Isover) na profilach CD,
+- wykonanie obudowy poddasza na profilach CD podwójną płytą GKF gr 12,5mm. 
+- wykonanie dwóch lekkich ścianek działowych z płyt GK pod osadzenie drzwi wejściowych do
+pomieszczeń lekcyjnych. Klasa odporności pożarowej min. EI30. Ścianki należy wykonać na 
+profilach 100 z obustronnym podwójnym obiciem płytą GKF gr. 12,5mm i wypełnieniem z wełny 
+mineralnej gr. 100mm, Klasa akustyczna min R’A1 40 dB
+- wykonanie wygłuszonej podłogi z płyty OSB 22mm, na legarach drewnianych ułożonych na 
+warstwie filcu na belkach stropowych,
+= wykonanie ścianek kolankowych o wysokości 80cm na profilach 50 z jednostronnym 
+podwójnym obiciem płytą GKF gr. 1,25mm.
+- Wykonanie przejścia nad dach wywietrzaków pionów kanalizacji,
+Page 4
+ROBOTY WYKOŃCZENIOWE.
+Ściany - po wyrównaniu i uzupełnieniu tynków należy ściany zagruntować i malować dwukrotnie 
+farbą lateksową w kolorze ecru nr wgNCS S 1005-Y. Ściany g-k nowe wyszpachlować i malować 
+jw.
+Podłogi – podłoga z wykładziny nieelektryzującej się, posiadającej odpowiednie atesty i 
+dopuszczenia. Wykonać przy ścianach cokoliki ułatwiające utrzymanie higieny pomieszczenia, 
+Sufit– wykonać roboty naprawcze tynków na suficie klatki schodowej, następnie po zagruntowaniu 
+malować 2x farbą emulsyjną w kolorze białym. Nowe sufity wyszpachlować i malować jw.
+Stolarka drzwiowa:
+- Zamontować drzwi wejściowe do sal lekcyjnych 2 szt., powinny mieć poziom izolacyjności akustycznej 
+min. RA1=25dB oraz zwiększoną odporność na zarysowania i uderzenia, montowane na ościeżnicach 
+typowych, z zamkiem pod wkładkę patentową,
+- drzwi z klatki schodowej EI 30 na ościeżnicy typowej, powinny mieć zwiększoną odporność na 
+zarysowania i uderzenia, montowane na ościeżnicach typowych, z zamkiem pod wkładkę patentową,
+Stolarka okienna - Na czas prac budowlanych wszystkie okna starannie zabezpieczyć przed 
+uszkodzeniem. Należy zamontować podokienniki wewnętrzne.
+Page 5
+- 5-
+ROBOTY SANITARNE:
+W ramach przedmiotowego zadanie przewiduje się wykonanie następujących instalacji sanitarnych:
+- montaż jednostek zewnętrznych i wewnętrznych klimatyzatorów
+- montaż rurociągów łączących klimatyzatory z jednostkami zewnętrznymi,
+- montaż instalacji odprowadzenia skroplin
+- montaż instalacji wentylacyjnej dla odprowadzenia ciepła z jednostek zewnętrznych
+ROBOTY ELEKTRYCZNE:
+Projektuje się wyposażenie pomieszczeń w następujące instalacje elektryczne:
+-instalacje elektryczne wewnętrzne
+-wlz i tablice rozdzielcze TE
+-instalacja oświetlenia ogólnego
+-instalacja oświetlenia bezpieczeństwa
+-instalacja gniazd wtyczkowych
+-instalacja połączeń wyrównawczych
+=== STRONA 5 ===
+-instalacja ochrony przed porażeniem prądem elektrycznym
+-instalacje strukturalne
+-wydzielone zasilanie systemu komputerowego
+-szafka krosownica SK1
+-instalacje elektryczne dedykowane
+1.3.1. Lokalizacja robót
+Przedmiotowe pomieszczenia zlokalizowane są na poddaszu i na klatce schodowej zachodniego 
+skrzydła PZS Nr 1 Pałacu w Krzyżowicach.
+1.3.2. Stan istniejący
+Pomieszczenie poddasza znajduje się w zachodnim skrzydle pałacu, które posiada własne wejście z 
+dziedzińca. Poddasze jest dostępne z klatki schodowej niewydzielonej. Schody z parteru na pierwsze 
+piętro są w stanie dostatecznie dobrym, jednak posiadają one obniżenie wysokości użytkowej na 
+dolnym biegu, powodujące możliwość urazów głowy przy schodzeniu. Schody z pierwszego piętra 
+na poddasze są w złym stanie technicznym i muszą zostać wymienione. Poddasze zostało przed 10 
+laty wyremontowane w zakresie wymiany więźby dachowej i pokrycia dachu. Została także 
+wykonana termoizolacja podłogi. Obecnie jest ona w stanie odkrytym. 
+Elementy wykończenia wnętrza:
+- posadzka – na klatce schodowej wykładzina, częściowo do wymiany, poddasze nie posiada podłogi, 
+- ściany - na większości ścian występują tynki, niektóre wymagają naprawy. Ściany pomalowane na 
+wysokości ok. 120cm lamperią- farbą olejną. Powyżej tego poziomu malowanie farbą emulsyjną.
+- sufity – na klatce schodowej otynkowane. Poddasze posiada jedynie nagą więźbę dachową.
+- stolarka drzwiowa – drzwi wejściowe z korytarza są drewniane, płycinowe, malowane farbą
+olejną. 
+- stolarka okienna – nowa.
+1.3.3. Stan projektowany
+Sposób użytkowania poddasza ulega zmianie z nieużytkowego na sale lekcyjne , pomieszczenia 
+gospodarcze i korytarz.
+Page 6
+- 6-
+1.3.4 Kolejność realizacji .
+- roboty rozbiórkowe
+- roboty konstrukcyjno montażowe
+- roboty sanitarne i elektryczne
+- roboty wykończeniowe
+1.4 Niektóre określenia podstawowe
+Użyte w ST wymienione poniżej określenia należy rozumieć w każdym przypadku następująco:
+1.4.1. Kierownik budowy - osoba wyznaczona przez Wykonawcę, upoważniona do kierowania
+Robotami i do występowania w jego imieniu w sprawach realizacji Kontraktu.
+1.4.2. Materiały - wszelkie tworzywa niezbędne do wykonania Robót, zgodne z Dokumentacją
+Projektową i Specyfikacjami Technicznymi, zaakceptowane przez Inspektora i
+Zamawiającego. Materiały użyte do wykonania robót powinny być nowe i
+pełnowartościowe.
+1.4.3. Odpowiednia (bliska) zgodność - zgodność wykonywanych Robót z dopuszczonymi
+tolerancjami, a jeśli przedział tolerancji nie został określony - z przeciętnymi tolerancjami,
+przyjmowanymi zwyczajowo dla danego rodzaju Robót budowlanych.
+1.4.4. Projektant - uprawniona osoba prawna lub fizyczna będąca autorem Dokumentacji
+=== STRONA 6 ===
+Projektowej.
+1.4.5 Aprobata techniczna – dokument potwierdzający pozytywną ocenę techniczną wyrobu
+stwierdzającą jego przydatność do stosowania w określonych warunkach, wydany przez
+jednostkę upoważnioną do udzielania aprobat technicznych; spis jednostek aprobujących
+zestawiony jest w Rozporządzeniu Ministra Gospodarki Przestrzennej i Budownictwa z dnia
+19 grudnia 1994 r. W sprawie aprobat i kryteriów technicznych dotyczących wyrobów
+budowlanych (Dz. U. Nr 10 z dnia 8 lutego 1995 r. Poz.48, rozdział 2).
+1.4.6 Certyfikat zgodności – dokument wydany zgodnie z zasadami systemu certyfikacji
+wykazujący, że zapewniono odpowiedni stopień zaufania, iż należycie zidentyfikowano
+wyrób, proces lub usługa są zgodne z określoną normą lub innymi dokumentami
+normatywnymi w odniesieniu do wyrobów dopuszczonych do obrotu i stosowania. W
+budownictwie (zgodnie z Ustawą z dnia 7 lipca 1994 r. Prawo budowlane, art. 10) certyfikat
+zgodności wykazuje, że zapewniono zgodność wyrobu z PN lub aprobatę techniczną (w
+wypadku wyrobów, dla których nie ustalono PN).
+1.4.7 Znak zgodności – zastrzeżony znak, nadawany lub stosowany zgodnie z zasadami systemu
+certyfikacji, wskazujący, że zapewniono odpowiedni stopień zaufania iż dany wyrób, proces
+lub usługa są zgodne z określoną normą lub innym dokumentem normatywnym.
+1.5. Ogólne wymagania dotyczące Robót
+Wykonawca Robót jest odpowiedzialny za jakość ich wykonania oraz za ich zgodność z 
+Dokumentacją Projektową, Specyfikacjami Technicznymi i poleceniami Inspektora nadzoru.
+1.5.1 Przekazanie Terenu Budowy
+Zamawiający w terminie określonym w Umowie przekazuje Wykonawcy Miejsce Robót wraz ze
+wszystkimi wymaganymi uzgodnieniami prawnymi i administracyjnymi, Dziennik Budowy i jeden
+egzemplarz Dokumentacji Projektowej oraz jeden komplet ST.
+Wykonawca jest zobowiązany do przestrzegania warunków wydanych przez jednostki uzgadniające,
+opiniujące oraz właścicieli terenów, na których prowadzone będą prace.
+Przed rozpoczęciem robót Wykonawca jest zobowiązany do pisemnego powiadomienia wszystkich
+zainteresowanych stron (właścicieli lub administratorów terenów, właścicieli urządzeń, inne 
+jednostki zgodnie z uzgodnieniami dokumentacji projektowej) o terminie rozpoczęcia prac oraz o 
+przewidywanym terminie ich zakończenia.
+Koszty związane z nadzorami właścicieli terenów lub urządzeń, wynikające z warunków, na jakich
+zostały wydane pozwolenia: na budowę i na jakich uzgodniono dokumentację projektową należy
+uwzględnić w ofertowej cenie ryczałtowej.
+Page 7
+- 7-
+1.5.2 Dokumentacja Projektowa
+Dokumentacja Projektowa – projekt budowlany będący w posiadaniu Zamawiającego wykonany jest 
+przez mgr inż. arch. Anitę Turowicz.
+1.5.3 Zgodność Robót z Dokumentacją Projektową i Specyfikacjami Technicznymi
+Dokumentacja Projektowa i Specyfikacje Techniczne stanowią część Umowy, a wymagania
+wyszczególnione w choćby jednym z nich są obowiązujące dla Wykonawcy tak, jakby zawarte były 
+w całej dokumentacji.
+Wykonawca nie może wykorzystywać błędów lub opuszczeń w Dokumentacji Umownej i 
+Projektowej, a o ich wykryciu winien natychmiast powiadomić Zamawiającego i Inspektora 
+Nadzoru, który dokona odpowiednich zmian, poprawek lub interpretacji tych dokumentów.
+=== STRONA 7 ===
+Dane określone w Dokumentacji Projektowej i w ST będą uważane za wartości docelowe, od których
+dopuszczalne są odchylenia w ramach określonego przedziału tolerancji. Cechy materiałów i 
+elementów budowli muszą być jednorodne i wykazywać bliską zgodność z określonymi 
+wymaganiami, a rozrzuty tych cech nie mogą przekraczać dopuszczalnego przedziału tolerancji. 
+Wszystkie wykonane Roboty i dostarczone materiały będą zgodne z Dokumentacją Projektową i ST.
+W przypadku, gdy materiały lub Roboty nie będą w pełni zgodne z Dokumentacją Projektową lub 
+ST, i wpłynie to na niezadowalającą jakość elementu budowli, zostaną niezwłocznie zastąpione 
+innymi, a Roboty rozebrane na koszt Wykonawcy.
+l.5.4 Zabezpieczenie Terenu Budowy
+Wykonawca jest zobowiązany do zapewnienia i utrzymania bezpieczeństwa na Terenie Robót w 
+okresie trwania realizacji Umowy aż do zakończenia i odbioru końcowego Robót, a w szczególności:
+- utrzyma warunki bezpiecznej pracy i pobytu osób wykonujących czynności związane z
+budową i nienaruszalność ich mienia służącego do pracy, a także zabezpieczy Teren Budowy
+przed dostępem osób nieupoważnionych. Koszt zabezpieczenia Terenu Budowy należy ująć w
+cenie ofertowej ryczałtowej.
+- fakt przystąpienia do Robót Wykonawca obwieści przed ich rozpoczęciem przez umieszczenie, w
+miejscach i ilościach określonych przez Inspektora, tablic informacyjnych, których treść będzie
+zatwierdzona przez Inspektora. Tablice informacyjne będą utrzymywane przez Wykonawcę w
+dobrym stanie przez cały okres realizacji Robót.
+1.5.5 Ochrona środowiska w czasie wykonywania Robót
+Wykonawca ma obowiązek znać i stosować w czasie prowadzenia Robót wszelkie przepisy 
+dotyczące ochrony środowiska naturalnego.
+W okresie trwania budowy i wykończania Robót Wykonawca będzie:
+- stosować się do Ustawy z 14.12.2012 r. o odpadach (Dz. U. z 2016r., poz. 1987, z późn. zm.),
+- podejmować wszelkie uzasadnione kroki mające na celu stosowanie się do przepisów i norm
+dotyczących ochrony środowiska na terenie i wokół Terenu Budowy oraz będzie unikać
+uszkodzeń lub uciążliwości dla osób lub własności społecznej i innych, a wynikających ze
+skażenia, hałasu lub innych przyczyn powstałych w następstwie jego sposobu działania. Stosując
+się do tych wymagań będzie miał szczególny wzgląd na:
+a. lokalizację bazy, magazynów, składowisk, i dróg dojazdowych;
+b. środki ostrożności i zabezpieczenia przed:
+- zanieczyszczeniem powietrza pyłami i gazami,
+- możliwością powstania pożaru.
+1.5.6 Ochrona przeciwpożarowa
+Wykonawca będzie przestrzegać przepisów ochrony przeciwpożarowej.
+Materiały łatwopalne będą składowane w sposób zgodny z odpowiednimi przepisami i 
+zabezpieczone przed dostępem osób trzecich.
+Wykonawca będzie odpowiedzialny za wszelkie straty spowodowane pożarem wywołanym jako 
+rezultat realizacji Robót albo przez personel Wykonawcy.
+1.5.7 Ochrona własności publicznej i prywatnej
+Wykonawca odpowiada za ochronę wszelkich instalacji znajdujących się na budynku. Wykonawca
+zapewni właściwe zabezpieczenie przed uszkodzeniem tych instalacji i urządzeń w czasie trwania
+budowy. O fakcie przypadkowego uszkodzenia tych instalacji Wykonawca bezzwłocznie powiadomi
+Inspektora, Zamawiającego oraz właściciela instalacji, jak również będzie z nimi współpracował
+dostarczając wszelkiej pomocy potrzebnej przy dokonywaniu napraw.
+Page 8
+=== STRONA 8 ===
+- 8-
+1.5.8 Bezpieczeństwo i higiena pracy
+Podczas realizacji Robót Wykonawca będzie przestrzegać przepisów dotyczących bezpieczeństwa i
+higieny pracy (Plan BiOZ). W szczególności Wykonawca ma obowiązek zadbać, aby personel nie
+wykonywał pracy w warunkach niebezpiecznych, szkodliwych dla zdrowia oraz nie spełniających
+odpowiednich wymagań sanitarnych.
+Wykonawca zapewni i będzie utrzymywał wszelkie urządzenia zabezpieczające, socjalne oraz sprzęt 
+i odpowiednią odzież dla ochrony życia i zdrowia osób zatrudnionych na budowie oraz dla 
+zapewnienia bezpieczeństwa publicznego.
+W szczególności Wykonawca zobowiązany jest do przestrzegania przepisów BHP wynikających z
+Rozporządzenia Ministra Infrastruktury z dnia 6 lutego 2003 r. w sprawie bezpieczeństwa i higieny 
+pracy podczas wykonywania robót budowlanych (Dz. U. Nr 47, poz. 401).
+Uznaje się, że wszelkie koszty związane z wypełnieniem wymagań określonych powyżej nie 
+podlegają odrębnej zapłacie i są uwzględnione w Cenie Ofertowej Ryczałtowej.
+1.5.9 Ochrona i utrzymanie Robót
+Wykonawca będzie odpowiedzialny za ochronę Robót i za wszelkie materiały i urządzenia używane 
+do Robót od daty rozpoczęcia do daty odbioru Robót przez Zamawiającego.
+Wykonawca będzie utrzymywać Roboty do czasu końcowego odbioru. Utrzymanie powinno być
+prowadzone w taki sposób, aby przedmiot Robót lub jego elementy były w zadowalającym stanie 
+przez cały czas, do momentu odbioru końcowego.
+Jeśli Wykonawca w jakimkolwiek czasie zaniedba utrzymanie, to na polecenie Inspektora powinien
+rozpocząć Roboty utrzymaniowe (porządkowe) nie później niż w 24 godziny po otrzymaniu tego
+polecenia.
+1.5.10 Stosowanie się do prawa i innych przepisów
+Wykonawca zobowiązany jest znać wszystkie przepisy, które są w jakikolwiek sposób związane z
+Robotami i będzie w pełni odpowiedzialny za przestrzeganie tych praw, przepisów i wytycznych 
+podczas prowadzenia Robót. Wykonawca będzie przestrzegać praw patentowych i będzie w pełni 
+odpowiedzialny.
+1.5.11. Składowanie materiałów z rozbiórek
+Materiały z rozbiórek i nie nadające się do wbudowania Wykonawca przewiezie na miejsce
+wskazane przez siebie. Koszty transportu i koszty związane z przyjęciem materiału Wykonawca 
+uwzględni w Cenie Ofertowej Ryczałtowej.
+2. MATERIAŁY
+2.1. Wymagania ogólne
+Wszystkie materiały, których Wykonawca użyje do wbudowania muszą odpowiadać warunkom
+określonym w art. 10 Ustawy „Prawo Budowlane” z dnia 7 lipca 1994 r. (Dz. U. z 2016r., poz.290, z 
+późn. zm.) i Ustawie z dnia 16 kwietnia 2004 r. o wyrobach budowlanych (Dz. U. z 2016, poz.
+1570 ze zm.).
+Wykonawca dla potwierdzenia jakości użytych materiałów dostarczy świadectwa potwierdzające
+odpowiednią jakość materiałów.
+2.2. Materiały nie odpowiadające wymaganiom
+Materiały nie posiadające świadectw potwierdzających ich jakość zostaną przez Wykonawcę 
+wywiezione z Terenu Budowy na jego koszt.
+Każdy rodzaj Robót, w którym zostaną zastosowane materiały nie posiadające świadectw
+potwierdzających ich odpowiednią jakość, Wykonawca wykonuje na własne ryzyko, licząc się z ich 
+nie przyjęciem i nie zapłaceniem.
+2.3. Przechowywanie i składowanie materiałów
+=== STRONA 9 ===
+Wykonawca zapewni, aby tymczasowo składowane materiały, do czasu gdy będą one potrzebne do
+Robót, były zabezpieczone przed zanieczyszczeniem, zachowały swoją jakość i właściwości do 
+Robót i były dostępne do kontroli przez Inspektora.
+Page 9
+- 9-
+Miejsca czasowego składowania będą zlokalizowane w obrębie Terenu Budowy w miejscach
+uzgodnionych z Inspektorem lub poza Terenem Budowy w miejscach zorganizowanych przez
+Wykonawcę.
+3. SPRZĘT
+3.1. Wymagania ogólne
+Wykonawca jest zobowiązany do używania jedynie takiego sprzętu, który nie spowoduje 
+niekorzystnego wpływu na jakość wykonywanych Robot. Sprzęt używany do Robót powinien być 
+uzgodniony i zaakceptowany przez Inspektora.
+Liczba i wydajność sprzętu będzie gwarantować przeprowadzenie Robót, zgodnie z zasadami
+określonymi w Dokumentacji Projektowej, ST i wskazaniach Inspektora w terminie przewidzianym
+Umową.
+Sprzęt będący własnością Wykonawcy lub wynajęty do wykonania Robót ma być utrzymywany w
+dobrym stanie i gotowości do pracy. Będzie on zgodny z normami ochrony środowiska i przepisami
+dotyczącymi jego użytkowania.
+Wykonawca dostarczy Inspektorowi kopie dokumentów potwierdzających dopuszczenie sprzętu do
+użytkowania, tam gdzie jest to wymagane przepisami.
+Jakikolwiek sprzęt, maszyny, urządzenia i narzędzia nie gwarantujące zachowania warunków 
+Umowy, zostaną przez Inspektora zdyskwalifikowane i niedopuszczone do Robót.
+4. TRANSPORT
+4.1. Wymagania ogólne
+Wykonawca jest zobowiązany do stosowania jedynie takich środków transportu, które nie wpłyną
+niekorzystnie na jakość wykonywanych Robót i właściwości przewożonych Materiałów oraz stan 
+dróg.
+Liczba środków transportu będzie zapewniać prowadzenie Robót zgodnie z zasadami określonymi w
+Dokumentacji Projektowej, ST i wskazaniach Inspektora, w terminie przewidzianym Umową.
+Przy ruchu na drogach publicznych pojazdy będą spełniać wymagania dotyczące przepisów ruchu
+drogowego w odniesieniu do dopuszczalnych obciążeń na osie i innych parametrów technicznych.
+Wykonawca będzie usuwać na bieżąco, na własny koszt, wszelkie zanieczyszczenia spowodowane 
+jego pojazdami na drogach lądowych oraz dojazdach do Terenu Budowy.
+5. WYKONANIE ROBÓT
+5.1. Ogólne zasady wykonywania Robót
+Wykonawca jest odpowiedzialny za prowadzenie Robót, zgodnie z Umową, oraz za jakość
+zastosowanych materiałów i wykonywanych Robót, za ich zgodność z Dokumentacją Projektową,
+wymaganiami ST, Programem Zapewnienia Jakości oraz poleceniami Inspektora.
+Następstwa jakiegokolwiek błędu spowodowanego przez Wykonawcę w prowadzeniu Robót zostaną,
+jeśli wymagać tego będzie Inspektor, poprawione przez Wykonawcę na własny koszt.
+Polecenia Inspektora będą wykonywane nie później niż w czasie przez niego wyznaczonym, po ich
+otrzymaniu przez Wykonawcę, pod groźbą zatrzymania Robót. Skutki finansowe z tego tytułu ponosi
+Wykonawca.
+6. KONTROLA JAKOŚCI ROBÓT
+=== STRONA 10 ===
+6.l. Program zapewnienia jakości (PZJ)
+Do obowiązków Wykonawcy nie będzie należało opracowanie i przedstawienie do aprobaty 
+Inspektora programu zapewnienia jakości.
+6.2. Zasady kontroli jakości Robót
+Celem kontroli Robót będzie takie sterowanie ich przygotowaniem i wykonaniem, aby osiągnąć 
+założoną jakość Robót. Wykonawca jest odpowiedzialny za pełną kontrolę Robót i jakości 
+materiałów.
+6.3. Badania prowadzone przez Inspektora
+Dla celów kontroli jakości i zatwierdzenia, Inspektor uprawniony jest do dokonywania kontroli,
+pobierania próbek i badania materiałów stosowanych przez Wykonawcę i zapewniona mu będzie 
+wszelka potrzebna do tego pomoc ze strony Wykonawcy.
+Page 10
+- 10 -
+6.4. Dokumenty budowy
+(1) Dziennik Budowy
+Dziennik Budowy jest dokumentem dla Zamawiającego i Wykonawcy w okresie od przekazania
+Wykonawcy Terenu Budowy do końca okresu gwarancyjnego. Odpowiedzialność za prowadzenie
+Dziennika Budowy zgodnie spoczywa na Wykonawcy.
+Zapisy w Dzienniku Budowy będą dokonywane na bieżąco i będą dotyczyć przebiegu Robót, stanu
+bezpieczeństwa ludzi i mienia oraz technicznej i gospodarczej strony budowy.
+Każdy zapis w Dzienniku Budowy będzie opatrzony datą jego dokonania, podpisem osoby, która
+dokonała zapisu, z podaniem jej imienia i nazwiska oraz stanowiska służbowego. Zapisy będą 
+czytelne, dokonane trwałą techniką, w porządku chronologicznym, bezpośrednio jeden pod drugim, 
+bez przerw.
+Załączone do Dziennika Budowy protokoły i inne dokumenty będą oznaczone kolejnym numerem
+załącznika i opatrzone datą i podpisem Wykonawcy i Inspektora.
+Do Dziennika Budowy należy wpisywać w szczególności:
+- datę przekazania Wykonawcy Terenu Budowy,
+- datę przekazania przez Zamawiającego Dokumentacji Projektowej,
+- uzgodnienie przez Inspektora programu zapewnienia jakości,
+- terminy rozpoczęcia i zakończenia poszczególnych elementów Robót
+- przebieg Robót, trudności i przeszkody w ich prowadzeniu, okresy i przyczyny przerw w
+Robotach,
+- uwagi i polecenia Inspektora,
+- daty zarządzenia wstrzymania Robót, z podaniem powodu,
+- zgłoszenia i daty odbiorów Robót zanikających, ulegających zakryciu, częściowych i końcowych
+odbiorów Robót,
+- wyjaśnienia, uwagi i propozycje Wykonawcy,
+- dane dotyczące sposobu wykonywania zabezpieczenia Robót
+- dane dotyczące jakości materiałów,
+- inne istotne informacje o przebiegu Robót.
+Propozycje, uwagi i wyjaśnienia Wykonawcy, wpisane do Dziennika Budowy będą przedłożone
+Inspektorowi do ustosunkowania się.
+Decyzje Inspektora wpisane do Dziennika Budowy Wykonawca podpisuje z zaznaczeniem ich 
+przyjęcia lub zajęciem stanowiska.
+=== STRONA 11 ===
+Wpis projektanta do Dziennika Budowy obliguje Inspektora do ustosunkowania się. Projektant nie 
+jest jednak stroną Umowy i nie ma uprawnień do wydawania poleceń Wykonawcy Robót.
+(2) Pozostałe dokumenty budowy
+Do dokumentów budowy zalicza się także:
+- protokoły przekazania Terenu Budowy,
+- umowy cywilno-prawne z osobami trzecimi i inne umowy cywilno-prawne,
+- protokoły odbioru Robót,
+- protokoły z narad i ustaleń,
+- korespondencję na budowie.
+(3) Przechowywanie dokumentów budowy
+Dokumenty budowy będą przechowywane przez Kierownika Budowy w miejscu odpowiednio
+zabezpieczonym.
+Zaginięcie któregokolwiek z dokumentów budowy spowoduje jego natychmiastowe odtworzenie w
+formie przewidzianej prawem.
+Wszelkie dokumenty budowy będą zawsze dostępne dla Inspektora i przedstawiane do wglądu na
+życzenie Zamawiającego.
+7. OBMIAR ROBÓT
+7.1. Ogólne zasady obmiaru Robót
+Obmiar Robót będzie określać faktyczny zakres wykonywanych Robót zgodnie z Dokumentacją
+Projektową i ST.
+Page 11
+- 11 -
+Obmiaru Robót dokonuje Wykonawca po pisemnym powiadomieniu Inspektora o zakresie 
+obmierzanych Robót i terminie obmiaru, co najmniej na 3 dni przed tym terminem.
+Wyniki obmiaru będą wpisane do protokołu odbioru.
+Jakikolwiek błąd lub przeoczenie (opuszczenie) w ilościach podanych w Przedmiarze Robót lub 
+gdzie indziej w Specyfikacjach Technicznych nie zwalnia Wykonawcy od obowiązku ukończenia 
+wszystkich Robót (za wyjątkiem zmiany Wykonawcy Robót). Błędne dane zostaną poprawione wg 
+instrukcji Inspektora na piśmie.
+7.2. Czas przeprowadzania obmiaru
+Obmiary będą przeprowadzane przed częściowym lub końcowym odbiorem Robót, a także w 
+przypadku występowania dłuższej przerwy w Robotach niż 7 dni lub zmiany Wykonawcy Robót.
+Obmiar Robót zanikających przeprowadza się w czasie ich wykonywania.
+Obmiar Robót podlegających zakryciu przeprowadza się przed ich zakryciem.
+Roboty pomiarowe do obmiaru oraz nieodzowne obliczenia będą wykonywane w sposób zrozumiały 
+i jednoznaczny.
+7.3. Zasady określania ilości Robót i materiałów
+Wszystkie obmiary będą liczone w jednostkach przyjętych w Przedmiarze Robót.
+Długości i odległości pomiędzy określonymi punktami skrajnymi będą mierzone poziomo (w rzucie)
+wzdłuż linii osiowej. Jeżeli szczegółowe specyfikacje techniczne właściwe dla danych robót nie
+wymagają tego inaczej, to objętości będą wyliczane w m3, jako długość pomnożona przez średni 
+przekrój. Ilości, które mają być mierzone wagowo, będą wyrażone w tonach lub kilogramach.
+7.4. Urządzenia i sprzęt pomiarowy
+Wszystkie urządzenia i sprzęt pomiarowy, stosowany w czasie obmiaru Robót będą zaakceptowane 
+przez Inspektora.
+=== STRONA 12 ===
+Urządzenia i sprzęt pomiarowy zostaną dostarczone przez Wykonawcę. Jeżeli urządzenia te lub 
+sprzęt wymagają badań atestujących, to Wykonawca będzie posiadać ważne świadectwa legalizacji.
+Wszystkie urządzenia pomiarowe będą przez Wykonawcę utrzymywane w dobrym stanie, w całym
+okresie trwania Robót.
+8. ODBIÓR ROBÓT
+8.1.Rodzaje odbiorów Robót
+W zależności od ustaleń odpowiednich Specyfikacji Technicznych, Roboty podlegają następującym
+etapom odbioru, dokonywanym przez Inspektora przy udziale Wykonawcy:
+a) odbiór Robót zanikających i ulegających zakryciu,
+b) Przejęcie Końcowe,
+c) Przejęcie Ostateczne.
+8.2.Odbiór Robót zanikających i ulegających zakryciu
+Odbiór Robót zanikających i ulegających zakryciu polega na finalnej ocenie ilości i jakości
+wykonywanych Robót, które w dalszym procesie realizacji ulegną zakryciu.
+Odbiór Robót zanikających i ulegających zakryciu będzie dokonany w czasie umożliwiającym 
+wykonanie ewentualnych korekt i poprawek bez hamowania ogólnego postępu Robót.
+Odbioru Robót dokonuje Inspektor.
+Gotowość danej części Robót do odbioru zgłasza Wykonawca wpisem do Dziennika Budowy z
+jednoczesnym powiadomieniem Inspektora. Odbiór będzie przeprowadzony niezwłocznie, nie 
+później jednak niż w ciągu 3 dni od daty zgłoszenia wpisem do Dziennika Budowy i powiadomienia 
+o tym fakcie Inspektora.
+8.3. Przejęcie Końcowe
+Kiedy całość Robót zostanie zasadniczo ukończona, Wykonawca zawiadamia o tym Inspektora i
+Zamawiającego. Upoważnia to Zamawiającego do wystawienia Protokołu Odbioru w odniesieniu do
+Robót, zgodnie z Umową.
+8.4. Dokumenty do Przejęcia Końcowego Robót
+Podstawowym dokumentem do dokonania odbioru końcowego Robót jest protokół odbioru 
+końcowego Robót sporządzony wg wzoru ustalonego przez Zamawiającego.
+Do odbioru końcowego Wykonawca jest zobowiązany przygotować następujące dokumenty:
+- Dokumentację Projektową z naniesionymi zmianami (jeżeli wystąpiły) i z aktualnymi 
+uzgodnieniami,
+- uwagi i zalecenia Inspektora, zwłaszcza przy odbiorze Robót zanikających i ulegających zakryciu, i
+udokumentowanie wykonania Jego zaleceń.
+Page 12
+- 12 -
+- Dziennik Budowy,
+- Księgi Obmiaru (jeżeli wystąpiła),
+- atesty jakościowe wbudowanych materiałów,
+- inne dokumenty wymagane przez Zamawiającego.
+W przypadku, gdy według komisji, Roboty pod względem przygotowania dokumentacyjnego nie 
+będą gotowe do odbioru końcowego, komisja w porozumieniu z Wykonawcą wyznaczy ponowny 
+termin odbioru końcowego Robót.
+Wszystkie zarządzone przez komisję Roboty poprawkowe lub uzupełniające będą zestawione wg 
+wzoru ustalonego przez Zamawiającego. Termin wykonania Robót poprawkowych i Robót 
+uzupełniających wyznaczy komisja.
+8.5. Przejęcie Ostateczne (po okresie gwarancyjnym)
+=== STRONA 13 ===
+Po podpisaniu przez Inspektora protokołu z przeglądu pogwarancyjnego, Wykonawca przedkłada
+Zamawiającemu stwierdzenie o wykonaniu zamówienia zgodnie z Umową, po czym w ustalonym
+terminie Zamawiający winien dokonać zwrotu Zabezpieczenia należytego wykonania umowy, 
+zgodnie z warunkami umowy.
+9. PODSTAWA PŁATNOŚCI
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+10.1. Ustalenia ogólne
+Specyfikacje Techniczne w różnych miejscach powołują się na Polskie Normy (PN), przepisy 
+branżowe, instrukcje. Należy je traktować jako integralną część i należy je czytać łącznie z 
+Rysunkami i Specyfikacjami, jak gdyby tam one występowały. Rozumie się, iż Wykonawca jest w 
+pełni zaznajomiony z ich zawartością i wymaganiami. Zastosowanie będą miały ostatnie wydania 
+Polskich Norm (datowane nie później niż 30 dni przed datą składania ofert), o ile nie postanowiono 
+inaczej. Roboty będą wykonywane w bezpieczny sposób, ściśle w zgodzie z Polskimi Normami (PN) 
+i przepisami obowiązującymi w Polsce.
+Wykonawca jest zobowiązany do przestrzegania innych norm krajowych, które obowiązują w 
+związku z wykonaniem prac objętych Umową i stosowania ich postanowień na równi z wszystkimi 
+innymi wymaganiami, zawartymi w Specyfikacjach Technicznych.
+Zakłada się, iż Wykonawca dogłębnie zaznajomił się z treścią i wymaganiami tych norm.
+Opracował:
+mgr inż. arch. Anita Turowicz
+Dopuszcza się rozwiązania, które są równoważne do rozwiązań w opisanych normach zgodnie z art. 
+30 ust. 4 Prawo zamowień publicznych.
+Page 13
+- 13 -
+Szczegółowa specyfikacja techniczna wykonania
+i odbioru robót budowlano-wykończeniowych
+SST – 1
+Roboty w zakresie burzenia
+45111100-9
+Page 14
+- 14 -
+1. Wstęp
+1.1. Przedmiot SST
+Przedmiotem niniejszej SST są wymagania dotyczące wykonania i odbioru robót związanych z
+rozbiórką istniejących elementów w remontowanej i przebudowywanego poddasza skrzydła 
+zachodniego budynku pałacu w Krzyżowicach, obecnie Zespołu Szkół Nr 1, przy ul. Głównej 2 w 
+Krzyżowicach.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna stosowana jest jako dokument przetargowy i kontraktowy przy zlecaniu
+i realizacji robót wymienionych w punkcie 1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie następujących prac :
+- demontaż tymczasowej ścianki działowej drewnianej wraz z ościeżnicą,
+=== STRONA 14 ===
+- miejscowe skucie skorodowanych i uszkodzonych tynków ze ścian klatki schodowej,
+- rozbiórka schodów na poddasze.
+- Rozbiórka fragmentu stropu nad parterem (nad biegiem schodowym) o powierzchni ok. 1m2
+,
+- Rozbiórka fragmentu balustrady w ww. miejscu.
+- wywiezienie samochodami gruzu wraz z odpadami na wysypisko i opłatą za przyjęcie i utylizację
+odpadów.
+Odległość wywozu uzależniona jest od lokalizacji wysypiska, które wyznaczy Wykonawca we
+własnym zakresie. Wywóz odpadów należy potwierdzić za okazaniem karty odpadów.
+Zakres robót obejmuje ponadto przygotowanie i demontaż pomostów roboczych do wykonania robót
+rozbiórkowych.
+1.4. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz zgodność z dokumentacją
+projektową, ST i poleceniami Inspektora Nadzoru.
+Roboty prowadzić zgodnie z Dz.U. nr 120 z dnia 10.07.2003r poz. 1126 Rozporządzenia Ministra
+Infrastruktury z dnia 23.06.2003r w sprawie informacji dotyczącej bezpieczeństwa i ochrony zdrowia
+oraz Dz.U. nr 120 z dnia 10.07.2003r. poz. 1131 z dnia 26.06.2003r w sprawie warunków i trybu
+postępowania dotyczącego rozbiórek.
+2. Materiały
+Dla robót rozbiórkowych materiały nie występują.
+3. Sprzęt
+Do wykonania robót związanych z rozbiórką, demontażem i usunięciem gruzu może być użyty sprzęt
+dowolnego typu. Stosowany sprzęt powinien być sprawny i zaakceptowany przez służby techniczne 
+Inwestora.
+4. Transport
+Gruz wywozić samochodami samowyładowczymi, złom i materiały przestrzenne – samochodami
+skrzyniowymi. Gruz nie przedstawia wartości jako materiał budowlany. Używane pojazdy 
+poruszające się po drogach publicznych powinny spełniać wymagania dotyczące przepisów ruchu 
+drogowego. Przewożony ładunek zabezpieczyć przed spadaniem i przesuwaniem.
+Page 15
+- 15 -
+5. Wykonanie robót
+Przed przystąpieniem do robót rozbiórkowych należy :
+- teren wykonywanych prac ogrodzić i oznakować zgodnie z wymogami BHP
+- odłączyć istniejące zasilanie w energię elektryczną
+Roboty prowadzić zgodnie z Rozporządzeniem Ministra Infrastruktury z dnia 06.02.2003r
+(Dz.U. Nr 47, poz. 401) w sprawie bezpieczeństwa i higieny pracy podczas wykonywania robót
+budowlanych.
+W trakcie prac rozbiórkowych i demontażowych należy zapewnić bezpieczeństwo pracy robotników 
+oraz
+osób postronnych, mogących znaleźć się w pobliżu miejsca rozbiórki, zgodnie z aktualnymi 
+przepisami
+dotyczącymi BHP przy wykonywaniu robót budowlanych.
+6. Kontrola jakości robót
+Sprawdzenie jakości robót polega na wizualnej ocenie wykonanych rozbiórek, usunięcia gruzu i 
+stanu terenu po wykonanych pracach. Poszczególne etapy wykonania robót powinny być odebrane i 
+=== STRONA 15 ===
+zaakceptowane przez nadzór Inwestorski. Fakt ten powinien znaleźć odzwierciedlenie odpowiednim 
+wpisem do Dziennika Budowy
+7. Obmiar robót
+Jednostkami obmiarowymi są :
+- demontaż urządzeń - sztuki
+- rozbiórki obiektów - m3
+- rozbiórki nawierzchni - m2
+8. Odbiór robót
+Poszczególne etapy robót powinny być odebrane i zaakceptowane przez Inspektora Nadzoru.
+Odbioru robót dokonuje Inspektor Nadzoru, po zgłoszeniu ich przez Wykonawcę robót do odbioru.
+Odbiór powinien być przeprowadzony w czasie umożliwiającym wykonanie ewentualnych 
+poprawek, bez hamowania postępu robót. Roboty poprawkowe Wykonawca wykona na własny koszt 
+w terminie ustalonym z Inspektorem Nadzoru.
+9. Podstawa płatności
+Płaci się za roboty wykonane zgodnie z wymaganiami podanymi w punkcie 5 i odebrane przez
+Inspektora. Płatność - zgodnie z zawartą Umową pomiędzy Inwestorem i Wykonawcą.
+10. Przepisy związane
+Warunki techniczne wykonania i odbioru robót budowlano – montażowych - Część I - Roboty
+ogólnobudowlane ITB wydanie III.
+Przepisy BHP przy robotach rozbiórkowych i transportowych.
+Opracował:
+mgr inż. arch. Anita Turowicz
+Page 16
+16
+Szczegółowa specyfikacja techniczna wykonania
+i odbioru robót budowlano-wykończeniowych
+SST – 2
+Roboty budowlano-wykończeniowe
+45262500-6
+SST – 2.2
+Instalowanie przegród
+45421141-4
+SST – 2.3
+Roboty w zakresie stolarki budowlanej
+45421000-4
+SST – 2.4
+Tynkowanie
+45410000-4
+SST – 2.5
+Kładzenie i wykładanie podłóg
+45432100-5
+SST – 2.6
+Roboty malarskie
+45442100-8
+SST – 2.7
+=== STRONA 16 ===
+Page 17
+17
+SST-2.1 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+Page 21
+21
+SST-2.2 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+INSTALOWANIE PRZEGRÓD
+Kod CPV 45421141-2
+1. WSTĘP
+1.1. Przedmiot SST
+Przedmiotem niniejszej SST są wymagania szczegółowe dotyczące wykonania i odbioru robót
+montażu systemowych ścianek typu GK.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna stosowana jest jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w punkcie 1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie następujących robót:
+- wykonanie lekkiej ścianki działowej z płyt GK. Klasa odporności pożarowej min.EI30.
+1.4. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz zgodność z dokumentacją
+projektową, SST i poleceniami Inspektora Nadzoru.
+2. MATERIAŁY
+2.1. Ścianka GK
+Zestaw materiałów do wykonywania obudów i ścian z płyt gipsowo-kartonowych, składa się z:
+-płyt gipsowo-kartonowych ognioodpornych - płyty powinny spełniać wymagania normy PN￾B-79405:1997 i PN-B-79406:1997
+-kształtowników stalowych z blach stalowych ocynkowanych gat. St0S gr. 0,6 mm, które
+powinny spełniać wymagania aktualnej Aprobaty Technicznej ITB. Profile C100, U100
+Materiały pomocnicze:
+-kołki rozporowe szybkiego montażu 6mm
+-blachowkręty 3.5x25mm, 3.5x35mm
+-taśma zbrojąca
+-szpachlówka gipsowa
+-kołki stalowe do wstrzeliwania z nabojem i osłoną
+-gips budowlany szpachlowy
+-wełna mineralna gr. 100 mm
+-woda
+-inne materiały pomocnicze.
+3. SPRZĘT
+Do wykonania robót związanych z montażem ścianek oraz wykonaniem obudów przewiduje się
+wykorzystanie następującego sprzętu :
+-sprzęt do systemowego montażu (wiertarki, wkrętarki, itp.)
+Sprzęt stosowany do robót montażowych powinien być sprawny i zaakceptowany przez służby
+=== STRONA 17 ===
+techniczne Inwestora.
+4. TRANSPORT
+Elementy podwieszanej obudowy oraz ścianek systemowych mogą być przewożone dowolnymi
+środkami transportu, przystosowanymi do przewozu danego typu ładunków. Opakowania należy
+układać w sposób zabezpieczający przed uszkodzeniami mechanicznymi elementów.
+5. WYKONANIE ROBÓT
+Ogólne wymagania dotyczące wykonania i jakości robót podano w części pt. „Wymagania ogólne”
+niniejszej specyfikacji.
+Należy zapewnić bezpieczeństwo pracy robotników oraz osób postronnych mogących znaleźć się w
+pobliżu miejsca (strefy) prac i zgodnie z aktualnymi przepisami dotyczącymi BHP przy 
+wykonywaniu robót budowlanych.
+5.1. Ścianka GKF EI 30 na ruszcie metalowym.
+Warunki przystąpienia do robót:
+-przed przystąpieniem do wykonywania okładzin z płyt gipsowo-kartonowych powinny być
+zakończone wszystkie roboty stanu surowego, roboty instalacyjne podtynkowe, zamurowane
+przebicia i bruzdy, osadzone ościeżnice drzwiowe i okienne.
+-przed rozpoczęciem prac montażowych pomieszczenia powinny być oczyszczone 
+z gruzu i odpadów.
+-Okładziny z płyt gipsowo-kartonowych należy wykonywać w temperaturze nie niższej niż + 5
+ºC pod warunkiem, że w ciągu doby nie nastąpi spadek poniżej 0ºC, a wilgotność względna
+powietrza mieści się w granicach 60 – 80 %.
+-Pomieszczenia powinny być suche i dobrze przewietrzone
+Mocowanie płyt do rusztu wykonuje się specjalnymi blachowkrętami za pomocą wkrętarek.
+Złącza płyt należy okleić taśmą papierową lub z włókna szklanego i zaszpachlować zaprawą
+gipsową.
+5.3. Zakres wykonywanych prac
+-wytrasowanie miejsc montażu
+Page 23
+23
+-zamocowanie profili oraz elementów mocowania
+-montaż do wykonanych elementów wypełnienia systemowego
+6. KONTROLA JAKOŚCI ROBÓT
+Poszczególne etapy wykonania montażu powinny być odebrane i zaakceptowane przez Inspektora
+Nadzoru. Fakt ten powinien znaleźć odzwierciedlenie w odpowiednim wpisie do Dziennika Budowy.
+Kontrola powinna obejmować :
+-kontrolę elementów składowych (elementy systemowe) - strona licowa płyt GK nie powinna
+mieć szwów, krawędzie płyt powinny być proste lub spłaszczone.
+- sprawdzenie zgodności wykonanych ścian GK i szklanych z dokumentacją projektową.
+- sprawdzenie zgodności zastosowanych materiałów / wyrobów z dokumentacją projektową.
+- sprawdzenie poprawności montażu ścianek GK.
+- właściwe wypoziomowanie.
+- kontrola wizualna przylegania i prostopadłości elementów.
+- kontrola wizualna czystości i braku zabrudzeń lub uszkodzeń.
+7. OBMIAR ROBÓT
+=== STRONA 18 ===
+7.1. Jednostki i zasady obmiarowania
+Jednostką obmiarową robót budowlanych jest m2, oraz dla robót sanitarnych m2 i szt. Ilość robót 
+określa się na podstawie projektu z uwzględnieniem
+zmian zaaprobowanych przez Inspektora i sprawdzonych w naturze.
+Powierzchnię zmontowanych systemowych ścian działowych oblicza się w m2.
+8. ODBIÓR ROBÓT
+Ogólne zasady odbioru robót podano w części pt. „Wymagania ogólne” niniejszej specyfikacji.
+Poszczególne etapy robót montażowych powinny być odebrane i zaakceptowane przez Inspektora
+Nadzoru. Odbioru robót dokonuje Inspektor Nadzoru, po zgłoszeniu ich przez Wykonawcę Robót do
+odbioru. Odbiór powinien być przeprowadzony w czasie umożliwiającym wykonanie ewentualnych
+poprawek bez hamowania postępu robót. Roboty poprawkowe Wykonawca wykona na własny koszt
+w terminie ustalonym z Inspektorem Nadzoru.
+Odbiory częściowe i końcowe należy prowadzić zgodnie z zasadami . Jeżeli wszystkie badania dały
+wyniki pozytywne, wykonane roboty należy uznać za zgodne z wymaganiami. Jeżeli chociaż jedno
+badanie dało wynik negatywny, wykonane roboty należy uznać za niezgodne z wymogami norm i
+kontraktu. W takiej sytuacji Wykonawca zobowiązany jest doprowadzić roboty do zgodności z 
+normą i dokumentacją projektową i przedstawić je do ponownego odbioru.
+Sprawdzeniu podlega :
+-zgodność z dokumentacją techniczną
+-rodzaj zastosowanych materiałów
+-przygotowanie podłoża
+-prawidłowość zamontowania płyt i ich wykończenia na stykach, narożach i obrzeżach
+-wichrowatość powierzchni
+Powierzchnie ścianek działowych systemowych powinny stanowić płaszczyzny pionowe, poziome 
+lub o kącie pochylenia przewidzianym w dokumentacji. Kąty dwuścienne utworzone przez te 
+płaszczyzny powinny być kątami prostymi lub posiadać rozwarcie wynikające z wcześniejszych 
+założeń zawartych w dokumentacji. Krawędzie przycięcia płaszczyzn powinny być prostoliniowe. 
+Sprawdzenie prawidłowości wykonania powierzchni należy przeprowadzać za pomocą oględzin 
+zewnętrznych oraz przykładania (w dwóch prostopadłych do siebie kierunkach ) łaty kontrolnej o 
+długości ok.2mb, w dowolnym miejscu powierzchni.
+Odchylenie powierzchni okładzin z płyt od płaszczyzny i odchylenie krawędzi od linii prostej nie
+powinny być większe niż 1 mm / 1 m.
+Page 24
+24
+Roboty uznaje się za zgodne z dokumentacją projektową, SST i wymaganiami Inspektora Nadzoru,
+jeżeli wszystkie pomiary i badania (z uwzględnieniem dopuszczalnych tolerancji) dały pozytywne
+wyniki.
+9. PODSTAWA PŁATNOŚCI
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+10.1. Normy
+PN- 72/B- 1012 Roboty okładzinowe. Suche tynki. Wymagania i badania przy odbiorze
+PN- B- 79405 Wymagania dla płyt gipsowo-kartonowych
+PN- 93/ B- 02862 Odporność ogniowa
+Norma ISO (Seria 9000, 9001, 9002, 9003 i 9004). Normy dotyczące systemów zapewnienia jakości 
+i zarządzania systemami zapewnienia jakości.
+=== STRONA 19 ===
+PN-87/B-02151.02 Akustyka budowlana. Ochrona przed hałasem pomieszczeń
+w budynkach. Dopuszczalne wartości poziomu dźwięku w pomieszczeniach.
+PN-EN 12354-2:2002 Akustyka budowlana - Określenie właściwości akustycznych
+budynków na podstawie właściwości elementów Cześć 2: Izolacyjność od dźwięków
+uderzeniowych między pomieszczeniami.
+16.10.2. Przepisy i instrukcje
+1. Przepisy BHP przy robotach budowlanych i transportowych.
+2. Instrukcje techniczne producenta stosowanych materiałów i technologii.
+10.2. Inne dokumenty i instrukcje
+Informator – Poradnik „Zastosowanie płyt gipsowo-kartonowych w budownictwie”
+– wydanie IV – Kraków 1996 r.
+Instrukcja montażu płyt gipsowo-kartonowych
+Warunki techniczne wykonania i odbioru robót (aktualnie obowiązujące)
+Instrukcje techniczne producenta zastosowanych materiałów i technologii
+Aktualnie obowiązujące warunki wykonania i odbioru robót.
+Page 25
+25
+SST-2.3 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+ROBOTY W ZAKRESIE STOLARKI BUDOWLANEJ
+Kod CPV 45421000-4
+1. WSTĘP
+1.1. Przedmiot SST
+Przedmiotem niniejszej specyfikacji technicznej są wymagania dotyczące wykonania i odbioru
+stolarki drzwiowej.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna jest stosowana jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w pkt. 1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie stolarki drzwiowej.
+W tym celu należy:
+- drzwi– zachować w stanie zastanym. Na czas remontu drzwi zabezpieczyć folią.
+- drzwi wewnętrzne do sal lekcyjnych- zamontować skrzydło i ościeżnicę- 2 szt.
+- drzwi na klatkę schodową – zamontować skrzydło i ościeżnicę. 
+1.4. Określenia podstawowe
+Określenia podane w niniejszej SST są zgodne z obowiązującymi odpowiednimi normami.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność
+z dokumentacją projektową, SST i poleceniami Inspektora.
+2. MATERIAŁY:
+- 2 skrzydła wewnętrzne 90x200 do sal lekcyjnych, bez wzorów, montowane na ościeżnicach 
+typowych, z zamkiem pod wkładkę patentową,
+- 1 skrzydło na klatkę schodową EI30, montowane na ościeżnicy typowej, z zamkiem pod 
+wkładkę patentową,
+Ościeżnica metalowa, kątowa, lakierowana proszkowo na kolor szary. 
+=== STRONA 20 ===
+Należy wbudować stolarkę kompletnie wykończoną wraz z okuciami i powłokami malarskimi.
+3. SPRZĘT
+Roboty można wykonać przy użyciu dowolnego typu sprzętu zaakceptowanego przez
+Inspektora.
+4. TRANSPORT
+Każda partia wyrobów przewidziana do wysyłki powinna zawierać wszystkie elementy przewidziane
+normą lub projektem indywidualnym. Okucia nie zamontowane do wyrobu przechowywać i
+transportować w odrębnych opakowaniach.
+Elementy do transportu należy zabezpieczyć przed uszkodzeniem przez odpowiednie opakowanie.
+Zabezpieczone przed uszkodzeniem elementy przewozić w miarę możliwości przy użyciu palet lub
+jednostek kontenerowych.
+Page 26
+26
+Elementy mogą być przewożone dowolnymi środkami transportu zaakceptowanymi przez Inżyniera,
+oraz zabezpieczone przed uszkodzeniami, przesunięciem lub utratą stateczności. Sposób składowania
+wg punktu 2.6.
+5. WYKONANIE ROBÓT
+5.1. Przygotowanie ościeży
+5.1.1. Przed osadzeniem stolarki należy sprawdzić dokładność wykonania ościeża, do którego ma
+przylegać ościeżnica. W przypadku występujących wad w wykonaniu ościeża lub zabrudzenia
+powierzchni ościeża, ościeże należy naprawić i oczyścić.
+5.1.2. Skrzydła drzwiowe, ościeżnice powinny mieć usunięte wszystkie drobne wady
+powierzchniowe, np pęknięcia, wyrwy.
+Wymienione ubytki należy wypełnić kitem syntetycznym (ftalowym).
+5.2. Osadzanie i uszczelnianie stolarki
+5.2.1. Osadzanie stolarki drzwiowej
+Dokładność wykonania ościeży powinna odpowiadać wymogom dla robót murowych wg SST.
+Ościeżnicę mocować zgodnie z instrukcją producenta.
+Szczeliny między ościeżnicą a ścianką wypełnić materiałem izolacyjnym dopuszczonym do tego celu
+świadectwem ITB.
+Przed trwałym zamocowaniem należy sprawdzić ustawienie ościeżnic w pionie i poziomie.
+Po zmontowaniu skrzydła dokładnie zamknąć i sprawdzić luzy.
+5.3. Powłoki malarskie
+Powierzchnia powłok nie powinna mieć uszkodzeń.
+Barwa powłoki powinna być jednolita, bez widocznych poprawek, śladów pędzla, rys i odprysków.
+Wykonane powłoki nie powinny wydzielać nieprzyjemnego zapachu i zawierać substancji
+szkodliwych dla zdrowia.
+6. KONTROLA JAKOŚCI
+6.1. Zasady kontroli jakości powinny być zgodne z wymogami PN-88/B-10085 - dla stolarki
+okiennej i drzwiowej
+6.2. Ocena jakości powinna obejmować:
+- sprawdzenie zgodności wymiarów,
+- sprawdzenie zgodności elementów odtwarzanych z elementami dostarczonymi
+do odwzorowania,
+=== STRONA 21 ===
+- sprawdzenie jakości materiałów z których została wykonana stolarka,
+- sprawdzenie prawidłowości wykonania z uwzględnieniem szczegółów konstrukcyjnych,
+- sprawdzenie działania skrzydeł i elementów ruchomych, okuć oraz ich funkcjonowania,
+- sprawdzenie prawidłowości zmontowania i uszczelnienia. Roboty podlegają odbiorowi.
+7. OBMIAR ROBÓT
+Jednostką obmiarową robót jest:
+- szt. wbudowanej stolarki w świetle ościeżnic.
+Page 27
+27
+8. ODBIÓR ROBÓT
+Wszystkie roboty wymienione w specyfikacji podlegają zasadom odbioru robót zanikających.
+Odbiór obejmuje wszystkie materiały podane w punkcie 2, oraz czynności wyszczególnione w
+punkcie 5.
+9. PODSTAWA PŁATNOŚCI
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+PN-B-10085:2001 Stolarka budowlana. Okna i drzwi. Wymagania i badania.
+PN-75/B-94000 Okucia budowlane. Podział.
+Aktualne warunki wykonania i odbioru robót
+Page 28
+28
+ST-2.4 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+TYNKOWANIE
+Kod CPV 45410000-9
+1. WSTĘP
+1.1. Przedmiot SST
+Przedmiotem niniejszej szczegółowej specyfikacji technicznej są wymagania dotyczące wykonania i
+odbioru tynków wewnętrznych.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna jest stosowana jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w pkt.1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie tynków wewnętrznych ścian wg poniższego :
+– tynki wewnętrzne cementowo - wapienne, gr. 1,5 cm, klasy III
+Roboty tynkarskie obejmują:
+– roboty naprawcze tynków istniejących
+1.4. Określenia podstawowe
+Określenia podane w niniejszej SST są zgodne z obowiązującymi odpowiednimi normami.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność z doku￾mentacją projektową, SST i poleceniami Inspektora.
+2. MATERIAŁY
+=== STRONA 22 ===
+a) Materiały do tynku
+- piasek
+- cement
+- preparaty gruntujące
+- sucha mieszanka tynkarska
+- gips szpachlowy
+- woda
+- sucha mieszanka tynkarska mineralna do zapraw dekoracyjnych
+- preparaty wzmacniające podłoże
+- lekki tynk podkładowy
+- zaprawa cementowo-wapienna M – 5
+- masa klejąca
+- narożnik ochronny z siatką
+2.1. Woda (PN-EN 1008:20041
+Do przygotowania zapraw stosować można każdą wodę zdatną do picia, oraz wodę z rzeki lub 
+jeziora.
+Niedozwolone jest użycie wód ściekowych, kanalizacyjnych bagiennych oraz wód zawierających
+tłuszcze organiczne, oleje i muł.
+2.2. Piasek (PN-EN 13139:2003)
+2.2.1. Piasek powinien spełniać wymagania obowiązującej normy przedmiotowej, a w
+szczególności:
+- nie zawierać domieszek organicznych,
+- mieć frakcje różnych wymiarów, a mianowicie: piasek drobnoziarnisty
+0,25-0,5 mm, piasek średnioziarnisty 0,5-1,0 mm, piasek gruboziarnisty 1,0-2,0 mm
+2.2.2. Do spodnich warstw tynku należy stosować piasek gruboziarnisty, do warstw wierzchnich –
+średnioziarnisty.
+2.2.3. Do gładzi piasek powinien być drobnoziarnisty i przechodzić całkowicie przez sito
+o prześwicie 0,5 mm.
+2.3. Zaprawy budowlane cementowo-wapienne.
+Page 29
+29
+Marka i skład zaprawy powinny być zgodne z wymaganiami normy państwowej.
+Przygotowanie zapraw do robót murowych powinno być wykonywane mechanicznie.
+Zaprawę należy przygotować w takiej ilości, aby mogła być wbudowana możliwie wcześnie po jej
+przygotowaniu tj. ok. 3 godzin.
+Do zapraw tynkarskich należy stosować piasek rzeczny lub kopalniany.
+Do zapraw cementowo-wapiennych należy stosować cement portlandzki oraz cement hutniczy 25 
+pod
+warunkiem, że temperatura otoczenia w ciągu 7 dni od chwili zużycia zaprawy nie będzie niższa niż 
++
+5°C.
+Do zapraw cementowo-wapiennych należy stosować wapno sucho gaszone lub gaszone w postaci
+ciasta wapiennego otrzymanego z wapna niegaszonego, które powinno tworzyć jednolitą i 
+jednobarwną
+masę, bez grudek niegaszonego wapna i zanieczyszczeń obcych.
+=== STRONA 23 ===
+Skład objętościowy zapraw należy dobierać doświadczalnie, w zależności od wymaganej marki
+zaprawy oraz rodzaju cementu i wapna.
+3. SPRZĘT
+Roboty można wykonać przy użyciu dowolnego typu sprzętu.
+4. TRANSPORT
+Materiały i elementy mogą być przewożone dowolnymi środkami transportu.
+Podczas transportu materiały i elementy konstrukcji powinny być zabezpieczone przed 
+uszkodzeniami
+lub utratą stateczności.
+5. WYKONANIE ROBÓT
+5.1. Ogólne zasady wykonywania tynków:
+a) Przed przystąpieniem do wykonywania robót tynkowych powinny być zakończone wszystkie 
+roboty stanu surowego, roboty instalacyjne podtynkowe, zamurowane przebicia bruzdy, osadzone
+ościeżnice drzwiowe i okienne.
+b) Zaleca się przystąpienie do wykonywania tynków po okresie osiadania i skurczów murów
+c) Tynki należy wykonywać w temperaturze nie niższej niż + 5°C pod warunkiem, że w ciągu doby
+nie nastąpi spadek poniżej 0°C.
+W niższych temperaturach można wykonywać tynki jedynie przy zastosowaniu odpowiednich
+środków zabezpieczających, zgodnie z „Wytycznymi wykonywania robót budowlano￾montażowych w okresie obniżonych temperatur".
+d) Zaleca się chronić świeżo wykonane tynki zewnętrzne w ciągu pierwszych dwóch dni przed
+nasłonecznieniem dłuższym niż dwie godziny dziennie.
+W okresie wysokich temperatur świeżo wykonane tynki powinny być w czasie wiązania
+i twardnienia, tj. w ciągu 1 tygodnia, zwilżane wodą.
+5.2. Przygotowanie podłoży
+5.2.1. Spoiny w murach ceglanych
+W ścianach przewidzianych do tynkowania nie należy wypełniać zaprawą spoin przy zewnętrznych
+licach na głębokości 5-10 mm.
+Bezpośrednio przed tynkowaniem podłoże należy oczyścić z kurzu szczotkami oraz usunąć plamy z
+rdzy i substancji tłustych. Plamy z substancji tłustych można usunąć przez zmycie 10% roztworem
+szarego mydła lub przez wypalenie lampą benzynową. Nadmiernie suchą powierzchnię podłoża
+należy zwilżyć wodą.
+5.3. Wykonywanie tynków trójwarstwowych
+5.3.1. Tynk trójwarstwowy powinien być wykonany z obrzutki, narzutu i gładzi. Narzut tynków
+wewnętrznych należy wykonać według pasów i listew kierunkowych.
+5.3.2. Gładź należy nanosić po związaniu warstwy narzutu, lecz przed jej stwardnieniem. Podczas
+zacierania warstwa gładzi powinna być mocno dociskana do warstwy narzutu.
+Należy stosować zaprawy cementowo-wapienne - w tynkach nie narażonych na zawilgocenie
+o stosunku 1:1:4, - w tynkach narażonych na zawilgocenie oraz w tynkach zewnętrznych o
+stosunku 1:1:2.
+Page 30
+30
+6. KONTROLA JAKOŚCI
+6.1. Zaprawy
+W przypadku gdy zaprawa wytwarzana jest na placu budowy, należy kontrolować jej markę
+=== STRONA 24 ===
+i konsystencję w sposób podany w obowiązującej normie.
+Wyniki odbiorów materiałów i wyrobów powinny być każdorazowo wpisywane do dziennika
+budowy.
+7. OBMIAR ROBÓT
+Jednostką obmiarową robót jest m². Ilość robót określa się na podstawie projektu
+z uwzględnieniem zmian zaaprobowanych przez Inżyniera i sprawdzonych w naturze.
+8. ODBIÓR ROBÓT
+8.1. Odbiór podłoża
+Odbiór podłoża należy przeprowadzić bezpośrednio przed przystąpieniem do robót tynkowych.
+Podłoże powinno być przygotowane zgodnie z wymaganiami w pkt. 5.2.1. Jeżeli odbiór podłoża
+odbywa się po dłuższym czasie od jego wykonania, należy podłoże oczyścić i zmyć wodą.
+8.2. Odbiór tynków
+8.2.1. Ukształtowanie powierzchni, krawędzie przecięcia powierzchni oraz kąty dwuścienne powinny
+być zgodne z dokumentacją techniczną.
+8.2.2. Dopuszczalne odchylenia powierzchni tynku kat. III od płaszczyzny i odchylenie krawędzi od
+linii prostej - nie większe niż 3 mm i w liczbie nie większej niż 3 na całej długości łaty
+kontrolnej 2 m.
+Odchylenie powierzchni i krawędzi od kierunku:
+-pionowego - nie większe niż 2 mm na 1 m i ogółem nie więcej niż 4 mm w
+pomieszczeniu,
+-poziomego - nie większe niż 3 mm na 1m i ogółem nie więcej niż 6 mm na całej
+powierzchni między przegrodami pionowymi (ściany, belki itp.).
+8.2.3. Niedopuszczalne są następujące wady:
+- wykwity w postaci nalotu wykrystalizowanych na powierzchni tynków roztworów soli
+przenikających z podłoża, pilśni itp.,
+- trwałe ślady zacieków na powierzchni, odstawanie, odparzenia i pęcherze wskutek
+niedostatecznej przyczepności tynku do podłoża.
+9. PODSTAWA PŁATNOŚCI
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+PN-85/B-04500 
+Zaprawy budowlane. Badania cech fizycznych i wytrzymałościowych..
+PN-70/B-10100 
+Roboty tynkowe. Tynki zwykłe. Wymagania i badania przy odbiorze.
+PN-EN 1008:2004 
+Woda zarobowa do betonu. Specyfikacja. Pobieranie próbek.
+PN-EN 459-1:2003 
+Wapno budowlane.
+PN-EN 13139:2003 
+Kruszywa do zaprawy.
+Wymagania w zakresie wykonywania i badania przy odbiorze.
+Aktualne warunki wykonania i odbioru robót
+Page 31
+31
+=== STRONA 25 ===
+SST-2.5 SZCZEGOŁOWA SPECYFIKACJA TECHNICZNA
+KŁADZENIE I UKŁADANIE PODŁÓG
+Kod CPV 45432100-5
+1. WSTĘP
+1.1. Przedmiot SST
+Przedmiotem niniejszej szczegółowej specyfikacji technicznej są wymagania dotyczące wykonania i
+odbioru posadzek.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna jest stosowana jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w pkt.1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie posadzek w obiekcie przetargowym.
+W zakres tych robót wchodzi:
+– ułożenie wykładziny elastycznej w dwóch salach lekcyjnych w tym jednej komputerowej, i w 
+korytarzu, 
+– wykonanie cokolików przyściennych min. wys. 10cm na wszystkich ścianach w formie 
+wykrąglonej w celu utrzymania odpowiedniej higieny sal.
+1.4. Określenia podstawowe
+Określenia podane w niniejszej SST są zgodne z obowiązującymi odpowiednimi normami.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność
+z dokumentacją projektową, SST i poleceniami Inspektora.
+2. MATERIAŁY
+Wyroby posadzkowe
+Wykładzina elastyczna linoleum lub PCV.
+- Wykonanie warstw posadzki: na OSB należy ułożyć folię PE i zabezpieczyć zakłady, następnie 
+wylać warstwę wylewki. Wykonać konieczne dylatacje. Następnie przykleić wykładzinę 
+elastyczną (linoleum, PCV) klejem akrylowym. Posadzki przewodzące, dla których wymagany 
+opór upływu wynosi R2≤10 Ώ wykonuje się przyklejając wykładzinę przewodzącą na całej 
+powierzchni do podłoża. Wykładzina posiada spód stanowiący lustro przewodzące, co pozwala 
+na jej montaż przy pomocy dyspersyjnego kleju akrylowego.
+W celu prawidłowego odprowadzenia zebranych z wykładziny ładunków elektrostatycznych, 
+przed montażem wykładziny należy wykonać magistralę uziemiającą. Zaleca się, by jej 
+wykonanie powierzyć uprawnionemu elektrykowi.
+Do magistrali uziemiającej należy doprowadzić odcinki taśmy miedzianej ułożone poprzecznie 
+do arkuszy wykładziny, w odległości ok. 20 cm od ściany przez całą szerokość pomieszczenia w 
+ilości zależnej od długości pomieszczenia w pomieszczeniach o długości do 10 m - jeden odcinek 
+taśmy miedzianej. W przypadku wykonywania połączeń arkuszy wykładzin ułożyć ok. 1 m 
+odcinek taśmy miedzianej w miejscu połączenia, odcinki taśmy miedzianej przyklejać do 
+wykładziny klejem przewodzącym wykładzinę należy przykleić do podłoża dyspersyjnym 
+klejem akrylowym. Przygotowanie podłoża, klejenie, łączenie arkuszy wykładziny oraz 
+wykończenie przy ścianie należy prowadzić tak jak dla innych elastycznych wykładzin 
+podłogowych.
+a) właściwości wykładziny elastycznej (linoleum lub PCV)
+– barwa: jasnoszara
+- klasa 33 lub 34, 
+- twardość K5,
+=== STRONA 26 ===
+- odporność na ścieranie T
+- fabryczne wzmocnienie poliuretanem 
+- właściwości antystatyczne dla pracowni komputerowej 
+Proponuje się wykładziny do sal lekcyjnych np. z kolekcji Marmoleum Global 2 prod. Forbo 
+Flooring lub z kolekcji Rekord 42 prod. Zakłady Tworzyw Sztucznych Gamrat. 
+b) materiały pomocnicze
+- klej akrylowy,
+- sznur spawalniczy,
+3. SPRZĘT
+Ogólne wymagania dotyczące sprzętu podano w Wymaganiach Ogólnych niniejszej specyfikacji.
+Do wykonania robót związanych z wykonaniem robót posadzkowych przewiduje się wykorzystanie
+następującego sprzętu:
+Page 32
+32
+- poziomice długie 2 m, wałki, itp.
+Sprzęt do robót posadzkarskich powinien być sprawny i zaakceptowany przez służby techniczne
+Inwestora.
+4. TRANSPORT
+Produkt rolowany.
+4.1. Pakowanie
+Rolki.
+Na opakowaniu umieszcza się:
+- nazwę i adres producenta, nazwę wyrobu, znak kontroli jakości oraz napis „Wyrób dopuszczony
+do stosowania w budownictwie Świadectwem ITB nr …..”
+4.2. Składowanie
+Przed ułożeniem składować w pomieszczeniach docelowych. 
+5. WYKONANIE ROBÓT
+5.1. Zakres wykonywanych prac:
+- przygotowanie podłoża, w sali komputerowej wykonanie szyny wyrównawczej,
+- ułożenie wykładziny.
+5.2. Wytyczne wykonywania posadzek z płytek podłogowych GRES
+Posadzka na zaprawie klejowej powinna być związana z podłożem.
+Podłoże, na które klejone są płytki, powinno być suche, czyste, bez pozostałości nie związanych z
+podłożem luźnych cząstek.
+W trakcie wykonywania prac temperatura otoczenia powinna być nie niższa niż +5oC
+Materiały do wykonania posadzki powinny odpowiadać normom państwowym lub świadectwom 
+ITB.
+Powierzchnia posadzki powinna być równa i stanowić płaszczyznę poziomą.
+Posadzka nie powinna wykazywać nierówności powierzchni, mierzonych jako prześwity między
+dwumetrową łatą kontrolną a posadzką, większych niż 5 mm. Odchylenia powierzchni posadzki od
+płaszczyzny poziomej lub spadku powinny być nie większe niż 5 mm na całej długości lub 
+szerokości pomieszczenia.
+Cokoliki wykańczające posadzki należy wykonać z zachowaniem zasad podanych dla posadzek.
+6. KONTROLA JAKOŚCI
+=== STRONA 27 ===
+6.1. Wymagana jakości materiałów powinna być potwierdzona przez producenta przez
+zaświadczenie o jakości lub znakiem kontroli jakości zamieszczonym na opakowaniu lub innym
+równorzędnym dokumentem.
+6.2. Nie dopuszcza się stosowania do robót materiałów, których właściwości nie odpowiadają
+wymaganiom technicznym. Nie należy stosować również materiałów przeterminowanych (po
+okresie gwarancyjnym).
+7. OBMIAR ROBÓT
+Jednostką obmiarową robót jest m2. Ilość robót określa się na podstawie projektu z uwzględnieniem
+zmian zaaprobowanych przez Inżyniera i sprawdzonych w naturze.
+8. ODBIÓR ROBÓT
+Poszczególne etapy robót posadzkarskich powinny być odebrane i zaakceptowane przez Inspektora
+Nadzoru. Odbioru robót dokonuje Inspektor Nadzoru, po zgłoszeniu ich przez Wykonawcę Robót do
+Page 33
+33
+odbioru. Odbiór powinien być przeprowadzony w czasie umożliwiającym wykonanie ewentualnych
+poprawek bez hamowania postępu robót.
+Roboty poprawkowe Wykonawca wykona na własny koszt w terminie ustalonym z Inspektorem
+Nadzoru.
+Odbiory częściowe i końcowe należy prowadzić zgodnie z zasadami z ST0 (Specyfikacja Ogólna).
+Jeżeli wszystkie badania dały wyniki pozytywne, wykonane roboty należy uznać za zgodne
+z wymaganiami. Jeżeli chociaż jedno badanie dało wynik negatywny, wykonane roboty należy uznać
+za niezgodne z wymogami norm i kontraktu. W takiej sytuacji Wykonawca zobowiązany jest
+doprowadzić roboty do zgodności z normą i Dokumentacją Projektową i przedstawić je do
+ponownego odbioru.
+W ramach odbioru robót podłogowych należy:
+- odebrać materiały bezpośrednio po ich dostarczeniu na budowę oraz po ich wbudowaniu
+W ramach odbioru należy sprawdzić:
+1) materiały
+2) dokładność obrobienia naroży, miejsc przebić instalacyjnych,
+Należy odebrać warstwy posadzkowe w następujących fazach:
+a) po wykonaniu warstw wyrównawczych
+b) po wykonaniu posadzek
+W ramach w/w odbiorów należy dokonać:
+- sprawdzenia wilgotności podłoża podposadzkowego przed ułożeniem warstw posadzkowych
+- jakość wykonania posadzek, a w tym:
+- wykonane podłogi porównać z projektem
+- sprawdzić dotrzymanie warunków ogólnych wykonania robót
+- sprawdzić wygląd zewnętrzny
+- sprawdzić prawidłowość ukształtowania posadzek
+Wyniki odbiorów materiałów i wyrobów powinny być każdorazowo wpisywane do dziennika
+budowy.
+9. PODSTAWA PŁATNOŚCI
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+=== STRONA 28 ===
+PN-63/B-10143 Posadzki z płytek. Wymagania i badania przy odbiorze
+Warunki techniczne wykonania i odbioru robót budowlano-montażowych. Roboty ogólnobudowlane
+(aktualnie obowiązujące).
+Przepisy BHP przy robotach dotyczących wykonywania prac posadzkarskich.
+Instrukcje techniczne producenta zastosowanych materiałów.
+Page 34
+34
+SST-2.6 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+ROBOTY MALARSKIE
+Kod CPV 45442100- 8
+1. WSTĘP
+1.1. Przedmiot SST
+Przedmiotem niniejszej SST są wymagania dotyczące wykonania i odbioru robót malarskich.
+1.2. Zakres stosowania SST
+Specyfikacja techniczna stosowana jest jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w punkcie 1.3.
+1.3. Zakres robót objętych SST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie robót malarskich obiektu wg poniższego:
+- gruntowanie ścian z nowym tynkiem i ścian z przetartym tynkiem preparatem gruntujacym
+- dwukrotne malowanie farbami lateksowymi powierzchni wewnętrznych
+- dwukrotne malowanie farbami emulsyjnymi powierzchni wewnętrznych sufitów – suchych
+tynków z gruntowaniem
+1.4. Określenia podstawowe
+Określenia podane w niniejszej SST są zgodne z obowiązującymi odpowiednimi normami.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność z dokumentacją
+projektową, SST i poleceniami Inspektora.
+2. MATERIAŁY
+Woda (PN-EN 1008:2004)
+Rozcieńczalniki.
+W zależności od rodzaju farby należy stosować:
+- wodę – do farb emulsyjnych,
+- inne rozcieńczalniki przygotowane fabrycznie dla poszczególnych rodzajów farb powinny
+odpowiadać normom państwowym lub mieć cechy techniczne zgodne z zaświadczeniem o ja￾kości wydanym przez producenta oraz z zakresem ich stosowania.
+Farby budowlane gotowe:
+- farba lateksowa w kolorze ecru nr wgNCS S 1005-Y.
+- farba emulsyjna biała
+Farby powinny być pakowane zgodnie z PN-O-79601-2:1996 w bębny lekkie lub wiaderka stożkowe
+wg PN-EN-ISO 90-2:2002 i przechowywane w temperaturze min. +5°C.
+Środki gruntujące:
+- zalecane przez producenta zastosowanych farb
+3. SPRZĘT
+=== STRONA 29 ===
+Roboty można wykonać przy użyciu pędzli lub aparatów natryskowych.
+Sprzęt stosowany do robót malarskich powinien być sprawny i zaakceptowany przez służby
+techniczne Inwestora.
+4. TRANSPORT
+Farby pakowane należy transportować zgodnie z PN-85/0-79252 i przepisami obowiązującymi w
+transporcie kolejowym lub drogowym.
+5. WYKONANIE ROBÓT
+Przy malowaniu powierzchni wewnętrznych temperatura nie powinna być niższa niż +8°C.
+Page 35
+35
+W okresie zimowym pomieszczenia należy ogrzewać.
+W ciągu 2 dni pomieszczenia powinny być ogrzane do temperatury co najmniej +8°C.
+Po zakończeniu malowania można dopuścić do stopniowego obniżania temperatury, jednak przez 3
+dni nie może ona spaść poniżej +1°C.
+W czasie malowania niedopuszczalne jest nawietrzanie malowanych powierzchni ciepłym 
+powietrzem
+od przewodów wentylacyjnych i urządzeń ogrzewczych.
+Gruntowanie i dwukrotne malowanie ścian i sufitów można wykonać po:
+- całkowitym ukończeniu robót instalacyjnych (z wyjątkiem montażu armatury i urządzeń
+sanitarnych),
+- całkowitym ukończeniu robót elektrycznych,
+- całkowitym ułożeniu posadzek,
+- usunięciu usterek na stropach i tynkach.
+5.1. Przygotowanie podłoży
+5.1.1. Podłoża posiadające drobne uszkodzenia powierzchni powinny być naprawione przez
+wypełnienie ubytków zaprawą cementowo-wapienną. Powierzchnie powinny być oczyszczone
+z kurzu i brudu.
+5.2. Gruntowanie
+- 5.2.1. Przy malowaniu farbami emulsyjnymi do gruntowania stosować odpowiednie preparaty
+5.3. Wykonywanie powłok malarskich
+5.3.1. Powłoki z farb emulsyjnych powinny być niezmywalne, przy stosowaniu środków myjących i
+dezynfekujących.
+Powłoki powinny dawać aksamitno-matowy wygląd powierzchni. Barwa powłok powinna być
+jednolita, bez smug i plam. Powierzchnia powłok bez uszkodzeń, smug, plam i śladów pędzla.
+6. KONTROLA JAKOŚCI
+6.1. Powierzchnia do malowania.
+Kontrola stanu technicznego powierzchni przygotowanej do malowania powinna obejmować:
+- sprawdzenie wyglądu powierzchni,
+- sprawdzenie wsiąkliwości,
+- sprawdzenie wyschnięcia podłoża,
+- sprawdzenie czystości,
+Sprawdzenie wyglądu powierzchni pod malowanie należy wykonać przez oględziny zewnętrzne.
+Sprawdzenie wsiąkliwości należy wykonać przez spryskiwanie powierzchni przewidzianej pod
+malowanie kilkoma kroplami wody. Ciemniejsza plama zwilżonej powierzchni powinna nastąpić nie
+=== STRONA 30 ===
+wcześniej niż po 3 s.
+6.2. Roboty malarskie.
+6.2.1. Badania powłok przy ich odbiorach należy przeprowadzić po zakończeniu ich wykonania:
+- dla farb emulsyjnych - nie wcześniej niż po 7 dniach,
+6.2.2. Badania przeprowadza się przy temperaturze powietrza nie niższej od + 5°C i przy wilgotności
+powietrza mniejszej od 65%.
+6.2.3. Badania powinny obejmować:
+- sprawdzenie wyglądu zewnętrznego
+- sprawdzenie zgodności barwy ze wzorcem
+- dla farb olejnych : sprawdzenie powłoki na zarysowanie i uderzenia, sprawdzenie
+elastyczności i twardości oraz przyczepności zgodnie z odpowiednimi normami
+państwowymi.
+Jeśli badania dadzą wynik pozytywny, to roboty malarskie należy uznać za wykonane prawidłowo.
+Gdy którekolwiek z badań dało wynik ujemny, należy usunąć wykonane powłoki częściowo lub
+całkowicie i wykonać je powtórnie.
+7. OBMIAR ROBÓT
+Jednostką obmiarową robót jest m² powierzchni zamalowanej wraz z przygotowaniem do malowania
+podłoża, przygotowaniem farb, ustawieniem i rozebraniem rusztowań lub drabin malarskich oraz
+zalecane przez producenta zastosowanych farb 
+Page 36
+36
+uporządkowaniem stanowiska pracy. Ilość robót określa się na podstawie projektu z uwzględnieniem
+zmian zaaprobowanych przez Inżyniera i sprawdzonych w naturze.
+8. ODBIÓR ROBÓT
+Roboty podlegają warunkom odbioru według zasad podanych poniżej.
+8.1. Odbiór podłoża
+Zastosowane do przygotowania podłoża materiały powinny odpowiadać wymaganiom zawartym w
+normach państwowych lub świadectwach dopuszczenia do stosowania w budownictwie. Podłoże,
+posiadające drobne uszkodzenia powinno być naprawione przez wypełnienie ubytków zaprawą
+cementowo-wapienną do robót tynkowych lub odpowiednią szpachlówką. Podłoże powinno być
+przygotowane zgodnie z wymaganiami w pkt. 5.2.
+Jeżeli odbiór podłoża odbywa się po dłuższym czasie od jego wykonania, należy podłoże przed
+gruntowaniem oczyścić.
+8.2. Odbiór robót malarskich
+Sprawdzenie wyglądu zewnętrznego powłok malarskich polegające na stwierdzeniu równomiernego
+rozłożenia farby, jednolitego natężenia barwy i zgodności ze wzorcem producenta, braku prześwitu i
+dostrzegalnych skupisk lub grudek nieroztartego pigmentu lub wypełniaczy, braku plam, smug,
+zacieków, pęcherzy odstających płatów powłoki, widocznych okiem śladów pędzla itp., w stopniu
+kwalifikującym powierzchnię malowaną do powłok o dobrej jakości wykonania.
+Sprawdzenie odporności powłoki na wycieranie polegające na lekkim, kilkakrotnym potarciu jej
+powierzchni miękką, wełnianą lub bawełnianą szmatką kontrastowego koloru.
+Sprawdzenie odporności powłoki na zarysowanie.
+Sprawdzenie przyczepności powłoki do podłoża polegające na próbie poderwania ostrym narzędziem
+powłoki od podłoża.
+=== STRONA 31 ===
+Sprawdzenie odporności powłoki na zmywanie wodą polegające na zwilżaniu badanej powierzchni
+powłoki przez kilkakrotne potarcie mokrą miękką szczotką lub szmatką.
+Wyniki odbiorów materiałów i robót powinny być każdorazowo wpisywane do dziennika budowy.
+9. PODSTAWA PŁATNOŚCI.
+Zgodnie z warunkami umowy z Wykonawcą.
+10. PRZEPISY ZWIĄZANE.
+PN-EN 1008:2004
+Woda zarobowa do betonu. Specyfikacja i pobieranie próbek.
+PN-70/B-10100
+Roboty tynkowe. Tynki zwykłe. Wymagania i badania przy odbiorze.
+PN-62/C-81502
+Szpachlówki i kity szpachlowe. Metody badań.
+PN-69/B-10280
+Roboty malarskie budowlane farbami wodnymi i wodorozcieńczalnymi
+farbami emulsyjnymi
+Warunki techniczne wykonania i odbioru robót budowlano – montażowych.
+Roboty ogólnobudowlane (aktualnie obowiązujące)
+Przepisy bhp przy robotach dotyczących wykonywania prac malarskich.
+Instrukcje techniczne producenta zastosowanych materiałów.
+Page 37
+Page 39
+39
+Szczegółowa specyfikacja techniczna wykonania
+i odbioru robót budowlano-wykończeniowych
+SST – 3
+Roboty sanitarne
+SST – 3.1 Instalowanie urządzeń klimatyzacyjnych
+45331220-4
+SST – 3.2 Instalowanie wentylacji
+45331210-1
+SST – 3.3 Roboty instalacyjne kanalizacyjne
+45332300-6
+Page 40
+40
+SST-3.1 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+INSTALOWANIE URZĄDZEŃ KLIMATYZACYJNYCH
+45331220-4
+1. WSTĘP
+1.1. Przedmiot Szczegółowej Specyfikacji Technicznej
+Przedmiotem niniejszej Specyfikacji Technicznej są wymagania dotyczące wykonania i odbioru
+robót w zakresie wykonania instalacji klimatyzacji dla REMONTU I PRZEBUDOWY 
+POMIESZCZEŃ ZESPOŁU SZKÓŁ NR 1 W KRZYŻOWICACH
+1.2. Zakres stosowania Szczegółowej Specyfikacji Technicznej
+=== STRONA 32 ===
+Specyfikacja Techniczna jest stosowana jako dokument przetargowy i kontraktowy przy zlecaniu
+i realizacji robót wymienionych w punkcie 1.1.
+1.3. Zakres robót objętych Szczegółową Specyfikacją Techniczną
+Ustalenia zawarte w niniejszej SST stanowią wymagania dotyczące wykonania robót związanych
+z wykonaniem instalacji klimatyzacji :
+• Montaż klimatyzatorów
+• Montaż przewodów zasilających klimatyzatory
+• Montaż przewodów skroplin
+• Włączenie przewodów skroplin do istniejącej kanalizacji z zastosowaniem syfonu
+• Montaż konstrukcji pod jednostki zewnętrzne klimatyzatorów
+• Napełnienie klimatyzatorów gazem
+• Izolacja przewodów freonowych
+• Rozruch instalacji
+Zakres robót obejmuje ponadto przygotowanie stanowisk roboczych oraz innych urządzeń
+pomocniczych służących do wykonania robót
+1.4. Ogólne wymagania dotyczące robót
+Ogólne wymagania dotyczące robót podano w specyfikacji ST „Wymagania ogólne”.
+2. MATERIAŁY
+2.1. Ogólne wymagania dotyczące materiałów.
+Ogólne wymagania dotyczące materiałów podano w specyfikacji ST „Wymagania ogólne”.
+2.2. Przewody
+Instalacja wykonana będzie z rur miedzianych łączonych przez lutowanie.
+Dostarczone na budowę rury powinny być proste, czyste od zewnątrz i wewnątrz, bez
+widocznych wżerów i ubytków spowodowanych korozją lub uszkodzeniami.
+Rury i kształtki muszą posiadać atest huty oraz świadectwo odbioru jakościowego przez
+Ośrodek Badań Jakości Wyrobów Hutniczych.
+2.3. Urządzenia
+Jako elementy chłodzące instalacji należy zastosować klimatyzatory ścienne inverterowe,
+wyposażone w piloty sterujące z jednostkami zewnętrznymi:
+Dla sal lekcyjnych klimatyzator o mocy z jednostką zewnętrzną umieszczoną w piwnicy,
+2.3. Izolacja termiczna
+Izolację ciepłochronną rurociągów należy wykonać z otulin termoizolacyjnych ze
+spienionego kauczuku syntetycznego grub. 9 mm .
+Page 41
+41
+Otuliny muszą posiadać aprobatę techniczną o dopuszczeniu do stosowania
+w budownictwie, wydana przez Centralny Ośrodek Badawczo-Rozwojowy Techniki
+Instalacyjnej INSTAL.
+3. SPRZĘT
+3.1.Ogólne wymagania dotyczące sprzętu
+Ogólne wymagania dotyczące sprzętu zgodnie z ST Wymagania Ogólne.
+Wykonawca jest zobowiązany do używania jedynie takiego sprzętu, który nie spowoduje
+niekorzystnego wpływu na jakość wykonywanych robót, zarówno w miejscu tych
+robót, jak też przy wykonywaniu czynności pomocniczych oraz w czasie transportu,
+=== STRONA 33 ===
+załadunku i wyładunku materiałów.
+4. TRANSPORT I SKŁADOWANIE
+4.1Ogólne wymagania dotyczące transportu
+Ogólne wymagania dotyczące transportu „zgodnie z ST. Warunki Ogólne”.
+4.2. Rury
+Rury w wiązkach muszą być transportowane na samochodach o odpowiedniej długości.
+Kształtki należy przewozić w odpowiednich pojemnikach. Podczas transportu,
+przeładunku i magazynowania rur i kształtek należy unikać ich zanieczyszczenia.
+4.3. Urządzenia chłodzące
+Transport klimakonwektorów oraz agregatu powinien odbywać się krytymi środkami.
+Zaleca się transportowanie urządzeń chłodzących na paletach dostosowanych do ich
+wymiaru. Na każdej palecie powinny być pakowane klimakonwektory jednego typu
+i wielkości. Palety z urządzeniami powinny być ustawione i zabezpieczone, aby
+w czasie ruchu środka transportu nie nastąpiło ich przemieszczanie i uszkodzenie
+klimakonwektora. Dopuszcza się transportowanie urządzeń luzem, ułożonych
+w warstwy, zabezpieczonych przed przemieszczaniem i uszkodzeniem.
+4.4. Izolacja termiczna
+Materiały przeznaczone do wykonania izolacji cieplnych powinny być przewożone
+krytymi środkami transportu w sposób zabezpieczający je przed zawilgoceniem,
+zanieczyszczeniem i zniszczeniem.
+Wyroby i materiały stosowane do wykonywania izolacji cieplnych należy przechowywać
+w pomieszczeniach krytych i suchych.
+Materiały przeznaczone do wykonywania izolacji ciepłochronnej powinny mieć
+płaszczyzny i krawędzie nieuszkodzone, a odchyłki ich wymiarów w stosunku do
+nominalnych wymiarów produkcyjnych powinny mieścić się w granicach tolerancji
+określonej w odpowiednich normach przedmiotowych.
+5. WYKONANIE ROBÓT
+5.1.Ogólne zasady wykonania robót
+Ogólne zasady wykonania robót zgodnie z ST. Wymagania Ogólne.
+5.2. Montaż rurociągów
+Rurociągi łączone będą przez lutowanie. Wymagania ogólne dla połączeń lutowanych są
+określone w tomie III „Warunków technicznych wykonania i odbioru robót
+budowlano-montażowych”.
+Przed układaniem przewodów należy sprawdzić trasę oraz usunąć przeszkody (możliwe
+do wyeliminowania), mogące powodować uszkodzenie przewodów (np. pręty,
+wystające elementy zaprawy betonowej).
+Przed zamontowaniem należy sprawdzić, czy elementy przewidziane do zamontowania
+nie posiadają uszkodzeń mechanicznych oraz czy w przewodach nie ma
+zanieczyszczeń (ziemia, papiery i inne elementy). Rur pękniętych, lub w inny sposób
+uszkodzonych, nie wolno używać.
+Kolejność wykonywania robót:
+wyznaczenie miejsca ułożenia rur, wykonanie gniazd i osadzenie uchwytów,
+przecinanie rur,
+Page 42
+=== STRONA 34 ===
+42
+gięcie rur,
+założenie tulei ochronnych,
+ułożenie rur z wykonaniem lutowania,
+wykonanie połączeń rozłącznych.
+5.3. Montaż klimatyzatorów
+Klimatyzatory montowane mogą być przytwierdzone do stropu konstrukcyjnego za
+pomocą zawiesi oferowanych przez producenta.
+Kolejność wykonywania robót:
+wyznaczenie miejsca zamontowania zawiesi,
+wykonanie otworów i obsadzenie zawiesi, zawieszenie, połączenie z rurami przyłącznymi.
+Klimatyzatory należy montować w opakowaniu fabrycznym. Jeżeli opakowanie zostało
+zniszczone, klimatyzator należy w inny sposób zabezpieczyć przed zabrudzeniem.
+Zaleca się, aby opakowanie było zdejmowane dopiero po zakończeniu wszystkich
+prac wykończeniowych.
+Podłączenia do urządzenia powinny być tak ukształtowane, aby po połączeniu
+z urządzeniem nie następowały żadne naprężenia. Niedopuszczalne jest gięcie gałązki
+połączonej z urządzeniem, podgrzewanie urządzenia, np. palnikiem, a także inne
+działania mogące powodować deformację klimatyzatora lub zniszczenie powłoki
+lakierniczej.
+Montaż urządzeń powinien odbywać się we współpracy z wykonawcą oświetlenia,
+z uwzględnieniem opraw oświetleniowych i uwag architektów.
+5.4. Montaż jednostek zewnętrznych
+Jednostki zewnętrzne należy zmontować zgodnie z dokumentacją i zaleceniami
+producenta, na podkonstrukcji ustawionej na blasze ocynkowanej.
+5.5. Badania i uruchomienie instalacji
+Instalacja przed wykonaniem izolacji termicznej przewodów, musi być poddana próbie
+szczelności.
+Próbę szczelności w instalacji chłodniczej należy przeprowadzić zgodnie z „Warunkami
+technicznymi wykonania i odbioru robót budowlano-montażowych. Tom II Instalacje
+sanitarne i przemysłowe”.
+Z próby ciśnieniowej należy sporządzić protokół.
+5.6. Wykonanie izolacji ciepłochronnej
+Roboty izolacyjne należy rozpocząć po zakończeniu montażu rurociągów,
+przeprowadzeniu próby szczelności oraz po potwierdzeniu prawidłowości wykonania
+powyższych robót protokołem odbioru.
+Otuliny termoizolacyjne powinny być nałożone na styk i powinny ściśle przylegać do
+powierzchni izolowanej. W przypadku wykonania izolacji wielowarstwowej, styki
+poprzeczne i wzdłużne elementów następnej warstwy nie powinny pokrywać
+odpowiednich styków elementów warstwy dolnej.
+Wszystkie prace izolacyjne, jak np. przycinanie, mogą być prowadzone przy użyciu
+konwencjonalnych narzędzi.
+6. KONTROLA JAKOŚCI ROBÓT
+6.1.Ogólne zasady kontroli jakości robót
+Ogólne zasady kontroli jakości robót „zgodnie z ST. Warunki Ogólne”.
+=== STRONA 35 ===
+6.2.Kontrola, pomiary i badania
+-prawidłowość wytrasowania położenia klimatyzatora
+-prawidłowość wykonania połączeń
+-prawidłowość montażu elementów
+-sprawdzenie wydajności i nastawy
+-zgodność wykonanej instalacji z dokumentacja projektową
+7. OBMIAR ROBÓT
+7.1.Ogólne zasady obmiaru robót
+Ogólne zasady obmiaru robót zgodnie z ST. Wymagania Ogólne.
+Page 43
+43
+Odbioru robót polegających na wykonaniu instalacji należy dokonać zgodnie z „Warunkami
+technicznymi wykonania i odbioru robót budowlano montażowych. Tom II Instalacje sanitarne
+i przemysłowe”.
+8. ODBIÓR ROBÓT
+8.1.Ogólne zasady odbioru robót
+Ogólne wymagania dotyczące obmiaru podano w specyfikacji technicznej ST „Wymagania
+ogólne”.
+Jednostką obmiaru jest:
+kpl klimatyzator
+m przewody
+9. PODSTAWA PŁATNOŚCI
+Ogólne wymagania dotyczące płatności podano w specyfikacji technicznej „Wymagania ogólne”.
+Cena jednostkowa wykonanych robót obejmuje:
+roboty przygotowawcze, wytyczenie i trasowanie robót,
+zakup materiałów i urządzeń
+transport materiałów i urządzeń na miejsce wbudowania
+wykonywanie robót podłączeniowych
+przejścia przez ściany
+ułożenie przewodów
+montaż urządzenia
+podejścia instalacji
+wykonanie otworów i ich wykończenie
+prace porządkowe
+10. PRZEPISY ZWIĄZANE
+10.1. Przepisy (z uwzględnieniem późniejszych zmian):
+- Ustawa z dnia 7 lipca 1994 r. Prawo Budowlane.
+- Rozporządzenie Ministra Infrastruktury z 12 kwietnia 2002 r. w sprawie warunków technicznych,
+jakim powinny odpowiadać budynki i ich usytuowanie (Dziennik Ustaw nr 75 poz. 690 z dnia
+15.06.2002 r.).
+- Rozporządzenie Ministra Spraw Wewnętrznych z dnia 3 listopada 1992 r. w sprawie ochrony
+przeciwpożarowej budynków, innych obiektów budowlanych i terenów.
+- Rozporządzenie Ministra Spraw Wewnętrznych z dnia 22 kwietnia 1998 r. w sprawie wyrobów
+służących do ochrony przeciwpożarowej, które mogą być wprowadzane do obrotu i stosowane
+=== STRONA 36 ===
+wyłącznie na podstawie certyfikatu zgodności.
+- Rozporządzenie Ministra Pracy i Polityki Socjalnej z dnia 26 września 1997 r. w sprawie ogólnych
+przepisów bezpieczeństwa i higieny pracy.
+- Ustawa z dn. 16.04.2004 r. o wyrobach budowlanych (Dz.U.44.92.881)
+- Rozporządzenie Ministra Infrastruktury z dn. 6.02.2003 r. w sprawie bezpieczeństwa i higieny 
+pracy
+podczas wykonywania robót budowlanych (Dz.U.03.47.401)
+- Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z dn. 22.04.1998 r. w sprawie
+wyrobów służących do ochrony przeciwpożarowej, które mogą być wprowadzane do obrotu
+i stosowane wyłącznie na podstawie certyfikatu zgodności (Dz.U.98.55-362)
+10.2. Normy
+- PN-B-03431-Wentylacja mechaniczna w budownictwie. Wymagania.
+- PN-B-02151/02-Akustyka budowlana. Ochrona przed hałasem pomieszczeń w budynkach.
+Dopuszczalne wartości poziomu dźwięku w pomieszczeniach.
+- PN-B-02020-Ochrona cieplna budynków. Wymagania i obliczenia.
+- PN-B-02402-Ogrzewnictwo. Temperatury ogrzewanych pomieszczeń w budynkach.
+- PN-B-0240-Ogrzewnictwo. Temperatury obliczeniowe zewnętrzne.
+- PN-B-0141 l: 1999-Wentylacja i klimatyzacja – Terminologia.
+- PN-76/B-03420-Wentylacja. Parametry obliczeniowe powietrza zewnętrznego.
+- PN-78/B-03421-Wentylacja i klimatyzacja. Parametry obliczeniowe powietrza w pomieszczeniach
+przeznaczonych
+Page 44
+44
+do stałego przebywania ludzi.
+- PN-78/B-10440-Wentylacja mechaniczna. Urządzenia wentylacyjne. Wymagania przy odbiorze.
+- PN-B-76001;1996 -Wentylacja. Przewody. Szczelność. Wymagania i badania.
+- PN-B-76002;1996-Wentylacja. Połączenia urządzeń, przewodów i kształtek wentylacyjnych
+blaszanych.
+- PN-EN-1886;2001-Wentylacja budynków – Centrale wentylacyjne i klimatyzacyjne – Właściwości
+mechaniczne.
+10.3 Inne dokumenty
+-Instrukcje techniczne producenta central, wentylatorów, agregatów, nawilżaczy, nawiewników,
+klimatyzatorów, agregatów.
+-Warunki techniczne wykonania i odbioru robót instalacyjnych cz. II „ Instalacje sanitarne i
+przemysłowe” – rozdział 10.
+Page 45
+45
+SST-3.2 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+INSTALOWANIE WENTYLACJI
+45331210-1
+1. WSTĘP
+1.1. Przedmiot Szczegółowej Specyfikacji Technicznej
+Przedmiotem niniejszej Szczegółowej Specyfikacji Technicznej są wymagania dotyczące realizacji
+=== STRONA 37 ===
+instalacji wentylacji mechanicznej dla REMONTU I PRZEBUDOWY POMIESZCZEŃ ZESPOŁU 
+SZKÓŁ NR 1 W KRZYŻOWICACH
+1.2. Zakres stosowania Szczegółowej Specyfikacji Technicznej.
+Specyfikacja techniczna stosowana jest jako dokument przetargowy i kontraktowy przy zlecaniu i
+realizacji robót wymienionych w punkcie 1.3
+1.3. Zakres robót objętych Specyfikacja Techniczną.
+Ustalenia zawarte w niniejszej SST stanowią wymagania dotyczące wykonania robót związanych z
+wykonaniem instalacji wentylacji mechanicznej:
+- Montaż wentylatora kanałowego
+- Montaż tłumika akustycznego kanałowego
+- Montaż okapu
+- Montaż czerpni ściennej
+- Montaż wyrzutni ściennej
+- Montaż kanałów wentylacyjnych prostokątnych typ A/I z blachy stalowej
+ocynkowanej
+- Montaż kanałów Spiro
+- podpory kanałów (przewodów) wentylacyjnych typ A i C
+- uszczelki gumowe do połączeń przewodów wentylacyjnych o przekroju
+prostokątnym i kołowym
+- Badania skuteczności działania wentylacji i hałasu
+- Rozruch i uruchomienie
+Zakres robót obejmuje ponadto przygotowanie stanowisk roboczych oraz innych urządzeń 
+pomocniczych służących do wykonania robót.
+1.4. Ogólne wymagania dotyczące robót
+Ogólne wymagania dotyczące robót podano w specyfikacji „Wymagania ogólne”.
+2. MATERIAŁY
+2.1. Ogólne wymagania dotyczące materiałów.
+Ogólne wymagania dotyczące materiałów podano w specyfikacji „Wymagania ogólne”.
+2.2. Szczegółowe wymagania dotyczące materiałów.
+Do wykonania robót określonych w punkcie 1.3 przewiduje się zastosowanie następujących 
+materiałów:
+- wentylator kanałowy okrągły 
+-tłumik akustyczny kanałowy tłumiący
+- czerpni ściennej
+- wyrzutni ściennej
+- uszczelki gumowe do połączeń przewodów wentylacyjnych o przekroju prostokątnym i kołowym
+- podpory kanałów (przewodów) wentylacyjnych typ A i C
+- Zawiesia i mocowanie przewodów musi być z użyciem wkładek akustycznych.
+Wykonawca zobowiązany jest do realizacji robót zgodnie z dokumentacją projektową oraz do
+zachowania określonych materiałów, producentów, typów urządzeń oraz rozwiązań projektowych.
+Tłumiki należy ustawić zgodnie z technologią montażu dostawcy.
+Instalacje należy wykonać zgodnie z obowiązującymi przepisami, aktualnymi wydaniami Polskich 
+Norm
+Page 46
+46
+=== STRONA 38 ===
+wprowadzonymi do obowiązkowego stosowania oraz normami, dokumentami wskazanymi w 
+Projekcie
+Budowlanym i Projekcie Wykonawczym, „Warunkami technicznymi wykonania i odbioru robót
+budowlano-montażowych. tom II. Instalacje sanitarne i przemysłowe rozdział 10 odnoszącymi się do
+poszczególnych robót oraz zgodnie ze sztuką budowlaną.
+3. SPRZĘT
+3.1.Ogólne wymagania dotyczące sprzętu
+Ogólne wymagania dotyczące sprzętu podano „Wymagania ogólne”.
+Do wykonania robót związanych z wykonaniem wentylacji mechanicznej przewiduje się 
+wykorzystanie
+następującego sprzętu robót zgodnie z technologią
+Sprzęt stosowany do robót instalacji wentylacji powinien być sprawny i zaakceptowany przez służby
+techniczne Inwestora.
+Wszelkie prace związane z obsługą sprzętu i maszyn muszą być wykonywane przez osoby 
+przeszkolone, a jak tego wymagają przepisy, posiadające uprawnienia. Urządzenia, których ruch 
+stwarza zagrożenie dla zdrowia ludzkiego, mogą być uruchomione dopiero po uprzednim ostrzeżeniu 
+osób znajdujących się w ich bezpośrednim sąsiedztwie. Prace montażowe przy wykorzystaniu 
+sprzętu mechanicznego muszą spełniać wymagania bhp i p.poż.
+4. TRANSPORT I SKŁADOWANIE
+4.1.Ogólne wymagania dotyczące transportu
+Ogólne wymagania dotyczące transportu „zgodnie z ST. Warunki Ogólne”.
+4.2. Przewody wentylacyjne.
+Pakowanie przewodów:
+- indywidualnie w papier pakunkowy lub folię zabezpieczającą
+- przy zamówieniu różnych średnic przewodów, rury nie izolowane można pakować teleskopowo
+Oznakowanie przewodów elastycznych:
+- znak wytwórcy,
+- średnica nominalna,
+- rodzaj materiału,
+- znak dopuszczenia.
+4.3. Urządzenia i elementy wentylacji kanałowej
+Urządzenia będą dostarczane na plac budowy transportem samochodowym. Bezwzględne jest 
+stosowanie
+się do wytycznych producentów dotyczących warunków transportu, załadunku, rozładunku oraz
+składowania. Podczas rozładunku elementów instalacji, takich jak: wentylator, tłumik, należy 
+zachować szczególną ostrożność, aby ich nie uszkodzić, pamiętając jednocześnie o zachowaniu 
+wszelkich wymagań bhp. Na terenie budowy przewiduje się transport ręczny. Transport na terenie 
+budowy musi spełniać wymagania zawarte w części ogólnej specyfikacji technicznej.
+4.4 Przechowywanie i składowanie materiałów
+Wykonawca zapewni, aby tymczasowo składowane materiały (do czasu, gdy będą one potrzebne do
+wbudowania) były zabezpieczone przed zniszczeniem, zachowały swoją jakość i właściwości oraz 
+były dostępne do kontroli przez Inspektora nadzoru inwestorskiego. Przechowywanie materiałów 
+musi się odbywać na zasadach i w warunkach odpowiednich dla danego materiału oraz w sposób 
+skutecznie zabezpieczający przed dostępem osób trzecich. Wszystkie miejsca czasowego 
+składowania materiałów powinny być po zakończeniu robót doprowadzone przez Wykonawcę do ich 
+pierwotnego stanu.
+Materiały podstawowe, jak przewody i ich osprzęt oraz uzbrojenie otworów, nie wymagają 
+opakowań i mogą być składowane pod zadaszonymi pomieszczeniami z wyjątkiem :
+=== STRONA 39 ===
+-śrub i nakrętek, które wymagają opakowania skrzyniowego,
+-farb i lakierów oraz olejów, wymagających transportu w beczkach lub bańkach stalowych,
+-kratek wentylacyjnych, anemostatów itp. wymagających opakowań kartonowych,
+aparatury kontrolno-pomiarowej, która wymaga opakowania skrzyniowego i składowania w
+pomieszczeniach zamkniętych i ogrzewanych.
+5. WYKONANIE ROBÓT
+5.1.Ogólne zasady wykonania robót
+Ogólne zasady wykonania robót zgodnie z ST. Wymagania Ogólne.
+5.2. Ogólne wymagania wykonania robót budowlanych
+Page 47
+47
+Ogólne wymagania dotyczące wykonania i jakości robót podano w części pt. Wymagania ogólne
+niniejszej specyfikacji.
+Należy zapewnić bezpieczeństwo pracy robotników oraz osób postronnych mogących znaleźć się w
+pobliżu miejsca (strefy) prac zgodnie z aktualnymi przepisami dotyczącymi bhp przy wykonywaniu 
+robót budowlanych.
+5.3. Szczegółowe wymagania wykonania robót budowlanych.
+W zakres prac wykonawcy instalacji wchodzi wykonanie wszystkich instalacji wymienionych w PB,
+PW i Specyfikacji oraz prac związanych z ich realizacją, zgodnie z aktualnymi wydaniami
+obowiązujących lub wskazanych w przekazanych wykonawcy dokumentach, normami, przepisami,
+wymaganiami Projektu Budowlanego oraz sztuką budowlaną.
+Instalacje należy wykonać w taki sposób, aby ich działanie spełniało wszelkie wymagania zawarte
+w niniejszym opracowaniu oraz innych przekazanych dokumentach. Przy wykonywaniu instalacji 
+należy przestrzegać wszelkich zaleceń oraz wykorzystywać wszystkie informacje podane w 
+przekazanych wykonawcy dokumentach. Wszelkie wymagania szczegółowe mają za zadanie 
+ułatwienie określenia niezbędnych prac i w żadnym wypadku nie ograniczają wymagań ogólnych.
+W zakres prac wykonawcy wchodzą w szczególności:
+a) inwentaryzacja i komisyjne przejęcie wszelkich istniejących części składowych instalacji
+wchodzących w zakres instalacji sanitarnych oraz tych, które zostały wykonane przez innych
+wykonawców przed wejściem wykonawcy instalacji sanitarnych na budowę,
+b) dostawa na miejsce wbudowania wszelkich materiałów i urządzeń, niezbędnych do wykonania
+instalacji oraz przeprowadzenia wszelkich prac towarzyszących (w tym dostawa wszelkich
+materiałów eksploatacyjnych potrzebnych do rozruchu instalacji),
+c) zainstalowanie (montaż) wszelkich materiałów i urządzeń,
+d) podłączenie do wszelkich urządzeń zasilania w energię elektryczną, sterowania i automatycznej
+regulacji, poza pracami wchodzącymi w zakres instalacji elektrycznych, wyłączonymi z zakresu
+robót,
+e) przeprowadzenie wymaganych prób instalacji wraz z udokumentowaniem ich wyników
+(protokóły odbiorów, wpisy do dziennika budowy),
+f) przeprowadzenie rozruchu instalacji i jej regulacji (doprowadzenie instalacji do osiągnięcia
+wymaganych parametrów pracy),
+g) wykonanie wszelkich wymaganych pomiarów instalacji i analiz oraz przekazanie protokołów
+Inwestorowi (w szczególności pomiarów przepływów, wydatków, ciśnień, temperatur,
+wilgotności, poziomów głośności, wielkości elektrycznych),
+h) przeprowadzenie niezbędnych prób, analiz i ekspertyz wymaganych przez odpowiednie władze
+=== STRONA 40 ===
+lub instytucje – wraz z udokumentowaniem ich wyników,
+i) przeprowadzenie odbiorów instalacji przez Inwestora oraz odpowiednie władze i instytucje,
+j) dostarczenie wymaganych, aktualnych certyfikatów zgodności i atestów, świadectw
+dopuszczenia do stosowania w budownictwie, etc. wszystkich zastosowanych materiałów
+i urządzeń. W wypadku, gdy zaprojektowane materiały lub urządzenia nie posiadają aktualnych
+certyfikatów (atestów, dopuszczeń, etc.), wykonawca zobowiązany jest do uzyskania ich
+własnym kosztem i staraniem bądź do wystąpienia o akceptację innego materiału lub urządzenia,
+posiadającego wymagany certyfikat lub atest, dopuszczenie, etc. Proponowane materiały lub
+urządzenia muszą być równoważne z zastosowanymi w projekcie pod względem technicznym,
+jakościowym, estetycznym oraz kosztowym.
+k) odpowiednie zabezpieczenie miejsca robót,
+l) wykonanie przejść i przepustów instalacyjnych przez elementy konstrukcyjne niewymagające
+dodatkowych obliczeń konstrukcyjnych, oraz ich zabezpieczenie i uszczelnienie (np. przejść
+instalacyjnych przez ściany i stropy, etc.).
+m) wykonanie uszczelnień wszelkich przejść instalacji przez elementy budynku zgodnie ze sztuką
+budowlaną,
+n) wykonanie wszelkich przejść instalacji przez ściany i stropy oddzieleń przeciwpożarowych
+zgodnie z obowiązującymi przepisami, a także certyfikatami zgodności lub aprobatami
+technicznymi, dopuszczeniami, etc. i instrukcjami wykonywania tego typu przejść
+o) montaż odpowiednich elementów zapobiegających rozprzestrzenianiu się hałasu oraz drgań
+spowodowanych pracą instalacji, takich jak: obudowy i osłony tłumiące, tłumiki dźwięku,
+podstawy amortyzacyjne, podkładki tłumiące, łączniki elastyczne przewodów rurowych
+i kanałów wentylacyjnych, odpowiednie elementy izolacyjne, antywibracyjne i tłumiące
+Page 48
+48
+w miejscach styku instalacji z elementami budynku, zapewnienie odpowiedniej konstrukcji
+urządzeń i elementów instalacji – wentylatory, etc.) oraz zastosowanie odpowiednich rozwiązań
+ograniczających rozprzestrzenianie drgań i hałasu,
+p) zamurowanie, zabetonowanie, etc. wszelkich otworów pozostałych w związku z prowadzeniem
+instalacji sanitarnych przez przegrody budowlane, w tym oddzielenia pożarowe, o ile prace te
+w konkretnym wypadku nie zostały wyraźnie (w odpowiednich projektach branżowych)
+włączone do zakresu robót wykonawcy robót innej branży (np. robót ogólnobudowlanych),
+q) kontrola istniejących linii rzędnych wysokościowych oraz kontrola wymiarów podawanych na
+rysunkach z wymiarami występującymi w naturze,
+r) udział w konsultacjach i inspekcjach na miejscu budowy oraz innych rozmowach
+koordynacyjnych,
+s) uzgadnianie robót z lokalnym nadzorem budowlanym oraz zleceniobiorcami z pozostałych branż
+w fazie przygotowania i realizacji budowy,
+t) wykonanie i przekazanie Inwestorowi Dokumentacji Powykonawczej,
+u) opracowanie instrukcji obsługi i eksploatacji instalacji i wszystkich dostarczonych urządzeń wraz
+z planem przeglądów i konserwacji wszystkich elementów instalacji,
+v) oznaczenie przewodów wentylacyjnych (rodzaj przewodu, nazwa i numer instalacji, medium,
+parametry, etc.) przy pomocy szyldów oraz naklejenie strzałek wskazujących kierunek przepływu
+w przewodach,
+=== STRONA 41 ===
+w) przekazanie pełnej listy (zawierającej adresy oraz numery telefonów) dostawców (producentów)
+urządzeń zainstalowanych w obiekcie oraz dostawców części zamiennych,
+Należy zwrócić szczególną uwagę na to, aby w trakcie prac nie doszło do uszkodzenia ani
+zanieczyszczenia montowanych elementów instalacji bądź innych elementów budynku. Wszelkie 
+otwarte zakończenia przewodów (zarówno przewodów rurowych, jak i kanałów wentylacyjnych) 
+należy na czas budowy zabezpieczyć odpowiednimi zaślepkami lub osłonami. Należy dopilnować, 
+aby wnętrze przewodów wolne było od wszelkich zanieczyszczeń bądź ciał obcych.
+Wszelkie elementy instalacji, które mogą być narażone na uszkodzenie należy odpowiednio 
+zabezpieczyć lub czasowo (na czas robót, które mogą spowodować ich uszkodzenie) zdemontować i 
+przechować do czasu ponownego montażu w odpowiednio zabezpieczonym pomieszczeniu.
+Wszelkie przejścia przewodów przez przegrody budowlane należy odpowiednio do rodzaju 
+przewodu uszczelnić oraz zabezpieczyć przed przenoszeniem drgań i hałasów (należy zastosować 
+odpowiednie przejścia instalacyjne).
+Wszelkie punkty styku instalacji z budynkiem muszą być wykonane w sposób uniemożliwiający 
+powstawanie hałasu i przenoszenie drgań z instalacji na budynek. Wszystkie urządzenia mechaniczne 
+należy odseparować od budynku oraz od instalacji w sposób uniemożliwiający powstawanie hałasu 
+oraz przenoszenie drgań.
+Elementy instalacji wymagające obsługi należy w miarę możliwości lokalizować poza 
+pomieszczeniami, w obszarach ogólnie dostępnych.
+Wszelkie domiary urządzeń oraz wymiary budynku należy w czasie robót na bieżąco sprawdzać
+w naturze.
+Wszelkie widoczne elementy instalacji, które nie są fabrycznie pokryte ostatecznymi powłokami 
+wykończeniowymi (w tym w szczególności przewody, izolacje, zamocowania, podwieszenia, 
+konstrukcje wsporcze, etc.), niezależnie od pokrycia odpowiednią powłoką zabezpieczającą, należy 
+pokryć powłoką malarską w kolorze wskazanym przez Inwestora (różne kolory w różnych obszarach 
+i w odniesieniu do różnych instalacji). Należy zastosować powłoki malarskie odpowiednie do rodzaju 
+malowanej powierzchni, zapewniające odpowiednią trwałość oraz estetykę instalacji. Wytyczne 
+określające, w których obszarach należy zastosować dodatkowe powłoki malarskie, na których 
+elementach instalacji oraz typ i kolor powłok zostaną przekazane na etapie wykonywania instalacji.
+Montaż przewodów wentylacyjnych
+- Wykonawca jest zobowiązany do wykonania w sposób przejrzysty, estetyczny i trwały
+oznakowań na kanałach wentylacyjnych (kierunki przepływu, oznaczenia przewodów, numery
+sekcji itp.)
+Montaż przewodów blaszanych
+- wykonanie przewodów prostych i kształtek z blachy powinno odpowiadać wymaganiom normy
+PN-B-03434
+- W czasie montażu należy przestrzegać trasowania instalacji w celu uniknięcia kolizji;
+każdorazowo po zamontowaniu fragmentu instalacji należy ją przedmuchać oraz zaślepić folią
+- przejścia przewodów przez przegrody budynku należy wykonać w otworach, których wymiary są
+Page 49
+49
+od 50 do100mm większe od wymiarów zewnętrznych przewodów z izolacją;
+- przewody na całej grubości przegrody powinny być obłożone wełną mineralną lub innym
+materiałem elastycznym o podobnych właściwościach
+- przewody wentylacyjne powinny być zamocowane do przegród budynku w odległości
+umożliwiającej szczelne wykonanie połączeń poprzecznych; w przypadku połączeń
+kołnierzowych odległość ta powinna wynosić co najmniej 100mm
+=== STRONA 42 ===
+- powierzchnie stykowe kołnierzy powinny leżeć w płaszczyźnie prostopadłej do osi otworu
+- połączenia blach na ściankach kanałów do grubości 1,5mm należy wykonać na zamek blacharski,
+przy grubości większej niż 1,5mm należy łączyć przez spawanie, zgrzewanie lub nitowanie
+jednostronne
+- połączenia kołnierzowe kanałów należy skręcać śrubami i nakrętkami sześciokątnymi
+zakładanymi z jednej strony kołnierza
+- śruby nie powinny wystawać poza nakrętki więcej niż na wysokość połowy nakrętki śruby
+- skręcanie śrub zaleca się wykonywać parami po dwie przeciwlegle leżące śruby
+-płaszczyzny styku kołnierzy powinny być do siebie równoległe
+- połączenia przewodów wentylacyjnych z blachy powinny odpowiadać wymaganiom normy PN￾B-76002
+- szczelność instalacji powinna odpowiadać klasie A (normalna) wg PN-B-76001:1996
+- każdorazowo po zamontowaniu fragmentu instalacji należy ją przedmuchać powietrzem oraz
+zaślepić folią
+Czyszczenie instalacji powinno być zapewnione przez zastosowanie otworów rewizyjnych w 
+przewodach
+instalacji lub demontażu elementu składowego instalacji
+Montaż urządzeń i elementów wentylacyjnych
+- urządzenia i elementy wentylacyjne powinny być zamontowane zgodnie z instrukcją producenta
+- urządzenia i elementy instalacji wentylacyjnych powinny mieć dopuszczenia do stosowania w
+budownictwie
+- połączenia rozłączne poszczególnych elementów i urządzeń powinny być szczelne, a
+powierzchnie stykowe dopasowane
+- szczelność połączeń urządzeń i elementów wentylacyjnych z przewodami wentylacyjnymi
+powinna odpowiadać wymaganiom szczelności tych przewodów
+- montaż urządzeń należy wykonać w sposób pewny, uniemożliwiający przenoszenie drgań z
+urządzeń do konstrukcji (stosować wkładki gumowe lub tłumiki drgań) i uniemożliwiający
+przemieszczenie się urządzeń
+- w przypadkach, gdy jest wymagane, aby urządzenia i elementy w sieci przewodów mogły być
+zdemontowane lub wymienione, należy zapewnić niezależnie ich zamocowanie do konstrukcji
+budynku
+- należy zapewnić łatwy dostęp do urządzeń i elementów wentylacyjnych w celu ich obsługi,
+konserwacji lub wymiany
+Montaż wentylatora
+- sposób zamocowania wentylatorów powinien zabezpieczać przed przenoszeniem ich drgań na
+konstrukcję budynku oraz na instalację przez stosowanie łączników elastycznych
+-długość łączników elastycznych powinna wynosić od 100 do 250mm
+-łączniki elastyczne powinny być tak zamocowane, aby ich materiał zachowywał kształt łącznika
+podczas pracy wentylatora i jednocześnie, aby drgania wentylatora nie były przenoszone na
+instalację
+- podczas montażu wentylatora należy zapewnić:
+- odpowiednie (poziome lub pionowe), w zależności od konstrukcji, ustawienie osi wirnika
+wentylatora;
+- równoległe ustawienie osi wirnika i osi silnika;
+- zasilenie elektryczne wirnika powinno zapewnić prawidłowy kierunek obrotów wentylatora
+=== STRONA 43 ===
+(zgodny z oznaczeniem)
+- stosować zgodnie z instrukcjami oraz zaleceniami montażowymi i eksploatacyjnymi producenta
+- po wyjęciu urządzenia z opakowania należy upewnić się, że jest ono nienaruszone, w przypadku
+wątpliwości należy skonsultować się z dostawcą.
+- montaż urządzeń przez osoby uprawnione,
+Montaż podwieszeń i konstrukcji wsporczych
+- wszystkie podwieszenia i podparcia wykonawca jest zobowiązany do opracowania i uzgodnienia
+z konstruktorem we własnym zakresie
+Page 50
+50
+- wykorzystać kompletny system instalacyjny
+- metoda podparcia lub podwieszenia przewodów powinna być odpowiednia do materiału
+konstrukcji budowlanej w miejscu zamocowania
+- kanały należy mocować na wspornikach lub podwieszać za pomocą uchwytów do konstrukcji
+stropu
+- odległość między podporami lub podwieszeniami powinna być ustalona z uwzględnieniem ich
+wytrzymałości i wytrzymałości przewodów tak, aby ugięcie sieci przewodów nie wpływało na jej
+szczelność, właściwości aerodynamiczne i konstrukcję
+- zamocowanie przewodów do konstrukcji budowlanej powinno przenosić obciążenia wynikające z
+ciężarów:
+- przewodów;
+- materiału izolacyjnego;
+- elementów instalacji np. tłumików, przepustnic itp.;
+- elementów składowych podpór lub podwieszeń;
+- osoby lub osób, które będą stanowiły dodatkowe obciążenie przewodów w
+czasie konserwacji lub czyszczenia
+- poziome elementy podwieszeń i podpór powinny mieć możliwość przeniesienia obliczeniowego
+obciążenia oraz być takiej konstrukcji, aby ugięcie między ich połączeniami z elementami
+pionowymi i dowolnym punktem elementu poziomego nie przekraczało 0.4% odległości między
+zamocowaniami elementów pionowych
+- rozstawienie zamocowań powinno być takie, aby ugięcie kanału pomiędzy sąsiednimi punktami
+nie przekraczało 2 cm
+- konstrukcje wsporcze wykonać jako typowe zgodnie z PN
+- wszystkie kanały i urządzenia należy podwieszać w sposób trwały i pewny
+- należy wyeliminować możliwość przenoszenia drgań z instalacji do konstrukcji (przewody
+podtrzymywane przez elementy profilowane, przechodzące pod przewodem lub mocowane przy
+pomocy specjalnych łączników, z przekładką dźwiękochłonną np. gumową)
+- kanały przyłączane do urządzeń za pomocą króćców elastycznych amortyzacyjnych podpierać na
+własnych elementach montażowych
+- w każdym przypadku mocowania należy bezwzględnie przestrzegać zaleceń konstruktora co do
+sposobu mocowania do poszczególnych elementów konstrukcji
+6. KONTROLA JAKOŚCI ROBÓT
+6.1.Ogólne zasady kontroli jakości robót
+Ogólne zasady kontroli jakości robót „zgodnie z ST. Warunki Ogólne”.
+=== STRONA 44 ===
+6.2.Kontrola, pomiary i badania
+Poszczególne etapy wykonania prac powinny być odebrane i zaakceptowane przez Inspektora 
+Nadzoru.
+Fakt ten powinien znaleźć odzwierciedlenie odpowiednim wpisem do Dziennika Budowy
+Kontrola powinna obejmować:
+- Kontrole elementów składowych dostarczanych przez producenta
+- Kontrolę wytrasowania miejsc montażu
+- Kontrola montażu urządzeń
+- Kontrola poprawności wykonanych prac zgodnie z Dokumentacją Projektową
+Materiały przeznaczone do wykonania prac muszą posiadać odpowiednie atesty oraz być 
+zaakceptowane
+przez Inspektora Nadzoru. Akceptacja polega na wizualnej ocenie stanu materiałów oraz
+udokumentowaniu jej wpisem do Dziennika Budowy.
+7. ODBIÓR ROBÓT
+7.1.Ogólne zasady odbioru robót
+Ogólne zasady obmiaru robót zgodnie z ST. Wymagania Ogólne.
+8. OBMIAR ROBÓT
+8.1.Ogólne zasady obmiaru robót
+Ogólne zasady obmiaru robót podano w części pt. Wymagania Ogólne niniejszej specyfikacji.
+Page 51
+51
+8.2. Odbiór techniczny końcowy
+Przy odbiorze końcowym powinny być dostarczone następujące dokumenty:
+- protokoły wszystkich odbiorów technicznych częściowych
+- protokoły wykonanych prób i badań
+- protokół pomiarów skuteczności wentylacji
+- instrukcje obsługi wydane przez dostawców urządzeń
+- atesty, świadectwa dopuszczenia, deklaracje zgodności
+- projekt powykonawczy
+- instrukcje obsługi i Dokumentacje Techniczno Ruchowe urządzeń zastosowanych
+w instalacjach.
+Przy odbiorze końcowym należy sprawdzić:
+- zgodność wykonania z Dokumentacją Projektową oraz ewentualnymi zapisami w Dzienniku
+Budowy dotyczącymi zmian i odstępstw od Dokumentacji Projektowej
+- protokoły z odbiorów częściowych i realizacja postanowień dotyczących usunięcia usterek
+- aktualność Dokumentacji Projektowej, czy wprowadzono wszystkie zmiany i uzupełnienia
+- kompletność dokumentacji odbiorowej
+Rozruch próbny oraz uruchomienia instalacji należy wykonywać w uzgodnieniu z inwestorem przed
+dokonaniem odbiorów końcowych. Podczas odbioru końcowego następuje sprawdzenie działania
+poszczególnych urządzeń i parametrów roboczych instalacji oraz sprawdzenie stosownych 
+dokumentów.
+Z dokonanego odbioru należy sporządzić protokół końcowy z adnotacją o jakości wykonania prac
+z uwzględnieniem opisów poszczególnych parametrów podlegających odbiorowi oraz zgodności
+terminów realizacji. Protokół należy podpisać przez osoby prowadzące budowę.
+9. PODSTAWA PŁATNOŚCI
+=== STRONA 45 ===
+Ogólne wymagania dotyczące płatności podano w specyfikacji technicznej ST. „Wymagania
+ogólne”.
+10. PRZEPISY ZWIĄZANE
+10.1. Przepisy (z uwzględnieniem późniejszych zmian):
+- Ustawa z dnia 7 lipca 1994 r. Prawo Budowlane.
+- Rozporządzenie Ministra Infrastruktury z 12 kwietnia 2002 r. w sprawie warunków technicznych,
+jakim powinny odpowiadać budynki i ich usytuowanie (Dziennik Ustaw nr 75 poz. 690 z dnia
+15.06.2002 r.).
+- Rozporządzenie Ministra Spraw Wewnętrznych z dnia 3 listopada 1992 r. w sprawie ochrony
+przeciwpożarowej budynków, innych obiektów budowlanych i terenów.
+- Rozporządzenie Ministra Spraw Wewnętrznych z dnia 22 kwietnia 1998 r. w sprawie wyrobów
+służących do ochrony przeciwpożarowej, które mogą być wprowadzane do obrotu i stosowane
+wyłącznie na podstawie certyfikatu zgodności.
+- Rozporządzenie Ministra Pracy i Polityki Socjalnej z dnia 26 września 1997 r. w sprawie ogólnych
+przepisów bezpieczeństwa i higieny pracy.
+- Ustawa z dn. 16.04.2004 r. o wyrobach budowlanych (Dz.U.44.92.881)
+- Rozporządzenie Ministra Infrastruktury z dn. 6.02.2003 r. w sprawie bezpieczeństwa i higieny 
+pracy
+podczas wykonywania robót budowlanych (Dz.U.03.47.401)
+- Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z dn. 22.04.1998 r. w sprawie
+wyrobów służących do ochrony przeciwpożarowej, które mogą być wprowadzane do obrotu
+i stosowane wyłącznie na podstawie certyfikatu zgodności (Dz.U.98.55-362)
+10.2. Normy
+- PN-B-03431-Wentylacja mechaniczna w budownictwie. Wymagania.
+- PN-B-02151/02-Akustyka budowlana. Ochrona przed hałasem pomieszczeń w budynkach.
+Dopuszczalne wartości poziomu dźwięku w pomieszczeniach.
+- PN-B-02020-Ochrona cieplna budynków. Wymagania i obliczenia.
+- PN-B-02402-Ogrzewnictwo. Temperatury ogrzewanych pomieszczeń w budynkach.
+- PN-B-0240-Ogrzewnictwo. Temperatury obliczeniowe zewnętrzne.
+Page 52
+52
+- PN-B-0141 l: 1999-Wentylacja i klimatyzacja – Terminologia.
+- PN-76/B-03420-Wentylacja. Parametry obliczeniowe powietrza zewnętrznego.
+- PN-78/B-03421-Wentylacja i klimatyzacja. Parametry obliczeniowe powietrza w pomieszczeniach
+przeznaczonych
+do stałego przebywania ludzi.
+- PN-78/B-10440-Wentylacja mechaniczna. Urządzenia wentylacyjne. Wymagania przy odbiorze.
+- PN-B-76001;1996 -Wentylacja. Przewody. Szczelność. Wymagania i badania.
+- PN-B-76002;1996-Wentylacja. Połączenia urządzeń, przewodów i kształtek wentylacyjnych
+blaszanych.
+- PN-EN-1886;2001-Wentylacja budynków – Centrale wentylacyjne i klimatyzacyjne – Właściwości
+mechaniczne.
+10.3 Inne dokumenty
+-
+=== STRONA 46 ===
+Instrukcje techniczne producenta central, wentylatorów, agregatów, nawilżaczy, nawiewników,
+klimatyzatorów, agregatów.
+-
+Warunki techniczne wykonania i odbioru robót instalacyjnych cz. II „ Instalacje sanitarne i
+przemysłowe” – rozdział 10.
+Page 53
+57
+Szczegółowa specyfikacja techniczna wykonania
+i odbioru robót budowlano-wykończeniowych
+SST – 4
+Roboty elektryczne
+SST – 4.1 Roboty w zakresie okablowania oraz instalacji elektrycznych 45311000-0
+Instalowanie stacji rozdzielczych
+45315700-5
+Układanie kabli
+45314310-7
+Roboty w zakresie burzenia
+45111100-9
+SST – 4.2
+45314320-0
+Page 58
+58
+SST-4.1 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+ROBOTY W ZAKRESIE OKABLOWANIA ORAZ INSTALACJI ELEKTR.
+45311000-0
+INSTALOWANIE STACJI ROZDZIELCZYCH
+45315700-5
+UKŁADANIE KABLI 
+45314310-7
+ROBOTY W ZAKRESIE BURZENIA 
+45111100-9
+1. WSTĘP
+1.1. Przedmiot Szczegółowej Specyfikacji Technicznej
+Przedmiotem niniejszej Szczegółowej Specyfikacji Technicznej są wymagania dotyczące wykonania
+i odbioru robót w zakresie okablowania oraz instalacji elektrycznych dla REMONTU I 
+PRZEBUDOWA POMIESZCZEŃ ZESPOŁU SZKÓŁ NR 1 W KRZYŻOWICACH
+1.2. Zakres stosowania Szczegółowej Specyfikacji Technicznej
+Szczegółowa Specyfikacja Techniczna jest stosowana jako dokument przetargowy i kontraktowy 
+przy
+zlecaniu i realizacji robót wymienionych w punkcie 1.1.
+1.3. Zakres robót objętych ST
+Roboty, których dotyczy specyfikacja, obejmują wszystkie czynności umożliwiające i mające na celu
+wykonanie instalacji elektrycznych dla projektu Kompleksowej modernizacji Pracowni 
+Geograficznych
+=== STRONA 47 ===
+Systemów Informacji i Kartografii w Zakładzie Kartografii Wydziału Nauk o Ziemi i Kształtowania
+Środowiska.
+1.4. Określenia podstawowe
+Określenia podstawowe podane w niniejszej Specyfikacji Technicznej są zgodne z obowiązującymi
+odpowiednimi Normami Technicznymi, Warunkami Technicznymi Wykonania i Odbioru Robót oraz 
+ST-0. “Wymagania ogólne”.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność robót z 
+Dokumentacją
+Projektową, ST i obowiązującymi normami. Ponadto Wykonawca wykona roboty zgodnie z 
+poleceniami Inspektora.
+Ogólne wymagania dotyczące robót podano w ST –0 ”Wymagania ogólne”.
+2. MATERIAŁY
+Materiały do wykonania robót elektrycznych należy stosować zgodnie z Dokumentacją Projektową,
+opisem technicznym i rysunkami.
+Materiałami są:
+- kable elektryczne YDY 5x10mm2 - zasilania projektowanych tablic rozdzielczych
+- przewody elektryczne YDY 4,3x1,5mm2 - obwody oświetleniowe
+- przewody elektryczne YDY 3x2,5mm2 - obwody gniazd wtyczkowych
+- rury osłonowe
+- puszki instalacyjne Φ 75x75
+- oprawa fluorescencyjna 2×36W (do wnętrz) – na sufitowe
+- gniazda wtyczkowe podtynkowe, podwójne, dwubiegunowe z bolcem uziemiającym 10/16A, 230V
+- łączniki i przełączniki jednobiegunowe zwykłe – pojedyncze,
+- gniazda wtykowe do kanałów
+- gniazda dedykowane z blokad kodowane
+Wszystkie zamontowane urządzenia elektryczne muszą być przystosowane do projektowanej zmiany
+napięć zasilania.
+W oznaczonym czasie przed wbudowaniem Wykonawca przedstawi szczegółowe informacje 
+dotyczące
+źródła wytwarzania materiałów oraz odpowiednie świadectwa badań, dokumenty dopuszczenia do 
+obrotu
+i stosowania w budownictwie i próbki do zatwierdzenia przez Inspektora. Materiały powinny 
+posiadać
+własności określone w specyfikacji, bądź inne, o ile zatwierdzone zostaną przez Inspektora.
+3. SPRZĘT
+3.1. Ogólne wymagania dotyczące sprzętu
+Ogólne wymagania dotyczące sprzętu podano w specyfikacji - Wymagania ogólne .
+Page 59
+59
+Wykonawca jest zobowiązany do używania jedynie takiego sprzętu, który nie spowoduje 
+niekorzystnego
+wpływu na jakość wykonywanych robót, zarówno w miejscu tych robót, jak też przy wykonywaniu
+czynności pomocniczych oraz w czasie transportu, załadunku i wyładunku materiałów
+4. TRANSPORT
+=== STRONA 48 ===
+Materiały na budowę powinny być przywożone odpowiednimi środkami transportu,
+zabezpieczone w sposób zapobiegający uszkodzeniu oraz zgodnie z przepisami BHP i ruchu
+drogowego.
+5. WYKONANIE ROBÓT
+Wykonawca przedstawi do akceptacji projekt organizacji i harmonogram robót
+uwzględniający wszystkie warunki, w jakich będą wykonywane roboty instalacyjne.
+5.1.Roboty w zakresie burzenia
+Demontażowi podlegają wszystkie istniejące instalacje elektryczne w remontowanych 
+pomieszczeniach.
+5.2. Trasowanie
+Trasa instalacji elektrycznych powinna przebiegać bezkolizyjnie z innymi instalacjami
+i urządzeniami, powinna być przejrzysta, prosta i dostępna dla prawidłowej konserwacji oraz
+remontów. Wskazane jest, aby przebiegała w liniach poziomych i pionowych.
+5.3. Przejścia przez ściany
+Przejścia przez ściany powinny spełniać następujące wymagania:
+- wszystkie przejścia obwodów instalacji elektrycznych przez ściany, muszą być chronione przed
+uszkodzeniami.
+- przejścia te należy wykonywać w przepustach rurowych,
+5.4. Montaż sprzętu, osprzętu i opraw oświetleniowych
+Sprzęt i osprzęt instalacyjny należy mocować do podłoża w sposób trwały zapewniający
+mocne i bezpieczne jego osadzenie.
+Do mocowania sprzętu i osprzętu mogą służyć konstrukcje wsporcze lub konsolki osadzone na 
+podłożu,
+przykręcone do podłoża za pomocą kołków i śrub rozporowych oraz kołków wstrzeliwanych. 
+Uchwyty
+(haki) dla opraw zwieszakowych montowane w stropach należy mocować przez wkręcanie w 
+metalowy
+kołek rozporowy lub wbetonowanie. Nie dopuszcza się mocowania haków za pomocą kołków
+rozporowych z tworzywa sztucznego.
+Przewody opraw oświetleniowych należy łączyć z przewodami wypustów za pomocą złączy
+świecznikowych.
+5.5 Podejście do odbiorników
+Podejścia instalacji elektrycznych do odbiorników należy wykonywać w miejscach bezkolizyjnych,
+bezpiecznych oraz w sposób estetyczny.
+Do odbiorników zamocowanych na ścianach, stropach podejścia należy wykonywać przewodami
+ułożonymi na tych ścianach, stropach.
+5.6. Układanie przewodów
+Przewody izolowane kabelkowe pod tynkiem.
+W zależności od rodzaju pomieszczeń instalację należy wykonać:
+– w wykonaniu zwykłym,
+– w wykonaniu szczelnym.
+Przy wykonywaniu instalacji jako szczelnej podtynkowej należy: przewody i kable uszczelniać w
+sprzęcie i osprzęcie oraz aparatach za pomocą dławików. Średnica dławicy i otworu uszczelniającego
+pierścienia powinna być dostosowana do średnicy zewnętrznej przewodu lub kabla. Po dokręceniu 
+dławic
+zaleca się dodatkowe uszczelnianie ich za pomocą odpowiednich uszczelniaczy.
+=== STRONA 49 ===
+Wykonanie instalacji p/t wymagać będzie:
+– ułożenia przewodów i zainstalowania osprzętu przed wykonaniem tynkowania.
+W przypadku wykonywania instalacji na istniejących ścianach niezbędne będzie wykucie 
+odpowiednich
+bruzd pod przewody i ślepych wnęk pod osprzęt oraz ich zatynkowanie.
+Przed wykonaniem instalacji jako szczelnej należy przewody i kable uszczelniać w osprzęcie oraz
+aparatach za pomocą dławików. Średnica głowicy i otworu uszczelniającego pierścienia powinna być
+dostosowana do średnicy zewnętrznej przewodu. Po dokręceniu dławic zaleca się dodatkowe
+uszczelnienie ich za pomocą odpowiednich uszczelnień.
+Page 60
+60
+5.7. Łączenie przewodów
+W instalacjach elektrycznych wnętrzowych, łączenia przewodów należy dokonywać w sprzęcie i
+osprzęcie instalacyjnym i w odbiornikach. Nie wolno stosować połączeń skręcanych. W przypadku, 
+gdy odbiorniki elektryczne mają wyprowadzone fabrycznie na zewnątrz przewody, a samo ich 
+podłączenie do instalacji nie zostało opracowane w projekcie, sposób podłączenia należy uzgodnić z 
+projektantem.
+Przewody muszą być ułożone swobodnie i nie mogą być narażone na naciągi i dodatkowe 
+naprężenia.
+Do danego zacisku należy przyłączyć przewody o rodzaju wykonania, przekroju i liczbie, dla jakich
+zacisk ten jest przygotowany.
+W przypadku zastosowania zacisków, do których przewody są przyłączone za pomocą oczek, 
+pomiędzy oczkiem a nakrętką oraz pomiędzy oczkami powinny znajdować się podkładki metalowe 
+zabezpieczone przed korozją w sposób umożliwiający przepływ prądu.
+Długość odizolowanej żyły przewodu powinna zapewniać prawidłowe przyłączenie.
+Zdejmowanie izolacji i oczyszczenie przewodu nie może powodować uszkodzeń mechanicznych.
+W przypadku stosowania żył ocynowanych proces czyszczenia nie powinien uszkadzać warstwy 
+cyny.
+Końce przewodów miedzianych z żyłami wielodrutowymi (linek) powinny być zabezpieczone
+zaprasowanymi tulejkami lub ocynowane (zaleca się zastosowanie tulejek zamiast cynowania).
+5.8. Przyłączanie odbiorników
+Miejsca połączeń żył przewodów z zaciskami odbiorników powinny być dokładnie oczyszczone. 
+Samo połączenie musi być wykonane w sposób pewny, pod względem elektrycznym i 
+mechanicznym oraz zabezpieczone przed osłabieniem siły docisku, korozją itp. Połączenia mogą być 
+wykonywane jako sztywne lub elastyczne w zależności od konstrukcji odbiornika i warunków 
+technologicznych.
+5.9. Próby montażowe
+Po zakończeniu robót należy przeprowadzić próby montażowe obejmujące badania i pomiary. Zakres
+prób montażowych należy uzgodnić z inwestorem.
+Zakres podstawowych prób obejmuje:
+–pomiar rezystancji izolacji instalacji
+–pomiary skuteczności ochrony przeciwporażeniowej przez szybkie wyłączenie
+–pomiary skuteczności ochrony przeciwporażeniowej przez szybkie wyłączenie
+wyłącznikiem różnicowoprądowym
+6. KONTROLA JAKOŚCI ROBÓT
+Sprawdzenie i odbiór robót powinno być wykonane zgodnie z normami [4], [5] i przepisów [6].
+=== STRONA 50 ===
+Sprawdzeniu i kontroli w czasie wykonywania robót oraz po ich zakończeniu powinno podlegać:
+–zgodność wykonania robót z dokumentacją projektową,
+–właściwe podłączenie przewodu fazowego i neutralnego do gniazd
+–załączanie punktów świetlnych zgodnie z założonym programem
+–wykonanie pomiarów rezystancji uziemienia, izolacji, pomiarów skuteczności ochrony
+przeciwporażeniowej z przekazaniem wyników do protokołu odbioru.
+Przed przystąpieniem do pomiarów i badań, Wykonawca powiadomi inspektora nadzoru 
+inwestorskiego
+o rodzaju, miejscu i terminie pomiarów. Po ich wykonaniu Wykonawca przedstawi inspektorowi 
+nadzoru inwestorskiego wyniki badań.
+7. OBMIAR ROBÓT
+Obmiar robót obejmuje całą wydzieloną instalację elektryczną. Wszystkie wyniki obmiaru 
+wpisywane są do książki obmiarów. Książka obmiarów jest niezbędna do udokumentowania 
+wykonanych robót ulegających zakryciu lub zanikających. Obmiaru wykonanych robót dokonuje 
+kierownik budowy.
+Długości pomiędzy poszczególnymi punktami będą obmierzone poziomo, wzdłuż linii osiowej i
+podawane w [m]. Objętości będą wyliczane w [m³], a powierzchnie w [m²], a sprzęt i urządzenia w 
+[szt].
+Przy podawaniu długości, objętości i powierzchni stosuje się dokładność do dwóch znaków po 
+przecinku.
+Ilości które mają być obmierzane wagowo, będą ważone w kilogramach lub tonach.
+8. ODBIÓR ROBÓT
+8.1. Odbiór robót zanikających i ulegających zakryciu
+Do obowiązków Wykonawcy należy zgłaszanie inwestorowi do odbioru robót ulegających
+zakryciu lub zanikających. Gotowość danej części robót do odbioru zgłasza Wykonawca
+przy jednoczesnym powiadomieniu inspektora nadzoru inwestorskiego. Odbioru wyżej
+wymienionego dokonuje inspektor nadzoru inwestorskiego.
+Page 61
+61
+8.2. Odbiory częściowe
+Należy określić ewentualne odbiory częściowe
+8.3. Odbiory końcowe
+Odbiór końcowy przeprowadza się w trybie i zgodnie z warunkami określonymi w umowie o
+wykonanie robót budowlanych.
+8.4. Odbiory ostateczne - pogwarancyjne
+Ocena wykonanych robót związanych z usunięciem ewentualnych wad stwierdzonych przy
+odbiorze końcowym.
+8.5. Dokumentacja powykonawcza, instrukcje eksploatacji i konserwacji urządzeń
+Wykonawca jest odpowiedzialny za prowadzenie ewidencji wszelkich zmian w dokumentacji
+Projektowej umożliwiającej przygotowanie dokumentacji powykonawczej instalacji elektrycznych.
+8.6. Dokumenty do odbioru obiektu budowlanego
+Do odbioru wykonanych instalacji elektrycznych Wykonawca jest obowiązany przygotować
+następujące dokumenty:
+- oświadczenie kierownika budowy o zgodności wykonania instalacji
+- projekt powykonawczy, instrukcje specjalistyczne.
+=== STRONA 51 ===
+- szczegółowe specyfikacje techniczne
+- dziennik budowy i książkę obmiarów
+- wyniki badań i pomiarów kontrolnych
+9. PODSTAWA PŁATNOŚCI
+Podstawę płatności stanowi komplet wykonanych robót i pomiarów pomontażowych.
+Zasady rozliczania i płatności za wykonane roboty będą określone w umowie.
+10. PRZEPISY ZWIĄZANE
+PN-IEC 60364 „Instalacje elektryczne w obiektach budowlanych”
+PN-EN 60947- :2002 Aparatura rozdzielcza i sterownicza niskonapięciowa
+PN-IEC 60898:2000 Sprzęt elektroinstalacyjny
+PN-EN 12464-1 „Światło i oświetlenie. Oświetlenie miejsc pracy”
+PN-IEC 61024-1 „Ochrona odgromowa obiektów budowlanych. Zasady ogólne.
+PN-87/E-90056. Przewody elektroenergetyczne ogólnego przeznaczenia do układania na stałe. 
+Przewody
+o izolacji i powłoce polwinitowej, okrągłe.
+PN-87/E-90054. Przewody elektroenergetyczne ogólnego przeznaczenia do układania na stałe. 
+Przewody jednożyłowe o izolacji polwinitowej.
+PN-76/E-90301. Kable elektroenergetyczne i sygnalizacyjne o izolacji z tworzyw
+termoplastycznych i powłoce polwinitowej na napięcie znamionowe 0.6/1 kV.
+PN-EN 12464-1:2004. Światło i oświetlenie. Oświetlenie miejsc pracy. Część 1: Miejsca pracy we
+wnętrzach.
+Page 62
+62
+SST-4.2 SZCZEGÓŁOWA SPECYFIKACJA TECHNICZNA
+INSTALOWANIE OKABLOWANIA KOMPUTEROWEGO 
+45314320-0
+1. WSTĘP
+1.1. Przedmiot Specyfikacji Technicznej
+Przedmiotem niniejszej Specyfikacji Technicznej są wymagania dotyczące wykonania i odbioru
+robót związanych z wykonaniem okablowania strukturalnego na budowie p.n.” Kompleksowa
+modernizacja Pracowni Geograficznych Systemów Informacji i Kartografii w Zakładzie Kartografii
+Wydziału Nauk i Kształtowania Środowiska w budynku Uniwersytetu Wrocławskiego przy pl.
+Uniwersyteckim 1 we Wrocławiu.
+1.2. Zakres zastosowania Specyfikacji Technicznej
+Specyfikacja techniczna wykonania i odbioru robót wchodzi w skład dokumentacji przetargowej
+i jest jednym z dokumentów kontraktowych przy zawarciu umowy i realizacji robót określonych
+specyfikacją i dokumentacją projektową.
+1.3. Zakres robót objętych Specyfikacją Techniczną
+Ustalenia zawarte w niniejszej specyfikacji zawierają wymagania ogólne, wskazania norm i
+standardów dla robót montażowych sieci strukturalnej oraz są zgodne z zapisami ustawy z dn.
+29.01.2004 Prawo Zamówień Publicznych wraz ze zmianami (Dz. U. nr 164/2006) i
+Rozporządzeniem Ministra Infrastruktury z dn. 02.09.2004 w sprawie szczegółowego zakresu i
+formy dokumentacji projektowej, specyfikacji technicznych wykonania i odbioru robót
+budowlanych.
+1.4. Określenia podstawowe
+=== STRONA 52 ===
+Określenia podstawowe podane w niniejszej Specyfikacji Technicznej są zgodne z obowiązują￾cymi odpowiednimi Normami Technicznymi, Warunkami Technicznymi Wykonania i Odbioru
+Robót oraz Specyfikacji Technicznej „Wymagania ogólne”.
+1.5. Ogólne wymagania dotyczące robót
+Wykonawca robót jest odpowiedzialny za jakość ich wykonania oraz za zgodność z dokumentacją
+projektową, SST i poleceniami Inspektora nadzoru. Ogólne wymagania dotyczące wykonania i 
+odbioru
+robót podano w SST -00.Wymagania ogólne.
+2. MATERIAŁY
+2.1. Materiały – wymagania ogólne
+Wszystkie dostarczone na plac budowy i zastosowane przez wykonawcę materiały i urządzenia,
+dla których normy PN i BN przewidują posiadanie zaświadczenia o jakości lub atestu, powinny
+być zaopatrzone w taki dokument przez producenta. Inne materiały i urządzenia powinny być
+wyposażone w takie dokumenty na polecenie inspektora nadzoru.
+2.2. Atesty dla materiałów
+W przypadku materiałów, dla których wymagane są atesty, każda partia dostarczona na budowę
+musi posiadać atest określający w sposób jednoznaczny jej cechy. Przed wykonaniem robót
+inspektor może dopuścić do użycia materiały posiadające atest producenta stwierdzający pełną
+zgodność tych materiałów z warunkami podanymi w szczegółowych specyfikacjach technicznych.
+Materiały posiadające atesty mogą być badane przez inspektora nadzoru w dowolnym czasie.
+W przypadku, gdy zostanie stwierdzona niezgodność właściwości przewidzianych do użycia
+materiałów, nie zostaną one zostać użyte.
+Podstawowe definicje dla dokumentów jakościowych materiałów:
+* Certyfikat zgodności – dokument wydany przez upoważnioną jednostkę certyfikującą,
+stwierdzający zgodność z kryteriami określonymi aktami prawnymi, normami, przepisami,
+wymogami lub specyfikacją techniczną dla badanego wyrobu.
+* Deklaracja zgodności – dokument w formie oświadczenia wydany przez producenta,
+stwierdzający zgodność z kryteriami określonymi aktami prawnymi, normami, przepisami,
+wymogami lub specyfikacją techniczną dla badanego wyrobu.
+* Aprobata techniczna – dokument stwierdzający przydatność danego wyrobu do określonego
+Page 63
+63
+obszaru zastosowania. Zawiera ustalenia techniczne co do wymagań podstawowych wyrobu
+oraz metodykę badań dla potwierdzenia tych wymagań.
+Dla oceny materiałów mają istotne zastosowanie:
+1. Certyfikat na znak bezpieczeństwa wykazujący, że zapewniono zgodność z kryteriami
+technicznymi określonymi na podstawie Polskich Norm, aprobat technicznych oraz właściwych
+przepisów i dokumentów technicznych.
+2. Deklaracja zgodności lub certyfikat zgodności Polską Normą lub aprobatą techniczną,
+w przypadku wyrobów, dla których nie ustanowiono Polskiej Normy, jeśli nie są objęte
+certyfikacją określoną w pkt. 1 i które spełniają wymogi specyfikacji technicznej.
+3. W przypadku materiałów, dla których w/w dokumenty są wymagane przez specyfikację
+techniczną, każda partia dostarczona musi posiadać dokumenty określające w sposób
+jednoznaczny jej cechy. Produkty przemysłowe muszą posiadać w/w dokumenty wydane przez
+=== STRONA 53 ===
+producenta, a w razie potrzeby poparte wynikami badań wykonanych przez niego.
+2.3. Materiały nie odpowiadające wymaganiom norm
+Materiały przeznaczone do budowy instalacji, uznane przez inspektora nadzoru za niezgodne
+z normami, dokumentacją techniczną lub szczegółowymi specyfikacjami technicznymi, muszą
+być niezwłocznie usunięte przez wykonawcę z placu budowy.
+Każde zastosowanie materiałów lub urządzeń, które nie zostały sprawdzone lub zaakceptowane
+przez inspektora nadzoru są wykonywane na ryzyko wykonawcy i mogą być odrzucone. Takie
+roboty mogą być uznane za wadliwe i nieopłacone.
+2.4. Składowanie i przechowywanie
+Wykonawca jest zobowiązany zapewnić, żeby materiały i urządzenia tymczasowo składowane na
+budowie były zabezpieczone przed uszkodzeniem, utrzymywać ich jakość i własności w takim
+stanie, jaki jest wymagany w chwili wbudowania lub montażu. Materiały w każdej chwili muszą
+być dostępne dla przeprowadzenia kontroli przez inspektora nadzoru, aż do chwili kiedy zostaną
+zabudowane lub użyte.
+2.5. Stosowanie materiałów zamiennych
+Jeśli wykonawca zamierza użyć w szczególnym przypadku materiały lub urządzenia zamienne, inne 
+niż przewidziane w projekcie budowlanym, wykonawczym lub szczegółowych specyfikacjach 
+technicznych,poinformuje o takim zamiarze inspektora nadzoru. Wybrany i zatwierdzony typ 
+materiału lub urządzenia zamiennego, nie może być zmieniany w terminie późniejszym bez 
+akceptacji projektanta i inspektora
+nadzoru. Zmiana materiału lub urządzenia powinna być naniesiona i opisana w dokumentacji
+powykonawczej budowy lub robót.
+2.6. Materiały szkodliwe dla otoczenia
+Materiały przewidziane do budowy sieci strukturalnej, które w sposób trwały są szkodliwe dla
+środowiska, nie będą dopuszczone do użycia. Nie dopuszcza się stosowania materiałów 
+wywołujących
+szkodliwe promieniowanie o natężeniu przekraczającym dopuszczalne normy.
+Materiały, które są szkodliwe dla otoczenia tylko w czasie realizacji prac budowlanych, a po ich
+zakończeniu ich szkodliwość zanika, mogą być użyte pod warunkiem przestrzegania wymagań
+technicznych producenta.
+Jeżeli okaże się, że wymagają tego odpowiednie przepisy, zamawiający powinien otrzymać 
+każdorazowo
+zgodę na wykorzystanie takich materiałów od właściwych organów administracji państwowej.
+2.7. Materiały okablowania strukturalnego – wymagania szczegółowe:
+1. Elementy pasywnej sieci strukturalnej powinny posiadać świadectwo co najmniej jednego
+niezależnego laboratorium badawczego. Certyfikaty powinny być odpowiednie dla typu i
+parametrów wskazanych w dokumentacji projektowej.
+2. Wszystkie komponenty systemu okablowania strukturalnego będą posiadały parametry zgodne
+z wymaganiami dla kat. 6e. Jakość komponentów powinna być udokumentowana
+przedstawionym poświadczonym certyfikatem producenta.
+3. System okablowania strukturalnego musi zapewniać wszystkie elementy toru transmisyjnego
+(kable instalacyjne, kable krosowe, gniazda przyłączeniowe, panele krosowe). Wszystkie
+komponenty systemu okablowania strukturalnego (sieć logiczna) powinny być wyprodukowane
+Page 64
+64
+=== STRONA 54 ===
+przez jednego producenta. Wykonawca zobowiązany jest do dostarczenia inspektorowi nadzoru
+poświadczonego certyfikatu producenta wg. Wytycznych dokumentacji projektowej.
+4. System okablowania w szafie dystrybucyjnej ma się składać z 24 portowych paneli z
+nieekranowanymi gniazdami RJ45 kat.6e, wytrzymałych na co najmniej 750 krotne operacje
+włączania i wyłączania kabli połączeniowych i krosujących.
+System okablowania strukturalnego musi być wyposażony w funkcje zarządzania okablowa￾niem bez konieczności stosowania niestandardowych kabli krosowniczych.
+3. SPRZĘT
+Wykonawca jest zobowiązany do stosowania na budowie jedynie takiego sprzętu, który nie 
+powoduje
+niekorzystnego wpływu na jakość wykonywanych robót, zarówno w miejscu tych robót jak też przy
+wykonywaniu czynności pomocniczych oraz w czasie transportu. Używany sprzęt i narzędzia 
+powinny
+mieć aktualne atesty oraz badania techniczne dopuszczające do użytkowania.
+4. TRANSPORT
+Materiały przewidziane do wykonania robót mogą być przewożone dowolnymi środkami transportu z
+zachowaniem zasad kodeksu drogowego. Materiały należy zabezpieczyć w czasie transportu przed
+przesuwaniem i przewróceniem.
+W czasie transportu, załadunku i wyładunku oraz składowania materiałów i urządzeń należy 
+przestrzegać zaleceń producentów, a w szczególności transportowane urządzenia zabezpieczyć przed 
+nadmiernymi drganiami i wstrząsami. Urządzenia i aparaturę ostrożnie załadowywać i zdejmować, 
+nie narażając na uderzenia, ubytki lub uszkodzenia powłok.
+5. WYKONANIE ROBÓT
+5.1. Wymagania ogólne dotyczące wykonania robót
+Wykonawca robót jest odpowiedzialny za jakość wykonania robót i ich zgodność z dokumentacją
+projektową, specyfikacją techniczną, obowiązującymi przepisami, normami i poleceniami inspektora
+nadzoru. Rozpoczęcie robót może nastąpić po przekazaniu wykonawcy przez inwestora protokołem
+terenu budowy, pozwolenia na budowę, dziennika budowy i zatwierdzonej dokumentacji 
+projektowej.
+Wykonawca powinien teren budowy oznakować i wyposażyć plac budowy w sprzęt p. poż. zgodny z
+warunkami i planem p. poż. budynku, w którym wykonywane będą roboty.
+Sposób wykonania robót montażowych i jakość materiałów powinny być zgodne z obowiązującymi
+normami i przepisami, specyfikacją i dokumentacją projektową. Okablowanie strukturalne, montaż
+końcówek w gniazdach i panelach krosowych itp. należy wykonać zgodnie z zaleceniami producenta
+sytemu okablowania, jako podstawą do uzyskania certyfikatu gwarancyjnego dla wykonanej 
+struktury pasywnej. Wykonawca zobowiązany jest wykonać wszelkie roboty montażowe 
+przestrzegając przepisów BHP i p.poż., wytycznych bezpieczeństwa, wymagań dla wymagań 
+składowania i transportu materiałów i urządzeń.
+Wykonawca zobowiązany jest zapewnić porządek w miejscu wykonywania robót. Wykonawca
+zabezpieczy wyposażenie użytkowe pomieszczeń, w których prowadzone są roboty przed 
+zniszczeniem i uszkodzeniem. Pomieszczenia po zakończeniu prac powinny być przekazane 
+zamawiającemu w stanie technicznym odpowiadającym stanowi pierwotnemu.
+Po zakończeniu robót wykonawca usunie poza teren budowy sprzęt, materiały, odpady i instalacje
+tymczasowe oraz doprowadzi miejsce wykonywania robót do stanu pierwotnego.
+Przy wykonywaniu robót wykonawca będzie respektować prawa patentowe lub inne prawa własności 
+i będzie w pełni odpowiedzialny za wypełnienie wszelkich wymagań prawnych odnoście 
+wykorzystania opatentowanych i zastrzeżonych rozwiązań projektowych, licencji, oprogramowania, 
+urządzeń, materiałów lub metod i na bieżąco będzie informować inspektora nadzoru o swoich 
+=== STRONA 55 ===
+działaniach, przedstawiając odnośne dokumenty. Wykonawca jest zobowiązany znać wszystkie 
+przepisy prawne wydane zarówno przez władze państwowe jak i lokalne oraz regulacje prawne i 
+wytyczne, które są związane z prowadzonymi robotami.
+5.2. Wykonanie robót - wymagania szczegółowe
+5.2.1. Struktura okablowania strukturalnego – założenia
+Dla struktury pasywnej okablowania strukturalnego przyjęto topologię gwiazdy z jednym centralnym
+punktem dystrybucyjnym.
+Całość instalacji należy wykonać w oparciu o materiały wymienione w dokumentacji technicznej.
+Roboty montażowe powinny być prowadzone pod nadzorem osoby posiadającej certyfikat 
+producenta
+Page 65
+65
+systemu okablowania.
+5.2.2. Trasowanie i układanie listew montażowych
+Przy wytyczaniu tras kablowych należy uwzględniać konstrukcję budynku oraz bezkolizyjność z 
+innymi instalacjami. Trasy listew montażowych i układanych przewodów powinny być proste, 
+wytyczane w liniach poziomych i pionowych w odniesieniu do ścian i stropów.
+Listwy montażowe układać stosując komplet elementów łączeniowych (narożniki, łączniki, itp.) 
+zgodnie
+z zaleceniami producenta.
+Wszystkie pokrywy powinny być dopasowane i zapewniać możliwość łatwego montażu i demontażu 
+w celu naprawy, konserwacji i rozbudowy.
+Przejścia listew przez ściany i stropy powinny być zabezpieczone przed uszkodzeniami i 
+uszczelnione
+materiałami ognioochronnymi odbudowującymi wytrzymałość ogniową tych elementów.
+Sprawdzenie wykonania uszczelnień p.poż. podlega odbiorowi przed zakryciem i powinno zostać
+potwierdzone zapisem odbioru częściowego w Dzienniku Budowy.
+Listwy istniejące, otwierane dla celów montażowych, należy zabezpieczyć przed zanieczyszczeniem 
+i
+rozkompletowaniem.
+5.2.3. Montaż przewodów i osprzętu struktury pasywnej
+1. Układanie przewodów powinno być prowadzone z uwzględnieniem zaleceń producenta, gięcie
+przewodów należy wykonać z zachowaniem norm TIA/EIA-568-1.
+2. Przewody powinny być ułożone swobodnie i nie mogą w czasie instalacji, ani po niej bynarażone
+na naprężenia.
+3. Przewody w miejscach montażu (gniazda końcowe, panele krosowe) powinny mieć odpowiedni
+zapas.
+4. Przy zaprawianiu przewodów na gniazdach i panelach krosowych należy zapewnić, aby odcinek
+rozplecionego przewodu był jak najkrótszy.
+5. Gniazda końcowe w pomieszczeniach powinny być rozmieszczone z uwzględnieniem kształtu i
+zagospodarowania pomieszczenia, a także dostępu przez obsługę w celu wykonania
+przełączeń, konserwacji i napraw.
+6. Rozszycie przewodów na gniazdach końcowych i panelach krosowych należy wykonać wg.
+sekwencji EIA/TIA 568B.
+5.2.4. Montaż szafy krosowniczej
+=== STRONA 56 ===
+W pomieszczeniu serwerowni należy wykonać montaż szafy krosowniczej 42U zgodnie ze 
+schematem ideowym szafy krosowniczej. Z istniejącej szafy krosowniczej należy przełożyć 
+wszystkie urządzenia (switche) . Istniejąca szafa krosownicza nie będzie w użytkowaniu w 
+remontowanym pomieszczeniu.
+5.3. Ochrona własności publicznej i prywatnej
+Wykonawca jest zobowiązany do ochrony przed zniszczeniem i uszkodzeniem własności Inwestora,
+publicznej i prywatnej. Jeżeli z uwagi na niedopełnienie obowiązków, niewłaściwe prowadzenie 
+robót lub
+w skutek braku koniecznych działań ze strony wykonawcy nastąpi uszkodzenie lub zniszczenie
+własności, to wykonawca na swój koszt naprawi, odtworzy lub odkupi uszkodzoną własność. Stan
+uszkodzonej, zniszczonej, a następnie naprawionej własności w zakresie powstałej szkody powinien 
+być
+nie gorszy niż przed powstaniem uszkodzenia lub zniszczenia.
+Wykonawca ma obowiązek znać i stosować w czasie prowadzenia robót wszelkie przepisy i 
+wytyczne w
+zakresie ochrony środowiska ( w tym zasad i procedur składowania i utylizacji materiałów 
+szkodliwych i
+niebezpiecznych).
+5.4. Przestrzeganie przepisów BHP i p. poż.
+W czasie prowadzenia robót należy przestrzegać przepisy BHP i p. poż. odnośnie bezpieczeństwa i
+higieny pracy. W takim zakresie wykonawca zobowiązany jest przeszkolić osoby skierowane do prac 
+na
+budowie. Wykonawca będzie utrzymywać sprawny sprzęt przeciwpożarowy. Materiały łatwopalne 
+będą
+składowane w sposób zgodny z odpowiednimi przepisami i zabezpieczone przed dostępem osób 
+trzecich.
+Miejsca przechowywania sprzętu p. poż. i materiałów łatwopalnych zostaną oznakowane.
+Wykonawca będzie odpowiedzialny za wszelkie straty spowodowane pożarem, wywołanym w 
+wyniku
+prowadzonych robót. Kierownik budowy sporządzi plan ochrony i dostosuje organizację placu 
+budowy
+do szczegółowych wytycznych plany ochrony. Budowę należy oznakować tablicą informacyjną,
+tablicami wskazującymi kierunki transportu i składowania materiałów oraz ewakuacji. Wszyscy
+Page 66
+66
+pracownicy zostaną przeszkoleni na stanowisku pracy. Wykonawca zadba o to, by roboty nie były
+wykonywane w warunkach niebezpiecznych, szkodliwych dla zdrowia oraz nie spełniających norm
+sanitarnych. Wykonawca zapewni odpowiedni sprzęt oraz odzież ochronną dla osób zatrudnionych 
+na
+budowie.
+Wszystkie koszty związane z wykonaniem zabezpieczenia budowy są zawarte w cenie umownej i nie
+stanowią dodatkowego kosztu robót.
+6. KONTROLA JAKOŚCI ROBÓT
+Przedmiotem kontroli jest sprawdzenie wykonania robót i materiałów w zakresie ich zgodności z
+dokumentacją projektową , specyfikacją techniczną i instrukcjami Inspektora nadzoru. Kierownik
+budowy robót jest zobowiązany do stałej i systematycznej kontroli prowadzonych robót, z 
+częstotliwością
+=== STRONA 57 ===
+uzgodnioną i zaakceptowaną przez inspektora nadzoru. Wykonawca ma obowiązek wykonania 
+pełnego
+zakresu badań i testów, w celu wykazania inspektorowi nadzoru zgodności dostarczonych i
+wbudowanych materiałów oraz jakości realizowanych robót z dokumentacją projektową.
+Zakres kontroli jakości obejmuje:
+- sprawdzenie zgodności wykonania robót i zastosowanych materiałów, wyrobów i
+zainstalowanych urządzeń z dokumentacją techniczną, normami i certyfikatami,
+- poprawność wykonania przejść instalacji przez stropy i ściany,
+- wykonania uszczelnień p. pożarowych,
+- prawidłowość standardów rozszycia przewodów w gniazdach i szafie dystrybucyjnej, panelach
+krosowych, łącznicach kablowych itp.,
+- prawidłowość umieszczenia oznakowania gniazd i opisów paneli krosowych w szafach
+dystrybucyjnych,
+- - badanie parametrów torów sygnałowych sieci komputerowej – badania wykonać dla każdego
+toru osobno,
+- sprawdzenie wykonania dodatkowych zaleceń projektanta lub inspektora nadzoru oraz zmian
+wprowadzonych w dokumentacji technicznej.
+7. OBMIAR ROBÓT
+Ogólne zasady obmiaru robót podano w ST-00.00 Wymagania ogólne.
+8. ODBIÓR ROBÓT
+Odbiór robót należy dokonać zgodnie z Warunkami Technicznymi Wykonania i Odbioru Robót
+Budowlano-Montażowych tom V Instalacje elektryczne.
+Końcowego odbioru dokonuje inwestor, który ustala komisję odbioru z udziałem przedstawicieli
+wykonawcy , odpowiednich służb technicznych, użytkownika , p. poż. itp.
+Komisja odbioru powinna:
+- zbadać kompletność, aktualność i stan dokumentacji technicznej i zaakceptować ją
+- dokonać bezpośrednich oględzin wszystkich elementów instalacji w celu sprawdzenia jakości
+robót i zgodności z otrzymaną dokumentacją
+- sprawdzić funkcjonalność urządzeń oraz dokonać wyrywkowych pomiarów zgodności danych
+z przedstawionymi dokumentami
+8.1. Wymagania gwarancyjne i obsługa serwisowa
+1. Wykonawca musi gwarantować poprawne działanie elementów pasywnych instalacji okablowania
+strukturalnego w okresie minimum 20 lat, reasekurowane przez producenta systemu oraz 36
+miesięcy na kompletny system okablowania ( logika i elektryka), liczony od daty podpisania
+protokołu końcowego. Certyfikat ten musi zostać przedstawiony najpóźniej w momencie
+zgłoszenia do odbioru końcowego.
+2. Wykonawca musi zapewnić przyjmowanie faksem lub mailem zgłoszeń o awarii systemu 24
+godziny na dobę przez 7 dni tygodnia.
+3. Wykonawca musi zapewnić naprawę okablowania strukturalnego oraz usunięcie wszelkich wad
+funkcjonalnych i użytkowych systemu w terminie 2 dni roboczych od otrzymania zgłoszenia awarii
+( w odniesieniu do struktury pasywnej).
+4. Wykonawca wyrazi zgodę na płacenie kar umownych wynikających z opóźnienie napraw
+gwarancyjnych.
+5. Wykonawca musi zapewnić udzielanie nieodpłatnych konsultacji i pomocy technicznej (tzw. Hot￾line) w zakresie przedmiotu zamówienia w okresie gwarancji w godz. 9:00-15:0 w dni robocze.
+=== STRONA 58 ===
+Page 67
+67
+6. Wykonawca zobowiązuje się do świadczenia odpłatnego serwisu pogwarancyjnego dotyczącego
+przedmiotu zamówienia przez okres co najmniej 5 lat po upływie okresu gwarancji.
+7. Wykonawca zobowiązuje się do dostarczenia, instalacji, konfiguracji oraz przetestowania
+wszystkich urządzeń zainstalowanych w strukturze sieci w miejscu ich użytkowania.
+9. PODSTAWA PŁATNOŚCI
+Podstawą płatności będą ustalenia zawarte w umowie pomiędzy Inwestorem i Wykonawcą.
+10. PRZEPISY ZWIĄZANE
+Wykonawca zobowiązany jest znać i stosować wszystkie przepisy prawne wydane zarówno przez
+władze państwowe jak i lokalne oraz inne regulacje prawne i wytyczne , które są związane z
+prowadzonymi robotami.
+10.1. Przepisy i rozporządzenia:
+- Ustawa Prawo Budowlane z dnia 7.07.1994 tekst jednolity (Dz. U. 156/poz. 117,118 z 2006 r.)
+- Rozporządzenie Ministra Infrastruktury z dnia 12.04.2002 w sprawie warunków technicznych,
+jakim powinny odpowiadać budynki i ich usytuowanie.
+- Rozporządzenie MSWiA z dnia 16.06.2003 w sprawie ochrony przeciwpożarowej budynków i
+innych obiektów budowlanych i terenów.
+- Rozporządzenie Ministra Spraw Wewnętrznych i Administracji z 5.08.1998 w sprawie aprobat i
+kryteriów technicznych oraz jednostkowego stosowania wyrobów budowlanych (Dz. U. nr
+107/poz. 679 oraz z 2002r nr 8/poz. 71, nr 25/poz. 256).
+- Rozporządzenie Ministra Infrastruktury z dnia 26.06.2002 w sprawie dziennika budowy, montażu
+i rozbiórki, tablicy informacyjnej oraz ogłoszenia zawierającego dane dotyczące bezpieczeństwa
+pracy i ochrony zdrowia (Dz. U. z 2002 nr 108/poz. 953 z późniejszymi zmianami).
+- Rozporządzenie Ministra Infrastruktury z dnia 11.08.2004 w sprawie sposobów deklarowania
+zgodności wyrobów budowlanych oraz sposobu znakowania ich znakiem budowlanym (Dz. U. z
+2004 nr 198/poz. 2041).
+- Rozporządzenie Ministra Pracy i Polityki Społecznej z dnia 28.08.2003 w sprawie ogłoszenia
+jednolitego tekstu rozporządzenia Ministra Pracy i Polityki Socjalnej w sprawie ogólnych
+przepisów bezpieczeństwa i higieny pracy (Dz. U. nr 169/2003 poz. 1650).
+- Rozporządzenie Ministra Infrastruktury z dnia 6.02.2003 w sprawie bezpieczeństwa i higieny
+pracy podczas wykonywania robót budowlanych (Dz. U. nr 47/03 poz. 401).
+10.2. Normy:
+- PN-EN 50173-1 Techniki informatyczne. Systemy okablowania strukturalnego.
+Część 1- wymagania ogólne.
+- PN-EN 50174-1: Techniki informatyczne. Systemy okablowania strukturalnego.
+- PN-EN 50174-2: Techniki informatyczne. Systemy okablowania strukturalnego
+- EN 50173: Information Technology

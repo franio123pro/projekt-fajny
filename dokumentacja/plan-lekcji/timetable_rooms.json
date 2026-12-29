@@ -1,0 +1,468 @@
+{
+  "12": {
+    "subjects": [
+      "Bezpieczeństwo i higiena pracy T",
+      "Biologia",
+      "Biznes i zarządzanie",
+      "Geografia",
+      "Historia",
+      "Język polski",
+      "Kultura zawodu T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AK",
+      "AS",
+      "JM",
+      "MG",
+      "MÓ",
+      "PP",
+      "WW"
+    ],
+    "lesson_count": 34
+  },
+  "13": {
+    "subjects": [
+      "Chów i hodowla zwierząt T",
+      "Historia",
+      "Język angielski",
+      "Pracownia zootechniczna P",
+      "Produkcja roślinna T",
+      "Produkcja zwierzęca T",
+      "Religia",
+      "Szkolenie i użytkowanie koni T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "JB",
+      "JW",
+      "LM",
+      "Mi",
+      "PL",
+      "SN"
+    ],
+    "lesson_count": 34
+  },
+  "14": {
+    "subjects": [
+      "Matematyka",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "KK",
+      "Mc"
+    ],
+    "lesson_count": 33
+  },
+  "15": {
+    "subjects": [
+      "Biologia",
+      "Higiena zwierząt rzeźnych T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AK",
+      "JO",
+      "WW",
+      "ŻW"
+    ],
+    "lesson_count": 33
+  },
+  "16": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Chów i hodowla zwierząt T",
+      "Edukacja obywatelska",
+      "Historia",
+      "Język polski",
+      "Rozród i inseminacja zwierząt T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "JB",
+      "MG",
+      "MK",
+      "MS",
+      "MÓ",
+      "PL",
+      "PP",
+      "SG"
+    ],
+    "lesson_count": 35
+  },
+  "17": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Chemia",
+      "Edukacja zdrowotna",
+      "Fizyka",
+      "Planowanie i nadzorowanie produkcji roślinnej T",
+      "Produkcja roślinna T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AK",
+      "BO",
+      "GJ",
+      "MM",
+      "Mi",
+      "SZ"
+    ],
+    "lesson_count": 32
+  },
+  "18": {
+    "subjects": [
+      "Chów i hodowla koni T",
+      "Chów i hodowla zwierząt T",
+      "Edukacja zdrowotna",
+      "Język polski",
+      "Matematyka",
+      "Pracownia organizacji produkcji roślinnej P",
+      "Pracownia organizacji produkcji zwierzęcej P",
+      "Rozród i inseminacja zwierząt T"
+    ],
+    "teachers": [
+      "Ba",
+      "GJ",
+      "GK",
+      "KI",
+      "MÓ",
+      "PI",
+      "SA",
+      "SG",
+      "WW"
+    ],
+    "lesson_count": 17
+  },
+  "20": {
+    "subjects": [
+      "Obiekty małej architektury krajobrazu T",
+      "Prace w obiektach małej architektury krajobrazu P",
+      "Projekty obiektów małej architektury krajobrazu P"
+    ],
+    "teachers": [
+      "KR"
+    ],
+    "lesson_count": 10
+  },
+  "21": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Diagnostyka weterynaryjna T",
+      "Edukacja dla bezpieczeństwa",
+      "Edukacja obywatelska",
+      "Historia",
+      "Informatyka",
+      "Pracownia informatyczna w hotelarstwie P",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AR",
+      "Ba",
+      "MG",
+      "MK",
+      "PP",
+      "SH"
+    ],
+    "lesson_count": 25
+  },
+  "22": {
+    "subjects": [
+      "Bezpieczeństwo i higiena pracy T",
+      "Historia",
+      "Język angielski",
+      "Język angielski w hotelarstwie T",
+      "Język angielski zawodowy T",
+      "Język polski"
+    ],
+    "teachers": [
+      "AO",
+      "JM",
+      "Mo",
+      "PP"
+    ],
+    "lesson_count": 25
+  },
+  "22a": {
+    "subjects": [
+      "Język angielski",
+      "Język angielski zawodowy T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "MP",
+      "SN"
+    ],
+    "lesson_count": 40
+  },
+  "23": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Chemia",
+      "Ekonomika w rolnictwie T",
+      "Geografia",
+      "Język angielski",
+      "Język polski",
+      "Matematyka",
+      "Planowanie i nadzorowanie produkcji zwierzęcej T",
+      "Pracownia produkcji i techniki rolniczej P",
+      "Przepisy ruchu drogowego T",
+      "Rozród i inseminacja zwierząt T",
+      "Technika w rolnictwie T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AP",
+      "AS",
+      "GK",
+      "LM",
+      "MG",
+      "Mi",
+      "MÓ",
+      "PI",
+      "SG",
+      "SO"
+    ],
+    "lesson_count": 18
+  },
+  "24": {
+    "subjects": [
+      "Administracja weterynaryjna T",
+      "Analityka weterynaryjna T",
+      "Anatomia i fizjologia zwierząt T",
+      "Choroby i pielęgnacja zwierząt T",
+      "Język angielski",
+      "Język polski",
+      "Matematyka",
+      "Pracownia anatomiczna P",
+      "Pracownia kontroli i nadzoru wet. P"
+    ],
+    "teachers": [
+      "AO",
+      "AP",
+      "Ko",
+      "LM"
+    ],
+    "lesson_count": 25
+  },
+  "25": {
+    "subjects": [
+      "Bezpieczeństwo i higiena pracy w hotelarstwie T",
+      "Edukacja zdrowotna",
+      "Język angielski",
+      "Język angielski zawodowy w branży logistycznej T"
+    ],
+    "teachers": [
+      "GK",
+      "JM",
+      "ME"
+    ],
+    "lesson_count": 8
+  },
+  "5": {
+    "subjects": [
+      "Chemia",
+      "Chów i hodowla koni T",
+      "Język polski",
+      "Matematyka",
+      "Produkcja roślinna T",
+      "Przepisy ruchu drogowego T"
+    ],
+    "teachers": [
+      "AK",
+      "AO",
+      "AP",
+      "Ba",
+      "IL",
+      "KI",
+      "Mi",
+      "MÓ",
+      "SO"
+    ],
+    "lesson_count": 34
+  },
+  "7": {
+    "subjects": [
+      "Chemia",
+      "Edukacja zdrowotna",
+      "Język angielski",
+      "Matematyka",
+      "Prace w obiektach małej architektury krajobrazu P",
+      "Pracownia inseminacyjna P"
+    ],
+    "teachers": [
+      "AK",
+      "AP",
+      "GK",
+      "KR",
+      "LM",
+      "SG"
+    ],
+    "lesson_count": 10
+  },
+  "8": {
+    "subjects": [
+      "Diagnostyka weterynaryjna T",
+      "Edukacja dla bezpieczeństwa",
+      "Historia",
+      "Język polski",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AO",
+      "AR",
+      "MÓ",
+      "PP",
+      "SH",
+      "SZ",
+      "WW"
+    ],
+    "lesson_count": 34
+  },
+  "CKM": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Chów i hodowla koni T",
+      "Marketing w hotelarstwie T",
+      "Organizacja pracy służby pięter T",
+      "Podstawy hotelarstwa T",
+      "Pracownia chowu i hodowli koni P",
+      "Pracownia obsługi gościa w recepcji P",
+      "Pracownia szkolenia i użytkowania koni P",
+      "Pracownia służby pięter P",
+      "Usługi dodatkowe w obiekcie hotelarskim",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "Ba",
+      "Kw",
+      "MM",
+      "SA"
+    ],
+    "lesson_count": 29
+  },
+  "GZ": {
+    "subjects": [
+      "Diagnostyka weterynaryjna T",
+      "Pracownia diagnostyczna P",
+      "Pracownia inseminacyjna P",
+      "Pracownia laboratoryjna P",
+      "Pracownia zabiegowa P",
+      "Pracownia zootechniczna P"
+    ],
+    "teachers": [
+      "Ko",
+      "SG",
+      "SH"
+    ],
+    "lesson_count": 20
+  },
+  "KZ": {
+    "subjects": [
+      "Pracownia chowu i hodowli koni P",
+      "Pracownia organizacji produkcji zwierzęcej P",
+      "Pracownia rekreacji i turystyki konnej P",
+      "Pracownia szkolenia i użytkowania koni P",
+      "Rekreacja i turystyka konna T"
+    ],
+    "teachers": [
+      "Ba",
+      "GJ",
+      "SA"
+    ],
+    "lesson_count": 30
+  },
+  "SG": {
+    "subjects": [
+      "Wychowanie fizyczne"
+    ],
+    "teachers": [
+      "GK",
+      "MK",
+      "MS",
+      "SZ"
+    ],
+    "lesson_count": 63
+  },
+  "W11": {
+    "subjects": [
+      "Język polski",
+      "Obsługa gości w recepcji T",
+      "Obsługa konsumenta T",
+      "Pracownia obsługi  konsumenta P",
+      "Pracownia obsługi gościa w recepcji P",
+      "Pracownia usług dodatkowych",
+      "Usługi żywieniowe w hotelarstwie T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AO",
+      "HP"
+    ],
+    "lesson_count": 21
+  },
+  "W12": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Język angielski zawodowy T",
+      "Język niemiecki",
+      "Język polski",
+      "Rozród i inseminacja zwierząt T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AO",
+      "JL",
+      "MG",
+      "SG",
+      "SN"
+    ],
+    "lesson_count": 23
+  },
+  "W13": {
+    "subjects": [
+      "Biznes i zarządzanie",
+      "Edukacja zdrowotna",
+      "Język niemiecki",
+      "Język polski",
+      "Planowanie i nadzorowanie produkcji roślinnej T",
+      "Planowanie i nadzorowanie produkcji zwierzęcej T",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "AR",
+      "GK",
+      "MM",
+      "Mi",
+      "SG",
+      "WW"
+    ],
+    "lesson_count": 20
+  },
+  "W14": {
+    "subjects": [
+      "Pracownia organizacji prac i procesów magazynowych P",
+      "Pracownia organizacji procesów transportowych P",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "TS"
+    ],
+    "lesson_count": 14
+  },
+  "W15": {
+    "subjects": [
+      "Higiena zwierząt rzeźnych T",
+      "Logistyka transportu T",
+      "Matematyka",
+      "Pracownia dokumentacji realizacji procesów transportowych P",
+      "Zajęcia z wychowawcą"
+    ],
+    "teachers": [
+      "JO",
+      "KI",
+      "Mc"
+    ],
+    "lesson_count": 20
+  }
+}

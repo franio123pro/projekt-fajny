@@ -1,0 +1,4348 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8"><script>/* <![CDATA[ */ ringDataLayer = {"context":{"variant":{"accelerator":"ZG93bmxvYWQucG9jenRhLm9uZXQucGw6Oms4cw=="},"id":{"website":"9481b0b7-7c3d-463b-8f3c-9de5c8289e21"}}}; /* ]]> */</script><script>/* <![CDATA[ */ accConf = {"events":{"endpointPaths":["/a8f4d8cd95e164917035b64b867a45dd"]}}; /* ]]> */</script><script>/* <![CDATA[ */ ringDataLayer = {"context":{"variant":{"accelerator":"ZG93bmxvYWQucG9jenRhLm9uZXQucGw6Oms4cw=="},"id":{"website":"9481b0b7-7c3d-463b-8f3c-9de5c8289e21"}}}; /* ]]> */</script><script>/* <![CDATA[ */ accConf = {"events":{"endpointPaths":["/a8f4d8cd95e164917035b64b867a45dd"]}}; /* ]]> */</script>
+    <style>
+        body { font-family: sans-serif; background: white;
+			   width: 100%; height: 100%; margin: 0; padding: 0; }
+        nav {
+            background: #f8f8f8; box-shadow: 0 0 2em 0 #a0a0a0; border-right: 1px solid #f0f0f0;
+            position: fixed; top: 0; left: 0; width: 17em; height: 100%; padding-left: 1em; padding-right: 2em;
+            text-align: justify; overflow: auto; display: flex; flex-direction: column;
+
+            svg { display: block; margin: 2em auto 2.5em; width: 15em; }
+            .h { font-weight: bold; margin: 2em 0 .5em 1em; }
+            a.l { display: inline-block; text-decoration: none; color: blue;
+                margin: 2px; padding: 5px; min-width: 2em;
+                border: 1px solid lightgray; border-radius: 5px; background: white;
+                text-overflow: ellipsis; overflow: hidden; }
+            a.l:visited { color: blue; }
+            > div:nth-child(2) { flex-grow: 1; }
+        }
+        main {
+            margin-left: 20em; padding-inline: 1em;
+            footer { margin: 1em 0 .5em; font-size: 85%; color: #606060; }
+        }
+        table.plan {
+            display: none;
+            width: 100%;
+            border-collapse: collapse;
+            caption { font-weight: bold; font-size: 150%; padding: .5em 0; }
+            td { padding: 5px; }
+            tbody { border: 1px solid gray; }
+            tbody td { border-width: 1px 0 0 1px; border-style: solid; border-color: lightgray; }
+            thead td { font-weight: bold; text-align: center; }
+            thead td:nth-child(1) { width: 1em; }
+            thead td:nth-child(2) { width: 7em; }
+            td.r { text-align: right; }
+            td.t { border-top-color: gray; }
+            td.l { border-left-color: gray; }
+            td.n { border: 0; }
+            tr.d td { background: #fffff8; }
+            a { text-decoration: none; }
+            div.g { font-size: 80%; padding-left: 1em; padding-top: .25em; }
+        }
+    </style>
+</head>
+<body>
+<title>Plan lekcji stworzony w programie Dobry Plan</title>
+<nav><div>
+    <a href="https://dobryplan.edu.pl" target="_blank"><svg viewBox="0 0 23.655 4.068" xmlns="http://www.w3.org/2000/svg">
+        <title>dobryplan</title>
+        <g transform="translate(-58.647 -123.81)" fill="black" stroke-width=".35278">
+            <path d="m61.072 127.03h-0.74414v-0.24253c-0.12678 0.10473-0.24805 0.1819-0.35829 0.23151-0.11024 0.0551-0.24254 0.0772-0.38585 0.0772-0.28663 0-0.50712-0.11025-0.678-0.33073-0.17639-0.21498-0.25907-0.50712-0.25907-0.87644 0-0.19843 0.02756-0.36931 0.08819-0.52365 0.05512-0.14883 0.1378-0.28112 0.23151-0.39136 0.09371-0.10473 0.20946-0.1819 0.34727-0.24254 0.12678-0.0551 0.26458-0.0827 0.39688-0.0827 0.1378 0 0.25356 0.0165 0.34175 0.0441 0.08819 0.0276 0.1819 0.0661 0.27561 0.11024v-0.98667h0.74414zm-0.74414-0.63941v-1.141c-0.04961-0.0165-0.10473-0.0331-0.16536-0.0441-0.06063-0.011-0.11024-0.0165-0.15985-0.0165-0.19844 0-0.34175 0.0606-0.44097 0.18741-0.09922 0.11576-0.14332 0.28664-0.14332 0.50712 0 0.226 0.03859 0.39137 0.11576 0.49058 0.07717 0.10473 0.20395 0.15434 0.38034 0.15434 0.06615 0 0.1378-0.011 0.21497-0.0386 0.07166-0.022 0.1378-0.0551 0.19844-0.0992z"/>
+            <path d="m64.147 125.87c0 0.38034-0.11024 0.6835-0.33624 0.90399-0.22049 0.22049-0.53468 0.33073-0.93707 0.33073s-0.71107-0.11024-0.93707-0.33073c-0.22049-0.22049-0.33624-0.52365-0.33624-0.90399 0-0.38585 0.11576-0.68902 0.34175-0.904 0.22049-0.22048 0.52917-0.33072 0.93155-0.33072s0.71658 0.11024 0.94258 0.33072c0.22049 0.22049 0.33073 0.51815 0.33073 0.904zm-0.91502 0.56224c0.0441-0.0551 0.08268-0.12678 0.10473-0.21498 0.02756-0.0772 0.03858-0.19843 0.03858-0.34175 0-0.1378-0.01102-0.25356-0.03858-0.34727-0.02205-0.0882-0.06063-0.16536-0.09922-0.22048-0.04961-0.0551-0.09922-0.0937-0.15985-0.11576-0.06615-0.0276-0.13229-0.0331-0.20395-0.0331-0.07166 0-0.13229 6e-3 -0.18741 0.0221-0.06063 0.022-0.11024 0.0606-0.15985 0.12127-0.04961 0.0496-0.08819 0.12678-0.11024 0.22048-0.02756 0.0882-0.03859 0.20946-0.03859 0.35278 0 0.12127 0.0055 0.23151 0.03307 0.32522 0.02205 0.0937 0.06063 0.17087 0.09922 0.226 0.04961 0.0551 0.09922 0.0937 0.16536 0.11575 0.05512 0.0276 0.12678 0.0386 0.20395 0.0386 0.06615 0 0.13229-0.011 0.19844-0.0331 0.05512-0.022 0.11024-0.0606 0.15434-0.11575z"/>
+            <path d="m67.101 125.84c0 0.3638-0.09922 0.66145-0.30317 0.89296-0.19844 0.23151-0.452 0.34176-0.75516 0.34176-0.13229 0-0.24805-0.011-0.34175-0.0386-0.09922-0.0276-0.19292-0.0661-0.28112-0.12127l-0.02756 0.11576h-0.71107v-3.2136h0.73863v1.1355c0.11576-0.0882 0.23151-0.16537 0.35278-0.22049 0.11576-0.0551 0.25907-0.0827 0.4079-0.0827 0.29766 0 0.52366 0.10473 0.68351 0.31419 0.15434 0.21498 0.23702 0.50712 0.23702 0.87644zm-0.76619 0.011c0-0.20395-0.03859-0.3638-0.10473-0.47405-0.07166-0.11024-0.19844-0.16536-0.38034-0.16536-0.07166 0-0.14332 6e-3 -0.21497 0.0276-0.07717 0.0221-0.14883 0.0551-0.21497 0.0937v1.1686c0.05512 0.0165 0.10473 0.0276 0.15434 0.0386 0.04961 6e-3 0.10473 6e-3 0.17088 6e-3 0.19844 0 0.34727-0.0551 0.44097-0.17088 0.09922-0.11575 0.14883-0.28663 0.14883-0.52365z"/>
+            <path d="m69.321 125.42h-0.07166c-0.02756-0.011-0.07717-0.022-0.14883-0.022-0.07166-0.011-0.12678-0.011-0.17639-0.011-0.10473 0-0.19844 6e-3 -0.28112 0.0221-0.08268 0.011-0.17088 0.0331-0.26458 0.0661v1.5544h-0.73863v-2.3206h0.73863v0.34176c0.16536-0.13781 0.30868-0.23703 0.42995-0.27561 0.12127-0.0496 0.23151-0.0717 0.33073-0.0717h0.09371c0.03307 0 0.06063 6e-3 0.08819 6e-3z"/>
+            <path d="m70.786 126.21 0.52917-1.5048h0.76619l-1.2898 3.175h-0.80478l0.36932-0.8654-0.90399-2.3096h0.78272z"/>
+            <path d="m74.557 125.85c0 0.18741-0.03307 0.35829-0.08268 0.51263-0.05512 0.15434-0.13229 0.28663-0.226 0.39687-0.08819 0.0992-0.19844 0.17639-0.32522 0.23151-0.12127 0.0606-0.25356 0.0827-0.38585 0.0827-0.12678 0-0.23151-0.011-0.32522-0.0331-0.09922-0.0276-0.20395-0.0716-0.29766-0.12678v0.97014h-0.39136v-3.164h0.39136v0.24254c0.09922-0.0827 0.21497-0.15434 0.34727-0.21497 0.12678-0.0606 0.26458-0.0882 0.4079-0.0882 0.28112 0 0.49609 0.10474 0.65595 0.3142 0.15434 0.20946 0.23151 0.5016 0.23151 0.87643zm-0.40239 0.011c0-0.28112-0.04961-0.48507-0.14332-0.62838-0.09371-0.13229-0.24254-0.20395-0.43546-0.20395-0.11024 0-0.226 0.022-0.34175 0.0717-0.11024 0.0496-0.22049 0.11575-0.3197 0.18741v1.3119c0.11024 0.0496 0.20395 0.0827 0.28112 0.0992 0.07717 0.022 0.17088 0.0276 0.2701 0.0276 0.22049 0 0.38585-0.0717 0.50712-0.21497 0.12127-0.14883 0.1819-0.36932 0.1819-0.65044z"/>
+            <path d="m75.558 127.03h-0.39136v-3.2136h0.39136z"/>
+            <path d="m78.118 127.03h-0.39136v-0.24805c-0.03307 0.0276-0.07717 0.0606-0.1378 0.10473-0.05512 0.0441-0.11576 0.0717-0.17088 0.0992-0.06063 0.0331-0.1378 0.0551-0.226 0.0772-0.07717 0.022-0.1819 0.0331-0.29214 0.0331-0.20946 0-0.38585-0.0717-0.52917-0.20395-0.14883-0.14332-0.22049-0.3142-0.22049-0.52917 0-0.17639 0.03858-0.31419 0.11576-0.42444 0.07717-0.11024 0.1819-0.19292 0.32522-0.25356 0.1378-0.0661 0.30868-0.10473 0.50161-0.12677 0.19844-0.022 0.4079-0.0386 0.6339-0.0496v-0.0606c0-0.0882-0.01102-0.15985-0.0441-0.22048-0.03307-0.0551-0.07166-0.10473-0.13229-0.13781-0.05512-0.0276-0.12127-0.0551-0.19844-0.0606-0.07717-0.0165-0.15985-0.0165-0.24254-0.0165-0.09922 0-0.21497 0.011-0.34175 0.0386-0.12678 0.0276-0.25356 0.0661-0.38585 0.11575h-0.02205v-0.39136c0.07717-0.022 0.1819-0.0441 0.32522-0.0717 0.14332-0.022 0.28663-0.0386 0.42444-0.0386 0.16536 0 0.30317 0.0165 0.42995 0.0386 0.11576 0.0331 0.22049 0.0772 0.30868 0.14332 0.08819 0.0606 0.15434 0.14331 0.19844 0.24253 0.0441 0.10473 0.07166 0.226 0.07166 0.37483zm-0.39136-0.56775v-0.64492c-0.11576 0.011-0.25907 0.0165-0.41892 0.0331-0.15434 0.0165-0.28112 0.0386-0.38034 0.0606-0.11024 0.0331-0.19844 0.0827-0.2701 0.14883-0.06615 0.0661-0.10473 0.15985-0.10473 0.27561 0 0.13229 0.03859 0.23151 0.12127 0.30317 0.07717 0.0606 0.20395 0.0937 0.36932 0.0937 0.13229 0 0.25907-0.022 0.36931-0.0772 0.11576-0.0551 0.22049-0.11575 0.31419-0.19292z"/>
+            <path d="m80.79 127.03h-0.38585v-1.3119c0-0.10473-0.0055-0.20946-0.01654-0.30317-0.01654-0.0937-0.03858-0.16537-0.07166-0.21497-0.03858-0.0606-0.08268-0.0992-0.14883-0.1323-0.06615-0.022-0.14883-0.0386-0.25356-0.0386s-0.21497 0.0276-0.33073 0.0772c-0.11576 0.0551-0.226 0.12127-0.33073 0.19844v1.7253h-0.39136v-2.3096h0.39136v0.25907c0.11576-0.0992 0.24254-0.1819 0.36932-0.23702 0.13229-0.0551 0.2701-0.0827 0.40239-0.0827 0.25356 0 0.44097 0.0772 0.57326 0.226 0.12678 0.14883 0.19292 0.3638 0.19292 0.64492z"/>
+            <path d="m82.302 127.03h-0.7717v-0.81029h0.7717z"/>
+        </g>
+    </svg></a>
+    <div class="h">Oddziały</div>
+    <a class="l" href="#1+BS">1 BS</a>
+    <a class="l" href="#1a">1a</a>
+    <a class="l" href="#1b">1b</a>
+    <a class="l" href="#1c">1c</a>
+    <a class="l" href="#2+BS">2 BS</a>
+    <a class="l" href="#2a">2a</a>
+    <a class="l" href="#2b">2b</a>
+    <a class="l" href="#2c">2c</a>
+    <a class="l" href="#3+BS">3 BS</a>
+    <a class="l" href="#3a">3a</a>
+    <a class="l" href="#3b">3b</a>
+    <a class="l" href="#3c">3c</a>
+    <a class="l" href="#4a">4a</a>
+    <a class="l" href="#4b">4b</a>
+    <a class="l" href="#4c">4c</a>
+    <a class="l" href="#4d">4d</a>
+    <a class="l" href="#5a">5a</a>
+    <a class="l" href="#5b">5b</a>
+    <a class="l" href="#5cd">5cd</a>
+    <a class="l" href="#5e">5e</a>
+    <a class="l" href="#5f">5f</a>
+    </div>
+    <div></div>
+</nav>
+<main>
+<table class="plan" id="1+BS">
+    <caption>1 BS</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Edukacja dla bezpieczeństwa</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">3</td>
+    <td class="t" rowspan="1">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1">Biznes i zarządzanie</td>
+    <td class="t" rowspan="1">MG</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">4</td>
+    <td class="t" rowspan="1">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Biznes i zarządzanie</td>
+    <td class="t" rowspan="1">MG</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PL</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">7</td>
+    <td class="t" rowspan="1">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">8</td>
+    <td class="t" rowspan="1">14:05 – 14:50</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">9</td>
+    <td class="t" rowspan="1">14:55 – 15:40</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="1a">
+    <caption>1a TDW (TL+THT) (1a)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Biznes i zarządzanie</td>
+    <td class="t" rowspan="2">MG</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Pracownia służby pięter P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Obsługa konsumenta T</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Pracownia służby pięter P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Podstawy bezpieczeństwa i higieny pracy w przedsiębiorstwach logistycznych T</td>
+    <td rowspan="1">JM</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1">Podstawy logistyki T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Podstawy logistyki T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Pracownia służby pięter P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Bezpieczeństwo i higiena pracy w hotelarstwie T</td>
+    <td class="t" rowspan="1">JM</td>
+    <td class="t" rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Logistyka produkcji T</td>
+    <td rowspan="1">MM</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Gospodarka magazynowa T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Pracownia służby pięter P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Edukacja dla bezpieczeństwa</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Logistyka produkcji T</td>
+    <td rowspan="1">MM</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">GK</td>
+    <td rowspan="1">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">4</td>
+    <td class="t" rowspan="6">10:35 – 11:20</td>
+    <td class="l t" rowspan="3">Język niemiecki</td>
+    <td class="t" rowspan="3">JL</td>
+    <td class="t" rowspan="3">W12</td>
+    <td class="l t" rowspan="3">Wychowanie fizyczne</td>
+    <td class="t" rowspan="3">SZ</td>
+    <td class="t" rowspan="3">SG</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="6">Fizyka</td>
+    <td class="t" rowspan="6">BO</td>
+    <td class="t" rowspan="6">17</td>
+    <td class="l t" rowspan="3">Informatyka</td>
+    <td class="t" rowspan="3">MK</td>
+    <td class="t" rowspan="3">21</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Język niemiecki</td>
+    <td rowspan="3">AR</td>
+    <td rowspan="3">W13</td>
+    <td class="l" rowspan="3">Informatyka</td>
+    <td rowspan="3">MK</td>
+    <td rowspan="3">21</td>
+    <td class="l" rowspan="3">Wychowanie fizyczne</td>
+    <td rowspan="3">GK</td>
+    <td rowspan="3">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">5</td>
+    <td class="t" rowspan="6">11:35 – 12:20</td>
+    <td class="l t" rowspan="3">Usługi żywieniowe w hotelarstwie T</td>
+    <td class="t" rowspan="3">HP</td>
+    <td class="t" rowspan="3">W11</td>
+    <td class="l t" rowspan="6">Matematyka</td>
+    <td class="t" rowspan="6">IL</td>
+    <td class="t" rowspan="6">5</td>
+    <td class="l t" rowspan="3">Organizacja pracy służby pięter T</td>
+    <td class="t" rowspan="3">Kw</td>
+    <td class="t" rowspan="3">CKM</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="6">Fizyka</td>
+    <td class="t" rowspan="6">BO</td>
+    <td class="t" rowspan="6">17</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3">Logistyka dystrybucji T</td>
+    <td rowspan="3">Mc</td>
+    <td rowspan="3">W15</td>
+    <td class="l" rowspan="3">Gospodarka magazynowa T</td>
+    <td rowspan="3">TS</td>
+    <td rowspan="3">W14</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">6</td>
+    <td class="t" rowspan="6">12:25 – 13:10</td>
+    <td class="l t" rowspan="3">Usługi żywieniowe w hotelarstwie T</td>
+    <td class="t" rowspan="3">HP</td>
+    <td class="t" rowspan="3">W11</td>
+    <td class="l t" rowspan="6">Geografia</td>
+    <td class="t" rowspan="6">AS</td>
+    <td class="t" rowspan="6">12</td>
+    <td class="l t" rowspan="3">Podstawy hotelarstwa T</td>
+    <td class="t" rowspan="3">Kw</td>
+    <td class="t" rowspan="3">CKM</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="6">Historia</td>
+    <td class="t" rowspan="6">PP</td>
+    <td class="t" rowspan="6">16</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Logistyka dystrybucji T</td>
+    <td rowspan="3">Mc</td>
+    <td rowspan="3">W15</td>
+    <td class="l" rowspan="3">Gospodarka magazynowa T</td>
+    <td rowspan="3">TS</td>
+    <td rowspan="3">W14</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Podstawy hotelarstwa T</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">GK</td>
+    <td rowspan="1">SG</td>
+    <td class="l" rowspan="1">Język angielski zawodowy w branży logistycznej T</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="1b">
+    <caption>1b TDW (TR+THK) (1b)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Chów i hodowla koni T</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">21</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Chów i hodowla koni T</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">5</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Technika w rolnictwie T</td>
+    <td rowspan="1">SO</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Bezpieczeństwo i higiena pracy T</td>
+    <td rowspan="1">JM</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Technika w rolnictwie T</td>
+    <td class="t" rowspan="1">SO</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="1">Chów i hodowla koni T</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">5</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Produkcja roślinna T</td>
+    <td rowspan="1">Mi</td>
+    <td rowspan="1">21</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Produkcja zwierzęca T</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1">Produkcja roślinna T</td>
+    <td class="t" rowspan="1">Mi</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Bezpieczeństwo i higiena pracy T</td>
+    <td class="t" rowspan="1">JM</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="1">Mi</td>
+    <td rowspan="1">17</td>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Produkcja roślinna T</td>
+    <td rowspan="1">Mi</td>
+    <td rowspan="1">16</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">4</td>
+    <td class="t" rowspan="6">10:35 – 11:20</td>
+    <td class="l t" rowspan="3">Pracownia produkcji i techniki rolniczej P</td>
+    <td class="t" rowspan="3">SO</td>
+    <td class="t" rowspan="3">23</td>
+    <td class="l t" rowspan="3">Produkcja zwierzęca T</td>
+    <td class="t" rowspan="3">JB</td>
+    <td class="t" rowspan="3">13</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="6">Język polski</td>
+    <td class="t" rowspan="6">MÓ</td>
+    <td class="t" rowspan="6">16</td>
+    <td class="l t" rowspan="3">Produkcja roślinna T</td>
+    <td class="t" rowspan="3">Mi</td>
+    <td class="t" rowspan="3">5</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="3">Mi</td>
+    <td rowspan="3">17</td>
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="3">GJ</td>
+    <td rowspan="3">7</td>
+    <td class="l" rowspan="3">Produkcja zwierzęca T</td>
+    <td rowspan="3">JB</td>
+    <td rowspan="3">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">5</td>
+    <td class="t" rowspan="6">11:35 – 12:20</td>
+    <td class="l t" rowspan="3">Pracownia produkcji i techniki rolniczej P</td>
+    <td class="t" rowspan="3">SO</td>
+    <td class="t" rowspan="3">23</td>
+    <td class="l t" rowspan="6">Matematyka</td>
+    <td class="t" rowspan="6">Mc</td>
+    <td class="t" rowspan="6">14</td>
+    <td class="l t" rowspan="3">Wychowanie fizyczne</td>
+    <td class="t" rowspan="3">GK</td>
+    <td class="t" rowspan="3">SG</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="3">Informatyka</td>
+    <td class="t" rowspan="3">MK</td>
+    <td class="t" rowspan="3">21</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="3">Mi</td>
+    <td rowspan="3">17</td>
+    <td class="l" rowspan="3">Informatyka</td>
+    <td rowspan="3">MK</td>
+    <td rowspan="3">21</td>
+    <td class="l" rowspan="3">Język niemiecki</td>
+    <td rowspan="3">AR</td>
+    <td rowspan="3">W13</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">6</td>
+    <td class="t" rowspan="6">12:25 – 13:10</td>
+    <td class="l t" rowspan="6">Biznes i zarządzanie</td>
+    <td class="t" rowspan="6">MG</td>
+    <td class="t" rowspan="6">21</td>
+    <td class="l t" rowspan="6">Matematyka</td>
+    <td class="t" rowspan="6">Mc</td>
+    <td class="t" rowspan="6">14</td>
+    <td class="l t" rowspan="3">Wychowanie fizyczne</td>
+    <td class="t" rowspan="3">GK</td>
+    <td class="t" rowspan="3">SG</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="3">Informatyka</td>
+    <td class="t" rowspan="3">MK</td>
+    <td class="t" rowspan="3">21</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">SN</td>
+    <td rowspan="2">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Informatyka</td>
+    <td rowspan="3">MK</td>
+    <td rowspan="3">21</td>
+    <td class="l" rowspan="3">Wychowanie fizyczne</td>
+    <td rowspan="3">SZ</td>
+    <td rowspan="3">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Język angielski</td>
+    <td rowspan="2">ME</td>
+    <td rowspan="2">25</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Edukacja dla bezpieczeństwa</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">SZ</td>
+    <td rowspan="1">SG</td>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">SZ</td>
+    <td rowspan="1">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="1c">
+    <caption>1c TW (1c)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Anatomia i fizjologia zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="1">Pracownia anatomiczna P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Pracownia anatomiczna P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Anatomia i fizjologia zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Pracownia zootechniczna P</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1">Pracownia anatomiczna P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Pracownia zootechniczna P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">18</td>
+    <td class="l" rowspan="1">Pracownia anatomiczna P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="2">Anatomia i fizjologia zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="1">Pracownia zootechniczna P</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">12</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    <td class="l" rowspan="1">Pracownia zootechniczna P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">18</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Biznes i zarządzanie</td>
+    <td class="t" rowspan="2">MG</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Bezpieczeństwo i higiena pracy T</td>
+    <td class="t" rowspan="2">JM</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Pracownia zootechniczna P</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">12</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zootechniczna P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">18</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Edukacja dla bezpieczeństwa</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">21</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">SZ</td>
+    <td rowspan="1">SG</td>
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">SZ</td>
+    <td rowspan="1">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Wychowanie fizyczne</td>
+    <td rowspan="1">SZ</td>
+    <td rowspan="1">SG</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Chów i hodowla zwierząt T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Chów i hodowla zwierząt T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">SN</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">SN</td>
+    <td rowspan="1">13</td>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="2+BS">
+    <caption>2 BS</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Edukacja zdrowotna</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Edukacja obywatelska</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">3</td>
+    <td class="t" rowspan="1">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">4</td>
+    <td class="t" rowspan="1">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">7</td>
+    <td class="t" rowspan="1">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KI</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">8</td>
+    <td class="t" rowspan="1">14:05 – 14:50</td>
+    <td class="l t" rowspan="1">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PL</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="2a">
+    <caption>2a TDW (TL+THT) (2a)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">23</td>
+    <td class="l t" rowspan="1">Pracownia usług dodatkowych</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Organizacja pracy służby pięter T</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">MÓ</td>
+    <td class="t" rowspan="2">23</td>
+    <td class="l t" rowspan="1">Pracownia usług dodatkowych</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="2">Edukacja obywatelska</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Gospodarka magazynowa T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="1">Usługi żywieniowe w hotelarstwie T</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Podstawy hotelarstwa T</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Pracownia obsługi  konsumenta P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Logistyka dystrybucji T</td>
+    <td rowspan="1">MM</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Język angielski w hotelarstwie T</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="1">Usługi żywieniowe w hotelarstwie T</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Usługi dodatkowe w obiekcie hotelarskim</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Pracownia obsługi  konsumenta P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski zawodowy w branży logistycznej T</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Logistyka dystrybucji T</td>
+    <td rowspan="1">MM</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Gospodarka magazynowa T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Edukacja zdrowotna</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="1">Usługi dodatkowe w obiekcie hotelarskim</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Pracownia obsługi  konsumenta P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Gospodarka magazynowa T</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">7</td>
+    <td class="t" rowspan="1">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Biznes i zarządzanie</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Fizyka</td>
+    <td class="t" rowspan="1">BO</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Fizyka</td>
+    <td class="t" rowspan="1">BO</td>
+    <td class="t" rowspan="1">17</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2">Informatyka</td>
+    <td class="t" rowspan="2">MK</td>
+    <td class="t" rowspan="2">21</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">Mc</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="2b">
+    <caption>2b TDW (TR+THK) (2b)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Edukacja zdrowotna</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">25</td>
+    <td class="l t" rowspan="2">Przepisy ruchu drogowego T</td>
+    <td class="t" rowspan="2">SO</td>
+    <td class="t" rowspan="2">23</td>
+    <td class="l t" rowspan="1">Język angielski zawodowy T</td>
+    <td class="t" rowspan="1">SN</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    <td class="l" rowspan="1">Produkcja zwierzęca T</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">JL</td>
+    <td class="t" rowspan="2">W12</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Chów i hodowla koni T</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="2">Edukacja obywatelska</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Chów i hodowla koni T</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Biznes i zarządzanie</td>
+    <td class="t" rowspan="2">MM</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">5</td>
+    <td class="t" rowspan="6">11:35 – 12:20</td>
+    <td class="l t" rowspan="6">Język polski</td>
+    <td class="t" rowspan="6">WW</td>
+    <td class="t" rowspan="6">8</td>
+    <td class="l t" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="2">Ba</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="3">Język angielski</td>
+    <td class="t" rowspan="3">MP</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="3">Chów i hodowla koni T</td>
+    <td class="t" rowspan="3">Ba</td>
+    <td class="t" rowspan="3">5</td>
+    <td class="l t" rowspan="3">Język niemiecki</td>
+    <td class="t" rowspan="3">JL</td>
+    <td class="t" rowspan="3">W12</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="2">SA</td>
+    <td rowspan="2">7</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3">Język niemiecki</td>
+    <td rowspan="3">JL</td>
+    <td rowspan="3">W12</td>
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="3">PI</td>
+    <td rowspan="3">23</td>
+    <td class="l" rowspan="3">Język angielski</td>
+    <td rowspan="3">Mo</td>
+    <td rowspan="3">22</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Produkcja roślinna T</td>
+    <td rowspan="2">PI</td>
+    <td rowspan="2">23</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">6</td>
+    <td class="t" rowspan="6">12:25 – 13:10</td>
+    <td class="l t" rowspan="3">Język angielski</td>
+    <td class="t" rowspan="3">MP</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="2">Ba</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="3">Język angielski</td>
+    <td class="t" rowspan="3">MP</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="3">Produkcja roślinna T</td>
+    <td class="t" rowspan="3">Mi</td>
+    <td class="t" rowspan="3">13</td>
+    <td class="l t" rowspan="6">Fizyka</td>
+    <td class="t" rowspan="6">BO</td>
+    <td class="t" rowspan="6">17</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="2">SA</td>
+    <td rowspan="2">7</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Język angielski</td>
+    <td rowspan="3">Mo</td>
+    <td rowspan="3">22</td>
+    <td class="l" rowspan="3">Język niemiecki</td>
+    <td rowspan="3">JL</td>
+    <td rowspan="3">W12</td>
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="3">PI</td>
+    <td rowspan="3">23</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Produkcja roślinna T</td>
+    <td rowspan="2">PI</td>
+    <td rowspan="2">23</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">7</td>
+    <td class="t" rowspan="6">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="2">Ba</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="6">Biologia</td>
+    <td class="t" rowspan="6">ŻW</td>
+    <td class="t" rowspan="6">15</td>
+    <td class="l t" rowspan="6">Wychowanie fizyczne</td>
+    <td class="t" rowspan="6">GK</td>
+    <td class="t" rowspan="6">SG</td>
+    <td class="l t" rowspan="3">Język angielski zawodowy T</td>
+    <td class="t" rowspan="3">SN</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="3">Produkcja zwierzęca T</td>
+    <td class="t" rowspan="3">JB</td>
+    <td class="t" rowspan="3">13</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="2">SA</td>
+    <td rowspan="2">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="3">PI</td>
+    <td rowspan="3">23</td>
+    <td class="l" rowspan="3">Informatyka</td>
+    <td rowspan="3">MK</td>
+    <td rowspan="3">21</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Technika w rolnictwie T</td>
+    <td rowspan="2">SO</td>
+    <td rowspan="2">18</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">8</td>
+    <td class="t" rowspan="6">14:05 – 14:50</td>
+    <td class="l t" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="2">Ba</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="6">Biologia</td>
+    <td class="t" rowspan="6">ŻW</td>
+    <td class="t" rowspan="6">15</td>
+    <td class="l t" rowspan="6" colspan="3"><br></td>
+    <td class="l t" rowspan="3">Religia</td>
+    <td class="t" rowspan="3">JW</td>
+    <td class="t" rowspan="3">13</td>
+    <td class="l t" rowspan="6" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="2">SA</td>
+    <td rowspan="2">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Technika w rolnictwie T</td>
+    <td rowspan="2">SO</td>
+    <td rowspan="2">18</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="2c">
+    <caption>2c TW (2c)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Pracownia zootechniczna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Biznes i zarządzanie</td>
+    <td class="t" rowspan="2">MM</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KI</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Pracownia diagnostyczna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia zootechniczna P</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    <td class="l" rowspan="1">Pracownia inseminacyjna P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">18</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Pracownia zootechniczna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KI</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Pracownia diagnostyczna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zootechniczna P</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    <td class="l" rowspan="1">Pracownia inseminacyjna P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">18</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Przepisy ruchu drogowego T</td>
+    <td class="t" rowspan="2">SO</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Edukacja zdrowotna</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Pracownia inseminacyjna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">7</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia diagnostyczna P</td>
+    <td rowspan="1">SH</td>
+    <td rowspan="1">GZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1">Pracownia inseminacyjna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">7</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Pracownia diagnostyczna P</td>
+    <td rowspan="1">SH</td>
+    <td rowspan="1">GZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">SN</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Rozród i inseminacja zwierząt T</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Edukacja obywatelska</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Rozród i inseminacja zwierząt T</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="t" rowspan="2">23</td>
+    <td class="l t" rowspan="2">Chów i hodowla zwierząt T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">SN</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">7</td>
+    <td class="t" rowspan="1">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MS</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">AO</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Diagnostyka weterynaryjna T</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1">Diagnostyka weterynaryjna T</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KI</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="3+BS">
+    <caption>3 BS</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">LM</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">3</td>
+    <td class="t" rowspan="1">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Edukacja obywatelska</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">4</td>
+    <td class="t" rowspan="1">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">MÓ</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PL</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">7</td>
+    <td class="t" rowspan="1">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Edukacja zdrowotna</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="3a">
+    <caption>3a TDW (TAK+TL) (3a)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Biologia</td>
+    <td rowspan="1">ŻW</td>
+    <td rowspan="1">15</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Język angielski zawodowy w branży logistycznej T</td>
+    <td class="t" rowspan="1">ME</td>
+    <td class="t" rowspan="1">25</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Geografia</td>
+    <td rowspan="1">AS</td>
+    <td rowspan="1">12</td>
+    <td class="l" rowspan="1">Język angielski zawodowy T</td>
+    <td rowspan="1">SN</td>
+    <td rowspan="1">W12</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">TS</td>
+    <td class="t" rowspan="2">W14</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Urządzanie i pielęgnacja roślinnych elementów architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Rośliny ozdobne T</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Sztuka projektowania ogrodów T</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Edukacja obywatelska</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Urządzanie i pielęgnacja roślinnych elementów architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Rośliny ozdobne T</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Podstawy projektowania P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Pracownia organizacji prac i procesów magazynowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Urządzanie i pielęgnacja roślinnych elementów architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Podstawy projektowania P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="2">Edukacja zdrowotna</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Uprawa i ochrona roślin ozdobnych T</td>
+    <td rowspan="1">Mi</td>
+    <td rowspan="1">17</td>
+    <td class="l" rowspan="1">Podstawy projektowania P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    <td class="l" rowspan="1">Rośliny ozdobne T</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">8</td>
+    <td class="t" rowspan="2">14:05 – 14:50</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Geografia</td>
+    <td rowspan="1">AS</td>
+    <td rowspan="1">12</td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="3b">
+    <caption>3b (TR+THK) (3b)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">JL</td>
+    <td class="t" rowspan="2">W12</td>
+    <td class="l t" rowspan="1">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Zbyt produktów rolniczych T</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">LW</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">2</td>
+    <td class="t" rowspan="6">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="2">SA</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="3">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="3">JB</td>
+    <td class="t" rowspan="3">13</td>
+    <td class="l t" rowspan="6">Informatyka</td>
+    <td class="t" rowspan="6">MK</td>
+    <td class="t" rowspan="6">21</td>
+    <td class="l t" rowspan="6">Matematyka</td>
+    <td class="t" rowspan="6">KK</td>
+    <td class="t" rowspan="6">14</td>
+    <td class="l t" rowspan="6">Język polski</td>
+    <td class="t" rowspan="6">AO</td>
+    <td class="t" rowspan="6">8</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="2">Ba</td>
+    <td rowspan="2">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Produkcja roślinna T</td>
+    <td rowspan="3">PI</td>
+    <td rowspan="3">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Zajęcia praktyczne z techniki rolniczej P</td>
+    <td rowspan="2">SO</td>
+    <td rowspan="2">LW</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">3</td>
+    <td class="t" rowspan="6">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="2">SA</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="3">Język angielski zawodowy T</td>
+    <td class="t" rowspan="3">Mo</td>
+    <td class="t" rowspan="3">22</td>
+    <td class="l t" rowspan="6">Geografia</td>
+    <td class="t" rowspan="6">AS</td>
+    <td class="t" rowspan="6">12</td>
+    <td class="l t" rowspan="3">Język angielski</td>
+    <td class="t" rowspan="3">MP</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="3">Język angielski zawodowy T</td>
+    <td class="t" rowspan="3">Mo</td>
+    <td class="t" rowspan="3">22</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="2">Ba</td>
+    <td rowspan="2">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3">Produkcja roślinna T</td>
+    <td rowspan="3">PI</td>
+    <td rowspan="3">LW</td>
+    <td class="l" rowspan="3">Język angielski</td>
+    <td rowspan="3">Mo</td>
+    <td rowspan="3">22</td>
+    <td class="l" rowspan="3">Produkcja zwierzęca T</td>
+    <td rowspan="3">JB</td>
+    <td rowspan="3">13</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Zajęcia praktyczne z techniki rolniczej P</td>
+    <td rowspan="2">SO</td>
+    <td rowspan="2">LW</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="6">4</td>
+    <td class="t" rowspan="6">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="2">SA</td>
+    <td class="t" rowspan="2">CKM</td>
+    <td class="l t" rowspan="6">Matematyka</td>
+    <td class="t" rowspan="6">KK</td>
+    <td class="t" rowspan="6">14</td>
+    <td class="l t" rowspan="6">Edukacja zdrowotna</td>
+    <td class="t" rowspan="6">AK</td>
+    <td class="t" rowspan="6">17</td>
+    <td class="l t" rowspan="3">Język angielski</td>
+    <td class="t" rowspan="3">MP</td>
+    <td class="t" rowspan="3">22a</td>
+    <td class="l t" rowspan="6">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="6">ŻW</td>
+    <td class="t" rowspan="6">15</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="2">Ba</td>
+    <td rowspan="2">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="3">Język angielski</td>
+    <td rowspan="3">Mo</td>
+    <td rowspan="3">22</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="2">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="2">GJ</td>
+    <td rowspan="2">KZ</td>
+    </tr>
+    <tr class="d">
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="3">5</td>
+    <td class="t" rowspan="3">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="3">Język niemiecki</td>
+    <td class="t" rowspan="3">JL</td>
+    <td class="t" rowspan="3">W12</td>
+    <td class="l t" rowspan="3">Chemia</td>
+    <td class="t" rowspan="3">Mi</td>
+    <td class="t" rowspan="3">17</td>
+    <td class="l t" rowspan="3">Geografia</td>
+    <td class="t" rowspan="3">AS</td>
+    <td class="t" rowspan="3">12</td>
+    <td class="l t" rowspan="3">Biologia</td>
+    <td class="t" rowspan="3">ŻW</td>
+    <td class="t" rowspan="3">15</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">Ba</td>
+    <td rowspan="1">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji zwierzęcej P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="3">6</td>
+    <td class="t" rowspan="3">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="3">Język polski</td>
+    <td class="t" rowspan="3">AO</td>
+    <td class="t" rowspan="3">22</td>
+    <td class="l t" rowspan="1">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="3">Edukacja obywatelska</td>
+    <td class="t" rowspan="3">PP</td>
+    <td class="t" rowspan="3">16</td>
+    <td class="l t" rowspan="3">Wychowanie fizyczne</td>
+    <td class="t" rowspan="3">MS</td>
+    <td class="t" rowspan="3">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">Ba</td>
+    <td rowspan="1">CKM</td>
+    <td class="l" rowspan="1">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="1">Ba</td>
+    <td rowspan="1">7</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Technika w rolnictwie T</td>
+    <td rowspan="1">SO</td>
+    <td rowspan="1">18</td>
+    <td class="l" rowspan="1">Język angielski zawodowy T</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="6">7</td>
+    <td class="t" rowspan="6">13:15 – 14:00</td>
+    <td class="l t" rowspan="6">Historia</td>
+    <td class="t" rowspan="6">PP</td>
+    <td class="t" rowspan="6">22</td>
+    <td class="l t" rowspan="6">Chemia</td>
+    <td class="t" rowspan="6">Mi</td>
+    <td class="t" rowspan="6">23</td>
+    <td class="l t" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="3">Religia</td>
+    <td class="t" rowspan="3">JW</td>
+    <td class="t" rowspan="3">13</td>
+    <td class="l t" rowspan="6">Wychowanie fizyczne</td>
+    <td class="t" rowspan="6">MS</td>
+    <td class="t" rowspan="6">SG</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="2">Ba</td>
+    <td rowspan="2">7</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="3" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="2">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="2">PI</td>
+    <td rowspan="2">23</td>
+    </tr>
+    <tr>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="3">8</td>
+    <td class="t" rowspan="3">14:05 – 14:50</td>
+    <td class="l t" rowspan="3" colspan="3"><br></td>
+    <td class="l t" rowspan="3">Wychowanie fizyczne</td>
+    <td class="t" rowspan="3">MS</td>
+    <td class="t" rowspan="3">SG</td>
+    <td class="l t" rowspan="1">Pracownia chowu i hodowli koni P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="3" colspan="3"><br></td>
+    <td class="l t" rowspan="3" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia chowu i hodowli koni P</td>
+    <td rowspan="1">Ba</td>
+    <td rowspan="1">7</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Zajęcia praktyczne z produkcji roślinnej P</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="3c">
+    <caption>3c (TW) (3c)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Język angielski zawodowy T</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="1">Edukacja zdrowotna</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Rozród i inseminacja zwierząt T</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Chemia</td>
+    <td class="t" rowspan="1">AK</td>
+    <td class="t" rowspan="1">7</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">ME</td>
+    <td class="t" rowspan="1">25</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">AO</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Fizyka</td>
+    <td class="t" rowspan="1">BO</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Chemia</td>
+    <td class="t" rowspan="1">AK</td>
+    <td class="t" rowspan="1">7</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">3</td>
+    <td class="t" rowspan="1">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Pracownia inseminacyjna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">AO</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">AP</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">AO</td>
+    <td class="t" rowspan="1">8</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">4</td>
+    <td class="t" rowspan="1">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Pracownia inseminacyjna P</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">ME</td>
+    <td class="t" rowspan="1">25</td>
+    <td class="l t" rowspan="1">Choroby i pielęgnacja zwierząt T</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Chemia</td>
+    <td class="t" rowspan="1">AK</td>
+    <td class="t" rowspan="1">5</td>
+    <td class="l t" rowspan="1">Fizyka</td>
+    <td class="t" rowspan="1">BO</td>
+    <td class="t" rowspan="1">17</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">W11</td>
+    <td class="l t" rowspan="2">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">GZ</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">AP</td>
+    <td class="t" rowspan="2">5</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1">Rozród i inseminacja zwierząt T</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1">Diagnostyka weterynaryjna T</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">AP</td>
+    <td class="t" rowspan="1">5</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Informatyka</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Chów i hodowla zwierząt T</td>
+    <td class="t" rowspan="2">SA</td>
+    <td class="t" rowspan="2">18</td>
+    <td class="l t" rowspan="2">Choroby i pielęgnacja zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Edukacja obywatelska</td>
+    <td class="t" rowspan="2">PP</td>
+    <td class="t" rowspan="2">16</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Informatyka</td>
+    <td rowspan="1">MK</td>
+    <td rowspan="1">21</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">JL</td>
+    <td rowspan="1">W12</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">8</td>
+    <td class="t" rowspan="1">14:05 – 14:50</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Pracownia diagnostyczna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="4a">
+    <caption>4a TDW (TL+THT) (4a)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="1">Marketing w hotelarstwie T</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">Mc</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Logistyka transportu T</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Kultura zawodu T</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Logistyka transportu T</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Język angielski w hotelarstwie T</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Logistyka transportu T</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Obsługa gości w recepcji T</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Język angielski w hotelarstwie T</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Logistyka transportu T</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    <td class="l" rowspan="1">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td rowspan="1">TS</td>
+    <td rowspan="1">W14</td>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">Kw</td>
+    <td class="t" rowspan="1">CKM</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td rowspan="1">Mc</td>
+    <td rowspan="1">W15</td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="4b">
+    <caption>4b (THK) (4b)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">23</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">5</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">W12</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">SA</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">GJ</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">W12</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="4c">
+    <caption>4c (TW) (4c)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Analityka weterynaryjna T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">AP</td>
+    <td class="t" rowspan="2">23</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">AP</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Choroby i pielęgnacja zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">AK</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">W13</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Język angielski zawodowy T</td>
+    <td class="t" rowspan="2">MP</td>
+    <td class="t" rowspan="2">22a</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">ME</td>
+    <td class="t" rowspan="2">25</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">AR</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="2">Choroby i pielęgnacja zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="1">Pracownia laboratoryjna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia laboratoryjna P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">ME</td>
+    <td class="t" rowspan="2">25</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">AP</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Fizyka</td>
+    <td class="t" rowspan="2">BO</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="1">Pracownia laboratoryjna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia laboratoryjna P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">ME</td>
+    <td class="t" rowspan="2">25</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="1">Pracownia laboratoryjna P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    <td class="l" rowspan="1">Pracownia laboratoryjna P</td>
+    <td rowspan="1">JO</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="4d">
+    <caption>4d TDW (TAK+TR) (4d)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Ekonomika w rolnictwie T</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1">Język angielski zawodowy T</td>
+    <td rowspan="1">Mo</td>
+    <td rowspan="1">22</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">7</td>
+    <td class="l t" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Planowanie i nadzorowanie produkcji roślinnej T</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1">Planowanie i nadzorowanie produkcji zwierzęcej T</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="1">Język angielski zawodowy T</td>
+    <td class="t" rowspan="1">SN</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td rowspan="1">SG</td>
+    <td rowspan="1">W13</td>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">IL</td>
+    <td class="t" rowspan="2">5</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Planowanie i nadzorowanie produkcji zwierzęcej T</td>
+    <td rowspan="1">JB</td>
+    <td rowspan="1">13</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td class="t" rowspan="1">KR</td>
+    <td class="t" rowspan="1">20</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Geografia</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">AO</td>
+    <td class="t" rowspan="2">8</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Planowanie i nadzorowanie produkcji roślinnej T</td>
+    <td rowspan="1">PI</td>
+    <td rowspan="1">23</td>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="5a">
+    <caption>5a (TL) (5a)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">16</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">TS</td>
+    <td class="t" rowspan="1">W14</td>
+    <td class="l t" rowspan="1">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">AS</td>
+    <td class="t" rowspan="2">12</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td class="t" rowspan="2">Mc</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">GK</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Pracownia dokumentacji realizacji procesów transportowych P</td>
+    <td class="t" rowspan="2">Mc</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">AR</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1">Logistyka transportu T</td>
+    <td class="t" rowspan="1">Mc</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">GK</td>
+    <td class="t" rowspan="1">SG</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="2">TS</td>
+    <td class="t" rowspan="2">W14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Logistyka transportu T</td>
+    <td class="t" rowspan="2">Mc</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Pracownia organizacji procesów transportowych P</td>
+    <td class="t" rowspan="2">TS</td>
+    <td class="t" rowspan="2">W14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="5b">
+    <caption>5b (THK) (5b)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Rekreacja i turystyka konna T</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">Ba</td>
+    <td class="t" rowspan="2">21</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="2">Rekreacja i turystyka konna T</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Rekreacja i turystyka konna T</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="2">Rekreacja i turystyka konna T</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Rekreacja i turystyka konna T</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia szkolenia i użytkowania koni P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Język angielski</td>
+    <td class="t" rowspan="2">Mo</td>
+    <td class="t" rowspan="2">22</td>
+    <td class="l t" rowspan="2">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="2">JB</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td class="t" rowspan="1">Ba</td>
+    <td class="t" rowspan="1">KZ</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Pracownia rekreacji i turystyki konnej P</td>
+    <td rowspan="1">SA</td>
+    <td rowspan="1">KZ</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    <td class="l t" rowspan="1">Szkolenie i użytkowanie koni T</td>
+    <td class="t" rowspan="1">JB</td>
+    <td class="t" rowspan="1">13</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">13</td>
+    <td class="l t" rowspan="2">Biologia</td>
+    <td class="t" rowspan="2">ŻW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="5cd">
+    <caption>5cd (WET) (5cd)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Chemia</td>
+    <td class="t" rowspan="1">Mi</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">8</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">15</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">Ko</td>
+    <td rowspan="1">LW</td>
+    <td class="l" rowspan="1">Język niemiecki</td>
+    <td rowspan="1">AR</td>
+    <td rowspan="1">W13</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Higiena zwierząt rzeźnych T</td>
+    <td class="t" rowspan="2">JO</td>
+    <td class="t" rowspan="2">15</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">Ko</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia zabiegowa P</td>
+    <td class="t" rowspan="1">SH</td>
+    <td class="t" rowspan="1">GZ</td>
+    <td class="l t" rowspan="2">Choroby i pielęgnacja zwierząt T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Pracownia zabiegowa P</td>
+    <td rowspan="1">Ko</td>
+    <td rowspan="1">LW</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Pracownia kontroli i nadzoru wet. P</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Administracja weterynaryjna T</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1">Higiena zwierząt rzeźnych T</td>
+    <td class="t" rowspan="1">JO</td>
+    <td class="t" rowspan="1">W15</td>
+    <td class="l t" rowspan="1">Administracja weterynaryjna T</td>
+    <td class="t" rowspan="1">Ko</td>
+    <td class="t" rowspan="1">24</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Chemia</td>
+    <td class="t" rowspan="2">Mi</td>
+    <td class="t" rowspan="2">17</td>
+    <td class="l t" rowspan="2">Administracja weterynaryjna T</td>
+    <td class="t" rowspan="2">Ko</td>
+    <td class="t" rowspan="2">24</td>
+    <td class="l t" rowspan="2">Higiena zwierząt rzeźnych T</td>
+    <td class="t" rowspan="2">JO</td>
+    <td class="t" rowspan="2">W15</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">8</td>
+    <td class="t" rowspan="1">14:05 – 14:50</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PP</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    <td class="l t" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="5e">
+    <caption>5e TR (5e)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="1">1</td>
+    <td class="t" rowspan="1">8:00 – 8:45</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PL</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Planowanie i nadzorowanie produkcji roślinnej T</td>
+    <td class="t" rowspan="1">Mi</td>
+    <td class="t" rowspan="1">W13</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">2</td>
+    <td class="t" rowspan="1">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Historia</td>
+    <td class="t" rowspan="1">PL</td>
+    <td class="t" rowspan="1">16</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">3</td>
+    <td class="t" rowspan="1">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Biologia</td>
+    <td class="t" rowspan="1">ŻW</td>
+    <td class="t" rowspan="1">15</td>
+    <td class="l t" rowspan="1">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">18</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">4</td>
+    <td class="t" rowspan="1">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Planowanie i nadzorowanie produkcji roślinnej T</td>
+    <td class="t" rowspan="1">Mi</td>
+    <td class="t" rowspan="1">17</td>
+    <td class="l t" rowspan="1">Planowanie i nadzorowanie produkcji zwierzęcej T</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">W13</td>
+    <td class="l t" rowspan="1">Ekonomika w rolnictwie T</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1">Język polski</td>
+    <td class="t" rowspan="1">WW</td>
+    <td class="t" rowspan="1">18</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="1">5</td>
+    <td class="t" rowspan="1">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji roślinnej P</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Planowanie i nadzorowanie produkcji zwierzęcej T</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="t" rowspan="1">23</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Ekonomika w rolnictwie T</td>
+    <td class="t" rowspan="1">PI</td>
+    <td class="t" rowspan="1">23</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="1">6</td>
+    <td class="t" rowspan="1">12:25 – 13:10</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">KZ</td>
+    <td class="l t" rowspan="1">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td class="t" rowspan="1">GJ</td>
+    <td class="t" rowspan="1">18</td>
+    <td class="l t" rowspan="1">Wychowanie fizyczne</td>
+    <td class="t" rowspan="1">SZ</td>
+    <td class="t" rowspan="1">SG</td>
+    <td class="l t" rowspan="1">Matematyka</td>
+    <td class="t" rowspan="1">KK</td>
+    <td class="t" rowspan="1">14</td>
+    <td class="l t" rowspan="1">Język niemiecki</td>
+    <td class="t" rowspan="1">JL</td>
+    <td class="t" rowspan="1">W12</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Pracownia organizacji produkcji zwierzęcej P</td>
+    <td class="t" rowspan="2">GJ</td>
+    <td class="t" rowspan="2">KZ</td>
+    <td class="l t" rowspan="2">Planowanie i nadzorowanie produkcji zwierzęcej T</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="t" rowspan="2">W13</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">SZ</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<table class="plan" id="5f">
+    <caption>5f (TAK+THT) (5f)</caption>
+    <thead>
+    <tr>
+        <td class="n"></td>
+        <td class="n"></td>
+        <td class="l t" colspan="3">Poniedziałek</td>
+        <td class="l t" colspan="3">Wtorek</td>
+        <td class="l t" colspan="3">Środa</td>
+        <td class="l t" colspan="3">Czwartek</td>
+        <td class="l t" colspan="3">Piątek</td>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+    <td class="l t r" rowspan="2">1</td>
+    <td class="t" rowspan="2">8:00 – 8:45</td>
+    <td class="l t" rowspan="2">Zajęcia z wychowawcą</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Język angielski w hotelarstwie T</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">20</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">2</td>
+    <td class="t" rowspan="2">8:50 – 9:35</td>
+    <td class="l t" rowspan="1">Obsługa gości w recepcji T</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Język angielski w hotelarstwie T</td>
+    <td class="t" rowspan="1">Mo</td>
+    <td class="t" rowspan="1">22</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Biologia</td>
+    <td rowspan="1">ŻW</td>
+    <td rowspan="1">15</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">3</td>
+    <td class="t" rowspan="2">9:40 – 10:25</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">8</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Marketing w hotelarstwie T</td>
+    <td class="t" rowspan="1">MM</td>
+    <td class="t" rowspan="1">CKM</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Prace w obiektach małej architektury krajobrazu P</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Biologia</td>
+    <td rowspan="1">ŻW</td>
+    <td rowspan="1">15</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">4</td>
+    <td class="t" rowspan="2">10:35 – 11:20</td>
+    <td class="l t" rowspan="1">Pracownia informatyczna w hotelarstwie P</td>
+    <td class="t" rowspan="1">MK</td>
+    <td class="t" rowspan="1">21</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">5</td>
+    <td class="t" rowspan="2">11:35 – 12:20</td>
+    <td class="l t" rowspan="1">Geografia</td>
+    <td class="t" rowspan="1">AS</td>
+    <td class="t" rowspan="1">12</td>
+    <td class="l t" rowspan="2">Historia</td>
+    <td class="t" rowspan="2">PL</td>
+    <td class="t" rowspan="2">16</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">12</td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Obiekty małej architektury krajobrazu T</td>
+    <td rowspan="1">BH</td>
+    <td rowspan="1">7</td>
+    <td class="l" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    </tr>
+    <tr class="d">
+    <td class="l t r" rowspan="2">6</td>
+    <td class="t" rowspan="2">12:25 – 13:10</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Wychowanie fizyczne</td>
+    <td class="t" rowspan="2">MS</td>
+    <td class="t" rowspan="2">SG</td>
+    <td class="l t" rowspan="1">Pracownia obsługi gościa w recepcji P</td>
+    <td class="t" rowspan="1">HP</td>
+    <td class="t" rowspan="1">W11</td>
+    <td class="l t" rowspan="2">Język polski</td>
+    <td class="t" rowspan="2">WW</td>
+    <td class="t" rowspan="2">12</td>
+    </tr>
+    <tr class="d">
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1">Projekty obiektów małej architektury krajobrazu P</td>
+    <td rowspan="1">KR</td>
+    <td rowspan="1">20</td>
+    </tr>
+    <tr>
+    <td class="l t r" rowspan="2">7</td>
+    <td class="t" rowspan="2">13:15 – 14:00</td>
+    <td class="l t" rowspan="2">Matematyka</td>
+    <td class="t" rowspan="2">KK</td>
+    <td class="t" rowspan="2">14</td>
+    <td class="l t" rowspan="1">Język angielski</td>
+    <td class="t" rowspan="1">MP</td>
+    <td class="t" rowspan="1">22a</td>
+    <td class="l t" rowspan="2">Język niemiecki</td>
+    <td class="t" rowspan="2">JL</td>
+    <td class="t" rowspan="2">W12</td>
+    <td class="l t" rowspan="1">Religia</td>
+    <td class="t" rowspan="1">JW</td>
+    <td class="t" rowspan="1">13</td>
+    <td class="l t" rowspan="2" colspan="3"><br></td>
+    </tr>
+    <tr>
+    <td class="l" rowspan="1">Język angielski</td>
+    <td rowspan="1">ME</td>
+    <td rowspan="1">25</td>
+    <td class="l" rowspan="1" colspan="3"><br></td>
+    </tr>
+    </tbody>
+</table>
+<footer>Plan obowiązuje od: 26.10.2026</footer>
+<script type="text/javascript">
+(function() {
+    const plans = document.getElementsByClassName("plan");
+    function nav() {
+        const h = window.location.hash.substring(1);
+        for (let p of plans)
+            p.style.display = p.id === h ? "table" : "none";
+    }
+    window.addEventListener("hashchange", nav);
+    nav();
+})();
+</script>
+</main>
+
+</body>
+</html>
+<!-- dp:sfdnJFzrzqpbDxFXIUeoTRWqCfx2AlrV2BN0SKsOrXF7rQeRBcdASUMjlTP3Hv14FLX2c4N9TIxKB4P57S2mcfeu89M/V2/Q8yBRi0CCUkgBo95npiRAfo2xQIXTBA -->

@@ -1,0 +1,76 @@
+id_w_planie,kondygnacja,powierzchnia_m2,sufit,ustalenie,pewnosc,podstawa
+BIBL,parter,35.51,flat,Biblioteka,prawdopodobne,film 7237773466546556187 44-46 s; sufit jak na karcie s. 29 (prawy dolny schemat)
+SEKR,parter,19.24,stucco,Funkcja nieznana. Nazwa SEKR z planu V4 jest sprzeczna z filmem,sprzeczne,film 7237773466546556187 36 s; karta s. 12
+KL-S0,parter,7.22,flat,Schody boczne metalowe z ażurowymi podstopnicami,potwierdzone,karta s. 7-8; film 7237773466546556187 48-50 s
+5,parter,26.19,stucco,"Sala 5 według V4. Możliwa dawna sala 18 (sztukateria, obok schodów bocznych, zbliżona powierzchnia)",nieustalone,"PFU s. 7 (24,91 m2), errata poz. 3 i 6"
+OGROD-0,parter,12.89,flat,"Przechód z flizami, wyjście E1 do ogrodu",potwierdzone,karta s. 12; film 7237773466546556187 34 i 38 s
+GAB-DYR,parter,34.17,stucco,Sekretariat (dawna kancelaria z wykuszem). Film podpisuje ujęcie wykusza „Sekretariat szkolny oraz biuro Pani Dyrektor”,prawdopodobne,film 7237773466546556187 36 s; karta s. 12; artykuł powiatu
+GAB-W0,parter,28.66,beams,"Gabinet dyrektora (dawny gabinet z boazerią i stropem belkowym, wejście do wieży)",prawdopodobne,film 7237773466546556187 36 s; karta s. 12
+WIEZA-0,parter,7.34,cross_vault,"Przyziemie wieży, sklepienie krzyżowe",potwierdzone,karta s. 12 i 14
+KOMINK,parter,85.3,flat,Sala z kominkiem i słupem. Dzisiejsza funkcja nieustalona,nieustalone,karta s. 13
+SAL-E0,parter,42.13,stucco,Wnętrze ze sztukaterią. Możliwe pomieszczenie ze sztandarem,nieustalone,film 7237773466546556187 40-42 s
+DELFT,parter,21.17,flat,"Pokój holenderski, „Błękitna Laguna”",potwierdzone,karta s. 12; film 7237773466546556187 18-20 s
+HALL-0,parter,31.77,beams,"Hol główny z boazerią, stropem belkowym i posadzką w szachownicę",potwierdzone,karta s. 12; film 7237773466546556187 16 s
+KOR-0W,parter,17.07,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+WC-0A,parter,3.82,flat,Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.,prawdopodobne,"zrodla-snapshot.json, 2023/BZP 00138592"
+WC-0C,parter,2.46,flat,Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.,prawdopodobne,"zrodla-snapshot.json, 2023/BZP 00138592"
+PORTAL,parter,1.9,flat,Portyk wejścia głównego E2,potwierdzone,karta s. 9; film 7237773466546556187 14 s
+WC-0B,parter,8.83,flat,Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.,prawdopodobne,"zrodla-snapshot.json, 2023/BZP 00138592"
+7,parter,21.67,cross_vault,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SKLEP-W,parter,32.45,cross_vault,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+KOR-W0,parter,6.35,flat,"Korytarz za wejściem E6, tzw. „Bunkier”",prawdopodobne,film 7237773466546556187 54 s
+MAG-W0,parter,3.16,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+P-W1,parter,20.01,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SKLEP-W2,parter,13.5,cross_vault,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+P-W2,parter,4.94,vault_arches,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+P-W3,parter,9.14,vault_arches,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SCHODY-W,parter,22.3,flat,"Klatka prawego (zachodniego) skrzydła, wejście E8",potwierdzone,film 7237773466546556187 56-62 s
+WIATR-W,parter,3.78,flat,Przedsionek wejścia E8,potwierdzone,film 7237773466546556187 56 s
+8,parter,41.28,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+13,parter,10.75,flat,"Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",sprzeczne,"zrodla-rekonstrukcji.md, sprawozdanie za 2020 r."
+13A,parter,9.09,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+12,parter,20.28,flat,"Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",sprzeczne,"zrodla-rekonstrukcji.md, sprawozdanie za 2020 r."
+P-E1,parter,9.41,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+P-E2,parter,7.07,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SCHODY-E,parter,22.77,flat,"Klatka lewego (wschodniego) skrzydła, wejście E7",potwierdzone,film 7237773466546556187 74-76 s
+SKLEP-E,parter,31.43,cross_vault,"Gabinet pedagoga (nr 1), sklepienie",prawdopodobne,film 7237773466546556187 78-80 s; Standardy PZS pkt 1.3
+14,parter,19.73,ribbed_panels,"Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",sprzeczne,"zrodla-rekonstrukcji.md, sprawozdanie za 2020 r."
+SCHODY-G,parter,10.45,flat,"Główna klatka schodowa, marmur",potwierdzone,karta s. 13; film 7237773466546556187 22-26 s
+23,I piętro,35.98,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+17,I piętro,19.46,flat,Sala chemiczna,prawdopodobne,film 7237773466546556187 28-32 s; plan lekcji
+KL-S1,I piętro,5.96,flat,"Schody boczne metalowe, I piętro",potwierdzone,karta s. 7-8
+15,I piętro,30.19,flat,Sala biologiczna,prawdopodobne,film 7237773466546556187 28-32 s; plan lekcji
+HIST,I piętro,64.4,stucco,"Dawny salon z wykuszem, sala historyczna",prawdopodobne,karta s. 13; film 7237773466546556187 28-32 s; zdjecia/baza/4_sala_hostoryczna_03_600x500.jpg
+16,I piętro,16.45,stucco,"Sala 16, z niej wejście na wieżę",prawdopodobne,"zrodla-rekonstrukcji.md, informacja powiatu s. 10"
+WIEZA-1,I piętro,9.33,flat,"Wieża, I piętro, schody",potwierdzone,rzut 1983
+INF,I piętro,85.09,flat,"Funkcja nieznana. Pracownia informatyczna jest w prawym skrzydle, nie tutaj",sprzeczne,film 7237773466546556187 64-70 s; plan lekcji sala 21
+INF-Z,I piętro,5.8,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+KOMIN-1,I piętro,5.21,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+24,I piętro,45.88,stucco,Wnętrze ze sztukaterią. Numer 24 pasuje raczej do poddasza,sprzeczne,zdjecia/baza/7_pracownia_anatomiczno_zootechniczna_03_600x500.jpg; plan lekcji
+18,I piętro,62.41,flat,Część górnego holu lub sala. Numer z V4 niepotwierdzony,nieustalone,PFU s. 7 umieszcza salę 18 na parterze
+HALL-1,I piętro,38.11,flat,"Hol I piętra, parkiet w plecionkę",potwierdzone,film 7237773466546556187 28-32 s
+KOR-1A,I piętro,4.94,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+KOR-1B,I piętro,5.39,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+KOR-1C,I piętro,4.28,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+LACZ-1A,I piętro,1.16,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+LACZ-1B,I piętro,1.99,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+20,I piętro,39.72,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+21,I piętro,27.71,flat,SALA 22A (angielski),potwierdzone,rzut-pietra.pdf; plan lekcji
+21-P,I piętro,7.92,flat,Korytarz przy sali 22A,potwierdzone,rzut-pietra.pdf
+22,I piętro,52.28,flat,Sala 22 (angielski),potwierdzone,rzut-pietra.pdf; plan lekcji
+SCHODY-W1,I piętro,30.06,flat,"Hol i klatka prawego skrzydła, poziom +3,34",potwierdzone,rzut-pietra.pdf; film 7237773466546556187 64-66 s
+ZAP-W1,I piętro,12.7,flat,Dziś otwarta część klatki ze schodami na poddasze; kabiny z 1983 r. nie istnieją na rysunku z 2006 r.,potwierdzone,rzut-pietra.pdf; film 7237773466546556187 68 s
+22a,I piętro,50.49,flat,SALA 21 (informatyczna). Na rysunku z 2006 r. to północny koniec skrzydła,potwierdzone,rzut-pietra.pdf; plan lekcji sala 21
+25,I piętro,19.36,flat,Numer 25 pasuje raczej do poddasza,sprzeczne,zdjecia/baza/1_pracownie_jezykowe_04_600x500.jpg; plan lekcji
+P-E3,I piętro,27.27,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+P-E4,I piętro,19.92,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SCHODY-E1,I piętro,25.84,flat,"Klatka lewego skrzydła, I piętro",potwierdzone,film 7237773466546556187 82-86 s
+PN,I piętro,49.19,stucco,"Wnętrze z dwoma piecami, powstałe z połączenia dwóch pokoi. Funkcja „pokój nauczycielski” z V4 niepotwierdzona",nieustalone,"karta s. 13, il. 91 (s. 47)"
+PN-Z,I piętro,6.65,flat,Funkcja nieustalona. Kształt z rzutu 1983,nieustalone,plany/
+SCHODY-G1,I piętro,8.73,flat,"Główna klatka, I piętro",potwierdzone,karta s. 13; film 7237773466546556187 26-28 s
+PODD-14,II piętro (poddasze zach.),55.32,skosy,Większa sala na poddaszu,prawdopodobne,"rzut-poddasza.pdf, rysunki.pdf s. 2"
+PODD-18,II piętro (poddasze zach.),33.82,skosy,Sala na poddaszu przy szczycie z owalnymi oknami,prawdopodobne,"rzut-poddasza.pdf, rysunki.pdf s. 2"
+PODD-15,II piętro (poddasze zach.),17.70,skosy,Korytarz poddasza,potwierdzone,"rzut-poddasza.pdf, rysunki.pdf s. 2"
+PODD-16,II piętro (poddasze zach.),5.62,skosy,Projekt: WC. SIWZ 2018: pomieszczenie gospodarcze,nieustalone,"rzut-poddasza.pdf, rysunki.pdf s. 2"
+PODD-17,II piętro (poddasze zach.),10.02,skosy,Projekt: WC. SIWZ 2018: pomieszczenie gospodarcze,nieustalone,"rzut-poddasza.pdf, rysunki.pdf s. 2"
+PODD-20,II piętro (poddasze zach.),,skosy,"Schody na poddasze, 19 x 16,84 cm",potwierdzone,"rzut-poddasza.pdf, rysunki.pdf s. 2"
