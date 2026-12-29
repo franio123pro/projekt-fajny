@@ -72,7 +72,7 @@ function klatka(dt) {
   gracz.krok(dt); const s = gdzie(); let c = EKS.zewn; if (s) c = EKS.wn * ({ 'HALL-0': 1.35, 'GAB-DYR': 1.35, 'GAB-W0': 1.35, 'SCHODY-G': 1.7 }[s.id] || 1); eks += (c - eks) * (1 - Math.exp(-dt * 2.5)); r.toneMappingExposure = eks
   let ruch = false; for (const d of drzwi) if (Math.abs(d.kat - d.cel) > .002) { d.kat += (d.cel - d.kat) * (1 - Math.exp(-dt * 6)); if (Math.abs(d.kat - d.cel) <= .002) { d.kat = d.cel; ruch = true } d.g.rotation.y = d.kat } if (ruch) r.shadowMap.needsUpdate = true
   // widoczność: wnętrza pięter tylko, gdy mogą być widoczne
-  const w = !!s, f = s?.f; for (const k in kawalki) { const G = kawalki[k]; if (/^p\d/.test(k)) { const pf = +k[1]; G.visible = w ? Math.abs(pf - f) <= 1 : pf < 2 || gracz.poz.y < 3; } }
+  const w = !!s, f = s?.f; for (const k in kawalki) { const G = kawalki[k]; if (/^p\d/.test(k)) { const pf = +k[1]; G.visible = w ? Math.abs(pf - f) <= 1 : gracz.lot || pf < 2 || gracz.poz.y < 3; } }
   szczegoly(w, f); U.t.value += dt; r.render(sc, kam)
 }
 function petla(t) {
@@ -83,9 +83,15 @@ function petla(t) {
 }
 /** jakość automatyczna: rozdzielczość schodzi, gdy obraz zwalnia poniżej 24 kl./s, i wraca, gdy jest zapas */
 function dopasuj(fps) { if (jakosc !== 1 || document.hidden || fps < 3 || q.has('foto')) return; const n = fps < 24 ? Math.max(.45, skala * .88) : fps > 40 ? Math.min(1, skala * 1.06) : skala; if (Math.abs(n - skala) > .01) { skala = n; rozmiar() } }
-const akcje = { plan: () => plan.przelacz(), pomoc: () => { $('#start').hidden = false; document.exitPointerLock?.() }, pewnosc: () => { pewn = !pewn; nakl.visible = pewn; $('[data-a=pewnosc]').classList.toggle('wl', pewn) }, swiatlo: () => { jakosc = (jakosc + 1) % 3; localStorage.j = jakosc; rozmiar(); $('[data-a=swiatlo]').textContent = 'Jakość: ' + ['niska', 'automatyczna', 'wysoka'][jakosc] } }
-document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => akcje[b.dataset.a]())
-addEventListener('keydown', e => { const k = { KeyM: 'plan', KeyP: 'pewnosc', KeyH: 'pomoc', KeyJ: 'swiatlo' }[e.code]; if (k && dane && gracz) akcje[k]() })
+let tKom; function komunikat(t) { const e = $('#kom'); e.textContent = t; e.style.opacity = 1; clearTimeout(tKom); tKom = setTimeout(() => { e.style.opacity = 0 }, 5000) }
+/** lot i spacer na zmianę; na dachu nie ma dokąd iść, więc lądowanie tam wraca do miejsca startu */
+function lot() {
+  const ok = gracz.przelaczLot((u, v, z) => !!plan.sala(u, v, z + .3) || z < 3), L = gracz.lot; $('[data-a=lot]').classList.toggle('wl', L); $('[data-a=lot]').textContent = L ? 'Spacer' : 'Lot'
+  komunikat(L ? (gracz.dotyk ? 'Lot: lewy kciuk leci w stronę patrzenia' : 'Lot: W leci tam, gdzie patrzysz, spacja w górę, C w dół, Shift szybciej, kółko zmienia prędkość, F kończy') : ok ? 'Spacer' : 'Tu nie da się stanąć, więc wracasz do miejsca startu')
+}
+const akcje = { lot, plan: () => plan.przelacz(), pomoc: () => { $('#start').hidden = false; document.exitPointerLock?.() }, pewnosc: () => { pewn = !pewn; nakl.visible = pewn; $('[data-a=pewnosc]').classList.toggle('wl', pewn) }, swiatlo: () => { jakosc = (jakosc + 1) % 3; localStorage.j = jakosc; rozmiar(); $('[data-a=swiatlo]').textContent = 'Jakość: ' + ['niska', 'automatyczna', 'wysoka'][jakosc] } }
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { b.blur(); if (gracz) akcje[b.dataset.a]() })
+addEventListener('keydown', e => { const k = { KeyM: 'plan', KeyP: 'pewnosc', KeyH: 'pomoc', KeyJ: 'swiatlo', KeyF: 'lot' }[e.code]; if (k && !e.repeat && !e.ctrlKey && !e.metaKey && dane && gracz) akcje[k]() })
 $('#wejdz').onclick = () => { $('#start').hidden = true; if (!matchMedia('(pointer:coarse)').matches) $('#c').requestPointerLock?.() }
 start().catch(e => { console.error(e); st('Nie udało się wczytać modelu: ' + e.message) })
 // zrzut kontrolny: SZK.foto(nazwa, [u, v, z oka, azymut °, pochylenie °, fov], szer, wys)
