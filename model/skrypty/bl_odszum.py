@@ -1,0 +1,8 @@
+"""Odszumianie atlasów (Open Image Denoise w kompozytorze). blender -b -P bl_odszum.py -- p0,p1,..."""
+import bpy,sys,os,numpy as np
+B=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','build')); bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; sc.render.engine='BLENDER_WORKBENCH'; cam=bpy.data.objects.new('c',bpy.data.cameras.new('c')); sc.collection.objects.link(cam); sc.camera=cam
+for a in sys.argv[sys.argv.index('--')+1].split(','):
+    A=np.load(f'{B}/swn_{a}.npy').astype('f4'); h,w=A.shape[:2]; m=np.ones((h,w),bool)
+    im=bpy.data.images.new(a,w,h,float_buffer=True); im.colorspace_settings.name='Non-Color'; X=np.ones((h,w,4),'f4'); X[...,:3]=A; im.pixels.foreach_set(X.ravel()); im.update(); im.pack()
+    t=bpy.data.node_groups.new('k'+a,'CompositorNodeTree'); t.interface.new_socket('Image',in_out='OUTPUT',socket_type='NodeSocketColor'); i=t.nodes.new('CompositorNodeImage'); i.image=im; d=t.nodes.new('CompositorNodeDenoise'); o=t.nodes.new('NodeGroupOutput'); t.links.new(i.outputs[0],d.inputs[0]); t.links.new(d.outputs[0],o.inputs[0]); sc.compositing_node_group=t; sc.render.use_compositing=True; sc.render.resolution_x,sc.render.resolution_y,sc.render.resolution_percentage=w,h,100
+    sc.view_settings.view_transform='Raw'; sc.render.image_settings.file_format='OPEN_EXR'; sc.render.image_settings.color_depth='32'; f=f'{B}/ods_{a}.exr'; sc.render.filepath=f; bpy.ops.render.render(write_still=True); r=bpy.data.images.load(f); r.colorspace_settings.name='Non-Color'; Y=np.empty(w*h*4,'f4'); r.pixels.foreach_get(Y); Y=Y.reshape(h,w,4)[...,:3]*m[...,None]; print('ODSZUM',a,A[m].mean(),Y[m].mean(),A[m].std(),Y[m].std()); np.save(f'{B}/swo_{a}.npy',Y); os.remove(f)

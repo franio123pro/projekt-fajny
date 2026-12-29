@@ -23,13 +23,15 @@ Pierwsza wersja do przejścia powstaje już po etapie 4, jeszcze bez wykończeni
 
 ## 2. Najważniejsze decyzje
 
-- **Osobna gałąź na model.** Gałąź `claude` pozostaje samą dokumentacją. Model powstaje na nowej gałęzi `claude-model`, utworzonej z tej. Pliki `.blend` i `.glb` trafiają do Git LFS.
+- **Model na gałęzi `claude`.** Szymon zdecydował 29 grudnia 2026 r., że model i spacer powstają na tej samej gałęzi co dokumentacja. Pliki `.blend` i `.glb` trafiają do Git LFS.
 - **Jedno źródło geometrii.** Wymiary są w plikach danych, a skrypty budują z nich model. Ręczna zmiana w pliku `.blend` zginie przy następnej budowie, więc poprawki wprowadza się w danych.
 - **Blender 5.3 bez okna.** Każdy krok działa poleceniem `blender --background --factory-startup --python <skrypt>`.
 - **Nic ze starych modeli.** Skrypty powstają od nowa. Z dawnej pracy pochodzą tylko pomiary i poprawione rzuty z katalogu `plany/`.
 - **Spacer w przeglądarce, nie w samym Blenderze.** Tryb Walk Navigation w Blenderze ma grawitację, ale nie blokuje przechodzenia przez ściany i nie otwiera drzwi. Nadaje się do szybkiego podglądu.
 
-### Układ plików na gałęzi `claude-model`
+### Układ plików
+
+Poniżej układ planowany. Zbudowany układ i sposób uruchomienia opisuje [model/README.md](model/README.md).
 
 ```text
 model/
@@ -73,7 +75,7 @@ Jeden etap to jedno zadanie dla Opusa i co najmniej jeden commit. Następny etap
 
 ### Etap 0. Przygotowanie
 
-- Utwórz gałąź `claude-model`, układ katalogów i Git LFS.
+- Utwórz układ katalogów i Git LFS.
 - Napisz wspólne moduły: wczytanie danych, bryła z wielokąta, otwór, materiał, własności obiektu, render kontrolny.
 - **Odbiór:** testowy pokój 4 × 3 m z oknem i drzwiami jest zamkniętą bryłą, objętość zgadza się z obliczoną do 0,1%, a plik `.glb` otwiera się w przeglądarce.
 
@@ -180,4 +182,4 @@ Budowę można zacząć od razu. Lista pytań do sprawdzenia w szkole jest w [US
 
 ## 8. Polecenie do rozpoczęcia
 
-> Przeczytaj CLAUDE.md, USTALENIA.md i PLAN_BUDOWY_BLENDER.md z gałęzi `claude`. Utwórz z niej gałąź `claude-model` i wykonaj etapy 0 i 1. Pokaż mi wyniki warunków odbioru i nałożenie danych na skany.
+> Przeczytaj CLAUDE.md, USTALENIA.md i PLAN_BUDOWY_BLENDER.md z gałęzi `claude`. Wykonaj na niej etapy 0 i 1. Pokaż mi wyniki warunków odbioru i nałożenie danych na skany.
