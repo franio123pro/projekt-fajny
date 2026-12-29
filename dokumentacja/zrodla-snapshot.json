@@ -100,6 +100,8 @@
     { "id": "qotwLqKQLmM", "title": "Technikum w Krzyżowicach - poznaj naszą szkołę bliżej", "priority": 1, "tags": ["palace", "corridors", "labs", "exterior"] },
     { "id": "fXJohp0hP5I", "title": "PZS Nr 1 w Krzyżowicach - Twój wybór - Twoja szansa", "priority": 1, "tags": ["palace", "campus", "labs"] },
     { "id": "HXx4ugS3DNE", "title": "PZS Nr 1 w Krzyżowicach - Nasz Internat", "priority": 1, "tags": ["internat", "stolowka"] },
+    { "id": "S7J4knoAVLQ", "title": "Telewizja Echo24 - Powiatowa szkoła dla zawodowców", "priority": 1, "tags": ["palace", "campus"] },
+    { "id": "L2sUCDzRdoY", "title": "Telewizja Echo24 - Powiatowy Zespół Szkół nr 1 w Krzyżowicach zaprasza ósmoklasistów w swoje progi", "priority": 1, "tags": ["palace", "labs"] },
     { "id": "StYX2CaBIkM", "title": "Plac do nauki jazdy konnej", "priority": 2, "tags": ["stables", "riding_arena"] },
     { "id": "kpdUnc4iofs", "title": "PZS Nr 1 w Krzyżowicach - mecz siatkówki", "priority": 1, "tags": ["gym"] },
     { "id": "d5pSUJ8cQVY", "title": "PZS Nr 1 w Krzyżowicach - Twój wybór - Twoja szansa!", "priority": 2, "tags": ["palace", "campus"] },
