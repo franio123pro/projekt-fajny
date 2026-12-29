@@ -1,4 +1,4 @@
-# Python
+﻿# Python
 __pycache__/
 *.py[cod]
 .venv/
@@ -19,3 +19,17 @@ dist/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# Gemini branch outputs
+data/raw/
+data/processed/*.laz
+data/processed/*.las
+data/processed/*.tif
+data/processed/*.tiff
+data/processed/*.mp4
+data/processed/*.webm
+data/processed/*.mkv
+blender/renders/tmp/
+app/node_modules/
+app/dist/
+app/.vite/
