@@ -74,7 +74,7 @@ Local z, with 0 at the courtyard, as in script 08. They are stored in `levels_z`
 | Window sill to head, ground | 0.95 to 2.70 | **Estimate** from pages 26-28 |
 | Window sill to head, first | 4.30 to 6.05 | **Estimate** from pages 26-28 |
 
-The three elevations are hand drawings and differ from each other by up to about 0.4 m, so treat the estimates as +/- 0.3 m.
+The three elevations are hand tracings of a 1954 survey and differ from each other by up to about 0.4 m, so treat the estimates as +/- 0.3 m.
 **One site measurement fixes most of this:** count the risers of one staircase from the ground floor to the first floor and measure one riser.
 
 ## 4. Build steps
@@ -109,6 +109,7 @@ The narrowest are 0.5 to 0.7 m and the player is 0.68 m wide (`playerRadius = 0.
 - Change the hard-coded `z_eave = 7.75` to 7.12 and `z_f1 = 4.15` to 3.50, and replace the literal heights that follow from them (3.92, 3.88, 7.64 and similar).
 - Keep the ridges at 15.05 (main) and 13.85 (wings). The roofs become slightly steeper.
 - Keep the turret, erker, gables, dormers and portal, but check each against the new wall faces.
+- Remove the south-east terrace and its balustrade, which V3 says to keep. According to the heritage card it was demolished between 1954 and 1983.
 
 ### Step 4: main staircase (SCHODY-G)
 
@@ -139,8 +140,9 @@ Each room has a `ceiling` value. Cross vaults: `WIEZA-0`, `7`, `SKLEP-W` (two ba
 
 ## 6. Still uncertain
 
-- **The drawings are from November 2000.** Later changes to partitions or doors are not in them.
-- **Library, easternmost south opening:** page 27 shows an arched terrace door and page 20 shows a window. It is stored as a window.
+- **The floor plans are based on a 1983 survey.** Pages 20 and 22 are corrected tracings of it, made for the heritage card of November 2000 (list of illustrations, page 15). The card does not say what was corrected, so changes after 1983 may be missing and changes after 2000 certainly are.
+- **Pages 23, 25 and the elevations on pages 26-28 are tracings of a 1954 survey.** Use them for vaults, ceilings and heights. Where they disagree with pages 20 and 22 about a door, window or partition, follow pages 20 and 22.
+- **Library, easternmost south opening: settled, it is a window.** Page 27 shows the 1954 terrace door. The card says the south-east terrace was removed between 1954 and 1983 and its door was bricked up into a window. Ignore the "Check on site" label on this opening in the JSON.
 - **First floor, between `P-E3` and the east staircase:** drawn as a thin double line. It is stored as a glazed door.
 - **Window heights** are the same for the whole floor. The large staircase window and the small tower windows need their own heights.
 - **Tower:** it is not part of the surveyed palace footprint, so its position is less certain than the rest.

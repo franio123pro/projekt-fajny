@@ -49,14 +49,19 @@ export class InteractiveDoors {
   private stileMesh: THREE.InstancedMesh | null = null;
   private handleMesh: THREE.InstancedMesh | null = null;
 
-  constructor(scene: THREE.Scene) {
+  private maxAnisotropy: number;
+
+  constructor(scene: THREE.Scene, maxAnisotropy = 8) {
+    this.maxAnisotropy = maxAnisotropy;
     this.group.name = "Interactive_Doors";
     scene.add(this.group);
 
     const texLoader = new THREE.TextureLoader();
     const doorMap = texLoader.load("./data/door_baroque_leaf.jpg");
     doorMap.colorSpace = THREE.SRGBColorSpace;
+    doorMap.anisotropy = this.maxAnisotropy;
     const doorNorm = texLoader.load("./data/door_baroque_oak_normal.png");
+    doorNorm.anisotropy = this.maxAnisotropy;
 
     this.woodMat = new THREE.MeshStandardMaterial({
       color: 0xc8b29c,
@@ -165,7 +170,8 @@ export class InteractiveDoors {
       ctx.fillText(shortLabel, ox + slotW / 2, oy + slotH / 2 + 1);
 
       // Remap BoxGeometry UVs to this atlas cell and bake world transform
-      const pGeo = new THREE.BoxGeometry(0.68, 0.15, 0.18);
+      const plaqueW = Math.min(0.68, Math.max(0.32, meta.width_m * 0.92));
+      const pGeo = new THREE.BoxGeometry(plaqueW, 0.15, 0.18);
       const uv = pGeo.attributes.uv;
       const u0 = col / cols;
       const u1 = (col + 1) / cols;
@@ -190,7 +196,7 @@ export class InteractiveDoors {
       const centerLocal = new THREE.Vector3(meta.width_m * 0.5, leafH * 0.5, 0);
       const centerWorld = centerLocal.applyAxisAngle(_yAxis, meta.yaw_rad).add(hingePos);
 
-      const startOpen = meta.id === "door_palace_main" || meta.id === "door_gym_main";
+      const startOpen = meta.id === "door_palace_main" || meta.id === "F0-002" || meta.id === "door_gym_main";
       const inst: DoorInstance = {
         meta,
         hingePos,
@@ -215,6 +221,7 @@ export class InteractiveDoors {
       const atlasTex = new THREE.CanvasTexture(atlasCanvas);
       atlasTex.colorSpace = THREE.SRGBColorSpace;
       atlasTex.generateMipmaps = true;
+      atlasTex.anisotropy = this.maxAnisotropy;
       const plaqueMat = new THREE.MeshStandardMaterial({ map: atlasTex, roughness: 0.4 });
       const plaqueMesh = new THREE.Mesh(mergedPlaques, plaqueMat);
       plaqueMesh.castShadow = false;

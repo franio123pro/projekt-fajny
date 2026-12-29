@@ -1,5 +1,5 @@
 {
-  "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (Blueprint-Digitized v2)",
+  "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (V4 Corrected Plans)",
   "palace_transform": {
     "origin_world": [
       -27.647,
@@ -31,354 +31,442 @@
     "tower_height_m": 29.86
   },
   "stats": {
-    "total_nodes": 61,
+    "total_nodes": 89,
     "timetable_rooms_covered": 26,
-    "palace_rooms": 42,
+    "palace_rooms": 70,
     "campus_interior_rooms": 13,
     "outdoor_landmarks": 6,
-    "bfs_reachable_from_gate": 61
+    "bfs_reachable_from_gate": 89
   },
   "rooms": [
     {
-      "id": "palac_g_sien",
-      "code": "HALL-0",
-      "name": "Sień Główna (Wielki Hall Parteru)",
+      "id": "palac_g_biblioteka",
+      "code": "BIBL",
+      "name": "Biblioteka Szkolna (Sufit z Czteroliściem)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          50.727,
+          0.952
+        ],
+        [
+          50.705,
+          2.509
+        ],
+        [
+          50.267,
+          2.588
+        ],
+        [
+          50.276,
+          4.243
+        ],
+        [
+          50.236,
+          4.708
+        ],
+        [
+          50.168,
+          4.744
+        ],
+        [
+          50.167,
+          4.843
+        ],
+        [
+          41.485,
+          5.017
+        ],
+        [
+          41.487,
+          4.884
+        ],
+        [
+          41.387,
+          4.853
+        ],
+        [
+          41.42,
+          1.167
+        ],
+        [
+          41.521,
+          1.199
+        ],
+        [
+          41.555,
+          1.099
+        ],
+        [
+          47.429,
+          0.984
+        ],
+        [
+          47.464,
+          0.917
+        ],
+        [
+          49.382,
+          0.86
+        ],
+        [
+          49.415,
+          0.958
+        ],
+        [
+          50.088,
+          0.938
+        ],
+        [
+          50.12,
+          1.036
+        ],
+        [
+          50.188,
+          0.968
+        ],
+        [
+          50.288,
+          1.031
+        ],
+        [
+          50.323,
+          0.931
+        ]
+      ],
+      "area_m2": 35.51,
+      "spawn_uv": [
+        48.245,
+        2.882
+      ],
       "local_uv_box": [
-        22.4,
-        6.2,
-        28.2,
-        12.1
+        41.39,
+        0.86,
+        50.73,
+        5.02
       ],
       "size_m": [
-        5.8,
-        5.9,
-        3.58
+        9.34,
+        4.16,
+        2.9
       ],
       "world_spawn": [
-        0.349,
-        -4.624,
+        20.358,
+        -14.596,
         0.613
       ],
-      "ceiling_type": "beamed_oak",
-      "floor_material": "marble_checker",
-      "wall_style": "oak_paneling",
-      "furniture_preset": "grand_vestibule",
-      "subjects": [],
-      "connected_to": [
-        "ext_courtyard",
-        "palac_g_klatka_glowna",
-        "palac_g_przesionek_ogrod",
-        "palac_g_delft",
-        "palac_g_korytarz_w"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_klatka_glowna",
-      "code": "SCHODY-G",
-      "name": "Reprezentacyjna Marmurowa Klatka Schodowa",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        18.2,
-        11.6,
-        23.2,
-        15.7
-      ],
-      "size_m": [
-        5.0,
-        4.1,
-        3.58
-      ],
-      "world_spawn": [
-        -3.979,
-        -0.402,
-        0.613
-      ],
-      "ceiling_type": "turquoise_dome",
-      "floor_material": "marble_white",
-      "wall_style": "marble_plaster",
-      "furniture_preset": "grand_staircase",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien",
-        "palac_f1_hall"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_delft",
-      "code": "DELFT",
-      "name": "Pokój Holenderski (Jadalnia z Kaflami z Delft)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        28.2,
-        6.2,
-        33.6,
-        12.1
-      ],
-      "size_m": [
-        5.4,
-        5.9,
-        3.58
-      ],
-      "world_spawn": [
-        2.629,
-        -6.654,
-        0.613
-      ],
-      "ceiling_type": "rococo_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "delft_panel_wall",
-      "furniture_preset": "delft_dining_room",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien",
-        "palac_g_salon_wsch",
-        "palac_g_s05"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_salon_wsch",
-      "code": "SAL-E0",
-      "name": "Salon Narożny ze Sztukaterią (Skrzydło Śr.)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        33.6,
-        6.2,
-        40.4,
-        12.1
-      ],
-      "size_m": [
-        6.8,
-        5.9,
-        3.58
-      ],
-      "world_spawn": [
-        10.383,
-        -6.457,
-        0.613
-      ],
-      "ceiling_type": "rococo_stucco",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "library",
       "subjects": [],
       "connected_to": [
-        "palac_g_delft",
-        "palac_g_sala_kominkowa",
-        "palac_g_sekretariat"
+        "palac_g_sekretariat",
+        "palac_g_sala_kominkowa"
       ],
-      "verification": "blueprint_1_200"
+      "verification": "photo_video_verified"
     },
     {
-      "id": "palac_g_korytarz_w",
-      "code": "KOR-0W",
-      "name": "Przejście Zachodnie (Parter)",
+      "id": "palac_g_sekretariat",
+      "code": "SEKR",
+      "name": "Sekretariat Szkoły (Medalion Sufitowy)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          35.766,
+          0.719
+        ],
+        [
+          37.373,
+          0.701
+        ],
+        [
+          37.407,
+          0.997
+        ],
+        [
+          38.344,
+          0.985
+        ],
+        [
+          38.377,
+          0.853
+        ],
+        [
+          39.916,
+          0.83
+        ],
+        [
+          39.949,
+          0.929
+        ],
+        [
+          40.418,
+          0.921
+        ],
+        [
+          40.451,
+          1.053
+        ],
+        [
+          40.585,
+          1.017
+        ],
+        [
+          40.592,
+          4.399
+        ],
+        [
+          40.492,
+          4.434
+        ],
+        [
+          40.557,
+          4.599
+        ],
+        [
+          38.928,
+          4.583
+        ],
+        [
+          38.795,
+          4.65
+        ],
+        [
+          38.827,
+          4.815
+        ],
+        [
+          37.93,
+          4.853
+        ],
+        [
+          37.931,
+          4.621
+        ],
+        [
+          35.608,
+          4.59
+        ],
+        [
+          35.608,
+          4.492
+        ],
+        [
+          35.508,
+          4.459
+        ],
+        [
+          35.499,
+          1.082
+        ],
+        [
+          35.566,
+          1.081
+        ],
+        [
+          35.6,
+          0.983
+        ],
+        [
+          35.8,
+          0.948
+        ]
+      ],
+      "area_m2": 19.24,
+      "spawn_uv": [
+        38.372,
+        2.833
+      ],
       "local_uv_box": [
-        15.8,
-        6.2,
-        22.4,
-        11.6
+        35.5,
+        0.7,
+        40.59,
+        4.85
       ],
       "size_m": [
-        6.6,
-        5.4,
-        3.58
+        5.09,
+        4.15,
+        2.9
       ],
       "world_spawn": [
-        -7.285,
-        -3.572,
+        10.629,
+        -12.917,
         0.613
       ],
-      "ceiling_type": "flat_plaster",
-      "floor_material": "tile_modern",
+      "ceiling_type": "stucco",
+      "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien",
-        "palac_g_wc_parter",
-        "palac_g_gabinet_wykusz",
-        "palac_g_gabinet_belkowy"
-      ],
-      "verification": "blueprint_1_200"
-    },
-    {
-      "id": "palac_g_wc_parter",
-      "code": "WC-0",
-      "name": "Sanitariaty Parteru (po przebudowie 2023)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        10.3,
-        6.2,
-        15.8,
-        12.1
-      ],
-      "size_m": [
-        5.5,
-        5.9,
-        3.58
-      ],
-      "world_spawn": [
-        -13.198,
-        -2.268,
-        0.613
-      ],
-      "ceiling_type": "flat_plaster",
-      "floor_material": "tile_modern",
-      "wall_style": "tile_white",
-      "furniture_preset": "restroom",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_korytarz_w",
-        "palac_g_s07"
-      ],
-      "verification": "blueprint_1_200"
-    },
-    {
-      "id": "palac_g_przesionek_ogrod",
-      "code": "OGROD-0",
-      "name": "Sień Ogrodowa z Kaflami z Delft",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        23.0,
-        0.4,
-        26.8,
-        6.2
-      ],
-      "size_m": [
-        3.8,
-        5.8,
-        3.58
-      ],
-      "world_spawn": [
-        -2.554,
-        -10.1,
-        0.613
-      ],
-      "ceiling_type": "flat_stucco",
-      "floor_material": "marble_checker",
-      "wall_style": "delft_full_wall",
-      "furniture_preset": "vestibule_delft",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien",
-        "ext_park_parterre",
-        "palac_g_gabinet_wykusz",
-        "palac_g_s05"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_gabinet_wykusz",
-      "code": "GAB-DYR",
-      "name": "Gabinet Dyrektora z Wykuszem (Boazeria i Sztukateria)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        16.5,
-        0.4,
-        23.0,
-        6.2
-      ],
-      "size_m": [
-        6.5,
-        5.8,
-        3.58
-      ],
-      "world_spawn": [
-        -9.111,
-        -9.85,
-        0.613
-      ],
-      "ceiling_type": "rococo_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "honey_oak_paneling",
-      "furniture_preset": "director_study",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_przesionek_ogrod",
-        "palac_g_korytarz_w",
-        "palac_g_gabinet_belkowy"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_gabinet_belkowy",
-      "code": "GAB-W0",
-      "name": "Gabinet Zachodni (Sufit Belkowy — Przejście do Wieży)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        10.3,
-        0.4,
-        16.5,
-        6.2
-      ],
-      "size_m": [
-        6.2,
-        5.8,
-        3.58
-      ],
-      "world_spawn": [
-        -13.876,
-        -8.089,
-        0.613
-      ],
-      "ceiling_type": "beamed_white",
-      "floor_material": "parquet_oak",
-      "wall_style": "oak_paneling",
       "furniture_preset": "office_secretariat",
       "subjects": [],
       "connected_to": [
-        "palac_g_gabinet_wykusz",
-        "palac_g_korytarz_w",
-        "palac_g_wieza_baza"
+        "palac_g_biblioteka",
+        "palac_g_kl_s0"
       ],
-      "verification": "photo_video_verified"
+      "verification": "blueprint_1_200"
     },
     {
-      "id": "palac_g_wieza_baza",
-      "code": "WIEZA-0",
-      "name": "Przyziemie Wieży Neogotyckiej (Sklepienie Krzyżowe)",
+      "id": "palac_g_kl_s0",
+      "code": "KL-S0",
+      "name": "Klatka Boczna Południowa (Parter)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          34.962,
+          0.858
+        ],
+        [
+          34.929,
+          0.956
+        ],
+        [
+          35.097,
+          0.987
+        ],
+        [
+          35.232,
+          1.117
+        ],
+        [
+          35.209,
+          4.458
+        ],
+        [
+          35.142,
+          4.491
+        ],
+        [
+          35.142,
+          4.589
+        ],
+        [
+          33.344,
+          4.55
+        ],
+        [
+          33.277,
+          4.518
+        ],
+        [
+          33.276,
+          4.289
+        ],
+        [
+          33.342,
+          4.192
+        ],
+        [
+          33.241,
+          4.126
+        ],
+        [
+          33.24,
+          3.963
+        ],
+        [
+          33.307,
+          3.898
+        ],
+        [
+          33.24,
+          3.865
+        ],
+        [
+          33.238,
+          3.67
+        ],
+        [
+          33.338,
+          3.605
+        ],
+        [
+          33.237,
+          3.54
+        ],
+        [
+          33.236,
+          3.377
+        ],
+        [
+          33.336,
+          3.312
+        ],
+        [
+          33.235,
+          3.247
+        ],
+        [
+          33.234,
+          3.117
+        ],
+        [
+          33.334,
+          3.051
+        ],
+        [
+          33.234,
+          2.987
+        ],
+        [
+          33.233,
+          2.856
+        ],
+        [
+          33.333,
+          2.791
+        ],
+        [
+          33.232,
+          2.726
+        ],
+        [
+          33.218,
+          1.133
+        ],
+        [
+          33.319,
+          1.1
+        ],
+        [
+          33.317,
+          0.905
+        ]
+      ],
+      "area_m2": 7.22,
+      "spawn_uv": [
+        34.231,
+        1.843
+      ],
       "local_uv_box": [
-        6.1,
-        0.5,
-        10.0,
-        5.2
+        33.22,
+        0.86,
+        35.23,
+        4.59
       ],
       "size_m": [
-        3.9,
-        4.7,
-        3.58
+        2.01,
+        3.73,
+        2.9
       ],
       "world_spawn": [
-        -19.223,
-        -7.596,
+        6.379,
+        -13.167,
         0.613
       ],
-      "ceiling_type": "cross_vault",
+      "ceiling_type": "flat",
       "floor_material": "stone_tile",
       "wall_style": "plaster_cream",
-      "furniture_preset": "tower_stairs",
+      "furniture_preset": "side_staircase",
       "subjects": [],
       "connected_to": [
-        "palac_g_gabinet_belkowy",
-        "palac_tower_top"
+        "palac_g_s05",
+        "palac_g_sekretariat",
+        "palac_f1_kl_s1"
       ],
-      "verification": "photo_video_verified"
+      "verification": "blueprint_1_200"
     },
     {
       "id": "palac_g_s05",
@@ -386,23 +474,98 @@
       "name": "Sala 5 (Matematyka / Chemia — Sztukateria Sufitu)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          32.78,
+          1.039
+        ],
+        [
+          32.748,
+          1.137
+        ],
+        [
+          32.849,
+          1.169
+        ],
+        [
+          32.851,
+          1.428
+        ],
+        [
+          32.785,
+          1.494
+        ],
+        [
+          32.853,
+          1.656
+        ],
+        [
+          32.881,
+          5.331
+        ],
+        [
+          32.747,
+          5.363
+        ],
+        [
+          32.781,
+          5.461
+        ],
+        [
+          29.855,
+          5.412
+        ],
+        [
+          29.686,
+          5.508
+        ],
+        [
+          26.975,
+          5.481
+        ],
+        [
+          27.009,
+          5.352
+        ],
+        [
+          26.905,
+          5.32
+        ],
+        [
+          26.881,
+          1.13
+        ],
+        [
+          27.087,
+          1.191
+        ],
+        [
+          27.12,
+          1.096
+        ]
+      ],
+      "area_m2": 26.19,
+      "spawn_uv": [
+        29.292,
+        3.284
+      ],
       "local_uv_box": [
-        26.8,
-        0.4,
-        34.4,
-        6.2
+        26.88,
+        1.04,
+        32.88,
+        5.51
       ],
       "size_m": [
-        7.6,
-        5.8,
-        3.58
+        6.0,
+        4.47,
+        2.9
       ],
       "world_spawn": [
-        3.058,
-        -11.098,
+        1.768,
+        -10.884,
         0.613
       ],
-      "ceiling_type": "rococo_stucco",
+      "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_standard",
@@ -415,76 +578,447 @@
         "Przepisy ruchu drogowego T"
       ],
       "connected_to": [
-        "palac_g_przesionek_ogrod",
-        "palac_g_delft",
-        "palac_g_sekretariat"
+        "palac_g_kl_s0",
+        "palac_g_przesionek_ogrod"
       ],
       "verification": "timetable_mapped"
     },
     {
-      "id": "palac_g_sekretariat",
-      "code": "SEKR",
-      "name": "Sekretariat Szkoły (Medaljon Sufitowy)",
+      "id": "palac_g_przesionek_ogrod",
+      "code": "OGROD-0",
+      "name": "Sień Ogrodowa z Kaflami z Delft",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          26.231,
+          1.074
+        ],
+        [
+          26.244,
+          5.488
+        ],
+        [
+          26.034,
+          5.491
+        ],
+        [
+          25.963,
+          5.654
+        ],
+        [
+          24.09,
+          5.657
+        ],
+        [
+          24.058,
+          5.495
+        ],
+        [
+          23.381,
+          5.513
+        ],
+        [
+          23.456,
+          1.089
+        ],
+        [
+          23.868,
+          1.027
+        ],
+        [
+          25.957,
+          1.014
+        ],
+        [
+          26.026,
+          1.076
+        ]
+      ],
+      "area_m2": 12.89,
+      "spawn_uv": [
+        24.867,
+        2.317
+      ],
       "local_uv_box": [
-        34.4,
-        0.4,
-        40.4,
-        6.2
+        23.38,
+        1.01,
+        26.24,
+        5.66
       ],
       "size_m": [
-        6.0,
-        5.8,
-        3.58
+        2.86,
+        4.64,
+        2.9
       ],
       "world_spawn": [
-        9.754,
-        -12.287,
+        -2.758,
+        -11.063,
         0.613
       ],
-      "ceiling_type": "rococo_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "ceiling_type": "flat",
+      "floor_material": "marble_checker",
+      "wall_style": "delft_full_wall",
+      "furniture_preset": "vestibule_delft",
       "subjects": [],
       "connected_to": [
         "palac_g_s05",
-        "palac_g_salon_wsch",
-        "palac_g_biblioteka"
+        "palac_g_gabinet_wykusz",
+        "palac_g_sien",
+        "ext_park_parterre"
       ],
-      "verification": "blueprint_1_200"
+      "verification": "photo_video_verified"
     },
     {
-      "id": "palac_g_biblioteka",
-      "code": "BIBL",
-      "name": "Biblioteka Szkolna (Sufit z Czteroliściem)",
+      "id": "palac_g_gabinet_wykusz",
+      "code": "GAB-DYR",
+      "name": "Gabinet Dyrektora z Wykuszem (Boazeria i Sztukateria)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          21.248,
+          -1.172
+        ],
+        [
+          21.59,
+          -0.555
+        ],
+        [
+          21.588,
+          0.873
+        ],
+        [
+          21.797,
+          1.058
+        ],
+        [
+          22.871,
+          1.055
+        ],
+        [
+          22.837,
+          1.149
+        ],
+        [
+          22.906,
+          1.18
+        ],
+        [
+          22.905,
+          1.275
+        ],
+        [
+          22.836,
+          1.306
+        ],
+        [
+          22.809,
+          5.53
+        ],
+        [
+          22.697,
+          5.666
+        ],
+        [
+          22.59,
+          5.67
+        ],
+        [
+          22.521,
+          5.573
+        ],
+        [
+          20.479,
+          5.621
+        ],
+        [
+          20.398,
+          5.793
+        ],
+        [
+          19.258,
+          5.812
+        ],
+        [
+          19.194,
+          5.714
+        ],
+        [
+          17.226,
+          5.805
+        ],
+        [
+          16.851,
+          5.72
+        ],
+        [
+          17.059,
+          1.195
+        ],
+        [
+          18.122,
+          1.13
+        ],
+        [
+          18.365,
+          0.933
+        ],
+        [
+          18.437,
+          0.646
+        ],
+        [
+          18.335,
+          0.521
+        ],
+        [
+          18.33,
+          -0.535
+        ],
+        [
+          18.715,
+          -1.164
+        ]
+      ],
+      "area_m2": 34.17,
+      "spawn_uv": [
+        19.896,
+        3.074
+      ],
       "local_uv_box": [
-        40.4,
-        0.3,
-        51.4,
-        6.4
+        16.85,
+        -1.17,
+        22.91,
+        5.81
       ],
       "size_m": [
-        11.0,
-        6.1,
-        3.58
+        6.05,
+        6.98,
+        2.9
       ],
       "world_spawn": [
-        18.131,
-        -13.725,
+        -7.52,
+        -9.448,
         0.613
       ],
-      "ceiling_type": "rococo_stucco",
+      "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "library",
+      "wall_style": "honey_oak_paneling",
+      "furniture_preset": "director_study",
       "subjects": [],
       "connected_to": [
-        "palac_g_sekretariat",
-        "palac_g_sala_kominkowa"
+        "palac_g_przesionek_ogrod",
+        "palac_g_gabinet_belkowy",
+        "palac_g_korytarz_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_gabinet_belkowy",
+      "code": "GAB-W0",
+      "name": "Gabinet Zachodni (Sufit Belkowy — Przejście do Wieży)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          10.569,
+          1.348
+        ],
+        [
+          10.669,
+          1.345
+        ],
+        [
+          10.713,
+          1.239
+        ],
+        [
+          10.939,
+          1.304
+        ],
+        [
+          16.21,
+          1.16
+        ],
+        [
+          16.616,
+          1.211
+        ],
+        [
+          16.365,
+          5.776
+        ],
+        [
+          16.265,
+          5.712
+        ],
+        [
+          16.225,
+          5.816
+        ],
+        [
+          10.255,
+          6.023
+        ],
+        [
+          10.153,
+          5.962
+        ]
+      ],
+      "area_m2": 28.66,
+      "spawn_uv": [
+        14.143,
+        3.568
+      ],
+      "local_uv_box": [
+        10.15,
+        1.16,
+        16.62,
+        6.02
+      ],
+      "size_m": [
+        6.46,
+        4.86,
+        2.9
+      ],
+      "world_spawn": [
+        -13.098,
+        -7.955,
+        0.613
+      ],
+      "ceiling_type": "beams",
+      "floor_material": "parquet_oak",
+      "wall_style": "oak_paneling",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_gabinet_wykusz",
+        "palac_g_wieza_baza"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_wieza_baza",
+      "code": "WIEZA-0",
+      "name": "Przyziemie Wieży Neogotyckiej (Sklepienie Krzyżowe)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          8.282,
+          1.538
+        ],
+        [
+          7.971,
+          4.203
+        ],
+        [
+          5.534,
+          4.233
+        ],
+        [
+          5.581,
+          3.343
+        ],
+        [
+          5.523,
+          3.273
+        ],
+        [
+          5.325,
+          3.305
+        ],
+        [
+          5.27,
+          3.201
+        ],
+        [
+          5.228,
+          3.304
+        ],
+        [
+          4.812,
+          3.262
+        ],
+        [
+          4.88,
+          2.472
+        ],
+        [
+          5.333,
+          2.509
+        ],
+        [
+          5.356,
+          2.613
+        ],
+        [
+          5.399,
+          2.51
+        ],
+        [
+          5.697,
+          2.475
+        ],
+        [
+          5.755,
+          1.882
+        ],
+        [
+          5.825,
+          1.846
+        ],
+        [
+          5.742,
+          1.672
+        ],
+        [
+          5.845,
+          1.636
+        ],
+        [
+          5.855,
+          1.531
+        ],
+        [
+          8.153,
+          1.472
+        ],
+        [
+          8.175,
+          1.577
+        ]
+      ],
+      "area_m2": 7.34,
+      "spawn_uv": [
+        6.849,
+        2.856
+      ],
+      "local_uv_box": [
+        4.81,
+        1.47,
+        8.28,
+        4.23
+      ],
+      "size_m": [
+        3.47,
+        2.76,
+        2.9
+      ],
+      "world_spawn": [
+        -20.404,
+        -7.38,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "tower_stairs",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_gabinet_belkowy",
+        "palac_f1_wieza_1"
       ],
       "verification": "photo_video_verified"
     },
@@ -494,74 +1028,1813 @@
       "name": "Wielka Sala Kominkowa z Filarem (Skrzydło Wsch.)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          42.243,
+          5.769
+        ],
+        [
+          42.576,
+          5.796
+        ],
+        [
+          42.744,
+          5.692
+        ],
+        [
+          45.723,
+          5.615
+        ],
+        [
+          45.789,
+          5.712
+        ],
+        [
+          45.923,
+          5.741
+        ],
+        [
+          46.025,
+          5.639
+        ],
+        [
+          46.193,
+          5.6
+        ],
+        [
+          47.233,
+          5.601
+        ],
+        [
+          47.3,
+          5.665
+        ],
+        [
+          47.468,
+          5.66
+        ],
+        [
+          47.536,
+          5.591
+        ],
+        [
+          49.619,
+          5.523
+        ],
+        [
+          50.627,
+          5.556
+        ],
+        [
+          50.539,
+          16.011
+        ],
+        [
+          46.336,
+          16.17
+        ],
+        [
+          44.69,
+          16.153
+        ],
+        [
+          42.88,
+          16.233
+        ],
+        [
+          42.578,
+          16.175
+        ],
+        [
+          42.61,
+          15.62
+        ],
+        [
+          42.543,
+          15.556
+        ],
+        [
+          42.409,
+          15.592
+        ],
+        [
+          42.407,
+          15.102
+        ],
+        [
+          42.508,
+          15.1
+        ],
+        [
+          42.608,
+          14.967
+        ],
+        [
+          42.577,
+          11.487
+        ],
+        [
+          42.51,
+          11.456
+        ],
+        [
+          42.512,
+          11.29
+        ],
+        [
+          42.345,
+          11.228
+        ],
+        [
+          42.146,
+          11.001
+        ],
+        [
+          41.949,
+          10.641
+        ],
+        [
+          41.954,
+          10.208
+        ],
+        [
+          42.125,
+          9.838
+        ],
+        [
+          42.328,
+          9.601
+        ],
+        [
+          42.562,
+          9.528
+        ],
+        [
+          42.595,
+          6.895
+        ],
+        [
+          42.229,
+          6.869
+        ]
+      ],
+      "area_m2": 85.3,
+      "spawn_uv": [
+        47.906,
+        8.232
+      ],
       "local_uv_box": [
-        40.4,
-        6.4,
-        51.4,
-        16.6
+        41.95,
+        5.52,
+        50.63,
+        16.23
       ],
       "size_m": [
-        11.0,
-        10.2,
-        3.58
+        8.68,
+        10.71,
+        2.9
       ],
       "world_spawn": [
-        19.286,
-        -4.941,
+        20.96,
+        -9.269,
         0.613
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "stone_tile",
       "wall_style": "ballroom_pilaster",
       "furniture_preset": "grand_fireplace_hall",
       "subjects": [],
       "connected_to": [
-        "palac_g_salon_wsch",
         "palac_g_biblioteka",
-        "palac_g_s12",
-        "palac_g_s13"
+        "palac_g_salon_wsch",
+        "palac_g_s13",
+        "palac_g_s12"
       ],
       "verification": "photo_video_verified"
     },
     {
-      "id": "palac_g_s12",
-      "code": "12",
-      "name": "Sala 12 (Biologia / Geografia / BHP)",
+      "id": "palac_g_salon_wsch",
+      "code": "SAL-E0",
+      "name": "Salon Narożny ze Sztukaterią (Skrzydło Śr.)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          33.347,
+          5.236
+        ],
+        [
+          33.447,
+          5.27
+        ],
+        [
+          33.48,
+          5.139
+        ],
+        [
+          37.563,
+          5.218
+        ],
+        [
+          39.488,
+          5.176
+        ],
+        [
+          39.52,
+          5.275
+        ],
+        [
+          39.752,
+          5.306
+        ],
+        [
+          40.478,
+          5.797
+        ],
+        [
+          40.645,
+          5.729
+        ],
+        [
+          40.614,
+          10.964
+        ],
+        [
+          40.514,
+          10.999
+        ],
+        [
+          40.513,
+          11.099
+        ],
+        [
+          33.476,
+          10.979
+        ],
+        [
+          33.477,
+          10.879
+        ],
+        [
+          33.378,
+          10.844
+        ]
+      ],
+      "area_m2": 42.13,
+      "spawn_uv": [
+        37.642,
+        8.138
+      ],
       "local_uv_box": [
-        40.4,
-        16.6,
-        45.9,
-        22.2
+        33.35,
+        5.14,
+        40.65,
+        11.1
       ],
       "size_m": [
-        5.5,
-        5.6,
-        3.58
+        7.3,
+        5.96,
+        2.9
       ],
       "world_spawn": [
-        18.231,
-        2.559,
+        10.838,
+        -7.566,
         0.613
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_science",
+      "furniture_preset": "classroom_standard",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sala_kominkowa",
+        "palac_g_delft"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_delft",
+      "code": "DELFT",
+      "name": "Pokój Holenderski (Jadalnia z Kaflami z Delft)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          28.017,
+          6.382
+        ],
+        [
+          28.121,
+          6.414
+        ],
+        [
+          28.154,
+          6.317
+        ],
+        [
+          32.719,
+          6.376
+        ],
+        [
+          32.786,
+          6.442
+        ],
+        [
+          32.783,
+          10.768
+        ],
+        [
+          32.717,
+          10.767
+        ],
+        [
+          32.683,
+          10.866
+        ],
+        [
+          28.148,
+          10.78
+        ],
+        [
+          28.148,
+          10.68
+        ],
+        [
+          28.079,
+          10.647
+        ]
+      ],
+      "area_m2": 21.17,
+      "spawn_uv": [
+        30.519,
+        8.581
+      ],
+      "local_uv_box": [
+        28.02,
+        6.32,
+        32.79,
+        10.87
+      ],
+      "size_m": [
+        4.77,
+        4.55,
+        2.9
+      ],
+      "world_spawn": [
+        3.902,
+        -5.884,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "delft_panel_wall",
+      "furniture_preset": "delft_dining_room",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_salon_wsch",
+        "palac_g_sien"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sien",
+      "code": "HALL-0",
+      "name": "Sień Główna (Wielki Hall Parteru)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          21.018,
+          6.302
+        ],
+        [
+          22.713,
+          6.294
+        ],
+        [
+          22.788,
+          6.225
+        ],
+        [
+          22.793,
+          6.06
+        ],
+        [
+          23.69,
+          6.029
+        ],
+        [
+          23.725,
+          6.094
+        ],
+        [
+          26.313,
+          6.038
+        ],
+        [
+          26.383,
+          6.232
+        ],
+        [
+          27.428,
+          6.19
+        ],
+        [
+          27.494,
+          10.88
+        ],
+        [
+          23.39,
+          11.025
+        ],
+        [
+          23.316,
+          11.263
+        ],
+        [
+          22.974,
+          11.285
+        ],
+        [
+          22.934,
+          11.054
+        ],
+        [
+          20.854,
+          11.176
+        ]
+      ],
+      "area_m2": 31.77,
+      "spawn_uv": [
+        24.854,
+        8.485
+      ],
+      "local_uv_box": [
+        20.85,
+        6.03,
+        27.49,
+        11.29
+      ],
+      "size_m": [
+        6.64,
+        5.26,
+        2.9
+      ],
+      "world_spawn": [
+        -1.692,
+        -4.987,
+        0.613
+      ],
+      "ceiling_type": "beams",
+      "floor_material": "marble_checker",
+      "wall_style": "oak_paneling",
+      "furniture_preset": "grand_vestibule",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_portal",
+        "palac_g_klatka_glowna",
+        "palac_g_przesionek_ogrod",
+        "palac_g_delft",
+        "palac_g_korytarz_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_korytarz_w",
+      "code": "KOR-0W",
+      "name": "Przejście Zachodnie (Parter)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          20.617,
+          6.388
+        ],
+        [
+          20.39,
+          11.211
+        ],
+        [
+          16.79,
+          11.415
+        ],
+        [
+          17.141,
+          6.558
+        ]
+      ],
+      "area_m2": 17.07,
+      "spawn_uv": [
+        18.75,
+        8.148
+      ],
+      "local_uv_box": [
+        16.79,
+        6.39,
+        20.62,
+        11.41
+      ],
+      "size_m": [
+        3.83,
+        5.03,
+        2.9
+      ],
+      "world_spawn": [
+        -7.761,
+        -4.251,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_gabinet_wykusz",
+        "palac_g_sien",
+        "palac_g_klatka_glowna"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_wc_0a",
+      "code": "WC-0A",
+      "name": "Sanitariaty Parteru — Przedsionek Wsch.",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          16.338,
+          10.023
+        ],
+        [
+          16.266,
+          11.422
+        ],
+        [
+          13.524,
+          11.432
+        ],
+        [
+          13.515,
+          10.082
+        ]
+      ],
+      "area_m2": 3.82,
+      "spawn_uv": [
+        15.62,
+        10.707
+      ],
+      "local_uv_box": [
+        13.52,
+        10.02,
+        16.34,
+        11.43
+      ],
+      "size_m": [
+        2.82,
+        1.41,
+        2.9
+      ],
+      "world_spawn": [
+        -10.395,
+        -1.184,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "restroom",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_wc_0c",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_wc_0c",
+      "code": "WC-0C",
+      "name": "Sanitariaty Parteru — Kabiny Wsch.",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          14.755,
+          6.454
+        ],
+        [
+          15.399,
+          6.463
+        ],
+        [
+          15.236,
+          9.848
+        ],
+        [
+          14.53,
+          9.863
+        ],
+        [
+          14.648,
+          6.56
+        ]
+      ],
+      "area_m2": 2.46,
+      "spawn_uv": [
+        15.005,
+        6.851
+      ],
+      "local_uv_box": [
+        14.53,
+        6.45,
+        15.4,
+        9.86
+      ],
+      "size_m": [
+        0.87,
+        3.41,
+        2.9
+      ],
+      "world_spawn": [
+        -11.675,
+        -4.873,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "restroom",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_wc_0a"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_portal",
+      "code": "PORTAL",
+      "name": "Przedsionek Portalu Głównego (E2)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          25.673,
+          11.77
+        ],
+        [
+          25.705,
+          12.792
+        ],
+        [
+          23.709,
+          12.825
+        ],
+        [
+          23.707,
+          12.586
+        ],
+        [
+          23.819,
+          12.443
+        ],
+        [
+          23.814,
+          11.937
+        ],
+        [
+          23.926,
+          11.931
+        ],
+        [
+          24.037,
+          11.824
+        ]
+      ],
+      "area_m2": 1.9,
+      "spawn_uv": [
+        25.174,
+        12.289
+      ],
+      "local_uv_box": [
+        23.71,
+        11.77,
+        25.7,
+        12.82
+      ],
+      "size_m": [
+        2.0,
+        1.05,
+        2.9
+      ],
+      "world_spawn": [
+        -0.712,
+        -1.298,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "marble_checker",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_wc_0b",
+      "code": "WC-0B",
+      "name": "Sanitariaty Parteru — Łazienka Zach.",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          13.194,
+          6.513
+        ],
+        [
+          13.22,
+          11.438
+        ],
+        [
+          11.516,
+          11.498
+        ],
+        [
+          11.315,
+          6.576
+        ]
+      ],
+      "area_m2": 8.83,
+      "spawn_uv": [
+        12.318,
+        10.067
+      ],
+      "local_uv_box": [
+        11.31,
+        6.51,
+        13.22,
+        11.5
+      ],
+      "size_m": [
+        1.91,
+        4.98,
+        2.9
+      ],
+      "world_spawn": [
+        -13.758,
+        -1.237,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "restroom",
+      "subjects": [],
+      "connected_to": [
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_s07",
+      "code": "7",
+      "name": "Sala 7 (Sklepienia Krzyżowe — Matematyka / Angielski)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          9.444,
+          8.521
+        ],
+        [
+          9.52,
+          8.62
+        ],
+        [
+          9.541,
+          8.881
+        ],
+        [
+          9.852,
+          8.95
+        ],
+        [
+          9.969,
+          10.207
+        ],
+        [
+          9.642,
+          10.27
+        ],
+        [
+          9.851,
+          12.23
+        ],
+        [
+          9.279,
+          12.224
+        ],
+        [
+          9.214,
+          12.29
+        ],
+        [
+          9.241,
+          13.174
+        ],
+        [
+          5.658,
+          13.133
+        ],
+        [
+          5.687,
+          13.033
+        ],
+        [
+          5.584,
+          13.001
+        ],
+        [
+          5.105,
+          12.244
+        ],
+        [
+          5.07,
+          11.648
+        ],
+        [
+          4.935,
+          11.616
+        ],
+        [
+          4.75,
+          8.598
+        ],
+        [
+          4.843,
+          8.565
+        ],
+        [
+          4.91,
+          8.629
+        ],
+        [
+          4.937,
+          8.532
+        ],
+        [
+          5.101,
+          8.627
+        ],
+        [
+          5.191,
+          8.529
+        ]
+      ],
+      "area_m2": 21.67,
+      "spawn_uv": [
+        7.223,
+        10.812
+      ],
+      "local_uv_box": [
+        4.75,
+        8.52,
+        9.97,
+        13.17
+      ],
+      "size_m": [
+        5.22,
+        4.65,
+        2.9
+      ],
+      "world_spawn": [
+        -18.644,
+        0.388,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
       "subjects": [
-        "Bezpieczeństwo i higiena pracy T",
-        "Biologia",
-        "Biznes i zarządzanie",
-        "Geografia",
+        "Chemia",
+        "Edukacja zdrowotna",
+        "Język angielski",
+        "Matematyka",
+        "Prace w obiektach małej architektury krajobrazu P",
+        "Pracownia inseminacyjna P"
+      ],
+      "connected_to": [
+        "palac_g_sien_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sklepiona_w",
+      "code": "SKLEP-W",
+      "name": "Komnata Sklepiona Dwupolowo (Skrzydło Zachodnie)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          4.21,
+          8.57
+        ],
+        [
+          4.153,
+          8.699
+        ],
+        [
+          4.219,
+          8.764
+        ],
+        [
+          4.369,
+          11.588
+        ],
+        [
+          4.242,
+          11.689
+        ],
+        [
+          4.259,
+          12.02
+        ],
+        [
+          4.162,
+          12.088
+        ],
+        [
+          4.304,
+          12.252
+        ],
+        [
+          4.437,
+          12.25
+        ],
+        [
+          4.872,
+          12.908
+        ],
+        [
+          4.844,
+          13.041
+        ],
+        [
+          5.019,
+          13.171
+        ],
+        [
+          5.006,
+          13.634
+        ],
+        [
+          5.147,
+          13.765
+        ],
+        [
+          5.206,
+          16.392
+        ],
+        [
+          4.969,
+          16.365
+        ],
+        [
+          4.904,
+          16.432
+        ],
+        [
+          4.913,
+          16.727
+        ],
+        [
+          1.056,
+          16.822
+        ],
+        [
+          1.019,
+          16.723
+        ],
+        [
+          0.751,
+          16.8
+        ],
+        [
+          0.681,
+          13.319
+        ],
+        [
+          0.748,
+          13.317
+        ],
+        [
+          0.845,
+          13.147
+        ],
+        [
+          1.308,
+          13.103
+        ],
+        [
+          1.3,
+          12.635
+        ],
+        [
+          1.233,
+          12.569
+        ],
+        [
+          1.035,
+          12.539
+        ],
+        [
+          1.0,
+          12.44
+        ],
+        [
+          0.969,
+          12.541
+        ],
+        [
+          0.903,
+          12.542
+        ],
+        [
+          0.869,
+          12.442
+        ],
+        [
+          0.672,
+          12.513
+        ],
+        [
+          0.687,
+          8.538
+        ],
+        [
+          0.845,
+          8.637
+        ],
+        [
+          0.908,
+          8.571
+        ]
+      ],
+      "area_m2": 32.45,
+      "spawn_uv": [
+        2.952,
+        14.6
+      ],
+      "local_uv_box": [
+        0.67,
+        8.54,
+        5.21,
+        16.82
+      ],
+      "size_m": [
+        4.53,
+        8.28,
+        2.9
+      ],
+      "world_spawn": [
+        -22.187,
+        4.865,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sien_w"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_g_sien_w",
+      "code": "KOR-W0",
+      "name": "Korytarz Wejściowy E6 (Skrzydło Zachodnie)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          5.552,
+          13.76
+        ],
+        [
+          9.927,
+          13.76
+        ],
+        [
+          9.914,
+          15.21
+        ],
+        [
+          5.709,
+          15.237
+        ],
+        [
+          5.605,
+          15.173
+        ]
+      ],
+      "area_m2": 6.35,
+      "spawn_uv": [
+        9.211,
+        14.47
+      ],
+      "local_uv_box": [
+        5.55,
+        13.76,
+        9.93,
+        15.24
+      ],
+      "size_m": [
+        4.38,
+        1.48,
+        2.9
+      ],
+      "world_spawn": [
+        -16.047,
+        3.642,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_s07",
+        "palac_g_sklepiona_w",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_mag_w0",
+      "code": "MAG-W0",
+      "name": "Magazyn Skrzydła Zachodniego (MAG-W0)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          9.574,
+          15.662
+        ],
+        [
+          9.575,
+          16.755
+        ],
+        [
+          7.128,
+          16.776
+        ],
+        [
+          6.693,
+          16.719
+        ],
+        [
+          6.663,
+          15.68
+        ]
+      ],
+      "area_m2": 3.16,
+      "spawn_uv": [
+        7.674,
+        16.188
+      ],
+      "local_uv_box": [
+        6.66,
+        15.66,
+        9.57,
+        16.78
+      ],
+      "size_m": [
+        2.91,
+        1.11,
+        2.9
+      ],
+      "world_spawn": [
+        -17.26,
+        5.602,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_p_w1"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_p_w1",
+      "code": "P-W1",
+      "name": "Pomieszczenie Skrzydła Zachodniego (P-W1)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          9.383,
+          17.785
+        ],
+        [
+          9.48,
+          22.245
+        ],
+        [
+          6.369,
+          22.314
+        ],
+        [
+          6.238,
+          22.419
+        ],
+        [
+          5.866,
+          22.34
+        ],
+        [
+          5.024,
+          22.422
+        ],
+        [
+          4.945,
+          17.838
+        ]
+      ],
+      "area_m2": 20.01,
+      "spawn_uv": [
+        7.24,
+        19.935
+      ],
+      "local_uv_box": [
+        4.95,
+        17.79,
+        9.48,
+        22.42
+      ],
+      "size_m": [
+        4.54,
+        4.64,
+        2.9
+      ],
+      "world_spawn": [
+        -17.032,
+        9.367,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_mag_w0",
+        "palac_g_schody_w"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_sklep_w2",
+      "code": "SKLEP-W2",
+      "name": "Komnata ze Sklepieniem Krzyżowym (SKLEP-W2)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          1.15,
+          17.92
+        ],
+        [
+          3.896,
+          17.843
+        ],
+        [
+          3.927,
+          18.992
+        ],
+        [
+          4.029,
+          19.02
+        ],
+        [
+          4.074,
+          19.446
+        ],
+        [
+          4.087,
+          21.486
+        ],
+        [
+          3.952,
+          21.527
+        ],
+        [
+          3.998,
+          22.087
+        ],
+        [
+          3.896,
+          22.126
+        ],
+        [
+          4.001,
+          22.252
+        ],
+        [
+          3.971,
+          22.453
+        ],
+        [
+          1.166,
+          22.59
+        ],
+        [
+          1.19,
+          21.722
+        ],
+        [
+          1.085,
+          21.595
+        ],
+        [
+          1.038,
+          18.96
+        ],
+        [
+          1.206,
+          18.885
+        ],
+        [
+          1.137,
+          18.822
+        ]
+      ],
+      "area_m2": 13.5,
+      "spawn_uv": [
+        2.548,
+        19.587
+      ],
+      "local_uv_box": [
+        1.04,
+        17.84,
+        4.09,
+        22.59
+      ],
+      "size_m": [
+        3.05,
+        4.75,
+        2.9
+      ],
+      "world_spawn": [
+        -21.712,
+        9.845,
+        0.613
+      ],
+      "ceiling_type": "cross_vault",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_p_w2"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_p_w2",
+      "code": "P-W2",
+      "name": "Pomieszczenie z Łękami Sklepiennymi (P-W2)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          4.127,
+          23.441
+        ],
+        [
+          4.124,
+          25.12
+        ],
+        [
+          1.188,
+          25.3
+        ],
+        [
+          1.176,
+          23.624
+        ]
+      ],
+      "area_m2": 4.94,
+      "spawn_uv": [
+        3.284,
+        24.332
+      ],
+      "local_uv_box": [
+        1.18,
+        23.44,
+        4.13,
+        25.3
+      ],
+      "size_m": [
+        2.95,
+        1.86,
+        2.9
+      ],
+      "world_spawn": [
+        -20.157,
+        14.388,
+        0.613
+      ],
+      "ceiling_type": "vault_arches",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_sklep_w2",
+        "palac_g_schody_w"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_p_w3",
+      "code": "P-W3",
+      "name": "Pomieszczenie z Łękami Sklepiennymi (P-W3)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          4.128,
+          25.356
+        ],
+        [
+          4.169,
+          28.348
+        ],
+        [
+          1.313,
+          28.496
+        ],
+        [
+          1.277,
+          28.397
+        ],
+        [
+          1.174,
+          28.469
+        ],
+        [
+          1.196,
+          26.95
+        ],
+        [
+          1.092,
+          26.922
+        ],
+        [
+          1.12,
+          25.472
+        ],
+        [
+          4.023,
+          25.295
+        ]
+      ],
+      "area_m2": 9.14,
+      "spawn_uv": [
+        2.656,
+        26.833
+      ],
+      "local_uv_box": [
+        1.09,
+        25.3,
+        4.17,
+        28.5
+      ],
+      "size_m": [
+        3.08,
+        3.2,
+        2.9
+      ],
+      "world_spawn": [
+        -20.338,
+        16.961,
+        0.613
+      ],
+      "ceiling_type": "vault_arches",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_s08"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_schody_w",
+      "code": "SCHODY-W",
+      "name": "Klatka Schodowa Skrzydła Zachodniego",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          5.081,
+          23.382
+        ],
+        [
+          9.5,
+          23.229
+        ],
+        [
+          9.484,
+          24.036
+        ],
+        [
+          9.58,
+          24.104
+        ],
+        [
+          9.686,
+          27.19
+        ],
+        [
+          9.634,
+          27.397
+        ],
+        [
+          9.662,
+          28.194
+        ],
+        [
+          5.104,
+          28.302
+        ],
+        [
+          5.089,
+          27.136
+        ],
+        [
+          5.155,
+          26.927
+        ],
+        [
+          5.083,
+          26.76
+        ],
+        [
+          5.096,
+          25.636
+        ],
+        [
+          5.163,
+          25.564
+        ],
+        [
+          5.094,
+          25.534
+        ],
+        [
+          5.09,
+          25.331
+        ],
+        [
+          5.157,
+          25.259
+        ],
+        [
+          5.088,
+          25.229
+        ],
+        [
+          5.083,
+          25.027
+        ],
+        [
+          5.151,
+          24.989
+        ]
+      ],
+      "area_m2": 22.3,
+      "spawn_uv": [
+        7.43,
+        25.652
+      ],
+      "local_uv_box": [
+        5.08,
+        23.23,
+        9.69,
+        28.3
+      ],
+      "size_m": [
+        4.6,
+        5.07,
+        2.9
+      ],
+      "world_spawn": [
+        -15.844,
+        14.963,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "side_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_p_w1",
+        "palac_g_p_w2",
+        "palac_g_s08",
+        "palac_g_wiatr_w",
+        "palac_f1_schody_w"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_wiatr_w",
+      "code": "WIATR-W",
+      "name": "Wiatrołap Wykusza Zachodniego (E8)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          10.734,
+          24.248
+        ],
+        [
+          11.16,
+          24.664
+        ],
+        [
+          11.171,
+          26.717
+        ],
+        [
+          10.757,
+          27.104
+        ],
+        [
+          9.836,
+          27.087
+        ],
+        [
+          9.739,
+          24.208
+        ]
+      ],
+      "area_m2": 3.78,
+      "spawn_uv": [
+        10.45,
+        25.021
+      ],
+      "local_uv_box": [
+        9.74,
+        24.21,
+        11.17,
+        27.1
+      ],
+      "size_m": [
+        1.43,
+        2.9,
+        2.9
+      ],
+      "world_spawn": [
+        -12.981,
+        13.813,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_schody_w",
+        "ext_courtyard"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_s08",
+      "code": "8",
+      "name": "Sala 8 (Diagnostyka wet. / Historia / Polski)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          9.702,
+          29.138
+        ],
+        [
+          9.584,
+          33.861
+        ],
+        [
+          2.157,
+          33.906
+        ],
+        [
+          2.122,
+          34.62
+        ],
+        [
+          1.102,
+          34.639
+        ],
+        [
+          1.096,
+          30.257
+        ],
+        [
+          0.956,
+          30.195
+        ],
+        [
+          0.955,
+          30.128
+        ],
+        [
+          1.093,
+          30.055
+        ],
+        [
+          1.118,
+          29.448
+        ],
+        [
+          4.765,
+          29.28
+        ],
+        [
+          4.8,
+          29.416
+        ],
+        [
+          5.593,
+          29.383
+        ],
+        [
+          5.695,
+          29.172
+        ],
+        [
+          5.728,
+          28.859
+        ],
+        [
+          8.763,
+          28.764
+        ],
+        [
+          8.763,
+          29.114
+        ]
+      ],
+      "area_m2": 41.28,
+      "spawn_uv": [
+        7.305,
+        31.317
+      ],
+      "local_uv_box": [
+        0.95,
+        28.76,
+        9.7,
+        34.64
+      ],
+      "size_m": [
+        8.75,
+        5.88,
+        2.9
+      ],
+      "world_spawn": [
+        -14.977,
+        20.562,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Diagnostyka weterynaryjna T",
+        "Edukacja dla bezpieczeństwa",
         "Historia",
         "Język polski",
-        "Kultura zawodu T",
         "Zajęcia z wychowawcą"
       ],
       "connected_to": [
-        "palac_g_sala_kominkowa",
-        "palac_g_schody_e"
+        "palac_g_schody_w",
+        "palac_g_p_w3"
       ],
       "verification": "timetable_mapped"
     },
@@ -571,23 +2844,46 @@
       "name": "Sala 13 (Pracownia Zootechniczna i Hodowli)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          46.271,
+          16.959
+        ],
+        [
+          50.505,
+          16.837
+        ],
+        [
+          50.533,
+          19.377
+        ],
+        [
+          46.276,
+          19.482
+        ]
+      ],
+      "area_m2": 10.75,
+      "spawn_uv": [
+        47.851,
+        18.162
+      ],
       "local_uv_box": [
-        45.9,
-        16.6,
-        51.4,
-        22.2
+        46.27,
+        16.84,
+        50.53,
+        19.48
       ],
       "size_m": [
-        5.5,
-        5.6,
-        3.58
+        4.26,
+        2.64,
+        2.9
       ],
       "world_spawn": [
-        23.646,
-        1.597,
+        22.643,
+        0.518,
         0.613
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_vet",
@@ -604,9 +2900,353 @@
       ],
       "connected_to": [
         "palac_g_sala_kominkowa",
+        "palac_g_s12",
+        "palac_g_13a"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_g_13a",
+      "code": "13A",
+      "name": "Sala 13A (Zaplecze Pracowni Zootechnicznej)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          50.533,
+          19.542
+        ],
+        [
+          50.523,
+          21.689
+        ],
+        [
+          47.949,
+          21.775
+        ],
+        [
+          46.813,
+          21.733
+        ],
+        [
+          46.311,
+          21.776
+        ],
+        [
+          46.244,
+          21.712
+        ],
+        [
+          46.276,
+          19.679
+        ]
+      ],
+      "area_m2": 9.09,
+      "spawn_uv": [
+        47.984,
+        20.689
+      ],
+      "local_uv_box": [
+        46.24,
+        19.54,
+        50.53,
+        21.78
+      ],
+      "size_m": [
+        4.29,
+        2.23,
+        2.9
+      ],
+      "world_spawn": [
+        23.216,
+        2.983,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_p_e1",
+        "palac_g_s13"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_s12",
+      "code": "12",
+      "name": "Sala 12 (Biologia / Geografia / BHP)",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          41.378,
+          16.984
+        ],
+        [
+          45.632,
+          16.944
+        ],
+        [
+          45.608,
+          20.677
+        ],
+        [
+          45.307,
+          21.011
+        ],
+        [
+          45.307,
+          21.077
+        ],
+        [
+          45.475,
+          21.171
+        ],
+        [
+          45.508,
+          21.334
+        ],
+        [
+          45.174,
+          21.669
+        ],
+        [
+          45.074,
+          21.671
+        ],
+        [
+          44.839,
+          21.447
+        ],
+        [
+          44.539,
+          21.813
+        ],
+        [
+          41.357,
+          21.85
+        ]
+      ],
+      "area_m2": 20.28,
+      "spawn_uv": [
+        43.494,
+        19.222
+      ],
+      "local_uv_box": [
+        41.36,
+        16.94,
+        45.63,
+        21.85
+      ],
+      "size_m": [
+        4.27,
+        4.91,
+        2.9
+      ],
+      "world_spawn": [
+        18.539,
+        2.324,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_science",
+      "subjects": [
+        "Bezpieczeństwo i higiena pracy T",
+        "Biologia",
+        "Biznes i zarządzanie",
+        "Geografia",
+        "Historia",
+        "Język polski",
+        "Kultura zawodu T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_g_sala_kominkowa",
+        "palac_g_s13",
         "palac_g_schody_e"
       ],
       "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_g_p_e1",
+      "code": "P-E1",
+      "name": "Pomieszczenie Wschodnie P-E1",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          50.552,
+          22.416
+        ],
+        [
+          50.537,
+          25.389
+        ],
+        [
+          50.27,
+          25.393
+        ],
+        [
+          50.172,
+          25.097
+        ],
+        [
+          47.01,
+          25.111
+        ],
+        [
+          47.013,
+          22.517
+        ]
+      ],
+      "area_m2": 9.41,
+      "spawn_uv": [
+        49.078,
+        23.762
+      ],
+      "local_uv_box": [
+        47.01,
+        22.42,
+        50.55,
+        25.39
+      ],
+      "size_m": [
+        3.54,
+        2.98,
+        2.9
+      ],
+      "world_spawn": [
+        24.831,
+        5.817,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_13a",
+        "palac_g_p_e2"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_g_p_e2",
+      "code": "P-E2",
+      "name": "Pomieszczenie Wschodnie P-E2",
+      "building": "palac",
+      "floor": 0,
+      "polygon_uv": [
+        [
+          51.199,
+          26.074
+        ],
+        [
+          51.196,
+          26.966
+        ],
+        [
+          50.298,
+          27.043
+        ],
+        [
+          50.298,
+          26.977
+        ],
+        [
+          50.199,
+          26.945
+        ],
+        [
+          50.032,
+          27.046
+        ],
+        [
+          50.032,
+          27.244
+        ],
+        [
+          47.906,
+          27.302
+        ],
+        [
+          47.009,
+          27.246
+        ],
+        [
+          47.01,
+          25.374
+        ],
+        [
+          47.077,
+          25.307
+        ],
+        [
+          50.171,
+          25.263
+        ],
+        [
+          50.171,
+          25.329
+        ],
+        [
+          50.037,
+          25.397
+        ],
+        [
+          50.035,
+          26.123
+        ],
+        [
+          50.234,
+          26.219
+        ],
+        [
+          50.301,
+          26.119
+        ],
+        [
+          50.8,
+          26.046
+        ]
+      ],
+      "area_m2": 7.07,
+      "spawn_uv": [
+        49.037,
+        26.267
+      ],
+      "local_uv_box": [
+        47.01,
+        25.26,
+        51.2,
+        27.3
+      ],
+      "size_m": [
+        4.19,
+        2.04,
+        2.9
+      ],
+      "world_spawn": [
+        25.229,
+        8.29,
+        0.613
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_g_schody_e",
+        "palac_g_sklepiona_e",
+        "palac_g_p_e1"
+      ],
+      "verification": "blueprint_1_200"
     },
     {
       "id": "palac_g_schody_e",
@@ -614,72 +3254,141 @@
       "name": "Klatka Schodowa Skrzydła Wschodniego",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          46.311,
+          23.383
+        ],
+        [
+          46.311,
+          23.974
+        ],
+        [
+          46.211,
+          24.008
+        ],
+        [
+          46.278,
+          24.073
+        ],
+        [
+          46.278,
+          24.401
+        ],
+        [
+          46.211,
+          24.435
+        ],
+        [
+          46.278,
+          24.467
+        ],
+        [
+          46.278,
+          24.729
+        ],
+        [
+          46.211,
+          24.796
+        ],
+        [
+          46.278,
+          24.827
+        ],
+        [
+          46.311,
+          25.089
+        ],
+        [
+          46.278,
+          27.256
+        ],
+        [
+          41.365,
+          27.31
+        ],
+        [
+          41.392,
+          22.601
+        ],
+        [
+          45.142,
+          22.521
+        ],
+        [
+          45.175,
+          22.618
+        ],
+        [
+          45.276,
+          22.551
+        ],
+        [
+          45.409,
+          22.646
+        ],
+        [
+          45.476,
+          22.842
+        ],
+        [
+          45.61,
+          22.806
+        ],
+        [
+          45.777,
+          22.934
+        ],
+        [
+          45.777,
+          23.065
+        ],
+        [
+          45.978,
+          23.094
+        ],
+        [
+          46.144,
+          23.255
+        ],
+        [
+          46.178,
+          23.386
+        ]
+      ],
+      "area_m2": 22.77,
+      "spawn_uv": [
+        43.808,
+        24.904
+      ],
       "local_uv_box": [
-        40.4,
-        22.2,
-        51.4,
-        27.6
+        41.37,
+        22.52,
+        46.31,
+        27.31
       ],
       "size_m": [
-        11.0,
-        5.4,
-        3.58
+        4.95,
+        4.79,
+        2.9
       ],
       "world_spawn": [
-        19.26,
-        8.064,
+        19.842,
+        7.863,
         0.613
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "stone_tile",
       "wall_style": "plaster_cream",
       "furniture_preset": "side_staircase",
       "subjects": [],
       "connected_to": [
         "palac_g_s12",
-        "palac_g_s13",
-        "palac_g_s14",
-        "palac_g_sklepiona_e",
+        "palac_g_p_e2",
         "palac_f1_schody_e",
         "ext_courtyard"
       ],
       "verification": "blueprint_1_200"
-    },
-    {
-      "id": "palac_g_s14",
-      "code": "14",
-      "name": "Sala 14 (Sklepiona Trójprzęsłowo — Matematyka)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        40.4,
-        27.6,
-        45.6,
-        34.9
-      ],
-      "size_m": [
-        5.2,
-        7.3,
-        3.58
-      ],
-      "world_spawn": [
-        20.156,
-        14.252,
-        0.613
-      ],
-      "ceiling_type": "cross_vault",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
-      "subjects": [
-        "Matematyka",
-        "Zajęcia z wychowawcą"
-      ],
-      "connected_to": [
-        "palac_g_schody_e",
-        "palac_g_sklepiona_e"
-      ],
-      "verification": "photo_video_verified"
     },
     {
       "id": "palac_g_sklepiona_e",
@@ -687,20 +3396,103 @@
       "name": "Komnata ze Sklepieniem Krzyżowym (Narożnik NE)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          45.413,
+          28.021
+        ],
+        [
+          50.562,
+          28.03
+        ],
+        [
+          50.561,
+          28.624
+        ],
+        [
+          50.462,
+          28.724
+        ],
+        [
+          50.561,
+          28.756
+        ],
+        [
+          50.56,
+          30.011
+        ],
+        [
+          50.493,
+          30.078
+        ],
+        [
+          50.592,
+          30.242
+        ],
+        [
+          50.588,
+          33.119
+        ],
+        [
+          50.489,
+          33.186
+        ],
+        [
+          50.588,
+          33.251
+        ],
+        [
+          50.586,
+          34.112
+        ],
+        [
+          45.414,
+          34.097
+        ],
+        [
+          45.415,
+          33.24
+        ],
+        [
+          45.482,
+          33.174
+        ],
+        [
+          45.415,
+          33.141
+        ],
+        [
+          45.381,
+          28.874
+        ],
+        [
+          45.514,
+          28.807
+        ],
+        [
+          45.414,
+          28.677
+        ]
+      ],
+      "area_m2": 31.43,
+      "spawn_uv": [
+        48.004,
+        30.624
+      ],
       "local_uv_box": [
-        45.6,
-        27.6,
-        51.4,
-        34.9
+        45.38,
+        28.02,
+        50.59,
+        34.11
       ],
       "size_m": [
-        5.8,
-        7.3,
-        3.58
+        5.21,
+        6.09,
+        2.9
       ],
       "world_spawn": [
-        25.572,
-        13.29,
+        24.974,
+        12.761,
         0.613
       ],
       "ceiling_type": "cross_vault",
@@ -709,471 +3501,448 @@
       "furniture_preset": "office_secretariat",
       "subjects": [],
       "connected_to": [
-        "palac_g_schody_e",
+        "palac_g_p_e2",
         "palac_g_s14"
       ],
       "verification": "photo_video_verified"
     },
     {
-      "id": "palac_g_s07",
-      "code": "7",
-      "name": "Sala 7 (Sklepienia Krzyżowe — Matematyka / Angielski)",
+      "id": "palac_g_s14",
+      "code": "14",
+      "name": "Sala 14 (Sufit Kasetonowy — Matematyka)",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          41.367,
+          28.062
+        ],
+        [
+          44.581,
+          28.033
+        ],
+        [
+          44.581,
+          28.295
+        ],
+        [
+          44.481,
+          28.362
+        ],
+        [
+          44.581,
+          28.426
+        ],
+        [
+          44.582,
+          29.572
+        ],
+        [
+          44.516,
+          29.605
+        ],
+        [
+          44.583,
+          29.67
+        ],
+        [
+          44.583,
+          30.161
+        ],
+        [
+          44.516,
+          30.195
+        ],
+        [
+          44.583,
+          30.227
+        ],
+        [
+          44.584,
+          31.636
+        ],
+        [
+          44.518,
+          31.67
+        ],
+        [
+          44.584,
+          31.735
+        ],
+        [
+          44.584,
+          32.161
+        ],
+        [
+          44.518,
+          32.228
+        ],
+        [
+          44.584,
+          32.26
+        ],
+        [
+          44.584,
+          33.41
+        ],
+        [
+          44.518,
+          33.444
+        ],
+        [
+          44.584,
+          33.476
+        ],
+        [
+          44.55,
+          34.135
+        ],
+        [
+          41.41,
+          34.107
+        ],
+        [
+          41.409,
+          33.549
+        ],
+        [
+          41.477,
+          33.482
+        ],
+        [
+          41.376,
+          33.419
+        ],
+        [
+          41.374,
+          32.306
+        ],
+        [
+          41.442,
+          32.272
+        ],
+        [
+          41.374,
+          32.208
+        ],
+        [
+          41.373,
+          31.49
+        ],
+        [
+          41.003,
+          31.4
+        ],
+        [
+          41.002,
+          30.65
+        ],
+        [
+          41.372,
+          30.576
+        ],
+        [
+          41.371,
+          30.314
+        ],
+        [
+          41.472,
+          30.247
+        ],
+        [
+          41.371,
+          30.184
+        ],
+        [
+          41.37,
+          29.727
+        ],
+        [
+          41.471,
+          29.659
+        ],
+        [
+          41.37,
+          29.596
+        ]
+      ],
+      "area_m2": 19.73,
+      "spawn_uv": [
+        42.949,
+        31.035
+      ],
       "local_uv_box": [
-        0.2,
-        7.8,
-        10.3,
-        15.6
+        41.0,
+        28.03,
+        44.58,
+        34.13
       ],
       "size_m": [
-        10.1,
-        7.8,
-        3.58
+        3.58,
+        6.1,
+        2.9
       ],
       "world_spawn": [
-        -20.431,
-        1.607,
+        20.069,
+        14.05,
         0.613
       ],
-      "ceiling_type": "cross_vault",
+      "ceiling_type": "ribbed_panels",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_standard",
       "subjects": [
-        "Chemia",
-        "Edukacja zdrowotna",
-        "Język angielski",
         "Matematyka",
-        "Prace w obiektach małej architektury krajobrazu P",
-        "Pracownia inseminacyjna P"
+        "Zajęcia z wychowawcą"
       ],
       "connected_to": [
-        "palac_g_wc_parter",
-        "palac_g_sien_w"
+        "palac_g_sklepiona_e"
       ],
       "verification": "photo_video_verified"
     },
     {
-      "id": "palac_g_sien_w",
-      "code": "KOR-W0",
-      "name": "Sień Przelotowa Skrzydła Zachodniego",
+      "id": "palac_g_klatka_glowna",
+      "code": "SCHODY-G",
+      "name": "Reprezentacyjna Marmurowa Klatka Schodowa",
       "building": "palac",
       "floor": 0,
+      "polygon_uv": [
+        [
+          22.747,
+          11.905
+        ],
+        [
+          22.748,
+          12.141
+        ],
+        [
+          22.671,
+          12.181
+        ],
+        [
+          22.749,
+          12.243
+        ],
+        [
+          22.749,
+          12.481
+        ],
+        [
+          22.672,
+          12.522
+        ],
+        [
+          22.75,
+          12.55
+        ],
+        [
+          22.672,
+          12.762
+        ],
+        [
+          22.75,
+          12.791
+        ],
+        [
+          22.748,
+          13.138
+        ],
+        [
+          22.669,
+          13.215
+        ],
+        [
+          22.747,
+          13.243
+        ],
+        [
+          22.743,
+          13.455
+        ],
+        [
+          22.406,
+          14.104
+        ],
+        [
+          22.245,
+          14.157
+        ],
+        [
+          22.237,
+          14.307
+        ],
+        [
+          22.109,
+          14.469
+        ],
+        [
+          21.578,
+          14.851
+        ],
+        [
+          21.528,
+          15.043
+        ],
+        [
+          21.412,
+          15.05
+        ],
+        [
+          21.303,
+          14.942
+        ],
+        [
+          21.033,
+          14.991
+        ],
+        [
+          20.875,
+          15.108
+        ],
+        [
+          20.384,
+          15.152
+        ],
+        [
+          20.349,
+          15.078
+        ],
+        [
+          19.79,
+          15.038
+        ],
+        [
+          19.718,
+          14.891
+        ],
+        [
+          19.569,
+          14.924
+        ],
+        [
+          19.422,
+          14.739
+        ],
+        [
+          19.165,
+          14.695
+        ],
+        [
+          19.017,
+          14.548
+        ],
+        [
+          19.017,
+          14.441
+        ],
+        [
+          18.76,
+          14.293
+        ],
+        [
+          18.61,
+          13.913
+        ],
+        [
+          18.612,
+          12.229
+        ],
+        [
+          20.369,
+          12.085
+        ],
+        [
+          20.398,
+          12.658
+        ],
+        [
+          20.319,
+          12.73
+        ],
+        [
+          20.435,
+          12.758
+        ],
+        [
+          20.39,
+          13.138
+        ],
+        [
+          20.819,
+          13.149
+        ],
+        [
+          20.899,
+          13.039
+        ],
+        [
+          20.823,
+          12.94
+        ],
+        [
+          20.903,
+          12.831
+        ],
+        [
+          20.827,
+          12.698
+        ],
+        [
+          20.906,
+          12.624
+        ],
+        [
+          20.789,
+          12.598
+        ],
+        [
+          20.792,
+          12.393
+        ],
+        [
+          20.91,
+          12.317
+        ],
+        [
+          20.833,
+          12.288
+        ],
+        [
+          20.836,
+          12.051
+        ]
+      ],
+      "area_m2": 10.45,
+      "spawn_uv": [
+        20.526,
+        14.122
+      ],
       "local_uv_box": [
-        0.2,
-        15.6,
-        10.3,
-        18.8
+        18.61,
+        11.9,
+        22.75,
+        15.15
       ],
       "size_m": [
-        10.1,
-        3.2,
-        3.58
+        4.14,
+        3.25,
+        2.9
       ],
       "world_spawn": [
-        -19.469,
-        7.022,
+        -4.967,
+        1.32,
         0.613
       ],
-      "ceiling_type": "cross_vault",
-      "floor_material": "stone_tile",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "ceiling_type": "flat",
+      "floor_material": "marble_white",
+      "wall_style": "marble_plaster",
+      "furniture_preset": "grand_staircase",
       "subjects": [],
       "connected_to": [
-        "palac_g_s07",
-        "palac_g_sklepiona_w",
-        "palac_g_schody_w"
-      ],
-      "verification": "blueprint_1_200"
-    },
-    {
-      "id": "palac_g_sklepiona_w",
-      "code": "SKLEP-W",
-      "name": "Komnata Sklepiona (Skrzydło Zachodnie)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        0.2,
-        18.8,
-        10.3,
-        24.0
-      ],
-      "size_m": [
-        10.1,
-        5.2,
-        3.58
-      ],
-      "world_spawn": [
-        -18.735,
-        11.158,
-        0.613
-      ],
-      "ceiling_type": "cross_vault",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien_w",
-        "palac_g_schody_w"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_g_schody_w",
-      "code": "SCHODY-W",
-      "name": "Klatka Schodowa Skrzydła Zachodniego (z Wykuszem)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        0.2,
-        24.0,
-        10.3,
-        29.6
-      ],
-      "size_m": [
-        10.1,
-        5.6,
-        3.58
-      ],
-      "world_spawn": [
-        -15.476,
-        16.063,
-        0.613
-      ],
-      "ceiling_type": "flat_plaster",
-      "floor_material": "stone_tile",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "side_staircase",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_sien_w",
-        "palac_g_sklepiona_w",
-        "palac_g_s08",
-        "palac_f1_schody_w",
+        "palac_g_sien",
+        "palac_g_korytarz_w",
+        "palac_f1_schody_g1",
         "ext_courtyard"
-      ],
-      "verification": "blueprint_1_200"
-    },
-    {
-      "id": "palac_g_s08",
-      "code": "8",
-      "name": "Sala 8 (Diagnostyka wet. / Historia / Polski)",
-      "building": "palac",
-      "floor": 0,
-      "local_uv_box": [
-        0.2,
-        29.6,
-        10.3,
-        34.8
-      ],
-      "size_m": [
-        10.1,
-        5.2,
-        3.58
-      ],
-      "world_spawn": [
-        -16.845,
-        21.791,
-        0.613
-      ],
-      "ceiling_type": "cross_vault",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
-      "subjects": [
-        "Diagnostyka weterynaryjna T",
-        "Edukacja dla bezpieczeństwa",
-        "Historia",
-        "Język polski",
-        "Zajęcia z wychowawcą"
-      ],
-      "connected_to": [
-        "palac_g_schody_w"
-      ],
-      "verification": "timetable_mapped"
-    },
-    {
-      "id": "palac_f1_hall",
-      "code": "HALL-1",
-      "name": "Wielki Hall Piętra (Galeria Reprezentacyjna)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        10.3,
-        6.2,
-        28.6,
-        12.1
-      ],
-      "size_m": [
-        18.3,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        -1.915,
-        -4.221,
-        4.413
-      ],
-      "ceiling_type": "flat_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "grand_hall_f1",
-      "subjects": [],
-      "connected_to": [
-        "palac_g_klatka_glowna",
-        "palac_f1_historyczna",
-        "palac_f1_s15",
-        "palac_f1_s16",
-        "palac_f1_s18",
-        "palac_f1_s20"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_f1_historyczna",
-      "code": "HIST",
-      "name": "Sala Historyczna (Salon Neorokokowy z Wykuszem)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        14.4,
-        0.3,
-        26.8,
-        6.2
-      ],
-      "size_m": [
-        12.4,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        -7.374,
-        -10.361,
-        4.413
-      ],
-      "ceiling_type": "coffered_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "sala_historyczna",
-      "furniture_preset": "sala_historyczna",
-      "subjects": [],
-      "connected_to": [
-        "palac_f1_hall",
-        "palac_f1_s15",
-        "palac_f1_s16"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_f1_s16",
-      "code": "16",
-      "name": "Sala 16 (Historia / Edukacja Obywatelska)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        10.3,
-        0.3,
-        14.4,
-        6.2
-      ],
-      "size_m": [
-        4.1,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        -14.919,
-        -7.954,
-        4.413
-      ],
-      "ceiling_type": "rococo_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
-      "subjects": [
-        "Biznes i zarządzanie",
-        "Chów i hodowla zwierząt T",
-        "Edukacja obywatelska",
-        "Historia",
-        "Język polski",
-        "Rozród i inseminacja zwierząt T",
-        "Zajęcia z wychowawcą"
-      ],
-      "connected_to": [
-        "palac_f1_hall",
-        "palac_f1_historyczna",
-        "palac_f1_s20"
-      ],
-      "verification": "timetable_mapped"
-    },
-    {
-      "id": "palac_f1_s15",
-      "code": "15",
-      "name": "Sala 15 (Biologia / Higiena Zwierząt)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        26.8,
-        0.3,
-        33.4,
-        6.2
-      ],
-      "size_m": [
-        6.6,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        2.557,
-        -11.059,
-        4.413
-      ],
-      "ceiling_type": "flat_plaster",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_science",
-      "subjects": [
-        "Biologia",
-        "Higiena zwierząt rzeźnych T",
-        "Zajęcia z wychowawcą"
-      ],
-      "connected_to": [
-        "palac_f1_hall",
-        "palac_f1_historyczna",
-        "palac_f1_s17",
-        "palac_f1_s18"
-      ],
-      "verification": "timetable_mapped"
-    },
-    {
-      "id": "palac_f1_s17",
-      "code": "17",
-      "name": "Sala 17 (Pracownia Chemiczna z Dygestorium)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        33.4,
-        0.3,
-        40.4,
-        6.2
-      ],
-      "size_m": [
-        7.0,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        9.253,
-        -12.249,
-        4.413
-      ],
-      "ceiling_type": "flat_plaster",
-      "floor_material": "tile_modern",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_chemistry",
-      "subjects": [
-        "Biznes i zarządzanie",
-        "Chemia",
-        "Edukacja zdrowotna",
-        "Fizyka",
-        "Planowanie i nadzorowanie produkcji roślinnej T",
-        "Produkcja roślinna T",
-        "Zajęcia z wychowawcą"
-      ],
-      "connected_to": [
-        "palac_f1_s15",
-        "palac_f1_s24",
-        "palac_f1_s23"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_f1_s18",
-      "code": "18",
-      "name": "Sala 18 (Język Polski / Hodowla Koni)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        28.6,
-        6.2,
-        33.4,
-        12.1
-      ],
-      "size_m": [
-        4.8,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        4.476,
-        -5.408,
-        4.413
-      ],
-      "ceiling_type": "flat_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
-      "subjects": [
-        "Chów i hodowla koni T",
-        "Chów i hodowla zwierząt T",
-        "Edukacja zdrowotna",
-        "Język polski",
-        "Matematyka",
-        "Pracownia organizacji produkcji roślinnej P",
-        "Pracownia organizacji produkcji zwierzęcej P",
-        "Rozród i inseminacja zwierząt T"
-      ],
-      "connected_to": [
-        "palac_f1_hall",
-        "palac_f1_s15",
-        "palac_f1_s24"
-      ],
-      "verification": "photo_video_verified"
-    },
-    {
-      "id": "palac_f1_s24",
-      "code": "24",
-      "name": "Sala 24 (Salon Sztukateryjny / Anatomia i Fizjologia)",
-      "building": "palac",
-      "floor": 1,
-      "local_uv_box": [
-        33.4,
-        6.2,
-        40.4,
-        12.1
-      ],
-      "size_m": [
-        7.0,
-        5.9,
-        3.6
-      ],
-      "world_spawn": [
-        10.285,
-        -6.44,
-        4.413
-      ],
-      "ceiling_type": "rococo_stucco",
-      "floor_material": "parquet_oak",
-      "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
-      "subjects": [
-        "Administracja weterynaryjna T",
-        "Analityka weterynaryjna T",
-        "Anatomia i fizjologia zwierząt T",
-        "Choroby i pielęgnacja zwierząt T",
-        "Język angielski",
-        "Język polski",
-        "Matematyka",
-        "Pracownia anatomiczna P",
-        "Pracownia kontroli i nadzoru wet. P"
-      ],
-      "connected_to": [
-        "palac_f1_s18",
-        "palac_f1_s17",
-        "palac_f1_inf",
-        "palac_f1_s23"
       ],
       "verification": "photo_video_verified"
     },
@@ -1183,23 +3952,94 @@
       "name": "Sala 23 (Geografia / Ekonomika w Rolnictwie)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          50.753,
+          0.818
+        ],
+        [
+          50.72,
+          3.281
+        ],
+        [
+          50.074,
+          3.33
+        ],
+        [
+          50.136,
+          3.795
+        ],
+        [
+          50.088,
+          4.861
+        ],
+        [
+          47.47,
+          4.934
+        ],
+        [
+          47.473,
+          4.667
+        ],
+        [
+          47.372,
+          4.603
+        ],
+        [
+          46.385,
+          4.596
+        ],
+        [
+          45.903,
+          5.01
+        ],
+        [
+          42.556,
+          5.087
+        ],
+        [
+          42.525,
+          4.718
+        ],
+        [
+          41.326,
+          4.704
+        ],
+        [
+          41.33,
+          1.149
+        ],
+        [
+          43.043,
+          1.089
+        ],
+        [
+          43.283,
+          1.018
+        ]
+      ],
+      "area_m2": 35.98,
+      "spawn_uv": [
+        45.175,
+        2.987
+      ],
       "local_uv_box": [
-        40.4,
-        0.3,
-        51.4,
-        6.4
+        41.33,
+        0.82,
+        50.75,
+        5.09
       ],
       "size_m": [
-        11.0,
-        6.1,
-        3.6
+        9.43,
+        4.27,
+        3.4
       ],
       "world_spawn": [
-        18.131,
-        -13.725,
-        4.413
+        17.354,
+        -13.955,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_standard",
@@ -1220,10 +4060,659 @@
       ],
       "connected_to": [
         "palac_f1_s17",
-        "palac_f1_s24",
         "palac_f1_inf"
       ],
       "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_s17",
+      "code": "17",
+      "name": "Sala 17 (Pracownia Chemiczna z Dygestorium)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          40.611,
+          1.057
+        ],
+        [
+          40.59,
+          2.934
+        ],
+        [
+          40.521,
+          2.968
+        ],
+        [
+          40.623,
+          3.068
+        ],
+        [
+          40.615,
+          3.773
+        ],
+        [
+          40.752,
+          3.771
+        ],
+        [
+          40.776,
+          4.745
+        ],
+        [
+          39.745,
+          4.789
+        ],
+        [
+          39.644,
+          4.655
+        ],
+        [
+          35.264,
+          4.692
+        ],
+        [
+          35.22,
+          3.153
+        ],
+        [
+          35.264,
+          2.552
+        ],
+        [
+          35.334,
+          2.519
+        ],
+        [
+          35.335,
+          2.419
+        ],
+        [
+          35.233,
+          2.352
+        ],
+        [
+          35.253,
+          1.118
+        ]
+      ],
+      "area_m2": 19.46,
+      "spawn_uv": [
+        37.291,
+        2.888
+      ],
+      "local_uv_box": [
+        35.22,
+        1.06,
+        40.78,
+        4.79
+      ],
+      "size_m": [
+        5.56,
+        3.73,
+        3.4
+      ],
+      "world_spawn": [
+        9.574,
+        -12.674,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_chemistry",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chemia",
+        "Edukacja zdrowotna",
+        "Fizyka",
+        "Planowanie i nadzorowanie produkcji roślinnej T",
+        "Produkcja roślinna T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_s23",
+        "palac_f1_kl_s1"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_kl_s1",
+      "code": "KL-S1",
+      "name": "Klatka Boczna Południowa (I Piętro)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          34.978,
+          1.117
+        ],
+        [
+          34.988,
+          2.584
+        ],
+        [
+          34.919,
+          2.617
+        ],
+        [
+          34.987,
+          2.651
+        ],
+        [
+          34.985,
+          2.785
+        ],
+        [
+          34.916,
+          2.818
+        ],
+        [
+          34.984,
+          2.851
+        ],
+        [
+          34.953,
+          4.691
+        ],
+        [
+          33.328,
+          4.71
+        ],
+        [
+          33.295,
+          1.111
+        ]
+      ],
+      "area_m2": 5.96,
+      "spawn_uv": [
+        34.139,
+        1.947
+      ],
+      "local_uv_box": [
+        33.3,
+        1.11,
+        34.99,
+        4.71
+      ],
+      "size_m": [
+        1.69,
+        3.6,
+        3.4
+      ],
+      "world_spawn": [
+        6.306,
+        -13.049,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "side_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s15",
+        "palac_f1_s17",
+        "palac_g_kl_s0"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_s15",
+      "code": "15",
+      "name": "Sala 15 (Biologia / Higiena Zwierząt)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          32.918,
+          1.076
+        ],
+        [
+          32.87,
+          5.139
+        ],
+        [
+          32.627,
+          5.137
+        ],
+        [
+          32.487,
+          5.235
+        ],
+        [
+          32.444,
+          5.603
+        ],
+        [
+          30.92,
+          5.548
+        ],
+        [
+          30.051,
+          5.634
+        ],
+        [
+          26.074,
+          5.532
+        ],
+        [
+          26.298,
+          1.036
+        ]
+      ],
+      "area_m2": 30.19,
+      "spawn_uv": [
+        30.048,
+        3.334
+      ],
+      "local_uv_box": [
+        26.07,
+        1.04,
+        32.92,
+        5.63
+      ],
+      "size_m": [
+        6.84,
+        4.6,
+        3.4
+      ],
+      "world_spawn": [
+        2.521,
+        -10.967,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_science",
+      "subjects": [
+        "Biologia",
+        "Higiena zwierząt rzeźnych T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_kl_s1",
+        "palac_f1_s18",
+        "palac_f1_historyczna"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_historyczna",
+      "code": "HIST",
+      "name": "Sala Historyczna (Salon Neorokokowy z Wykuszem)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          26.059,
+          1.129
+        ],
+        [
+          25.864,
+          5.596
+        ],
+        [
+          21.819,
+          5.523
+        ],
+        [
+          21.405,
+          5.592
+        ],
+        [
+          13.319,
+          5.824
+        ],
+        [
+          13.398,
+          3.303
+        ],
+        [
+          13.555,
+          1.172
+        ],
+        [
+          17.9,
+          1.037
+        ],
+        [
+          18.095,
+          1.097
+        ],
+        [
+          18.37,
+          0.775
+        ],
+        [
+          18.406,
+          0.649
+        ],
+        [
+          18.37,
+          -0.511
+        ],
+        [
+          18.4,
+          -0.606
+        ],
+        [
+          18.719,
+          -0.877
+        ],
+        [
+          18.809,
+          -1.173
+        ],
+        [
+          21.233,
+          -1.192
+        ],
+        [
+          21.401,
+          -0.771
+        ],
+        [
+          21.601,
+          -0.576
+        ],
+        [
+          21.662,
+          0.775
+        ],
+        [
+          21.887,
+          1.03
+        ]
+      ],
+      "area_m2": 64.4,
+      "spawn_uv": [
+        19.891,
+        2.907
+      ],
+      "local_uv_box": [
+        13.32,
+        -1.19,
+        26.06,
+        5.82
+      ],
+      "size_m": [
+        12.74,
+        7.02,
+        3.4
+      ],
+      "world_spawn": [
+        -7.554,
+        -9.611,
+        3.763
+      ],
+      "ceiling_type": "stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "sala_historyczna",
+      "furniture_preset": "sala_historyczna",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s16",
+        "palac_f1_s18",
+        "palac_f1_hall",
+        "palac_f1_s15"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s16",
+      "code": "16",
+      "name": "Sala 16 (Historia / Edukacja Obywatelska)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          13.249,
+          1.206
+        ],
+        [
+          12.978,
+          5.901
+        ],
+        [
+          9.533,
+          6.016
+        ],
+        [
+          9.466,
+          5.948
+        ],
+        [
+          9.798,
+          1.254
+        ]
+      ],
+      "area_m2": 16.45,
+      "spawn_uv": [
+        11.418,
+        2.931
+      ],
+      "local_uv_box": [
+        9.47,
+        1.21,
+        13.25,
+        6.02
+      ],
+      "size_m": [
+        3.78,
+        4.81,
+        3.4
+      ],
+      "world_spawn": [
+        -15.892,
+        -8.105,
+        3.763
+      ],
+      "ceiling_type": "stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Biznes i zarządzanie",
+        "Chów i hodowla zwierząt T",
+        "Edukacja obywatelska",
+        "Historia",
+        "Język polski",
+        "Rozród i inseminacja zwierząt T",
+        "Zajęcia z wychowawcą"
+      ],
+      "connected_to": [
+        "palac_f1_historyczna",
+        "palac_f1_wieza_1",
+        "palac_f1_lacz_1a"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_wieza_1",
+      "code": "WIEZA-1",
+      "name": "Wieża Neogotycka — I Piętro (WIEZA-1)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          9.453,
+          1.292
+        ],
+        [
+          9.356,
+          2.313
+        ],
+        [
+          8.602,
+          2.326
+        ],
+        [
+          8.527,
+          2.395
+        ],
+        [
+          8.486,
+          2.806
+        ],
+        [
+          8.414,
+          2.842
+        ],
+        [
+          8.479,
+          2.875
+        ],
+        [
+          8.466,
+          3.012
+        ],
+        [
+          8.394,
+          3.048
+        ],
+        [
+          8.459,
+          3.081
+        ],
+        [
+          8.439,
+          3.287
+        ],
+        [
+          8.367,
+          3.322
+        ],
+        [
+          8.432,
+          3.355
+        ],
+        [
+          8.415,
+          3.527
+        ],
+        [
+          8.34,
+          3.597
+        ],
+        [
+          8.405,
+          3.63
+        ],
+        [
+          8.387,
+          4.18
+        ],
+        [
+          8.285,
+          4.182
+        ],
+        [
+          8.241,
+          4.286
+        ],
+        [
+          7.697,
+          4.296
+        ],
+        [
+          7.672,
+          4.194
+        ],
+        [
+          7.595,
+          4.298
+        ],
+        [
+          7.393,
+          4.302
+        ],
+        [
+          7.368,
+          4.199
+        ],
+        [
+          7.326,
+          4.303
+        ],
+        [
+          7.124,
+          4.307
+        ],
+        [
+          7.066,
+          4.205
+        ],
+        [
+          7.024,
+          4.309
+        ],
+        [
+          6.857,
+          4.312
+        ],
+        [
+          6.832,
+          4.209
+        ],
+        [
+          6.79,
+          4.313
+        ],
+        [
+          5.503,
+          4.368
+        ],
+        [
+          5.741,
+          1.366
+        ],
+        [
+          8.596,
+          1.306
+        ],
+        [
+          8.621,
+          1.407
+        ],
+        [
+          8.699,
+          1.304
+        ]
+      ],
+      "area_m2": 9.33,
+      "spawn_uv": [
+        7.031,
+        2.767
+      ],
+      "local_uv_box": [
+        5.5,
+        1.29,
+        9.45,
+        4.37
+      ],
+      "size_m": [
+        3.95,
+        3.08,
+        3.4
+      ],
+      "world_spawn": [
+        -20.24,
+        -7.5,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "stone_tile",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "tower_stairs",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s16",
+        "palac_g_wieza_baza",
+        "palac_tower_top"
+      ],
+      "verification": "blueprint_1_200"
     },
     {
       "id": "palac_f1_inf",
@@ -1231,139 +4720,870 @@
       "name": "Pracownia Informatyczna (24 Laptopy i Drukarka 3D)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          50.722,
+          5.709
+        ],
+        [
+          50.735,
+          16.077
+        ],
+        [
+          49.481,
+          16.175
+        ],
+        [
+          42.719,
+          16.413
+        ],
+        [
+          42.652,
+          16.316
+        ],
+        [
+          42.687,
+          9.647
+        ],
+        [
+          42.756,
+          9.578
+        ],
+        [
+          42.687,
+          9.546
+        ],
+        [
+          42.757,
+          9.444
+        ],
+        [
+          42.689,
+          9.412
+        ],
+        [
+          42.701,
+          7.971
+        ],
+        [
+          42.769,
+          7.936
+        ],
+        [
+          42.701,
+          7.904
+        ],
+        [
+          42.685,
+          5.856
+        ],
+        [
+          43.131,
+          5.78
+        ],
+        [
+          50.045,
+          5.594
+        ],
+        [
+          50.077,
+          5.726
+        ]
+      ],
+      "area_m2": 85.09,
+      "spawn_uv": [
+        46.704,
+        9.827
+      ],
       "local_uv_box": [
-        40.4,
-        6.4,
-        51.4,
-        13.5
+        42.65,
+        5.59,
+        50.73,
+        16.41
       ],
       "size_m": [
-        11.0,
-        7.1,
-        3.6
+        8.08,
+        10.82,
+        3.4
       ],
       "world_spawn": [
-        19.286,
-        -7.226,
-        4.413
+        20.056,
+        -7.488,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_computer",
       "subjects": [],
       "connected_to": [
         "palac_f1_s23",
-        "palac_f1_s24",
-        "palac_f1_s25",
-        "palac_f1_schody_e"
+        "palac_f1_komin_1",
+        "palac_f1_p_e3",
+        "palac_f1_inf_z"
       ],
       "verification": "photo_video_verified"
     },
     {
-      "id": "palac_f1_s25",
-      "code": "25",
-      "name": "Sala 25 (Język Angielski Zawodowy / Hotelarstwo)",
+      "id": "palac_f1_inf_z",
+      "code": "INF-Z",
+      "name": "Zaplecze Pracowni Informatycznej (INF-Z)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          42.459,
+          12.183
+        ],
+        [
+          42.527,
+          12.281
+        ],
+        [
+          42.479,
+          16.418
+        ],
+        [
+          41.143,
+          16.476
+        ],
+        [
+          41.16,
+          15.071
+        ],
+        [
+          41.024,
+          15.008
+        ],
+        [
+          41.041,
+          13.534
+        ],
+        [
+          41.146,
+          13.335
+        ],
+        [
+          41.121,
+          12.447
+        ]
+      ],
+      "area_m2": 5.8,
+      "spawn_uv": [
+        41.794,
+        13.683
+      ],
       "local_uv_box": [
-        45.2,
-        13.5,
-        51.4,
-        22.0
+        41.02,
+        12.18,
+        42.53,
+        16.48
       ],
       "size_m": [
-        6.2,
-        8.5,
-        3.6
+        1.5,
+        4.29,
+        3.4
       ],
       "world_spawn": [
-        23.013,
-        0.034,
-        4.413
+        15.896,
+        -2.833,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_language",
-      "subjects": [
-        "Bezpieczeństwo i higiena pracy w hotelarstwie T",
-        "Edukacja zdrowotna",
-        "Język angielski",
-        "Język angielski zawodowy w branży logistycznej T"
-      ],
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
       "connected_to": [
-        "palac_f1_inf",
-        "palac_f1_schody_e"
+        "palac_f1_inf"
       ],
-      "verification": "timetable_mapped"
+      "verification": "blueprint_1_200"
     },
     {
-      "id": "palac_f1_schody_e",
-      "code": "SCHODY-E1",
-      "name": "Korytarz i Klatka Schodowa I Piętra (Skrzydło Wsch.)",
+      "id": "palac_f1_komin_1",
+      "code": "KOMIN-1",
+      "name": "Przejście / Kominek I Piętra (KOMIN-1)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          41.904,
+          5.132
+        ],
+        [
+          42.075,
+          5.162
+        ],
+        [
+          42.072,
+          5.465
+        ],
+        [
+          41.968,
+          5.668
+        ],
+        [
+          41.961,
+          6.374
+        ],
+        [
+          42.029,
+          6.44
+        ],
+        [
+          42.406,
+          6.433
+        ],
+        [
+          42.401,
+          7.004
+        ],
+        [
+          42.127,
+          6.975
+        ],
+        [
+          41.955,
+          7.079
+        ],
+        [
+          41.962,
+          10.433
+        ],
+        [
+          41.515,
+          10.51
+        ],
+        [
+          41.51,
+          11.144
+        ],
+        [
+          41.578,
+          11.209
+        ],
+        [
+          41.955,
+          11.2
+        ],
+        [
+          41.951,
+          11.633
+        ],
+        [
+          41.197,
+          11.65
+        ],
+        [
+          40.959,
+          11.388
+        ],
+        [
+          40.97,
+          10.085
+        ],
+        [
+          41.245,
+          10.046
+        ],
+        [
+          41.285,
+          9.274
+        ],
+        [
+          41.269,
+          7.091
+        ],
+        [
+          41.166,
+          7.059
+        ],
+        [
+          41.17,
+          6.622
+        ],
+        [
+          41.068,
+          6.556
+        ],
+        [
+          41.074,
+          5.85
+        ],
+        [
+          41.178,
+          5.747
+        ],
+        [
+          41.077,
+          5.614
+        ],
+        [
+          41.081,
+          5.177
+        ]
+      ],
+      "area_m2": 5.21,
+      "spawn_uv": [
+        41.519,
+        6.045
+      ],
       "local_uv_box": [
-        40.4,
-        13.5,
-        45.2,
-        27.4
+        40.96,
+        5.13,
+        42.41,
+        11.65
       ],
       "size_m": [
-        4.8,
-        13.9,
-        3.6
+        1.45,
+        6.52,
+        3.4
       ],
       "world_spawn": [
-        18.866,
-        8.134,
-        4.413
+        14.289,
+        -10.305,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "corridor_school",
       "subjects": [],
       "connected_to": [
-        "palac_g_schody_e",
         "palac_f1_inf",
-        "palac_f1_s25",
-        "palac_f1_nauczycielski"
+        "palac_f1_s24"
       ],
       "verification": "blueprint_1_200"
     },
     {
-      "id": "palac_f1_nauczycielski",
-      "code": "PN",
-      "name": "Pokój Nauczycielski (Sztukateria i Zabytkowe Piece)",
+      "id": "palac_f1_s24",
+      "code": "24",
+      "name": "Sala 24 (Salon Sztukateryjny / Anatomia i Fizjologia)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          40.636,
+          5.082
+        ],
+        [
+          40.676,
+          8.108
+        ],
+        [
+          40.616,
+          11.361
+        ],
+        [
+          33.323,
+          11.351
+        ],
+        [
+          33.32,
+          5.111
+        ]
+      ],
+      "area_m2": 45.88,
+      "spawn_uv": [
+        36.739,
+        8.258
+      ],
       "local_uv_box": [
-        40.4,
-        27.4,
-        51.4,
-        34.9
+        33.32,
+        5.08,
+        40.68,
+        11.36
       ],
       "size_m": [
-        11.0,
-        7.5,
-        3.6
+        7.36,
+        6.28,
+        3.4
       ],
       "world_spawn": [
-        22.994,
-        13.647,
-        4.413
+        9.97,
+        -7.29,
+        3.763
       ],
-      "ceiling_type": "rococo_stucco",
+      "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "staff_room_stoves",
-      "subjects": [],
+      "furniture_preset": "classroom_vet",
+      "subjects": [
+        "Administracja weterynaryjna T",
+        "Analityka weterynaryjna T",
+        "Anatomia i fizjologia zwierząt T",
+        "Choroby i pielęgnacja zwierząt T",
+        "Język angielski",
+        "Język polski",
+        "Matematyka",
+        "Pracownia anatomiczna P",
+        "Pracownia kontroli i nadzoru wet. P"
+      ],
       "connected_to": [
-        "palac_f1_schody_e"
+        "palac_f1_komin_1",
+        "palac_f1_s18"
       ],
       "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_s18",
+      "code": "18",
+      "name": "Sala 18 (Język Polski / Hodowla Koni)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          32.881,
+          6.278
+        ],
+        [
+          32.868,
+          11.347
+        ],
+        [
+          20.76,
+          11.357
+        ],
+        [
+          21.106,
+          6.284
+        ],
+        [
+          22.923,
+          6.28
+        ],
+        [
+          22.976,
+          6.04
+        ],
+        [
+          30.768,
+          6.048
+        ],
+        [
+          30.765,
+          6.182
+        ],
+        [
+          30.866,
+          6.284
+        ]
+      ],
+      "area_m2": 62.41,
+      "spawn_uv": [
+        28.463,
+        8.671
+      ],
+      "local_uv_box": [
+        20.76,
+        6.04,
+        32.88,
+        11.36
+      ],
+      "size_m": [
+        12.12,
+        5.32,
+        3.4
+      ],
+      "world_spawn": [
+        1.894,
+        -5.436,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_standard",
+      "subjects": [
+        "Chów i hodowla koni T",
+        "Chów i hodowla zwierząt T",
+        "Edukacja zdrowotna",
+        "Język polski",
+        "Matematyka",
+        "Pracownia organizacji produkcji roślinnej P",
+        "Pracownia organizacji produkcji zwierzęcej P",
+        "Rozród i inseminacja zwierząt T"
+      ],
+      "connected_to": [
+        "palac_f1_s15",
+        "palac_f1_historyczna",
+        "palac_f1_s24",
+        "palac_f1_hall"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_hall",
+      "code": "HALL-1",
+      "name": "Wielki Hall Piętra (Galeria Reprezentacyjna)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          13.297,
+          6.237
+        ],
+        [
+          17.005,
+          6.108
+        ],
+        [
+          17.045,
+          6.385
+        ],
+        [
+          20.902,
+          6.285
+        ],
+        [
+          20.546,
+          11.362
+        ],
+        [
+          13.359,
+          11.454
+        ]
+      ],
+      "area_m2": 38.11,
+      "spawn_uv": [
+        15.684,
+        8.802
+      ],
+      "local_uv_box": [
+        13.3,
+        6.11,
+        20.9,
+        11.45
+      ],
+      "size_m": [
+        7.61,
+        5.35,
+        3.4
+      ],
+      "world_spawn": [
+        -10.665,
+        -3.071,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "grand_hall_f1",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_schody_g1",
+        "palac_f1_historyczna",
+        "palac_f1_kor_1b",
+        "palac_f1_s18"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_kor_1a",
+      "code": "KOR-1A",
+      "name": "Korytarz Zachodni I Piętra (KOR-1A)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          12.993,
+          6.279
+        ],
+        [
+          12.948,
+          7.826
+        ],
+        [
+          9.738,
+          7.864
+        ],
+        [
+          9.73,
+          6.355
+        ]
+      ],
+      "area_m2": 4.94,
+      "spawn_uv": [
+        12.23,
+        7.053
+      ],
+      "local_uv_box": [
+        9.73,
+        6.28,
+        12.99,
+        7.86
+      ],
+      "size_m": [
+        3.26,
+        1.58,
+        3.4
+      ],
+      "world_spawn": [
+        -14.372,
+        -4.189,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_lacz_1b",
+        "palac_f1_kor_1b"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_kor_1b",
+      "code": "KOR-1B",
+      "name": "Korytarz Zachodni I Piętra (KOR-1B)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          12.978,
+          8.065
+        ],
+        [
+          12.992,
+          9.807
+        ],
+        [
+          9.974,
+          9.865
+        ],
+        [
+          9.786,
+          8.137
+        ]
+      ],
+      "area_m2": 5.39,
+      "spawn_uv": [
+        12.146,
+        8.939
+      ],
+      "local_uv_box": [
+        9.79,
+        8.06,
+        12.99,
+        9.87
+      ],
+      "size_m": [
+        3.21,
+        1.8,
+        3.4
+      ],
+      "world_spawn": [
+        -14.125,
+        -2.317,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_f1_s20",
+        "palac_f1_kor_1a",
+        "palac_f1_kor_1c"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_kor_1c",
+      "code": "KOR-1C",
+      "name": "Korytarz Zachodni I Piętra (KOR-1C)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          13.027,
+          10.01
+        ],
+        [
+          13.095,
+          11.458
+        ],
+        [
+          10.203,
+          11.508
+        ],
+        [
+          10.006,
+          10.135
+        ],
+        [
+          10.098,
+          10.066
+        ]
+      ],
+      "area_m2": 4.28,
+      "spawn_uv": [
+        12.414,
+        10.732
+      ],
+      "local_uv_box": [
+        10.01,
+        10.01,
+        13.1,
+        11.51
+      ],
+      "size_m": [
+        3.09,
+        1.5,
+        3.4
+      ],
+      "world_spawn": [
+        -13.547,
+        -0.599,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_kor_1b"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_lacz_1a",
+      "code": "LACZ-1A",
+      "name": "Łącznik Wieży (LACZ-1A)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          9.186,
+          5.369
+        ],
+        [
+          9.143,
+          6.162
+        ],
+        [
+          7.656,
+          6.189
+        ],
+        [
+          7.74,
+          5.397
+        ]
+      ],
+      "area_m2": 1.16,
+      "spawn_uv": [
+        8.78,
+        5.756
+      ],
+      "local_uv_box": [
+        7.66,
+        5.37,
+        9.19,
+        6.19
+      ],
+      "size_m": [
+        1.53,
+        0.82,
+        3.4
+      ],
+      "world_spawn": [
+        -17.996,
+        -4.863,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s16"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_lacz_1b",
+      "code": "LACZ-1B",
+      "name": "Łącznik Wieży (LACZ-1B)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          9.414,
+          6.397
+        ],
+        [
+          9.408,
+          7.392
+        ],
+        [
+          9.233,
+          7.43
+        ],
+        [
+          9.271,
+          7.532
+        ],
+        [
+          9.011,
+          8.049
+        ],
+        [
+          8.614,
+          7.852
+        ],
+        [
+          8.776,
+          7.473
+        ],
+        [
+          8.704,
+          7.406
+        ],
+        [
+          7.657,
+          7.424
+        ],
+        [
+          7.676,
+          6.464
+        ]
+      ],
+      "area_m2": 1.99,
+      "spawn_uv": [
+        8.878,
+        6.923
+      ],
+      "local_uv_box": [
+        7.66,
+        6.4,
+        9.41,
+        8.05
+      ],
+      "size_m": [
+        1.76,
+        1.65,
+        3.4
+      ],
+      "world_spawn": [
+        -17.695,
+        -3.731,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_kor_1a"
+      ],
+      "verification": "blueprint_1_200"
     },
     {
       "id": "palac_f1_s20",
@@ -1371,23 +5591,66 @@
       "name": "Sala 20 (Pracownia Architektury Krajobrazu)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          9.475,
+          8.177
+        ],
+        [
+          9.993,
+          12.504
+        ],
+        [
+          5.358,
+          12.55
+        ],
+        [
+          5.276,
+          12.353
+        ],
+        [
+          4.797,
+          12.386
+        ],
+        [
+          4.773,
+          12.551
+        ],
+        [
+          0.598,
+          12.565
+        ],
+        [
+          0.564,
+          12.499
+        ],
+        [
+          0.537,
+          8.239
+        ]
+      ],
+      "area_m2": 39.72,
+      "spawn_uv": [
+        3.444,
+        10.401
+      ],
       "local_uv_box": [
-        0.2,
-        7.8,
-        10.3,
-        13.6
+        0.54,
+        8.18,
+        9.99,
+        12.56
       ],
       "size_m": [
-        10.1,
-        5.8,
-        3.6
+        9.46,
+        4.39,
+        3.4
       ],
       "world_spawn": [
-        -20.606,
-        0.623,
-        4.413
+        -22.437,
+        0.644,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_computer",
@@ -1397,9 +5660,7 @@
         "Projekty obiektów małej architektury krajobrazu P"
       ],
       "connected_to": [
-        "palac_f1_hall",
-        "palac_f1_s16",
-        "palac_f1_s21"
+        "palac_f1_kor_1b"
       ],
       "verification": "photo_video_verified"
     },
@@ -1409,23 +5670,74 @@
       "name": "Sala 21 (Pracownia Diagnostyki Wet. / EDB)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          7.982,
+          12.808
+        ],
+        [
+          8.055,
+          15.481
+        ],
+        [
+          6.519,
+          15.49
+        ],
+        [
+          6.466,
+          16.825
+        ],
+        [
+          0.646,
+          16.902
+        ],
+        [
+          0.6,
+          12.83
+        ],
+        [
+          4.822,
+          12.814
+        ],
+        [
+          4.831,
+          12.979
+        ],
+        [
+          4.903,
+          13.044
+        ],
+        [
+          5.284,
+          13.043
+        ],
+        [
+          5.374,
+          12.813
+        ]
+      ],
+      "area_m2": 27.71,
+      "spawn_uv": [
+        3.899,
+        14.821
+      ],
       "local_uv_box": [
-        0.2,
-        13.6,
-        10.3,
-        18.8
+        0.6,
+        12.81,
+        8.05,
+        16.9
       ],
       "size_m": [
-        10.1,
-        5.2,
-        3.6
+        7.46,
+        4.09,
+        3.4
       ],
       "world_spawn": [
-        -19.644,
-        6.038,
-        4.413
+        -21.216,
+        4.916,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_lime",
       "furniture_preset": "classroom_vet",
@@ -1440,10 +5752,81 @@
         "Zajęcia z wychowawcą"
       ],
       "connected_to": [
-        "palac_f1_s20",
-        "palac_f1_s22"
+        "palac_f1_21_p"
       ],
       "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_21_p",
+      "code": "21-P",
+      "name": "Przedsionek Sali 21 (21-P)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          9.838,
+          12.801
+        ],
+        [
+          9.832,
+          15.473
+        ],
+        [
+          9.895,
+          15.57
+        ],
+        [
+          9.886,
+          16.742
+        ],
+        [
+          6.739,
+          16.79
+        ],
+        [
+          6.729,
+          15.717
+        ],
+        [
+          8.291,
+          15.708
+        ],
+        [
+          8.226,
+          12.807
+        ]
+      ],
+      "area_m2": 7.92,
+      "spawn_uv": [
+        9.085,
+        15.899
+      ],
+      "local_uv_box": [
+        6.73,
+        12.8,
+        9.89,
+        16.79
+      ],
+      "size_m": [
+        3.17,
+        3.99,
+        3.4
+      ],
+      "world_spawn": [
+        -15.921,
+        5.071,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s22",
+        "palac_f1_s21"
+      ],
+      "verification": "blueprint_1_200"
     },
     {
       "id": "palac_f1_s22",
@@ -1451,23 +5834,86 @@
       "name": "Sala 22 (Pracownia Językowa ze Słuchawkami)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          10.01,
+          17.1
+        ],
+        [
+          10.01,
+          22.795
+        ],
+        [
+          7.312,
+          22.805
+        ],
+        [
+          7.275,
+          22.28
+        ],
+        [
+          4.583,
+          22.385
+        ],
+        [
+          4.447,
+          22.488
+        ],
+        [
+          4.417,
+          22.918
+        ],
+        [
+          0.67,
+          23.072
+        ],
+        [
+          0.547,
+          17.236
+        ],
+        [
+          4.261,
+          17.177
+        ],
+        [
+          4.264,
+          17.374
+        ],
+        [
+          4.334,
+          17.438
+        ],
+        [
+          4.784,
+          17.399
+        ],
+        [
+          4.816,
+          17.17
+        ]
+      ],
+      "area_m2": 52.28,
+      "spawn_uv": [
+        3.457,
+        19.95
+      ],
       "local_uv_box": [
-        0.2,
-        18.8,
-        10.3,
-        24.4
+        0.55,
+        17.1,
+        10.01,
+        23.07
       ],
       "size_m": [
-        10.1,
-        5.6,
-        3.6
+        9.46,
+        5.97,
+        3.4
       ],
       "world_spawn": [
-        -18.7,
-        11.355,
-        4.413
+        -20.754,
+        10.044,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_language",
@@ -1480,7 +5926,7 @@
         "Język polski"
       ],
       "connected_to": [
-        "palac_f1_s21",
+        "palac_f1_21_p",
         "palac_f1_schody_w"
       ],
       "verification": "photo_video_verified"
@@ -1491,31 +5937,378 @@
       "name": "Podest I Piętra — Skrzydło Zachodnie",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          11.121,
+          24.704
+        ],
+        [
+          11.133,
+          26.654
+        ],
+        [
+          10.926,
+          26.741
+        ],
+        [
+          10.631,
+          27.189
+        ],
+        [
+          10.142,
+          27.209
+        ],
+        [
+          10.21,
+          28.184
+        ],
+        [
+          8.081,
+          28.219
+        ],
+        [
+          8.015,
+          28.151
+        ],
+        [
+          7.982,
+          28.22
+        ],
+        [
+          7.817,
+          28.256
+        ],
+        [
+          7.752,
+          28.154
+        ],
+        [
+          7.718,
+          28.223
+        ],
+        [
+          7.453,
+          28.26
+        ],
+        [
+          7.387,
+          28.159
+        ],
+        [
+          7.353,
+          28.262
+        ],
+        [
+          7.119,
+          28.265
+        ],
+        [
+          7.054,
+          28.165
+        ],
+        [
+          7.019,
+          28.267
+        ],
+        [
+          6.717,
+          28.272
+        ],
+        [
+          6.684,
+          28.171
+        ],
+        [
+          6.616,
+          28.274
+        ],
+        [
+          6.346,
+          28.28
+        ],
+        [
+          6.313,
+          28.179
+        ],
+        [
+          6.278,
+          28.281
+        ],
+        [
+          5.973,
+          28.288
+        ],
+        [
+          5.94,
+          28.187
+        ],
+        [
+          5.905,
+          28.289
+        ],
+        [
+          5.564,
+          28.297
+        ],
+        [
+          5.531,
+          28.196
+        ],
+        [
+          5.496,
+          28.298
+        ],
+        [
+          5.154,
+          28.307
+        ],
+        [
+          5.121,
+          28.206
+        ],
+        [
+          5.018,
+          28.209
+        ],
+        [
+          4.983,
+          28.311
+        ],
+        [
+          4.708,
+          28.318
+        ],
+        [
+          4.64,
+          28.219
+        ],
+        [
+          4.647,
+          27.142
+        ],
+        [
+          4.716,
+          27.006
+        ],
+        [
+          4.648,
+          26.773
+        ],
+        [
+          4.626,
+          23.275
+        ],
+        [
+          10.007,
+          23.158
+        ],
+        [
+          10.023,
+          24.129
+        ],
+        [
+          10.081,
+          24.198
+        ],
+        [
+          10.318,
+          24.175
+        ],
+        [
+          10.374,
+          24.279
+        ],
+        [
+          10.58,
+          24.189
+        ],
+        [
+          10.797,
+          24.475
+        ]
+      ],
+      "area_m2": 30.06,
+      "spawn_uv": [
+        8.34,
+        25.35
+      ],
       "local_uv_box": [
-        0.2,
-        24.4,
-        10.3,
-        29.8
+        4.63,
+        23.16,
+        11.13,
+        28.32
       ],
       "size_m": [
-        10.1,
-        5.4,
-        3.6
+        6.51,
+        5.16,
+        3.4
       ],
       "world_spawn": [
-        -15.476,
-        16.063,
-        4.413
+        -15.001,
+        14.506,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "corridor_school",
       "subjects": [],
       "connected_to": [
-        "palac_g_schody_w",
         "palac_f1_s22",
-        "palac_f1_s22a"
+        "palac_f1_s22a",
+        "palac_f1_zap_w1",
+        "palac_g_schody_w"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_zap_w1",
+      "code": "ZAP-W1",
+      "name": "Zaplecze Sanitarne Skrzydła Zach. (ZAP-W1)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          4.421,
+          23.348
+        ],
+        [
+          4.429,
+          24.243
+        ],
+        [
+          1.62,
+          24.37
+        ],
+        [
+          1.656,
+          24.502
+        ],
+        [
+          4.43,
+          24.409
+        ],
+        [
+          4.441,
+          26.846
+        ],
+        [
+          4.337,
+          26.849
+        ],
+        [
+          4.303,
+          26.918
+        ],
+        [
+          0.721,
+          26.996
+        ],
+        [
+          0.754,
+          25.262
+        ],
+        [
+          0.685,
+          25.164
+        ],
+        [
+          0.718,
+          24.93
+        ],
+        [
+          0.788,
+          24.895
+        ],
+        [
+          0.683,
+          24.832
+        ],
+        [
+          0.682,
+          24.599
+        ],
+        [
+          0.751,
+          24.564
+        ],
+        [
+          0.681,
+          24.532
+        ],
+        [
+          0.746,
+          23.8
+        ],
+        [
+          0.708,
+          23.469
+        ],
+        [
+          1.613,
+          23.441
+        ],
+        [
+          1.648,
+          23.54
+        ],
+        [
+          1.717,
+          23.438
+        ],
+        [
+          1.822,
+          23.435
+        ],
+        [
+          1.892,
+          23.532
+        ],
+        [
+          1.926,
+          23.431
+        ],
+        [
+          2.135,
+          23.424
+        ],
+        [
+          2.171,
+          23.523
+        ],
+        [
+          2.309,
+          23.419
+        ]
+      ],
+      "area_m2": 12.7,
+      "spawn_uv": [
+        3.158,
+        25.684
+      ],
+      "local_uv_box": [
+        0.68,
+        23.35,
+        4.44,
+        27.0
+      ],
+      "size_m": [
+        3.76,
+        3.65,
+        3.4
+      ],
+      "world_spawn": [
+        -20.045,
+        15.742,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "tile_modern",
+      "wall_style": "tile_white",
+      "furniture_preset": "restroom",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_schody_w"
       ],
       "verification": "blueprint_1_200"
     },
@@ -1525,23 +6318,86 @@
       "name": "Sala 22a (Pracownia Języków Zawodowych)",
       "building": "palac",
       "floor": 1,
+      "polygon_uv": [
+        [
+          10.212,
+          28.592
+        ],
+        [
+          10.049,
+          34.148
+        ],
+        [
+          5.096,
+          34.177
+        ],
+        [
+          5.034,
+          34.075
+        ],
+        [
+          4.996,
+          34.176
+        ],
+        [
+          4.361,
+          34.21
+        ],
+        [
+          0.712,
+          34.19
+        ],
+        [
+          0.715,
+          28.861
+        ],
+        [
+          4.565,
+          28.726
+        ],
+        [
+          4.551,
+          29.502
+        ],
+        [
+          4.618,
+          29.602
+        ],
+        [
+          5.541,
+          29.584
+        ],
+        [
+          5.644,
+          29.514
+        ],
+        [
+          5.661,
+          28.701
+        ]
+      ],
+      "area_m2": 50.49,
+      "spawn_uv": [
+        7.581,
+        31.373
+      ],
       "local_uv_box": [
-        0.2,
-        29.8,
-        10.3,
-        34.9
+        0.71,
+        28.59,
+        10.21,
+        34.21
       ],
       "size_m": [
-        10.1,
-        5.1,
-        3.6
+        9.5,
+        5.62,
+        3.4
       ],
       "world_spawn": [
-        -16.819,
-        21.939,
-        4.413
+        -14.695,
+        20.569,
+        3.763
       ],
-      "ceiling_type": "flat_plaster",
+      "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
       "furniture_preset": "classroom_language",
@@ -1556,20 +6412,881 @@
       "verification": "timetable_mapped"
     },
     {
+      "id": "palac_f1_s25",
+      "code": "25",
+      "name": "Sala 25 (Język Angielski Zawodowy / Hotelarstwo)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          50.662,
+          16.51
+        ],
+        [
+          50.705,
+          21.685
+        ],
+        [
+          48.057,
+          21.761
+        ],
+        [
+          47.988,
+          21.828
+        ],
+        [
+          47.716,
+          21.832
+        ],
+        [
+          47.276,
+          21.708
+        ],
+        [
+          46.906,
+          21.351
+        ],
+        [
+          46.934,
+          16.638
+        ]
+      ],
+      "area_m2": 19.36,
+      "spawn_uv": [
+        48.805,
+        18.937
+      ],
+      "local_uv_box": [
+        46.91,
+        16.51,
+        50.7,
+        21.83
+      ],
+      "size_m": [
+        3.8,
+        5.32,
+        3.4
+      ],
+      "world_spawn": [
+        23.718,
+        1.114,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
+      "subjects": [
+        "Bezpieczeństwo i higiena pracy w hotelarstwie T",
+        "Edukacja zdrowotna",
+        "Język angielski",
+        "Język angielski zawodowy w branży logistycznej T"
+      ],
+      "connected_to": [
+        "palac_f1_p_e3"
+      ],
+      "verification": "timetable_mapped"
+    },
+    {
+      "id": "palac_f1_p_e3",
+      "code": "P-E3",
+      "name": "Pomieszczenie Wschodnie I Piętra (P-E3)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          46.355,
+          16.818
+        ],
+        [
+          46.317,
+          19.682
+        ],
+        [
+          46.383,
+          19.845
+        ],
+        [
+          46.791,
+          19.837
+        ],
+        [
+          46.766,
+          21.65
+        ],
+        [
+          46.526,
+          21.753
+        ],
+        [
+          46.391,
+          21.722
+        ],
+        [
+          46.355,
+          21.822
+        ],
+        [
+          44.239,
+          21.889
+        ],
+        [
+          44.134,
+          22.055
+        ],
+        [
+          43.519,
+          22.032
+        ],
+        [
+          42.662,
+          22.079
+        ],
+        [
+          42.592,
+          22.145
+        ],
+        [
+          41.15,
+          22.169
+        ],
+        [
+          41.172,
+          20.924
+        ],
+        [
+          41.111,
+          20.5
+        ],
+        [
+          41.17,
+          16.998
+        ]
+      ],
+      "area_m2": 27.27,
+      "spawn_uv": [
+        43.732,
+        19.404
+      ],
+      "local_uv_box": [
+        41.11,
+        16.82,
+        46.79,
+        22.17
+      ],
+      "size_m": [
+        5.68,
+        5.35,
+        3.4
+      ],
+      "world_spawn": [
+        18.805,
+        2.461,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_s25",
+        "palac_f1_inf",
+        "palac_f1_schody_e"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_p_e4",
+      "code": "P-E4",
+      "name": "Pomieszczenie Wschodnie I Piętra (P-E4)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          50.697,
+          22.349
+        ],
+        [
+          50.752,
+          23.444
+        ],
+        [
+          50.724,
+          25.669
+        ],
+        [
+          50.045,
+          25.675
+        ],
+        [
+          49.942,
+          25.776
+        ],
+        [
+          49.968,
+          26.339
+        ],
+        [
+          50.068,
+          26.471
+        ],
+        [
+          51.154,
+          26.428
+        ],
+        [
+          51.168,
+          27.69
+        ],
+        [
+          50.117,
+          27.697
+        ],
+        [
+          50.089,
+          27.333
+        ],
+        [
+          49.955,
+          27.201
+        ],
+        [
+          49.75,
+          27.269
+        ],
+        [
+          49.782,
+          27.434
+        ],
+        [
+          49.71,
+          27.7
+        ],
+        [
+          48.249,
+          27.709
+        ],
+        [
+          48.086,
+          27.247
+        ],
+        [
+          46.928,
+          27.288
+        ],
+        [
+          46.924,
+          22.571
+        ],
+        [
+          47.809,
+          22.558
+        ],
+        [
+          47.844,
+          22.425
+        ],
+        [
+          48.15,
+          22.42
+        ],
+        [
+          48.189,
+          22.056
+        ],
+        [
+          49.853,
+          22.03
+        ],
+        [
+          49.917,
+          22.36
+        ]
+      ],
+      "area_m2": 19.92,
+      "spawn_uv": [
+        48.842,
+        24.131
+      ],
+      "local_uv_box": [
+        46.92,
+        22.03,
+        51.17,
+        27.71
+      ],
+      "size_m": [
+        4.24,
+        5.68,
+        3.4
+      ],
+      "world_spawn": [
+        24.663,
+        6.221,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_schody_e"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_schody_e",
+      "code": "SCHODY-E1",
+      "name": "Korytarz i Klatka Schodowa I Piętra (Skrzydło Wsch.)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          46.346,
+          22.514
+        ],
+        [
+          46.367,
+          23.436
+        ],
+        [
+          46.298,
+          23.47
+        ],
+        [
+          46.365,
+          23.535
+        ],
+        [
+          46.362,
+          23.766
+        ],
+        [
+          46.293,
+          23.832
+        ],
+        [
+          46.361,
+          23.865
+        ],
+        [
+          46.357,
+          24.128
+        ],
+        [
+          46.289,
+          24.162
+        ],
+        [
+          46.356,
+          24.194
+        ],
+        [
+          46.353,
+          24.425
+        ],
+        [
+          46.285,
+          24.459
+        ],
+        [
+          46.283,
+          24.558
+        ],
+        [
+          46.351,
+          24.59
+        ],
+        [
+          46.348,
+          27.293
+        ],
+        [
+          41.178,
+          27.41
+        ],
+        [
+          41.147,
+          22.333
+        ],
+        [
+          42.692,
+          22.308
+        ],
+        [
+          42.759,
+          22.405
+        ],
+        [
+          42.795,
+          22.306
+        ],
+        [
+          43.104,
+          22.301
+        ],
+        [
+          43.136,
+          22.399
+        ],
+        [
+          43.206,
+          22.3
+        ],
+        [
+          43.446,
+          22.296
+        ],
+        [
+          43.479,
+          22.394
+        ],
+        [
+          43.549,
+          22.294
+        ],
+        [
+          43.788,
+          22.29
+        ],
+        [
+          43.855,
+          22.388
+        ],
+        [
+          43.925,
+          22.288
+        ],
+        [
+          44.165,
+          22.284
+        ],
+        [
+          44.197,
+          22.382
+        ],
+        [
+          44.267,
+          22.283
+        ],
+        [
+          44.541,
+          22.278
+        ],
+        [
+          44.608,
+          22.376
+        ],
+        [
+          44.746,
+          22.275
+        ],
+        [
+          45.019,
+          22.304
+        ],
+        [
+          45.016,
+          22.501
+        ],
+        [
+          45.083,
+          22.566
+        ]
+      ],
+      "area_m2": 25.84,
+      "spawn_uv": [
+        43.75,
+        24.852
+      ],
+      "local_uv_box": [
+        41.15,
+        22.27,
+        46.37,
+        27.41
+      ],
+      "size_m": [
+        5.22,
+        5.14,
+        3.4
+      ],
+      "world_spawn": [
+        19.776,
+        7.822,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_p_e4",
+        "palac_f1_nauczycielski",
+        "palac_f1_p_e3",
+        "palac_g_schody_e"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_nauczycielski",
+      "code": "PN",
+      "name": "Pokój Nauczycielski (Sztukateria i Zabytkowe Piece)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          50.721,
+          28.125
+        ],
+        [
+          50.683,
+          34.236
+        ],
+        [
+          45.444,
+          34.25
+        ],
+        [
+          45.404,
+          32.04
+        ],
+        [
+          44.724,
+          32.073
+        ],
+        [
+          44.689,
+          32.172
+        ],
+        [
+          41.208,
+          32.187
+        ],
+        [
+          41.17,
+          28.131
+        ],
+        [
+          44.427,
+          28.064
+        ],
+        [
+          44.629,
+          28.292
+        ],
+        [
+          44.796,
+          28.686
+        ],
+        [
+          45.376,
+          28.682
+        ],
+        [
+          45.622,
+          28.088
+        ],
+        [
+          47.019,
+          28.113
+        ],
+        [
+          49.976,
+          28.03
+        ],
+        [
+          50.042,
+          28.162
+        ]
+      ],
+      "area_m2": 49.19,
+      "spawn_uv": [
+        47.932,
+        30.752
+      ],
+      "local_uv_box": [
+        41.17,
+        28.03,
+        50.72,
+        34.25
+      ],
+      "size_m": [
+        9.55,
+        6.22,
+        3.4
+      ],
+      "world_spawn": [
+        24.925,
+        12.899,
+        3.763
+      ],
+      "ceiling_type": "stucco",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "staff_room_stoves",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_schody_e",
+        "palac_f1_pn_z"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
+      "id": "palac_f1_pn_z",
+      "code": "PN-Z",
+      "name": "Zaplecze Pokoju Nauczycielskiego (PN-Z)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          44.72,
+          32.402
+        ],
+        [
+          44.733,
+          34.248
+        ],
+        [
+          41.228,
+          34.253
+        ],
+        [
+          41.241,
+          32.35
+        ],
+        [
+          44.517,
+          32.336
+        ]
+      ],
+      "area_m2": 6.65,
+      "spawn_uv": [
+        43.725,
+        33.291
+      ],
+      "local_uv_box": [
+        41.23,
+        32.34,
+        44.73,
+        34.25
+      ],
+      "size_m": [
+        3.5,
+        1.92,
+        3.4
+      ],
+      "world_spawn": [
+        21.227,
+        16.135,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "office_secretariat",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_nauczycielski"
+      ],
+      "verification": "blueprint_1_200"
+    },
+    {
+      "id": "palac_f1_schody_g1",
+      "code": "SCHODY-G1",
+      "name": "Górny Podest Klatki Schodowej (SCHODY-G1)",
+      "building": "palac",
+      "floor": 1,
+      "polygon_uv": [
+        [
+          22.331,
+          12.178
+        ],
+        [
+          22.331,
+          12.349
+        ],
+        [
+          22.225,
+          12.419
+        ],
+        [
+          22.333,
+          12.485
+        ],
+        [
+          22.335,
+          12.689
+        ],
+        [
+          22.228,
+          12.726
+        ],
+        [
+          22.337,
+          12.826
+        ],
+        [
+          22.341,
+          12.997
+        ],
+        [
+          22.27,
+          13.032
+        ],
+        [
+          22.351,
+          13.407
+        ],
+        [
+          22.245,
+          13.443
+        ],
+        [
+          22.318,
+          13.51
+        ],
+        [
+          22.325,
+          13.716
+        ],
+        [
+          22.26,
+          13.889
+        ],
+        [
+          22.121,
+          13.96
+        ],
+        [
+          22.193,
+          13.993
+        ],
+        [
+          22.13,
+          14.201
+        ],
+        [
+          21.762,
+          14.656
+        ],
+        [
+          19.382,
+          14.652
+        ],
+        [
+          19.05,
+          14.477
+        ],
+        [
+          19.035,
+          14.275
+        ],
+        [
+          18.891,
+          14.239
+        ],
+        [
+          18.767,
+          13.969
+        ],
+        [
+          18.835,
+          13.937
+        ],
+        [
+          18.692,
+          13.902
+        ],
+        [
+          18.678,
+          13.636
+        ],
+        [
+          18.567,
+          13.503
+        ],
+        [
+          18.589,
+          13.141
+        ],
+        [
+          18.658,
+          13.108
+        ],
+        [
+          18.552,
+          13.076
+        ],
+        [
+          18.582,
+          12.216
+        ],
+        [
+          20.966,
+          12.136
+        ],
+        [
+          21.361,
+          12.162
+        ],
+        [
+          21.398,
+          12.23
+        ],
+        [
+          21.469,
+          12.16
+        ]
+      ],
+      "area_m2": 8.73,
+      "spawn_uv": [
+        20.236,
+        13.402
+      ],
+      "local_uv_box": [
+        18.55,
+        12.14,
+        22.35,
+        14.66
+      ],
+      "size_m": [
+        3.8,
+        2.52,
+        3.4
+      ],
+      "world_spawn": [
+        -5.379,
+        0.662,
+        3.763
+      ],
+      "ceiling_type": "flat",
+      "floor_material": "marble_white",
+      "wall_style": "marble_plaster",
+      "furniture_preset": "grand_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_f1_hall",
+        "palac_g_klatka_glowna"
+      ],
+      "verification": "photo_video_verified"
+    },
+    {
       "id": "palac_tower_top",
       "code": "WIEZA-TOP",
       "name": "Taras Widokowy Wieży Neogotyckiej (+28 m)",
       "building": "palac",
       "floor": 4,
       "local_uv_box": [
-        6.1,
-        0.5,
-        10.0,
-        5.2
+        4.8,
+        1.4,
+        9.4,
+        4.4
       ],
       "size_m": [
-        3.9,
-        4.7,
+        4.6,
+        3.0,
         3.0
       ],
       "world_spawn": [
@@ -1583,7 +7300,7 @@
       "furniture_preset": "tower_belvedere",
       "subjects": [],
       "connected_to": [
-        "palac_g_wieza_baza"
+        "palac_f1_wieza_1"
       ],
       "verification": "lidar_verified"
     },
@@ -2068,9 +7785,13 @@
       "subjects": [],
       "connected_to": [
         "ext_main_gate",
-        "palac_g_sien",
-        "palac_g_schody_w",
+        "palac_g_portal",
+        "palac_g_klatka_glowna",
+        "palac_g_wc_0a",
+        "palac_g_wc_0b",
+        "palac_g_sien_w",
         "palac_g_schody_e",
+        "palac_g_wiatr_w",
         "willa_hall",
         "internat_stolowka",
         "sg_main",

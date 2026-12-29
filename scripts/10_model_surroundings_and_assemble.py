@@ -116,6 +116,7 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
     tex.image = bpy.data.images.load(str(orto_path), check_existing=True)
     nt.links.new(tex.outputs["Color"], bsdf.inputs["Base Color"])
 
+    terrain_objs = []
     for o in list(bpy.context.selected_objects):
         o.name = "Terrain_NMT_Orto2025"
         for c in list(o.users_collection):
@@ -123,6 +124,28 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
         col.objects.link(o)
         o.data.materials.clear()
         o.data.materials.append(mat_ter)
+        terrain_objs.append(o)
+
+    # Depress raw NMT terrain cleanly inside the courtyard footprint so wall-to-wall cobblestones & sandstone walkways never clip!
+    tr_nmt = graph["palace_transform"]
+    ox_t, oy_t, _ = tr_nmt["origin_world"]
+    vxx_t, vxy_t = tr_nmt["vx"]
+    vyx_t, vyy_t = tr_nmt["vy"]
+    cy_sample_zs = [
+        sample_z(ox_t + u * vxx_t + v * vyx_t, oy_t + u * vxy_t + v * vyy_t)
+        for u in (12.0, 20.0, 25.0, 32.0, 39.0) for v in (13.0, 20.0, 28.0, 35.0)
+    ]
+    z_cy_target = max(-0.10, min(0.02, max(cy_sample_zs) + 0.08))
+    for to in terrain_objs:
+        if to.type == "MESH":
+            for v in to.data.vertices:
+                dx = v.co.x - ox_t
+                dy = v.co.y - oy_t
+                u_loc = dx * vxx_t + dy * vxy_t
+                v_loc = dx * vyx_t + dy * vyy_t
+                if 9.2 <= u_loc <= 41.5 and 11.0 <= v_loc <= 39.2:
+                    v.co.z = min(v.co.z, z_cy_target - 0.30)
+            to.data.update()
 
     # 2. Detailed Campus Grounds, Revitalized Courtyard, Sports Pitch, Riding Arena, ZSS 2025/2026 & Village Houses
     mat_list = [
@@ -158,10 +181,25 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
         return x, y, sample_z(x, y)
 
     # A) 2025/2026 REVITALIZED GRANITE COURTYARD & WALKWAYS (SP-PZP.272.21.61.2025.PL.II!)
-    # Main horseshoe courtyard cobblestone plaza (u=10.8..40.0, v=12.4..38.0) raised +0.06m above raw NMT
-    c_poly = [pal_pt(10.8, 12.4)[:2], pal_pt(40.0, 12.4)[:2], pal_pt(40.0, 38.0)[:2], pal_pt(10.8, 38.0)[:2]]
-    z_cy = sample_z(pal_pt(25, 22)[0], pal_pt(25, 22)[1])
-    add_poly_prism(bm, c_poly, z_cy - 0.25, z_cy + 0.06, 0, 2.2)
+    # Wall-to-wall horseshoe courtyard cobblestone plaza (u=10.35..40.35, v=11.95..38.0) raised cleanly above undulating NMT
+    # Sample max terrain Z across courtyard so zero raw grey NMT pokes through, capped below z_g - 0.30 (0.05m) so steps stay clear!
+    cy_zs = [pal_pt(u, v)[2] for u in (12.0, 20.0, 25.0, 32.0, 39.0) for v in (13.0, 20.0, 28.0, 35.0)]
+    z_cy_top = min(0.02, max(cy_zs) + 0.09)
+    c_poly = [pal_pt(10.35, 11.95)[:2], pal_pt(40.35, 11.95)[:2], pal_pt(40.35, 38.0)[:2], pal_pt(10.35, 38.0)[:2]]
+    add_poly_prism(bm, c_poly, z_cy_top - 0.45, z_cy_top, 0, 2.2)
+
+    # Pale sandstone flagstone border walkways along West, South & East courtyard walls (matching SM Krzyżowice pałac 2019.jpg!)
+    flag_runs = [
+        (10.42, 11.72, 12.10, 23.40),   # West wing courtyard walkway (south of west bay)
+        (10.42, 11.72, 28.05, 35.10),   # West wing courtyard walkway (north of west bay)
+        (11.72, 17.65, 12.10, 13.35),   # South courtyard walkway (west of stair bay)
+        (26.30, 39.05, 12.05, 13.35),   # South courtyard walkway (east of main entrance)
+        (39.05, 40.32, 12.10, 35.20),   # East wing courtyard walkway
+    ]
+    for fu0, fu1, fv0, fv1 in flag_runs:
+        f_poly = [pal_pt(fu0, fv0)[:2], pal_pt(fu1, fv0)[:2], pal_pt(fu1, fv1)[:2], pal_pt(fu0, fv1)[:2]]
+        add_poly_prism(bm, f_poly, z_cy_top - 0.12, z_cy_top + 0.022, 8, 1.8)
+
     # Granite driveway from Courtyard East to Main Gate (ul. Główna) & North towards Willa/Internat
     for p_start, p_end, half_w in [
         ((24.0, 25.0), (58.0, 22.0), 3.2),    # Main entrance drive from ul. Główna
@@ -176,24 +214,26 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
             (p_start[0] - nx, p_start[1] - ny), (p_end[0] - nx, p_end[1] - ny),
             (p_end[0] + nx, p_end[1] + ny), (p_start[0] + nx, p_start[1] + ny),
         ]
-        zm = sample_z(0.5 * (p_start[0] + p_end[0]), 0.5 * (p_start[1] + p_end[1]))
-        add_poly_prism(bm, poly, zm - 0.25, zm + 0.05, 0, 2.2)
+        zm = max(sample_z(p_start[0], p_start[1]), sample_z(p_end[0], p_end[1]),
+                 sample_z(0.5 * (p_start[0] + p_end[0]), 0.5 * (p_start[1] + p_end[1])))
+        add_poly_prism(bm, poly, zm - 0.35, zm + 0.07, 0, 2.2)
 
-    # Courtyard small architecture: wooden-slat benches, heritage lantern posts, youth meeting pergola & PARK MAP BOARD!
+    # Courtyard small architecture: wooden-slat benches (period courtyard lamp posts are authored in ext_courtyard_portal.py!)
     for bu, bv in [(15.0, 20.0), (15.0, 28.0), (35.5, 20.0), (35.5, 28.0), (25.5, 34.0)]:
-        bx, by, bz = pal_pt(bu, bv)
+        bx, by, _ = pal_pt(bu, bv)
+        bz = z_cy_top
         # Bench seat & backrest
         add_world_box(bm, bx - 0.9, by - 0.25, bz + 0.42, bx + 0.9, by + 0.25, bz + 0.48, 7, 1.0)
         add_world_box(bm, bx - 0.9, by - 0.28, bz + 0.48, bx + 0.9, by - 0.20, bz + 0.88, 7, 1.0)
         add_world_box(bm, bx - 0.8, by - 0.22, bz, bx - 0.7, by + 0.22, bz + 0.42, 3, 0.5)
         add_world_box(bm, bx + 0.7, by - 0.22, bz, bx + 0.8, by + 0.22, bz + 0.42, 3, 0.5)
-    # Heritage park lantern posts along courtyard & driveway
-    for lx, ly in [pal_pt(13.0, 16.0)[:2], pal_pt(38.0, 16.0)[:2], pal_pt(13.0, 32.0)[:2], pal_pt(38.0, 32.0)[:2],
-                   (36.0, 22.0), (48.0, 20.0), (-12.0, 40.0), (-18.0, 66.0)]:
+    # Slender heritage park lantern posts along outer driveway & campus walkways (clunky white-box courtyard lamps removed!)
+    for lx, ly in [(36.0, 22.0), (48.0, 20.0), (-12.0, 40.0), (-18.0, 66.0)]:
         lz = sample_z(lx, ly)
-        add_world_box(bm, lx - 0.09, ly - 0.09, lz, lx + 0.09, ly + 0.09, lz + 3.4, 3, 1.0)
-        add_world_box(bm, lx - 0.22, ly - 0.22, lz + 3.4, lx + 0.22, ly + 0.22, lz + 3.95, 9, 1.0)
-        add_world_box(bm, lx - 0.28, ly - 0.28, lz + 3.95, lx + 0.28, ly + 0.28, lz + 4.12, 3, 1.0)
+        add_world_box(bm, lx - 0.14, ly - 0.14, lz, lx + 0.14, ly + 0.14, lz + 0.45, 3, 1.0)
+        add_world_box(bm, lx - 0.055, ly - 0.055, lz + 0.45, lx + 0.055, ly + 0.055, lz + 3.25, 3, 1.0)
+        add_world_box(bm, lx - 0.16, ly - 0.16, lz + 3.25, lx + 0.16, ly + 0.16, lz + 3.62, 9, 1.0)
+        add_world_box(bm, lx - 0.22, ly - 0.22, lz + 3.62, lx + 0.22, ly + 0.22, lz + 3.74, 3, 1.0)
 
     # Physical Park Information Board with REAL Park Krzyżowice botanical map photo (Krzyżowice13.k.o.JPG!) + pitched timber roof!
     ibx, iby, ibz = pal_pt(34.0, 35.0)
@@ -212,11 +252,7 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
         f_b.material_index = 18
         for loop, uv in zip(f_b.loops, [(0.0, 0.0), (1.0, 0.0), (1.0, 1.0), (0.0, 1.0)]):
             loop[uv_l].uv = uv
-    # Courtyard ornamental sandstone planters with clipped boxwood shrubs flanking main entrance & wing corners!
-    for pu, pv in [(22.4, 13.6), (28.2, 13.6), (12.0, 14.2), (38.8, 14.2), (12.0, 34.0), (38.8, 34.0)]:
-        px, py, pz = pal_pt(pu, pv)
-        add_world_box(bm, px - 0.55, py - 0.55, pz, px + 0.55, py + 0.55, pz + 0.58, 8, 1.0)
-        add_world_box(bm, px - 0.44, py - 0.44, pz + 0.56, px + 0.44, py + 0.44, pz + 1.18, 5, 1.0)
+    # Courtyard planters are now authored in detailed 3D by scripts/palace_modules/ext_courtyard_portal.py!
 
     # B) SOUTH PARK CLIPPED BOXWOOD PARTERRE GARDEN (12_park_szkolny_09.jpg & Orto 2025!) + PARK POND
     for hu0, hv0, hu1, hv1 in [

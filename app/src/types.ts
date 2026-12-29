@@ -22,6 +22,9 @@ export interface RoomNode {
   building: string;
   bldg_uid?: string;
   floor: number;
+  polygon_uv?: [number, number][];
+  area_m2?: number;
+  spawn_uv?: [number, number];
   local_uv_box?: [number, number, number, number];
   size_m: [number, number, number];
   world_spawn: [number, number, number];

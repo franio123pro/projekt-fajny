@@ -33,9 +33,9 @@ export class LightingSystem {
   private lanternIntensity = 0.0;
 
   // Target lighting values smoothly blended between outdoor daylight and sheltered historic interiors
-  private outdoorHemi = 0.34;
-  private outdoorEnv = 0.22;
-  private outdoorExposure = 0.70;
+  private outdoorHemi = 0.32;
+  private outdoorEnv = 0.62;
+  private outdoorExposure = 0.86;
   private indoorFactor = 0.0;
 
   // Light pool update throttling
@@ -46,6 +46,7 @@ export class LightingSystem {
     this.scene = scene;
     this.renderer = renderer;
     this.pmrem = new THREE.PMREMGenerator(renderer);
+    this.pmrem.compileEquirectangularShader();
 
     // Physical Atmospheric Sky Dome (rendered last so Early-Z skips occluded pixels!)
     this.sky = new Sky();
@@ -53,10 +54,11 @@ export class LightingSystem {
     this.sky.renderOrder = 10;
     scene.add(this.sky);
 
-    // Directional Sun casting crisp architectural relief shadows (baked on preset change!)
-    this.sunLight = new THREE.DirectionalLight(0xfff1dc, 1.65);
+    // Directional Sun casting crisp architectural relief shadows (baked once per preset change -> 4K has zero per-frame cost!)
+    const shadowRes = Math.min(4096, renderer.capabilities.maxTextureSize || 2048);
+    this.sunLight = new THREE.DirectionalLight(0xfff3e0, 2.45);
     this.sunLight.castShadow = true;
-    this.sunLight.shadow.mapSize.set(2048, 2048);
+    this.sunLight.shadow.mapSize.set(shadowRes, shadowRes);
     this.sunLight.shadow.camera.near = 5;
     this.sunLight.shadow.camera.far = 360;
     const d = 115;
@@ -64,15 +66,16 @@ export class LightingSystem {
     this.sunLight.shadow.camera.right = d;
     this.sunLight.shadow.camera.top = d;
     this.sunLight.shadow.camera.bottom = -d;
-    this.sunLight.shadow.bias = -0.0005;
-    this.sunLight.shadow.normalBias = 0.03;
+    this.sunLight.shadow.bias = -0.00025;
+    this.sunLight.shadow.normalBias = 0.016;
+    this.sunLight.shadow.radius = 2.0;
     scene.add(this.sunLight);
     scene.add(this.sunLight.target);
 
-    this.hemiLight = new THREE.HemisphereLight(0xaac8eb, 0x453d32, 0.34);
+    this.hemiLight = new THREE.HemisphereLight(0x9ec4ef, 0x4c4236, 0.32);
     scene.add(this.hemiLight);
 
-    this.ambientLight = new THREE.AmbientLight(0xfff2dc, 0.08);
+    this.ambientLight = new THREE.AmbientLight(0xfff2dc, 0.03);
     scene.add(this.ambientLight);
 
     // Player Flashlight attached to camera
@@ -101,30 +104,31 @@ export class LightingSystem {
     const palPt = (u: number, v: number, z: number) =>
       blenderToThree(ox + u * vxX + v * vyX, oy + u * vxY + v * vyY, oz + z);
 
-    // Warm, physically calibrated chandelier lights matching EVERY major room on page_23 & page_25 (no washout!)
+    // Warm, physically calibrated chandelier lights matching V4 corrected rooms (no washout!)
     const palaceSpots: Array<[number, number, number, number, number]> = [
-      [25.3, 9.1, 3.1, 8.5, 13],   // Sień Główna (HALL-0)
-      [20.6, 13.4, 7.6, 11.0, 15], // Grand Staircase Turquoise Dome
-      [21.6, 12.6, 3.2, 7.0, 12],  // Grand Staircase Lower Steps
-      [30.9, 9.1, 3.1, 9.0, 12],   // Pokój Holenderski (Kafle z Delft)
-      [37.0, 9.1, 3.1, 8.0, 13],   // Salon Narożny (SAL-E0)
-      [19.8, 3.1, 3.1, 8.5, 12],   // Gabinet Dyrektora z Wykuszem
-      [13.4, 3.1, 3.1, 7.0, 11],   // Gabinet Zachodni (sufit belkowy)
-      [24.9, 3.1, 3.1, 7.5, 11],   // Sień Ogrodowa Delft
-      [30.6, 3.1, 3.1, 7.5, 12],   // Sala 5
-      [45.8, 3.3, 3.1, 8.5, 13],   // Biblioteka Szkolna
-      [45.8, 11.5, 3.1, 11.5, 16], // Wielka Sala Kominkowa z Filarem (KOMINK!)
-      [45.8, 25.0, 3.1, 7.5, 13],  // Klatka Schodowa Wsch.
-      [45.8, 31.5, 3.1, 7.5, 13],  // Sklepione pokoje NE (14 / SKLEP-E)
-      [5.2, 12.0, 3.1, 7.5, 14],   // Skrzydło Zach. Parter (Sala 7)
-      [5.2, 22.0, 3.1, 7.5, 14],   // Skrzydło Zach. Parter (Sklepione)
-      [5.2, 32.0, 3.1, 7.5, 13],   // Skrzydło Zach. Parter (Sala 8)
-      [20.6, 3.2, 6.8, 12.5, 16],  // Sala Historyczna (I Piętro — 15 portretów & kominek!)
-      [19.5, 9.1, 6.8, 10.5, 18],  // Wielki Hall Piętra (HALL-1)
-      [36.8, 9.1, 6.8, 8.5, 13],   // Salon Sztukateryjny (Sala 24)
-      [45.8, 10.0, 6.8, 8.5, 14],  // Pracownia INF (I Piętro)
-      [45.8, 31.2, 6.8, 9.5, 14],  // Pokój Nauczycielski (Piece kaflowe!)
-      [5.2, 20.0, 6.8, 8.5, 16],   // Skrzydło Zachodnie I Piętro
+      [24.8, 8.5, 2.75, 8.5, 13],   // Sień Główna (HALL-0)
+      [20.5, 13.4, 7.20, 11.0, 15], // Grand Staircase Turquoise Dome
+      [21.2, 12.6, 2.85, 7.0, 12],  // Grand Staircase Lower Steps
+      [30.5, 8.6, 2.75, 9.0, 12],   // Pokój Holenderski (Kafle z Delft)
+      [37.6, 8.1, 2.75, 8.0, 13],   // Salon Narożny (SAL-E0)
+      [19.9, 3.1, 2.75, 8.5, 12],   // Gabinet Dyrektora z Wykuszem
+      [14.1, 3.5, 2.75, 7.0, 11],   // Gabinet Zachodni (sufit belkowy)
+      [24.9, 2.3, 2.75, 7.5, 11],   // Sień Ogrodowa Delft
+      [29.3, 3.3, 2.75, 7.5, 12],   // Sala 5
+      [48.2, 2.9, 2.75, 8.5, 13],   // Biblioteka Szkolna
+      [46.5, 10.5, 2.75, 11.5, 16], // Wielka Sala Kominkowa z Filarem (KOMINK!)
+      [43.8, 24.9, 2.75, 7.5, 13],  // Klatka Schodowa Wsch.
+      [45.5, 31.0, 2.75, 7.5, 13],  // Sklepione pokoje NE (14 / SKLEP-E)
+      [7.2, 10.8, 2.75, 7.5, 14],   // Skrzydło Zach. Parter (Sala 7)
+      [3.0, 15.0, 2.75, 7.5, 14],   // Skrzydło Zach. Parter (SKLEP-W)
+      [7.3, 31.3, 2.75, 7.5, 13],   // Skrzydło Zach. Parter (Sala 8)
+      [19.9, 3.0, 6.20, 12.5, 16],  // Sala Historyczna (I Piętro — 15 portretów & kominek!)
+      [16.5, 8.8, 6.20, 10.5, 18],  // Wielki Hall Piętra (HALL-1)
+      [28.5, 8.7, 6.20, 9.0, 15],   // Sala 18
+      [36.7, 8.3, 6.20, 8.5, 13],   // Salon Sztukateryjny (Sala 24)
+      [46.7, 9.8, 6.20, 8.5, 14],   // Pracownia INF (I Piętro)
+      [47.9, 30.8, 6.20, 9.5, 14],  // Pokój Nauczycielski (Piece kaflowe!)
+      [3.5, 20.0, 6.20, 8.5, 16],   // Skrzydło Zachodnie I Piętro
     ];
     for (const [u, v, z, intensity, dist] of palaceSpots) {
       this.virtualLights.push({
@@ -169,25 +173,53 @@ export class LightingSystem {
     }
   }
 
-  private buildClampedEnvMap(topHex: number, midHex: number, botHex: number) {
-    // Soft clamped hemisphere environment (radiance <= 0.55) prevents HDR Sky cubemap blowout indoors & on plaster!
+  private buildClampedEnvMap(
+    topHex: number,
+    midHex: number,
+    botHex: number,
+    sunDir: THREE.Vector3,
+    sunHex: number,
+    sunStrength: number
+  ) {
+    // Rich procedural sky + horizon glow + subtle cloud veil + directional sun highlight + warm ground bounce.
+    // Clamped radiance prevents HDR blowout on pale stucco while giving glass windows & metals authentic sky reflections!
     if (this.envRT) this.envRT.dispose();
     const envScene = new THREE.Scene();
-    const sphereGeo = new THREE.SphereGeometry(20, 24, 16);
+    const sphereGeo = new THREE.SphereGeometry(20, 48, 32);
     const pos = sphereGeo.attributes.position;
     const colors = new Float32Array(pos.count * 3);
     const cTop = new THREE.Color(topHex);
     const cMid = new THREE.Color(midHex);
     const cBot = new THREE.Color(botHex);
+    const cSun = new THREE.Color(sunHex);
+    const cCloud = new THREE.Color(0xffffff);
+    const dir = new THREE.Vector3();
     const tmp = new THREE.Color();
 
     for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) / 20.0; // -1..+1
+      dir.set(pos.getX(i), pos.getY(i), pos.getZ(i)).normalize();
+      const y = dir.y;
       if (y >= 0) {
-        tmp.copy(cMid).lerp(cTop, Math.pow(y, 0.7));
+        tmp.copy(cMid).lerp(cTop, Math.pow(y, 0.58));
+        // Subtle procedural cumulus cloud veil in upper sky so glass reflections look alive
+        const cloudNoise =
+          0.5 +
+          0.28 * Math.sin(dir.x * 5.2 + dir.z * 3.1) * Math.cos(dir.z * 4.7 - dir.y * 2.4) +
+          0.22 * Math.sin(dir.x * 11.3 - dir.z * 8.9);
+        const cloudMask = Math.max(0, (cloudNoise - 0.56) * 2.2) * Math.sin(Math.min(1, y * 2.2) * Math.PI * 0.5);
+        tmp.lerp(cCloud, Math.min(0.28, cloudMask * 0.28));
       } else {
-        tmp.copy(cMid).lerp(cBot, Math.pow(-y, 0.7));
+        tmp.copy(cMid).lerp(cBot, Math.pow(-y, 0.45));
       }
+
+      // Soft directional sun highlight lobe + tight solar glint for glass/copper/slate specular response
+      const sunDot = Math.max(0, dir.dot(sunDir));
+      const sunHalo = Math.pow(sunDot, 10) * 0.35 * sunStrength;
+      const sunDisc = Math.pow(sunDot, 96) * 1.15 * sunStrength;
+      tmp.r = Math.min(1.6, tmp.r + cSun.r * (sunHalo + sunDisc));
+      tmp.g = Math.min(1.6, tmp.g + cSun.g * (sunHalo + sunDisc));
+      tmp.b = Math.min(1.6, tmp.b + cSun.b * (sunHalo + sunDisc));
+
       colors[i * 3] = tmp.r;
       colors[i * 3 + 1] = tmp.g;
       colors[i * 3 + 2] = tmp.b;
@@ -195,7 +227,7 @@ export class LightingSystem {
     sphereGeo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
     const mat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
     envScene.add(new THREE.Mesh(sphereGeo, mat));
-    this.envRT = this.pmrem.fromScene(envScene, 0.04);
+    this.envRT = this.pmrem.fromScene(envScene, 0.025);
     this.scene.environment = this.envRT.texture;
     sphereGeo.dispose();
     mat.dispose();
@@ -206,6 +238,11 @@ export class LightingSystem {
     const uniforms = this.sky.material.uniforms;
     let elevation = 36;
     let azimuth = 142;
+    let envTop = 0x3b6db3;
+    let envMid = 0xa8c6e4;
+    let envBot = 0x453d33;
+    let envSunHex = 0xfff0d4;
+    let envSunStrength = 1.0;
 
     if (preset === "morning") {
       elevation = 16;
@@ -214,18 +251,22 @@ export class LightingSystem {
       uniforms["rayleigh"].value = 2.4;
       uniforms["mieCoefficient"].value = 0.006;
       uniforms["mieDirectionalG"].value = 0.82;
-      this.sunLight.color.setHex(0xffd2a0);
-      this.sunLight.intensity = 1.55;
+      this.sunLight.color.setHex(0xffd6a6);
+      this.sunLight.intensity = 2.25;
       this.hemiLight.color.setHex(0x98bce8);
-      this.hemiLight.groundColor.setHex(0x40382e);
-      this.outdoorHemi = 0.30;
-      this.outdoorEnv = 0.18;
-      this.outdoorExposure = 0.70;
-      this.ambientLight.intensity = 0.07;
-      this.scene.fog = new THREE.FogExp2(0xc4d3e3, 0.0014);
+      this.hemiLight.groundColor.setHex(0x463d32);
+      this.outdoorHemi = 0.28;
+      this.outdoorEnv = 0.52;
+      this.outdoorExposure = 0.88;
+      this.ambientLight.intensity = 0.03;
+      this.scene.fog = new THREE.FogExp2(0xc4d3e3, 0.0011);
       this.interiorScale = 0.75;
       this.lanternIntensity = 0.0;
-      this.buildClampedEnvMap(0x4b6e99, 0x869eb8, 0x302b24);
+      envTop = 0x436a9e;
+      envMid = 0xb4c2d4;
+      envBot = 0x3d352c;
+      envSunHex = 0xffcf94;
+      envSunStrength = 0.95;
     } else if (preset === "noon") {
       // 36° elevation gives crisp architectural relief shadows on quoins, window reveals, gables & tower!
       elevation = 36;
@@ -234,18 +275,22 @@ export class LightingSystem {
       uniforms["rayleigh"].value = 1.8;
       uniforms["mieCoefficient"].value = 0.004;
       uniforms["mieDirectionalG"].value = 0.78;
-      this.sunLight.color.setHex(0xfff1dc);
-      this.sunLight.intensity = 1.65;
-      this.hemiLight.color.setHex(0xa2c4ea);
-      this.hemiLight.groundColor.setHex(0x463e34);
-      this.outdoorHemi = 0.34;
-      this.outdoorEnv = 0.20;
-      this.outdoorExposure = 0.68;
-      this.ambientLight.intensity = 0.07;
-      this.scene.fog = new THREE.FogExp2(0xc8dcf0, 0.0010);
+      this.sunLight.color.setHex(0xfff3e0);
+      this.sunLight.intensity = 2.45;
+      this.hemiLight.color.setHex(0x9ec4ef);
+      this.hemiLight.groundColor.setHex(0x4c4236);
+      this.outdoorHemi = 0.32;
+      this.outdoorEnv = 0.62;
+      this.outdoorExposure = 0.86;
+      this.ambientLight.intensity = 0.03;
+      this.scene.fog = new THREE.FogExp2(0xc8dcf0, 0.00085);
       this.interiorScale = 0.72;
       this.lanternIntensity = 0.0;
-      this.buildClampedEnvMap(0x4872a8, 0x8ba8c4, 0x342f28);
+      envTop = 0x3b6db3;
+      envMid = 0xa8c6e4;
+      envBot = 0x453d33;
+      envSunHex = 0xfff2da;
+      envSunStrength = 1.05;
     } else if (preset === "golden") {
       elevation = 8.5;
       azimuth = 248;
@@ -253,18 +298,22 @@ export class LightingSystem {
       uniforms["rayleigh"].value = 3.4;
       uniforms["mieCoefficient"].value = 0.011;
       uniforms["mieDirectionalG"].value = 0.88;
-      this.sunLight.color.setHex(0xff8e42);
-      this.sunLight.intensity = 1.75;
+      this.sunLight.color.setHex(0xff944a);
+      this.sunLight.intensity = 2.55;
       this.hemiLight.color.setHex(0xe8a46c);
-      this.hemiLight.groundColor.setHex(0x2e231c);
-      this.outdoorHemi = 0.26;
-      this.outdoorEnv = 0.16;
-      this.outdoorExposure = 0.74;
-      this.ambientLight.intensity = 0.06;
-      this.scene.fog = new THREE.FogExp2(0xc99268, 0.0019);
+      this.hemiLight.groundColor.setHex(0x32261e);
+      this.outdoorHemi = 0.24;
+      this.outdoorEnv = 0.48;
+      this.outdoorExposure = 0.90;
+      this.ambientLight.intensity = 0.025;
+      this.scene.fog = new THREE.FogExp2(0xc99268, 0.0016);
       this.interiorScale = 0.95;
       this.lanternIntensity = 14.0;
-      this.buildClampedEnvMap(0x5a4c6e, 0xb8764a, 0x261d17);
+      envTop = 0x4f486e;
+      envMid = 0xc98254;
+      envBot = 0x2b2019;
+      envSunHex = 0xff9244;
+      envSunStrength = 1.15;
     } else {
       elevation = -4;
       azimuth = 270;
@@ -273,17 +322,21 @@ export class LightingSystem {
       uniforms["mieCoefficient"].value = 0.002;
       uniforms["mieDirectionalG"].value = 0.7;
       this.sunLight.color.setHex(0x5472ad);
-      this.sunLight.intensity = 0.28;
+      this.sunLight.intensity = 0.35;
       this.hemiLight.color.setHex(0x1b2b4a);
       this.hemiLight.groundColor.setHex(0x0f1218);
-      this.outdoorHemi = 0.22;
-      this.outdoorEnv = 0.10;
-      this.outdoorExposure = 0.84;
-      this.ambientLight.intensity = 0.05;
-      this.scene.fog = new THREE.FogExp2(0x0e1420, 0.0024);
+      this.outdoorHemi = 0.20;
+      this.outdoorEnv = 0.22;
+      this.outdoorExposure = 0.92;
+      this.ambientLight.intensity = 0.03;
+      this.scene.fog = new THREE.FogExp2(0x0e1420, 0.0022);
       this.interiorScale = 1.25;
       this.lanternIntensity = 24.0;
-      this.buildClampedEnvMap(0x0e192e, 0x18253a, 0x0b0e14);
+      envTop = 0x101d38;
+      envMid = 0x1c2c46;
+      envBot = 0x0c0f15;
+      envSunHex = 0x6b89c4;
+      envSunStrength = 0.25;
     }
 
     const phi = THREE.MathUtils.degToRad(90 - elevation);
@@ -292,6 +345,8 @@ export class LightingSystem {
     uniforms["sunPosition"].value.copy(sunDir);
     this.sunLight.position.copy(sunDir).multiplyScalar(140);
     this.sunLight.target.position.set(0, 4, 0);
+
+    this.buildClampedEnvMap(envTop, envMid, envBot, sunDir, envSunHex, envSunStrength);
 
     // Re-bake static sun shadow map once when sun angle changes
     this.renderer.shadowMap.needsUpdate = true;
@@ -375,9 +430,9 @@ export class LightingSystem {
 
   private applyCurrentBlend() {
     const f = this.indoorFactor;
-    this.scene.environmentIntensity = THREE.MathUtils.lerp(this.outdoorEnv, 0.05, f);
+    this.scene.environmentIntensity = THREE.MathUtils.lerp(this.outdoorEnv, 0.12, f);
     this.hemiLight.intensity = THREE.MathUtils.lerp(this.outdoorHemi, 0.14, f);
-    this.renderer.toneMappingExposure = THREE.MathUtils.lerp(this.outdoorExposure, 0.82, f);
+    this.renderer.toneMappingExposure = THREE.MathUtils.lerp(this.outdoorExposure, 0.88, f);
   }
 
   public toggleFlashlight(): boolean {

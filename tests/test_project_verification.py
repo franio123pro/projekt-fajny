@@ -134,7 +134,7 @@ def test_blender_files_glbs_doors_and_vite_dist():
     c_doors = json.loads((models_dir / "campus_doors.json").read_text(encoding="utf-8"))
     assert len(p_doors) + len(c_doors) >= 35
     for d in p_doors + c_doors:
-        assert d["width_m"] >= 0.9 and d["height_m"] >= 2.0
+        assert d["width_m"] >= 0.5 and d["height_m"] >= 2.0
         assert all(math.isfinite(c) for c in d["hinge_world"])
 
     assert (ROOT / "app/dist/index.html").exists(), "Vite production bundle missing!"

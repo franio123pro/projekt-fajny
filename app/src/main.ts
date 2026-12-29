@@ -24,7 +24,7 @@ function setProgress(pct: number, msg: string) {
 }
 
 async function bootstrap() {
-  setProgress(8, "Wczytywanie grafu pomieszczeń (61 stref 1:200, 26 sal)...");
+  setProgress(8, "Wczytywanie grafu pomieszczeń 1:1...");
   const [graphRes, palDoorsRes, campDoorsRes] = await Promise.all([
     fetch("./data/rooms_graph.json"),
     fetch("./models/palace_doors.json"),
@@ -36,25 +36,27 @@ async function bootstrap() {
 
   // Initialize High-Craft Three.js Renderer
   const rootEl = document.getElementById("canvas-root")!;
-  const maxPixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+  const maxPixelRatio = Math.min(window.devicePixelRatio || 1, 2.0);
   let currentPixelRatio = maxPixelRatio;
   const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(currentPixelRatio);
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.autoUpdate = false;
-  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 0.68;
+  renderer.toneMappingExposure = 0.86;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   rootEl.appendChild(renderer.domElement);
+
+  const maxAnisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 16);
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(68, window.innerWidth / window.innerHeight, 0.12, 1200);
   scene.add(camera);
 
   const lighting = new LightingSystem(scene, renderer, camera, graph.palace_transform);
-  const doors = new InteractiveDoors(scene);
+  const doors = new InteractiveDoors(scene, maxAnisotropy);
   doors.loadDoors([...palaceDoors, ...campusDoors]);
 
   const audio = new AmbientAudio();
@@ -82,25 +84,86 @@ async function bootstrap() {
   const colliderGeos: THREE.BufferGeometry[] = [];
   let loadedCount = 0;
 
+  const applyAnisotropy = (mat: THREE.Material) => {
+    const std = mat as THREE.MeshStandardMaterial;
+    const textures = [
+      std.map,
+      std.normalMap,
+      std.roughnessMap,
+      std.metalnessMap,
+      std.aoMap,
+      std.emissiveMap,
+    ];
+    for (const tex of textures) {
+      if (tex) {
+        tex.anisotropy = maxAnisotropy;
+        tex.needsUpdate = true;
+      }
+    }
+  };
+
   for (const mod of modules) {
     setProgress(15 + (loadedCount / modules.length) * 70, `Wczytywanie: ${mod.label}...`);
     const gltf = await loader.loadAsync(mod.file);
     gltf.scene.updateMatrixWorld(true);
     const meshes: THREE.Mesh[] = [];
+    const processedMats = new Set<THREE.Material>();
+
     gltf.scene.traverse((obj) => {
       obj.matrixAutoUpdate = false;
       if ((obj as THREE.Mesh).isMesh) {
         const mesh = obj as THREE.Mesh;
-        const mat = mesh.material as THREE.MeshStandardMaterial;
-        const isGlass = mat?.name?.includes("Glass") || mat?.transparent === true;
-        mesh.castShadow = mod.castShadow && !isGlass;
-        mesh.receiveShadow = mod.receiveShadow;
-        if (mod.frontSideOnly && mat && !isGlass) {
-          mat.side = THREE.FrontSide;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        let isGlassMesh = false;
+
+        for (const m of mats) {
+          if (!m) continue;
+          const std = m as THREE.MeshStandardMaterial;
+          const nameLower = (m.name || "").toLowerCase();
+          const isFoliage = mod.key === "trees" || nameLower.includes("leaf") || nameLower.includes("foliage");
+          const isGlass = !isFoliage && (nameLower.includes("glass") || m.transparent === true);
+          if (isGlass) isGlassMesh = true;
+
+          if (!processedMats.has(m)) {
+            processedMats.add(m);
+            applyAnisotropy(m);
+
+            if (std.isMeshStandardMaterial) {
+              if (isGlass) {
+                // Crisp sky & sun reflections on palace windows without blocking interior light
+                std.envMapIntensity = 2.4;
+                std.roughness = Math.min(std.roughness, 0.08);
+                std.depthWrite = false;
+              } else if (
+                nameLower.includes("copper") ||
+                nameLower.includes("iron") ||
+                nameLower.includes("brass") ||
+                nameLower.includes("zinc") ||
+                std.metalness >= 0.5
+              ) {
+                // Rich sky IBL sheen on copper cupola, gutters, wrought-iron railings & finials
+                std.envMapIntensity = 1.35;
+              } else {
+                // Preserve authored PBR stone/brick/plaster/slate/wood roughness & metalness!
+                std.envMapIntensity = 1.0;
+              }
+
+              if (!isGlass && mod.castShadow) {
+                std.shadowSide = THREE.FrontSide;
+              }
+            }
+
+            if (mod.frontSideOnly && !isGlass) {
+              m.side = THREE.FrontSide;
+            }
+          }
         }
+
+        mesh.castShadow = mod.castShadow && !isGlassMesh;
+        mesh.receiveShadow = mod.receiveShadow;
         meshes.push(mesh);
 
-        if (mod.collide && !isGlass) {
+        if (mod.collide && !isGlassMesh) {
           const cloned = mesh.geometry.clone();
           cloned.applyMatrix4(mesh.matrixWorld);
           // Strip non-position attributes before merging into pure collision BVH
@@ -180,32 +243,25 @@ async function bootstrap() {
     } else if (room.id === "ext_main_gate") {
       look = blenderToThree(2, 8, 7.0);
     } else if (room.id === "palac_g_sien") {
-      // Sień Główna (HALL-0): clear marble checker floor looking West-North toward dark oak wainscoting & Grand Staircase!
-      spawn = palPt(26.8, 9.0, 0.38);
-      look = palPt(21.2, 12.6, 2.5);
+      // Sień Główna (HALL-0): using corrected spawn_uv looking toward Grand Staircase
+      look = palPt(21.2, 12.2, 2.2);
     } else if (room.id === "palac_g_klatka_glowna") {
-      // Grand Marble Staircase mid-landing looking straight UP at the unobstructed TURQUOISE-AND-GOLD RIBBED HALF-DOME!
-      spawn = palPt(20.6, 14.9, 2.30);
-      look = palPt(20.6, 12.2, 7.6);
+      // Grand Marble Staircase looking up at the turquoise-and-gold half-dome
+      look = palPt(20.5, 12.5, 7.2);
     } else if (room.id === "palac_g_delft") {
-      // Pokój Holenderski (DELFT, u=28.2..33.6): clear parquet beside table looking at Delft fireplace, gilt mirror & stucco!
-      spawn = palPt(29.0, 7.2, 0.38);
-      look = palPt(33.2, 6.8, 2.0);
+      // Pokój Holenderski (DELFT): looking at Delft corner fireplace & gilt mirror
+      look = palPt(32.2, 6.8, 1.8);
     } else if (room.id === "palac_g_sala_kominkowa") {
-      // Wielka Sala Kominkowa (KOMINK, East Wing): looking past the central pillar straight at the REAL stone fireplace!
-      spawn = palPt(48.0, 14.0, 0.38);
-      look = palPt(41.2, 11.5, 2.0);
+      // Wielka Sala Kominkowa (KOMINK): looking past central pillar at fireplace
+      look = palPt(42.5, 11.2, 1.8);
     } else if (room.id === "palac_g_gabinet_wykusz") {
-      spawn = palPt(18.0, 2.0, 0.38);
-      look = palPt(21.5, 5.6, 2.1);
+      look = palPt(21.5, 5.2, 1.9);
     } else if (room.id === "palac_f1_historyczna") {
-      // Sala Historyczna (u=14.4..26.8): frames REAL 15 Polish Kings Portrait Gallery + Marbled Fireplace + Rococo Stucco!
-      spawn = palPt(21.2, 1.6, 4.18);
-      look = palPt(25.2, 5.2, 5.9);
+      // Sala Historyczna: framing 15 Polish Kings Portrait Gallery + Marbled Fireplace
+      look = palPt(24.5, 5.0, 5.2);
     } else if (room.id === "palac_f1_nauczycielski") {
-      // Pokój Nauczycielski (PN): looking at the TWO green-glazed historic cylindrical tiled stoves!
-      spawn = palPt(45.8, 33.2, 4.18);
-      look = palPt(42.0, 28.4, 5.8);
+      // Pokój Nauczycielski (PN): looking at historic green-glazed tiled stoves
+      look = palPt(42.5, 29.0, 5.0);
     } else if (room.id === "sg_main") {
       look = blenderToThree(bx + 3.0, by - 12.0, bz + 2.8);
     } else if (room.id === "kz_stajnia") {

@@ -1,548 +1,1003 @@
 [
   {
+    "id": "F0-001",
+    "label": "E1 Garden entrance",
+    "hinge_world": [
+      -3.85,
+      -12.511,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.5,
+    "height_m": 2.45,
+    "double": true
+  },
+  {
     "id": "door_palace_main",
-    "label": "Wejście Główne do Pałacu (Portal)",
+    "label": "E2 Main entrance (portal)",
     "hinge_world": [
-      -1.665,
-      -1.27,
+      -1.871,
+      -0.335,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 2.2,
-    "height_m": 2.85,
+    "width_m": 1.6,
+    "height_m": 2.45,
     "double": true
   },
   {
-    "id": "door_palace_garden",
-    "label": "Wyjście do Parku (Sień Ogrodowa)",
+    "id": "F0-003",
+    "label": "E3 Staircase turret side door",
     "hinge_world": [
-      -3.886,
-      -12.911,
-      0.613
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 2.1,
-    "height_m": 2.85,
-    "double": true
-  },
-  {
-    "id": "door_palace_west_yard",
-    "label": "Wejście Boczne — Skrzydło Zachodnie",
-    "hinge_world": [
-      -12.545,
-      16.843,
+      -7.53,
+      0.468,
       0.613
     ],
     "yaw_rad": 1.395,
-    "width_m": 1.5,
-    "height_m": 2.55,
-    "double": true
-  },
-  {
-    "id": "door_palace_east_yard",
-    "label": "Wejście Boczne — Skrzydło Wschodnie",
-    "hinge_world": [
-      16.377,
-      7.845,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.5,
-    "height_m": 2.55,
-    "double": true
-  },
-  {
-    "id": "door_g_gab_w",
-    "label": "Gabinet Zachodni (Sufit Belkowy)",
-    "hinge_world": [
-      -13.709,
-      -5.173,
-      0.613
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
+    "width_m": 1.0,
     "height_m": 2.45,
     "double": false
   },
   {
-    "id": "door_g_gab_dyr",
-    "label": "Gabinet Dyrektora z Wykuszem",
+    "id": "F0-004",
+    "label": "E4 WC door, east",
     "hinge_world": [
-      -8.195,
-      -6.153,
+      -10.948,
+      0.059,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.45,
-    "height_m": 2.5,
-    "double": true
-  },
-  {
-    "id": "door_g_s05_delft",
-    "label": "Sala 5 / Pokój Holenderski",
-    "hinge_world": [
-      3.226,
-      -8.182,
-      0.613
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
-    "double": false
-  },
-  {
-    "id": "door_g_sekr_sal",
-    "label": "Sekretariat / Salon Wschodni",
-    "hinge_world": [
-      9.33,
-      -9.266,
-      0.613
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
-    "double": false
-  },
-  {
-    "id": "door_g_wc",
-    "label": "Sanitariaty Parteru",
-    "hinge_world": [
-      -10.682,
-      -3.827,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.25,
-    "height_m": 2.35,
-    "double": false
-  },
-  {
-    "id": "door_g_delft",
-    "label": "Pokój Holenderski (Kafle z Delft)",
-    "hinge_world": [
-      1.562,
-      -5.799,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.55,
-    "height_m": 2.6,
-    "double": true
-  },
-  {
-    "id": "door_g_sal_e0",
-    "label": "Salon Narożny ze Sztukaterią",
-    "hinge_world": [
-      6.879,
-      -6.744,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.45,
-    "height_m": 2.55,
-    "double": true
-  },
-  {
-    "id": "door_g_tower",
-    "label": "Przyziemie Wieży Neogotyckiej",
-    "hinge_world": [
-      -17.094,
-      -8.477,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.25,
-    "height_m": 2.35,
-    "double": false
-  },
-  {
-    "id": "door_g_gab_link",
-    "label": "Gabinet Dyrektora / Gabinet Zach.",
-    "hinge_world": [
-      -10.972,
-      -9.463,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.35,
+    "width_m": 0.97,
     "height_m": 2.45,
     "double": false
   },
   {
-    "id": "door_g_ogrod_w",
-    "label": "Gabinet Dyrektora (od Sieni Ogrodowej)",
+    "id": "F0-005",
+    "label": "E5 WC door, west",
     "hinge_world": [
-      -4.572,
-      -10.6,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.35,
-    "height_m": 2.45,
-    "double": false
-  },
-  {
-    "id": "door_g_s05",
-    "label": "Sala 5 (od Sieni Ogrodowej)",
-    "hinge_world": [
-      -0.831,
-      -11.265,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.35,
-    "height_m": 2.45,
-    "double": false
-  },
-  {
-    "id": "door_g_sekr",
-    "label": "Sekretariat Szkoły",
-    "hinge_world": [
-      6.652,
-      -12.594,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.35,
-    "height_m": 2.45,
-    "double": false
-  },
-  {
-    "id": "door_g_west_wing",
-    "label": "Skrzydło Zachodnie — Sala 7",
-    "hinge_world": [
-      -16.092,
-      -2.84,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.5,
-    "height_m": 2.6,
-    "double": true
-  },
-  {
-    "id": "door_g_bibl",
-    "label": "Biblioteka Szkolna",
-    "hinge_world": [
-      12.577,
-      -13.545,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.45,
-    "height_m": 2.5,
-    "double": true
-  },
-  {
-    "id": "door_g_komink",
-    "label": "Wielka Sala Kominkowa z Filarem",
-    "hinge_world": [
-      13.574,
-      -7.933,
-      0.613
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.65,
-    "height_m": 2.6,
-    "double": true
-  },
-  {
-    "id": "door_g_bibl_komink",
-    "label": "Biblioteka / Sala Kominkowa",
-    "hinge_world": [
-      17.661,
-      -10.543,
+      -14.135,
+      0.683,
       0.613
     ],
     "yaw_rad": -0.1758,
+    "width_m": 0.87,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "F0-006",
+    "label": "E6 West wing corridor",
+    "hinge_world": [
+      -15.207,
+      2.863,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.27,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "F0-007",
+    "label": "E7 East wing staircase",
+    "hinge_world": [
+      17.056,
+      8.68,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.3,
+    "height_m": 2.45,
+    "double": false
+  },
+  {
+    "id": "F0-008",
+    "label": "E8 West wing staircase bay",
+    "hinge_world": [
+      -11.924,
+      13.498,
+      0.613
+    ],
+    "yaw_rad": 1.395,
     "width_m": 1.7,
-    "height_m": 2.6,
+    "height_m": 2.45,
     "double": true
   },
   {
-    "id": "door_g_s12",
-    "label": "Sala 12",
+    "id": "F0-011",
+    "label": "Drzwi: BIBL / SEKR",
     "hinge_world": [
-      17.057,
-      -0.076,
+      12.996,
+      -14.612,
       0.613
     ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "yaw_rad": 1.395,
+    "width_m": 0.9,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_s13",
-    "label": "Sala 13",
+    "id": "F0-012",
+    "label": "Drzwi: 5 / KL-S0",
     "hinge_world": [
-      22.374,
-      -1.021,
+      5.175,
+      -13.148,
       0.613
     ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "yaw_rad": 1.395,
+    "width_m": 0.77,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_s14",
-    "label": "Sala 14 (Sklepiona)",
+    "id": "F0-013",
+    "label": "Drzwi: 5 / OGROD-0",
     "hinge_world": [
-      18.809,
-      10.785,
+      -1.148,
+      -12.006,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.1,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-014",
+    "label": "Drzwi: GAB-DYR / OGROD-0",
+    "hinge_world": [
+      -4.597,
+      -11.65,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.07,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-015",
+    "label": "Drzwi: GAB-DYR / GAB-W0",
+    "hinge_world": [
+      -10.538,
+      -8.183,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.84,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-016",
+    "label": "Tower passage",
+    "hinge_world": [
+      -18.071,
+      -7.527,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.8,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-017",
+    "label": "Drzwi: KOMINK / BIBL",
+    "hinge_world": [
+      21.07,
+      -12.367,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.07,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-018",
+    "label": "Drzwi: KOMINK / BIBL",
+    "hinge_world": [
+      16.22,
+      -11.369,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.1,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-019",
+    "label": "Drzwi: OGROD-0 / HALL-0",
+    "hinge_world": [
+      -2.854,
+      -7.451,
       0.613
     ],
     "yaw_rad": -0.1758,
     "width_m": 1.4,
-    "height_m": 2.45,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_sklep_e",
-    "label": "Komnata Sklepiona NE",
+    "id": "F0-020",
+    "label": "Drzwi: GAB-DYR / KOR-0W",
     "hinge_world": [
-      24.298,
-      9.81,
+      -7.218,
+      -6.427,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "width_m": 0.63,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_kor_w0",
-    "label": "Sień Skrzydła Zach.",
+    "id": "F0-021",
+    "label": "Through the fireplace wall",
     "hinge_world": [
-      -17.775,
-      5.096,
+      14.566,
+      -9.269,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.37,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-022",
+    "label": "Drzwi: DELFT / 5",
+    "hinge_world": [
+      6.218,
+      -7.516,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.37,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-023",
+    "label": "Drzwi: DELFT / HALL-0",
+    "hinge_world": [
+      1.001,
+      -6.534,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.37,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-024",
+    "label": "Drzwi: KOR-0W / HALL-0",
+    "hinge_world": [
+      -5.802,
+      -4.458,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.97,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-025",
+    "label": "Drzwi: SCHODY-G / KOR-0W",
+    "hinge_world": [
+      -7.161,
+      -0.704,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.45,
-    "height_m": 2.5,
+    "width_m": 1.1,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_sklep_w",
-    "label": "Komnata Sklepiona Zach.",
+    "id": "F0-026",
+    "label": "Drzwi: 7 / KOR-W0",
     "hinge_world": [
-      -17.215,
-      8.247,
+      -17.187,
+      2.811,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.45,
-    "height_m": 2.5,
+    "width_m": 0.8,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_schody_w",
-    "label": "Klatka Schodowa Zach.",
+    "id": "F0-027",
+    "label": "Drzwi: KOR-W0 / SKLEP-W",
     "hinge_world": [
-      -16.271,
-      13.564,
+      -19.871,
+      3.975,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.8,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-028",
+    "label": "Drzwi: MAG-W0 / P-W1",
+    "hinge_world": [
+      -17.805,
+      6.883,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.45,
-    "height_m": 2.5,
+    "width_m": 0.73,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_g_s08",
-    "label": "Sala 8",
+    "id": "F0-029",
+    "label": "Drzwi: P-W1 / SCHODY-W",
     "hinge_world": [
-      -15.326,
-      18.881,
+      -16.072,
+      12.021,
       0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.45,
-    "height_m": 2.5,
+    "width_m": 0.8,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_s16",
-    "label": "Sala 16",
+    "id": "F0-030",
+    "label": "Drzwi: SKLEP-W2 / P-W2",
     "hinge_world": [
-      -15.087,
-      -4.928,
-      4.413
+      -21.546,
+      13.252,
+      0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "width_m": 0.8,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_hist",
-    "label": "Sala Historyczna (Salon Neorokokowy)",
+    "id": "F0-031",
+    "label": "Drzwi: SCHODY-W / P-W2",
     "hinge_world": [
-      -7.186,
-      -6.332,
-      4.413
+      -18.952,
+      13.674,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.94,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-032",
+    "label": "Drzwi: 8 / SCHODY-W",
+    "hinge_world": [
+      -15.067,
+      17.708,
+      0.613
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.9,
-    "height_m": 2.7,
+    "width_m": 1.04,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-033",
+    "label": "Drzwi: P-W3 / 8",
+    "hinge_world": [
+      -20.652,
+      19.148,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.97,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-034",
+    "label": "Drzwi: 13 / KOMINK",
+    "hinge_world": [
+      22.967,
+      -1.225,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.37,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-035",
+    "label": "Drzwi: KOMINK / 12",
+    "hinge_world": [
+      17.757,
+      -0.213,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.44,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-036",
+    "label": "Drzwi: 13 / 12",
+    "hinge_world": [
+      20.597,
+      -0.056,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.9,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-037",
+    "label": "Drzwi: 13A / P-E1",
+    "hinge_world": [
+      24.068,
+      4.257,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.63,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-038",
+    "label": "Drzwi: 12 / SCHODY-E",
+    "hinge_world": [
+      18.724,
+      5.314,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.24,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-039",
+    "label": "Drzwi: P-E2 / P-E1",
+    "hinge_world": [
+      22.704,
+      7.786,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.14,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-040",
+    "label": "Drzwi: P-E2 / SKLEP-E",
+    "hinge_world": [
+      24.343,
+      9.894,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.37,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-041",
+    "label": "Drzwi: 14 / SKLEP-E",
+    "hinge_world": [
+      21.988,
+      13.063,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.84,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-084",
+    "label": "Drzwi: KL-S0 / SEKR",
+    "hinge_world": [
+      7.453,
+      -13.626,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.07,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-085",
+    "label": "Drzwi: 13A / 13",
+    "hinge_world": [
+      23.587,
+      1.709,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.67,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-086",
+    "label": "Drzwi: P-E2 / P-E1",
+    "hinge_world": [
+      25.058,
+      7.228,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.67,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-087",
+    "label": "Drzwi: WIATR-W / SCHODY-W",
+    "hinge_world": [
+      -13.721,
+      13.983,
+      0.613
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.0,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F0-088",
+    "label": "Drzwi: WC-0C / WC-0A",
+    "hinge_world": [
+      -11.54,
+      -1.762,
+      0.613
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.67,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-002",
+    "label": "Drzwi: 17 / 23",
+    "hinge_world": [
+      12.952,
+      -14.488,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.97,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-003",
+    "label": "Drzwi: KL-S1 / 15",
+    "hinge_world": [
+      5.176,
+      -13.414,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.01,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-004",
+    "label": "Drzwi: HIST / 16",
+    "hinge_world": [
+      -14.19,
+      -9.29,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.27,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-005",
+    "label": "Tower",
+    "hinge_world": [
+      -17.977,
+      -9.243,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.74,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-006",
+    "label": "Drzwi: 23 / INF",
+    "hinge_world": [
+      16.91,
+      -11.559,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.41,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-007",
+    "label": "Drzwi: 15 / 18",
+    "hinge_world": [
+      1.822,
+      -8.322,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.14,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-008",
+    "label": "Drzwi: HIST / 15",
+    "hinge_world": [
+      -2.849,
+      -7.516,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.24,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-009",
+    "label": "Drzwi: HIST / HALL-1",
+    "hinge_world": [
+      -12.315,
+      -5.685,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.27,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-010",
+    "label": "Drzwi: INF / KOMIN-1",
+    "hinge_world": [
+      15.447,
+      -8.46,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.17,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-011",
+    "label": "Drzwi: 24 / KOMIN-1",
+    "hinge_world": [
+      14.101,
+      -8.194,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.17,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-012",
+    "label": "Drzwi: 18 / 24",
+    "hinge_world": [
+      6.356,
+      -6.705,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.21,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-013",
+    "label": "Drzwi: KOR-1B / KOR-1C",
+    "hinge_world": [
+      -13.262,
+      -3.04,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.17,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-014",
+    "label": "Drzwi: KOR-1B / 20",
+    "hinge_world": [
+      -16.573,
+      -2.174,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.94,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-015",
+    "label": "Drzwi: 16 / LACZ-1A",
+    "hinge_world": [
+      -17.515,
+      -5.245,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.5,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-016",
+    "label": "Drzwi: LACZ-1B / KOR-1A",
+    "hinge_world": [
+      -17.088,
+      -4.247,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.74,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-017",
+    "label": "Drzwi: 21-P / 22",
+    "hinge_world": [
+      -15.889,
+      6.12,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.84,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-018",
+    "label": "Drzwi: 22 / SCHODY-W1",
+    "hinge_world": [
+      -15.588,
+      12.192,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.84,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-019",
+    "label": "Drzwi: SCHODY-W1 / 22a",
+    "hinge_world": [
+      -14.465,
+      17.509,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.84,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-020",
+    "label": "Drzwi: P-E3 / 25",
+    "hinge_world": [
+      21.426,
+      0.81,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.17,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-021",
+    "label": "Drzwi: P-E3 / 25",
+    "hinge_world": [
+      19.806,
+      -0.587,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.74,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-022",
+    "label": "Drzwi: P-E4 / SCHODY-E1",
+    "hinge_world": [
+      22.704,
+      7.765,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.41,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-023",
+    "label": "Drzwi: PN / SCHODY-E1",
+    "hinge_world": [
+      19.215,
+      10.834,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 1.11,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-072",
+    "label": "Drzwi: 17 / KL-S1",
+    "hinge_world": [
+      7.171,
+      -13.793,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 0.97,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-073",
+    "label": "Drzwi: HIST / 15",
+    "hinge_world": [
+      -1.605,
+      -11.674,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.27,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-074",
+    "label": "Drzwi: 18 / HALL-1",
+    "hinge_world": [
+      -5.76,
+      -4.589,
+      3.763
+    ],
+    "yaw_rad": 1.395,
+    "width_m": 1.71,
+    "height_m": 2.1,
     "double": true
   },
   {
-    "id": "door_f1_s15",
-    "label": "Sala 15",
+    "id": "F1-075",
+    "label": "Drzwi: KOR-1B / KOR-1A",
     "hinge_world": [
-      2.438,
-      -8.042,
-      4.413
+      -16.557,
+      -2.849,
+      3.763
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "width_m": 0.77,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_s17",
-    "label": "Sala 17 — Pracownia Chemiczna",
+    "id": "F1-076",
+    "label": "Drzwi: KOR-1B / KOR-1C",
     "hinge_world": [
-      8.937,
-      -9.196,
-      4.413
+      -13.894,
+      -1.366,
+      3.763
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "width_m": 0.8,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_s18",
-    "label": "Sala 18",
+    "id": "F1-079",
+    "label": "Drzwi: 21-P / 21",
     "hinge_world": [
-      1.974,
-      -5.771,
-      4.413
+      -17.216,
+      3.1,
+      3.763
     ],
     "yaw_rad": 1.395,
-    "width_m": 1.55,
-    "height_m": 2.6,
-    "double": true
+    "width_m": 0.7,
+    "height_m": 2.1,
+    "double": false
   },
   {
-    "id": "door_f1_s24",
-    "label": "Sala 24 — Salon Sztukateryjny",
+    "id": "F1-080",
+    "label": "Drzwi: SCHODY-W1 / ZAP-W1",
     "hinge_world": [
-      6.7,
-      -6.61,
-      4.413
+      -18.716,
+      15.305,
+      3.763
     ],
     "yaw_rad": 1.395,
-    "width_m": 1.55,
-    "height_m": 2.6,
-    "double": true
+    "width_m": 0.77,
+    "height_m": 2.1,
+    "double": false
   },
   {
-    "id": "door_f1_s23",
-    "label": "Sala 23",
+    "id": "F1-081",
+    "label": "Drzwi: ZAP-W1 / SCHODY-W1",
     "hinge_world": [
-      12.581,
-      -13.521,
-      4.413
+      -20.461,
+      14.475,
+      3.763
+    ],
+    "yaw_rad": -0.1758,
+    "width_m": 0.64,
+    "height_m": 2.1,
+    "double": false
+  },
+  {
+    "id": "F1-086",
+    "label": "Drzwi: INF / INF-Z",
+    "hinge_world": [
+      16.974,
+      -1.209,
+      3.763
     ],
     "yaw_rad": 1.395,
-    "width_m": 1.4,
-    "height_m": 2.45,
+    "width_m": 0.91,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_inf",
-    "label": "Pracownia Informatyczna (INF)",
+    "id": "F1-087",
+    "label": "Drzwi: P-E3 / SCHODY-E1",
     "hinge_world": [
-      13.578,
-      -7.909,
-      4.413
+      16.859,
+      5.686,
+      3.763
     ],
-    "yaw_rad": 1.395,
-    "width_m": 1.6,
-    "height_m": 2.6,
-    "double": true
-  },
-  {
-    "id": "door_f1_s25",
-    "label": "Sala 25",
-    "hinge_world": [
-      19.839,
-      -0.108,
-      4.413
-    ],
-    "yaw_rad": 1.395,
-    "width_m": 1.35,
-    "height_m": 2.45,
+    "yaw_rad": -0.1758,
+    "width_m": 1.27,
+    "height_m": 2.1,
     "double": false
   },
   {
-    "id": "door_f1_pn",
-    "label": "Pokój Nauczycielski (Sztukateria i Piece)",
+    "id": "F1-088",
+    "label": "Drzwi: PN-Z / PN",
     "hinge_world": [
-      18.774,
-      10.588,
-      4.413
+      21.112,
+      15.103,
+      3.763
     ],
     "yaw_rad": -0.1758,
-    "width_m": 1.6,
-    "height_m": 2.55,
-    "double": true
-  },
-  {
-    "id": "door_f1_s21",
-    "label": "Sala 21 — Diagnostyka Wet.",
-    "hinge_world": [
-      -17.731,
-      3.057,
-      4.413
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
-    "double": false
-  },
-  {
-    "id": "door_f1_s22",
-    "label": "Sala 22 — Pracownia Językowa",
-    "hinge_world": [
-      -16.821,
-      8.177,
-      4.413
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
-    "double": false
-  },
-  {
-    "id": "door_f1_schody_w1",
-    "label": "Podest I Piętra (Zach.)",
-    "hinge_world": [
-      -15.842,
-      13.691,
-      4.413
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
-    "double": false
-  },
-  {
-    "id": "door_f1_s22a",
-    "label": "Sala 22a",
-    "hinge_world": [
-      -14.897,
-      19.008,
-      4.413
-    ],
-    "yaw_rad": -0.1758,
-    "width_m": 1.35,
-    "height_m": 2.5,
+    "width_m": 0.84,
+    "height_m": 2.1,
     "double": false
   }
 ]

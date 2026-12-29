@@ -10,7 +10,7 @@ export class FirstPersonController {
   // 1:1 Human physical proportions
   public readonly eyeHeightStand = 1.70;
   public readonly eyeHeightCrouch = 1.15;
-  public readonly playerRadius = 0.34;
+  public readonly playerRadius = 0.22;
   public readonly maxStepHeight = 0.32;
 
   private feetPos = new THREE.Vector3(10, 0.35, -30);

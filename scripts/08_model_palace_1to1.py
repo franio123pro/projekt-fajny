@@ -1,20 +1,11 @@
 """
-Faza 4A (v2 High-Craft): Modelowanie 1:1 głównego Pałacu PZS Nr 1 w Krzyżowicach w Blenderze 5.3!
+Faza 4A (V4 — Dokładne Ściany, Otwory, Schody i Sklepienia 1:1 z PLAN_V4_PALACE_WALLS.md):
 Tworzy:
   - blender/02_palace_exterior.blend
   - blender/03_palace_interiors.blend
   - app/public/models/palace_exterior.glb
   - app/public/models/palace_interiors.glb
   - app/public/models/palace_doors.json
-
-Nowości w v2:
-  - Pełna zgodność ŚCIANA-W-ŚCIANĘ z rzutami 1:200 Białej Karty (str. 23 parter + str. 25 I piętro!)
-  - Autentyczne fototekstury obiektu (tynk, łupek rybi, kostka, cegła + kamień wieży, herb 122254,
-    boazerie dębowe/miodowe, sztukaterie rokokowe, turkusowo-złota kopuła klatki schodowej,
-    kominki Sali Kominkowej i Historycznej, 15 portretów królów Polski, kafle z Delft, drzwi barokowe)
-  - Znacznie wyższy detal 3D: boniowania narożne, głębokie ościeża z ciemnymi drewnianymi oknami,
-    gzyms ząbkowy, mur pruski wykusza, dwukolorowa wieża 29.86m z zegarem i balkonem, kominy z blankami,
-    prawdziwe 3D sklepienia krzyżowe (add_cross_vault), wieloramienne żyrandole, piece kaflowe, grzejniki, listwy!
 """
 import json
 import math
@@ -22,13 +13,14 @@ import sys
 from pathlib import Path
 import bpy
 import bmesh
-from mathutils import Vector, Matrix
+from mathutils import Vector
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from blender_materials import create_material_palette
 
 GRAPH_PATH = ROOT / "docs" / "rooms_graph.json"
+PLANS_DIR = ROOT / "data" / "processed" / "plans"
 MODELS_OUT = ROOT / "app" / "public" / "models"
 MODELS_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -60,8 +52,172 @@ def new_collection(name: str):
     return col
 
 
+# --- Pure-Python 2D Polygon Helpers (no shapely inside Blender) ---
+def poly_bbox(ring: list[list[float]]) -> tuple[float, float, float, float]:
+    us = [p[0] for p in ring]
+    vs = [p[1] for p in ring]
+    return (min(us), min(vs), max(us), max(vs))
+
+
+def point_in_poly_uv(u: float, v: float, ring: list[list[float]], bbox: tuple[float, float, float, float] | None = None) -> bool:
+    if bbox is not None:
+        if u < bbox[0] or u > bbox[2] or v < bbox[1] or v > bbox[3]:
+            return False
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        ui, vi = ring[i][0], ring[i][1]
+        uj, vj = ring[j][0], ring[j][1]
+        if ((vi > v) != (vj > v)) and (u < (uj - ui) * (v - vi) / ((vj - vi) if abs(vj - vi) > 1e-12 else 1e-12) + ui):
+            inside = not inside
+        j = i
+    return inside
+
+
+def point_in_any_poly(u: float, v: float, polys: list[tuple[list[list[float]], tuple[float, float, float, float]]]) -> bool:
+    for ring, bbox in polys:
+        if point_in_poly_uv(u, v, ring, bbox):
+            return True
+    return False
+
+
+def nearest_room_codes(u: float, v: float, rooms: list[dict], count: int = 2) -> list[str]:
+    scored = []
+    for r in rooms:
+        ru, rv = r["spawn_uv"]
+        d = math.hypot(u - ru, v - rv)
+        # Also check vertex proximity
+        for pt in r["polygon_uv"]:
+            dv = math.hypot(u - pt[0], v - pt[1])
+            if dv < d:
+                d = dv
+        scored.append((d, r["code"]))
+    scored.sort(key=lambda x: x[0])
+    return [c for _, c in scored[:count]]
+
+
+# --- 2D Curve -> Mesh -> Extrude -> Weld & Normals ---
+def extrude_poly_2d_local(ring_uv: list[list[float]], holes_uv: list[list[list[float]]], z0: float, z1: float) -> bmesh.types.BMesh | None:
+    """Extrude any 2D polygon with holes in local (u, v, z) space using Blender 5.3 Curve->Mesh, welded & normal-recalculated."""
+    if len(ring_uv) < 3 or (z1 - z0) < 1e-4:
+        return None
+    curve_data = bpy.data.curves.new(name="__tmp_poly2d", type="CURVE")
+    curve_data.dimensions = "2D"
+    curve_data.fill_mode = "BOTH"
+    curve_data.extrude = (z1 - z0) * 0.5
+
+    def add_spline(pts):
+        sp = curve_data.splines.new("POLY")
+        if len(pts) > 1:
+            sp.points.add(len(pts) - 1)
+        for i, p in enumerate(pts):
+            sp.points[i].co = (p[0], p[1], 0.0, 1.0)
+        sp.use_cyclic_u = True
+
+    add_spline(ring_uv)
+    for h in holes_uv:
+        if len(h) >= 3:
+            add_spline(h)
+
+    obj = bpy.data.objects.new("__tmp_poly2d_obj", curve_data)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = (0.0, 0.0, 0.5 * (z0 + z1))
+    bpy.ops.object.select_all(action="DESELECT")
+    bpy.context.view_layer.objects.active = obj
+    obj.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+
+    mesh_data = obj.data
+    bm = bmesh.new()
+    bm.from_mesh(mesh_data)
+    # Apply object translation to local vertices
+    dz = 0.5 * (z0 + z1)
+    for v in bm.verts:
+        v.co.z += dz
+    bmesh.ops.remove_doubles(bm, verts=bm.verts, dist=0.0001)
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+
+    bpy.data.objects.remove(obj, do_unlink=True)
+    if mesh_data.users == 0:
+        bpy.data.meshes.remove(mesh_data)
+    return bm
+
+
+def extract_classified_faces(
+    bm_local: bmesh.types.BMesh,
+    pf: PalaceFrame,
+    classify_fn,
+    ext_faces: list,
+    int_faces: list,
+    mat_ext: int = 0,
+    mat_int: int = 0,
+    uv_tile: float = 2.5,
+):
+    """Classify every face of a local (u, v, z) bmesh into exterior or interior world-space face records."""
+    bm_local.faces.ensure_lookup_table()
+    bm_local.normal_update()
+    for f in bm_local.faces:
+        if len(f.verts) < 3:
+            continue
+        target_name = classify_fn(f)
+        pts_uvz = [(v.co.x, v.co.y, v.co.z) for v in f.verts]
+        pts_w = [pf.pt(u, v, z) for (u, v, z) in pts_uvz]
+        n = f.normal
+        if abs(n.z) >= 0.5:
+            uvs = [(u / uv_tile, v / uv_tile) for (u, v, z) in pts_uvz]
+        elif abs(n.x) >= abs(n.y):
+            uvs = [(v / uv_tile, z / uv_tile) for (u, v, z) in pts_uvz]
+        else:
+            uvs = [(u / uv_tile, z / uv_tile) for (u, v, z) in pts_uvz]
+
+        if target_name == "ext":
+            ext_faces.append((pts_w, uvs, mat_ext))
+        else:
+            int_faces.append((pts_w, uvs, mat_int))
+
+
+def write_face_records_to_bm(bm: bmesh.types.BMesh, face_records: list):
+    uv_layer = bm.loops.layers.uv.verify()
+    for pts_w, uvs, mat_idx in face_records:
+        vs = [bm.verts.new(p) for p in pts_w]
+        try:
+            f = bm.faces.new(vs)
+        except ValueError:
+            continue
+        f.material_index = mat_idx
+        for loop, uv in zip(f.loops, uvs):
+            loop[uv_layer].uv = uv
+
+
+def append_local_bm_to_world_bm(bm_local: bmesh.types.BMesh, bm_world: bmesh.types.BMesh, pf: PalaceFrame,
+                                mat_idx: int = 0, uv_tile: float = 2.5, bottom_mat_idx: int | None = None):
+    uv_layer = bm_world.loops.layers.uv.verify()
+    bm_local.normal_update()
+    v_map = {}
+    for v in bm_local.verts:
+        v_map[v.index] = bm_world.verts.new(pf.pt(v.co.x, v.co.y, v.co.z))
+    for f in bm_local.faces:
+        if len(f.verts) < 3:
+            continue
+        try:
+            nf = bm_world.faces.new([v_map[v.index] for v in f.verts])
+        except ValueError:
+            continue
+        n = f.normal
+        nf.material_index = bottom_mat_idx if (bottom_mat_idx is not None and n.z < -0.5) else mat_idx
+        for loop, v in zip(nf.loops, f.verts):
+            u, vv, z = v.co.x, v.co.y, v.co.z
+            if abs(n.z) >= 0.5:
+                loop[uv_layer].uv = (u / uv_tile, vv / uv_tile)
+            elif abs(n.x) >= abs(n.y):
+                loop[uv_layer].uv = (vv / uv_tile, z / uv_tile)
+            else:
+                loop[uv_layer].uv = (u / uv_tile, z / uv_tile)
+
+
+# --- Standard Geometric Primitives ---
 def add_box_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, u0, v0, z0, u1, v1, z1, mat_idx=0, uv_tile=2.0, fit_uv=False):
-    """Axis-aligned box in Palace local (u, v, z) with metric or 0..1 fitted UVs."""
     if abs(u1 - u0) < 1e-4 or abs(v1 - v0) < 1e-4 or abs(z1 - z0) < 1e-4:
         return
     ua, ub = min(u0, u1), max(u0, u1)
@@ -73,12 +229,12 @@ def add_box_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, u0, v0, z0, u1, v1, z1, m
     ]
     vs = [bm.verts.new(c) for c in corners]
     faces_spec = [
-        ((0, 3, 2, 1), (ub - ua, vb - va)),  # bottom
-        ((4, 5, 6, 7), (ub - ua, vb - va)),  # top
-        ((0, 1, 5, 4), (ub - ua, zb - za)),  # south (-v)
-        ((2, 3, 7, 6), (ub - ua, zb - za)),  # north (+v)
-        ((1, 2, 6, 5), (vb - va, zb - za)),  # east (+u)
-        ((3, 0, 4, 7), (vb - va, zb - za)),  # west (-u)
+        ((0, 3, 2, 1), (ub - ua, vb - va)),
+        ((4, 5, 6, 7), (ub - ua, vb - va)),
+        ((0, 1, 5, 4), (ub - ua, zb - za)),
+        ((2, 3, 7, 6), (ub - ua, zb - za)),
+        ((1, 2, 6, 5), (vb - va, zb - za)),
+        ((3, 0, 4, 7), (vb - va, zb - za)),
     ]
     uv_layer = bm.loops.layers.uv.verify()
     for idxs, (w, h) in faces_spec:
@@ -90,7 +246,6 @@ def add_box_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, u0, v0, z0, u1, v1, z1, m
 
 
 def add_quad_fit(bm: bmesh.types.BMesh, pf: PalaceFrame, p00, p10, p11, p01, mat_idx=0):
-    """Single textured quad fitted 0..1 cleanly (for real photos: portraits, fireplaces, stucco ceilings, crests!)."""
     vs = [bm.verts.new(pf.pt(*p)) for p in (p00, p10, p11, p01)]
     f = bm.faces.new(vs)
     f.material_index = mat_idx
@@ -145,132 +300,309 @@ def add_prism_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, poly_uv: list[tuple[flo
             loop[uv_layer].uv = uv
 
 
-def add_wall_with_openings(
-    bm, pf: PalaceFrame,
-    axis: str, fixed_coord: float, t: float,
-    span_a: float, span_b: float, z0: float, z1: float,
-    openings: list[tuple[float, float, float, float]],
-    mat_idx: int, uv_tile: float = 2.5
-):
-    """Exact 2D wall cutout engine: supports vertically stacked Ground & First Floor windows cleanly!"""
-    def box(s0, s1, za, zb):
-        if s1 - s0 < 0.02 or zb - za < 0.02:
-            return
+def add_beveled_box_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, u0, v0, z0, u1, v1, z1, inset=0.03, mat_idx=0, uv_tile=1.5):
+    """Frustum/beveled box tapering inward at top by `inset` (great for plinth caps, sills, coping stones)."""
+    if abs(u1 - u0) < 1e-4 or abs(v1 - v0) < 1e-4 or abs(z1 - z0) < 1e-4:
+        return
+    ua, ub = min(u0, u1), max(u0, u1)
+    va, vb = min(v0, v1), max(v0, v1)
+    za, zb = min(z0, z1), max(z0, z1)
+    ins_u = min(inset, (ub - ua) * 0.35)
+    ins_v = min(inset, (vb - va) * 0.35)
+    corners = [
+        pf.pt(ua, va, za), pf.pt(ub, va, za), pf.pt(ub, vb, za), pf.pt(ua, vb, za),
+        pf.pt(ua + ins_u, va + ins_v, zb), pf.pt(ub - ins_u, va + ins_v, zb),
+        pf.pt(ub - ins_u, vb - ins_v, zb), pf.pt(ua + ins_u, vb - ins_v, zb),
+    ]
+    vs = [bm.verts.new(c) for c in corners]
+    faces_spec = [
+        ((0, 3, 2, 1), (ub - ua, vb - va)),
+        ((4, 5, 6, 7), (ub - ua, vb - va)),
+        ((0, 1, 5, 4), (ub - ua, zb - za)),
+        ((2, 3, 7, 6), (ub - ua, zb - za)),
+        ((1, 2, 6, 5), (vb - va, zb - za)),
+        ((3, 0, 4, 7), (vb - va, zb - za)),
+    ]
+    uv_layer = bm.loops.layers.uv.verify()
+    for idxs, (w, h) in faces_spec:
+        f = bm.faces.new([vs[i] for i in idxs])
+        f.material_index = mat_idx
+        su, sv = w / uv_tile, h / uv_tile
+        for loop, uv in zip(f.loops, [(0.0, 0.0), (su, 0.0), (su, sv), (0.0, sv)]):
+            loop[uv_layer].uv = uv
+
+
+def add_disc_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, axis: str, coord: float, s_c: float, z_c: float,
+                rx: float, rz: float, mat_idx: int = 0, segs: int = 24, outward_sign: float = 1.0, fit_uv: bool = True):
+    """Flat elliptical/circular disc on a vertical wall plane (axis='u' -> normal along v; axis='v' -> normal along u)."""
+    uv_layer = bm.loops.layers.uv.verify()
+    pts = []
+    uvs = []
+    for i in range(segs):
+        a = 2.0 * math.pi * i / segs
+        ca, sa = math.cos(a), math.sin(a)
+        ds, dz = rx * ca, rz * sa
         if axis == "u":
-            add_box_uv(bm, pf, s0, fixed_coord - t * 0.5, za, s1, fixed_coord + t * 0.5, zb, mat_idx, uv_tile)
+            # Looking from +v toward -v, +u is to the left; flip x UV when outward_sign > 0 so clock reads left-to-right!
+            pts.append(bm.verts.new(pf.pt(s_c + ds, coord, z_c + dz)))
+            u_uv = 0.5 - 0.5 * ca * (1.0 if outward_sign > 0 else -1.0)
         else:
-            add_box_uv(bm, pf, fixed_coord - t * 0.5, s0, za, fixed_coord + t * 0.5, s1, zb, mat_idx, uv_tile)
-
-    # Clip all openings to wall domain
-    clipped = []
-    xs = {span_a, span_b}
-    for s0, s1, oz0, oz1 in openings:
-        a, b = max(span_a, s0), min(span_b, s1)
-        za, zb = max(z0, oz0), min(z1, oz1)
-        if b - a > 0.03 and zb - za > 0.03:
-            clipped.append((a, b, za, zb))
-            xs.add(a)
-            xs.add(b)
-
-    sorted_x = sorted(xs)
-    for i in range(len(sorted_x) - 1):
-        xa, xb = sorted_x[i], sorted_x[i + 1]
-        if xb - xa < 0.02:
-            continue
-        xm = 0.5 * (xa + xb)
-        # Collect all vertical opening bands spanning this horizontal strip
-        z_holes = sorted([(za, zb) for (a, b, za, zb) in clipped if a <= xm <= b], key=lambda p: p[0])
-        # Merge overlapping z holes
-        merged = []
-        for za, zb in z_holes:
-            if merged and za <= merged[-1][1] + 0.01:
-                merged[-1] = (merged[-1][0], max(merged[-1][1], zb))
-            else:
-                merged.append((za, zb))
-        z_cur = z0
-        for za, zb in merged:
-            if za > z_cur + 0.02:
-                box(xa, xb, z_cur, za)
-            z_cur = max(z_cur, zb)
-        if z1 > z_cur + 0.02:
-            box(xa, xb, z_cur, z1)
+            pts.append(bm.verts.new(pf.pt(coord, s_c + ds, z_c + dz)))
+            u_uv = 0.5 + 0.5 * ca * (1.0 if outward_sign > 0 else -1.0)
+        v_uv = 0.5 + 0.5 * sa
+        uvs.append((u_uv, v_uv) if fit_uv else (ds / 1.5, dz / 1.5))
+    if (axis == "u" and outward_sign > 0) or (axis == "v" and outward_sign < 0):
+        pts.reverse()
+        uvs.reverse()
+    f = bm.faces.new(pts)
+    f.material_index = mat_idx
+    for loop, uv in zip(f.loops, uvs):
+        loop[uv_layer].uv = uv
 
 
-def add_corner_quoins(bm, pf, u_c, v_c, z_bot, z_top, mat_sand, du=0.42, dv=0.42):
-    """Authentic 3D alternating sandstone corner rustication blocks (boniowanie narożne)."""
-    step = 0.42
+def add_ring_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, axis: str, c0: float, c1: float, s_c: float, z_c: float,
+                r_in_x: float, r_in_z: float, r_out_x: float, r_out_z: float, mat_idx: int = 0, segs: int = 24, uv_tile: float = 1.5):
+    """3D extruded elliptical/circular ring/bezel between coord c0 and c1."""
+    uv_layer = bm.loops.layers.uv.verify()
+    ca0, ca1 = min(c0, c1), max(c0, c1)
+    def mk_pt(c, s, z):
+        return pf.pt(s, c, z) if axis == "u" else pf.pt(c, s, z)
+    in0, in1, out0, out1 = [], [], [], []
+    for i in range(segs):
+        a = 2.0 * math.pi * i / segs
+        cs, sn = math.cos(a), math.sin(a)
+        in0.append(bm.verts.new(mk_pt(ca0, s_c + r_in_x * cs, z_c + r_in_z * sn)))
+        in1.append(bm.verts.new(mk_pt(ca1, s_c + r_in_x * cs, z_c + r_in_z * sn)))
+        out0.append(bm.verts.new(mk_pt(ca0, s_c + r_out_x * cs, z_c + r_out_z * sn)))
+        out1.append(bm.verts.new(mk_pt(ca1, s_c + r_out_x * cs, z_c + r_out_z * sn)))
+    dc = (ca1 - ca0) / uv_tile
+    perim_step = (2.0 * math.pi * max(r_out_x, r_out_z) / segs) / uv_tile
+    rw = max(r_out_x - r_in_x, r_out_z - r_in_z) / uv_tile
+    for i in range(segs):
+        j = (i + 1) % segs
+        for quad, (su, sv) in [
+            ([out0[i], out0[j], out1[j], out1[i]], (perim_step, dc)),
+            ([in1[i], in1[j], in0[j], in0[i]], (perim_step, dc)),
+            ([in0[i], in0[j], out0[j], out0[i]], (perim_step, rw)),
+            ([out1[i], out1[j], in1[j], in1[i]], (perim_step, rw)),
+        ]:
+            f = bm.faces.new(quad)
+            f.material_index = mat_idx
+            for loop, uv in zip(f.loops, [(0, 0), (su, 0), (su, sv), (0, sv)]):
+                loop[uv_layer].uv = uv
+
+
+def add_arch_band_uv(bm: bmesh.types.BMesh, pf: PalaceFrame, axis: str, c0: float, c1: float, s_c: float, z_spring: float,
+                     r_in_x: float, r_in_z: float, r_out_x: float, r_out_z: float, mat_idx: int = 0,
+                     segs: int = 12, a_start: float = 0.0, a_end: float = math.pi, uv_tile: float = 1.5):
+    """3D extruded arched stone molding / archivolt from angle a_start to a_end."""
+    uv_layer = bm.loops.layers.uv.verify()
+    ca0, ca1 = min(c0, c1), max(c0, c1)
+    def mk_pt(c, s, z):
+        return pf.pt(s, c, z) if axis == "u" else pf.pt(c, s, z)
+    in0, in1, out0, out1 = [], [], [], []
+    for i in range(segs + 1):
+        a = a_start + (a_end - a_start) * (i / segs)
+        cs, sn = math.cos(a), math.sin(a)
+        in0.append(bm.verts.new(mk_pt(ca0, s_c + r_in_x * cs, z_spring + r_in_z * sn)))
+        in1.append(bm.verts.new(mk_pt(ca1, s_c + r_in_x * cs, z_spring + r_in_z * sn)))
+        out0.append(bm.verts.new(mk_pt(ca0, s_c + r_out_x * cs, z_spring + r_out_z * sn)))
+        out1.append(bm.verts.new(mk_pt(ca1, s_c + r_out_x * cs, z_spring + r_out_z * sn)))
+    dc = (ca1 - ca0) / uv_tile
+    seg_l = ((a_end - a_start) * max(r_out_x, r_out_z) / segs) / uv_tile
+    rw = max(r_out_x - r_in_x, r_out_z - r_in_z) / uv_tile
+    for i in range(segs):
+        j = i + 1
+        for quad, (su, sv) in [
+            ([out0[i], out0[j], out1[j], out1[i]], (seg_l, dc)),
+            ([in1[i], in1[j], in0[j], in0[i]], (seg_l, dc)),
+            ([in0[i], in0[j], out0[j], out0[i]], (seg_l, rw)),
+            ([out1[i], out1[j], in1[j], in1[i]], (seg_l, rw)),
+        ]:
+            f = bm.faces.new(quad)
+            f.material_index = mat_idx
+            for loop, uv in zip(f.loops, [(0, 0), (su, 0), (su, sv), (0, sv)]):
+                loop[uv_layer].uv = uv
+    # End caps
+    for quad in ([in0[0], out0[0], out1[0], in1[0]], [out0[-1], in0[-1], in1[-1], out1[-1]]):
+        f = bm.faces.new(quad)
+        f.material_index = mat_idx
+
+
+def add_corner_quoins(bm, pf, u_c, v_c, z_bot, z_top, mat_sand, du=0.46, dv=0.46, proj=0.045, step=0.38):
+    """Authentic subtle Silesian sandstone corner quoins (thin crisp relief, never bulky Lego blocks)."""
     z = z_bot
     idx = 0
-    while z < z_top - 0.12:
-        zh = min(step - 0.04, z_top - z)
-        # Alternate longer/shorter stone blocks for authentic Baroque rhythm
-        su = du * (1.28 if idx % 2 == 0 else 0.78)
-        sv = dv * (0.78 if idx % 2 == 0 else 1.28)
-        add_box_uv(bm, pf, u_c - su * 0.5, v_c - sv * 0.5, z, u_c + su * 0.5, v_c + sv * 0.5, z + zh, mat_sand, 1.0)
+    while z < z_top - 0.10:
+        zh = min(step - 0.045, z_top - z)
+        su = (du * 1.32 if idx % 2 == 0 else du * 0.78) + proj * 2.0
+        sv = (dv * 0.78 if idx % 2 == 0 else dv * 1.32) + proj * 2.0
+        add_box_uv(bm, pf, u_c - su * 0.5, v_c - sv * 0.5, z, u_c + su * 0.5, v_c + sv * 0.5, z + zh, mat_sand, 1.5)
         z += step
         idx += 1
 
 
 def add_urn_finial(bm, pf, uc, vc, z_base, mat_sand, scale=1.0):
-    """Sculpted Baroque sandstone urn/obelisk finial on gables & balustrades."""
-    add_box_uv(bm, pf, uc - 0.16 * scale, vc - 0.16 * scale, z_base, uc + 0.16 * scale, vc + 0.16 * scale, z_base + 0.14 * scale, mat_sand, 0.8)
-    add_cylinder_uv(bm, pf, uc, vc, 0.08 * scale, 0.15 * scale, z_base + 0.14 * scale, z_base + 0.40 * scale, mat_sand, 10)
-    add_cylinder_uv(bm, pf, uc, vc, 0.15 * scale, 0.06 * scale, z_base + 0.40 * scale, z_base + 0.62 * scale, mat_sand, 10)
-    add_cylinder_uv(bm, pf, uc, vc, 0.06 * scale, 0.01 * scale, z_base + 0.62 * scale, z_base + 0.86 * scale, mat_sand, 8)
+    """Classical sculpted sandstone ball/urn finial with square plinth, neck, and spherical/oval body."""
+    s = scale
+    add_box_uv(bm, pf, uc - 0.14 * s, vc - 0.14 * s, z_base, uc + 0.14 * s, vc + 0.14 * s, z_base + 0.10 * s, mat_sand, 1.5)
+    add_cylinder_uv(bm, pf, uc, vc, 0.10 * s, 0.06 * s, z_base + 0.10 * s, z_base + 0.22 * s, mat_sand, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.06 * s, 0.13 * s, z_base + 0.22 * s, z_base + 0.36 * s, mat_sand, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.13 * s, 0.12 * s, z_base + 0.36 * s, z_base + 0.48 * s, mat_sand, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.12 * s, 0.05 * s, z_base + 0.48 * s, z_base + 0.60 * s, mat_sand, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.05 * s, 0.012 * s, z_base + 0.60 * s, z_base + 0.72 * s, mat_sand, 10)
 
 
-def add_baroque_window(bm, pf, axis, coord, s_center, w, z_bot, z_top, mat_frame, mat_glass, mat_sand, outward_sign=1.0):
-    """High-detail Baroque 6-pane window: deep reveal, dark brown wood mullions, sandstone ears & sculpted keystone!"""
+def add_obelisk_finial(bm, pf, uc, vc, z_base, mat_sand, scale=1.0):
+    """Slender Baroque stone obelisk finial (used on wing volute gables & dormers)."""
+    s = scale
+    add_box_uv(bm, pf, uc - 0.12 * s, vc - 0.12 * s, z_base, uc + 0.12 * s, vc + 0.12 * s, z_base + 0.14 * s, mat_sand, 1.5)
+    add_beveled_box_uv(bm, pf, uc - 0.09 * s, vc - 0.09 * s, z_base + 0.14 * s, uc + 0.09 * s, vc + 0.09 * s, z_base + 0.82 * s, inset=0.065 * s, mat_idx=mat_sand, uv_tile=1.5)
+    add_cylinder_uv(bm, pf, uc, vc, 0.045 * s, 0.01 * s, z_base + 0.80 * s, z_base + 0.94 * s, mat_sand, 10)
+
+
+def add_baroque_window_v4(bm, pf, axis, outer_face, recess_coord, s_center, w, z_bot, z_top,
+                          mat_frame, mat_glass, mat_sand, outward_sign=1.0, slim_tower=False):
+    """Authentic Krzyżowice recessed window: slim crisp pale-sandstone sill & reveal trim, deep recessed dark-wood 6-pane casement & reflective glass."""
     s0, s1 = s_center - w * 0.5, s_center + w * 0.5
-    ft = 0.075
-    rec = coord - outward_sign * 0.06  # recessed glass & wood frame inside deep masonry wall!
+    ft = 0.055 if not slim_tower else 0.040
+    rec = recess_coord
     if axis == "u":
-        y_out = coord + outward_sign * 0.30
-        y_in = coord + outward_sign * 0.16
-        # Molded projecting sandstone sill + corbel brackets under sill
-        add_box_uv(bm, pf, s0 - 0.22, min(y_in, y_out) - 0.06, z_bot - 0.15, s1 + 0.22, max(y_in, y_out) + 0.10, z_bot + 0.03, mat_sand, 1.0)
-        for cs in (s0 + 0.08, s1 - 0.08):
-            add_box_uv(bm, pf, cs - 0.08, min(y_in, y_out), z_bot - 0.30, cs + 0.08, max(y_in, y_out) + 0.06, z_bot - 0.14, mat_sand, 0.8)
-        # Side surrounds + Baroque top/bottom "ears" (uszka)
-        add_box_uv(bm, pf, s0 - 0.14, min(y_in, y_out), z_bot, s0 + 0.02, max(y_in, y_out), z_top + 0.12, mat_sand, 1.0)
-        add_box_uv(bm, pf, s1 - 0.02, min(y_in, y_out), z_bot, s1 + 0.14, max(y_in, y_out), z_top + 0.12, mat_sand, 1.0)
-        add_box_uv(bm, pf, s0 - 0.22, min(y_in, y_out), z_top - 0.18, s1 + 0.22, max(y_in, y_out) + 0.03, z_top + 0.14, mat_sand, 1.0)
-        # Crown cornice & center keystone (zwornik)
-        add_box_uv(bm, pf, s0 - 0.24, min(y_in, y_out) - 0.04, z_top + 0.08, s1 + 0.24, max(y_in, y_out) + 0.11, z_top + 0.22, mat_sand, 1.0)
-        add_box_uv(bm, pf, s_center - 0.12, min(y_in, y_out), z_top - 0.04, s_center + 0.12, max(y_in, y_out) + 0.13, z_top + 0.28, mat_sand, 0.8)
-        # Recessed dark brown wood casement + 6-pane mullions
-        add_box_uv(bm, pf, s0, rec - 0.045, z_bot, s1, rec + 0.045, z_bot + ft, mat_frame, 1.0)
-        add_box_uv(bm, pf, s0, rec - 0.045, z_top - ft, s1, rec + 0.045, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, s0, rec - 0.045, z_bot, s0 + ft, rec + 0.045, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, s1 - ft, rec - 0.045, z_bot, s1, rec + 0.045, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, s_center - 0.035, rec - 0.04, z_bot, s_center + 0.035, rec + 0.04, z_top, mat_frame, 1.0)
+        y_wall = outer_face - outward_sign * 0.02
+        y_trim = outer_face + outward_sign * (0.032 if not slim_tower else 0.025)
+        y_sill = outer_face + outward_sign * (0.095 if not slim_tower else 0.055)
+        # Beveled pale sandstone sill
+        add_box_uv(bm, pf, s0 - 0.09, min(y_wall, y_sill), z_bot - 0.085, s1 + 0.09, max(y_wall, y_sill), z_bot - 0.005, mat_sand, 1.5)
+        if not slim_tower:
+            # Subtle, clean stone reveal trim (5.5cm wide, projecting only 3.2cm — faithful to SM Krzyżowice pałac 2019.jpg!)
+            add_box_uv(bm, pf, s0 - 0.065, min(y_wall, y_trim), z_bot - 0.01, s0 + 0.01, max(y_wall, y_trim), z_top + 0.065, mat_sand, 1.5)
+            add_box_uv(bm, pf, s1 - 0.01, min(y_wall, y_trim), z_bot - 0.01, s1 + 0.065, max(y_wall, y_trim), z_top + 0.065, mat_sand, 1.5)
+            add_box_uv(bm, pf, s0 - 0.075, min(y_wall, y_trim), z_top - 0.01, s1 + 0.075, max(y_wall, y_trim), z_top + 0.075, mat_sand, 1.5)
+            # Subtle thin upper drip molding
+            y_drip = outer_face + outward_sign * 0.055
+            add_box_uv(bm, pf, s0 - 0.09, min(y_wall, y_drip), z_top + 0.065, s1 + 0.09, max(y_wall, y_drip), z_top + 0.105, mat_sand, 1.5)
+        else:
+            add_box_uv(bm, pf, s0 - 0.05, min(y_wall, y_trim), z_top, s1 + 0.05, max(y_wall, y_trim), z_top + 0.055, mat_sand, 1.5)
+        # Recessed dark-wood outer frame + slender central mullion + horizontal muntins + glass
+        add_box_uv(bm, pf, s0, rec - 0.038, z_bot, s1, rec + 0.038, z_bot + ft, mat_frame, 1.2)
+        add_box_uv(bm, pf, s0, rec - 0.038, z_top - ft, s1, rec + 0.038, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, s0, rec - 0.038, z_bot, s0 + ft, rec + 0.038, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, s1 - ft, rec - 0.038, z_bot, s1, rec + 0.038, z_top, mat_frame, 1.2)
+        if w >= 0.72:
+            add_box_uv(bm, pf, s_center - 0.024, rec - 0.032, z_bot, s_center + 0.024, rec + 0.032, z_top, mat_frame, 1.2)
         for frac in (0.34, 0.68):
             zt = z_bot + (z_top - z_bot) * frac
-            add_box_uv(bm, pf, s0, rec - 0.03, zt - 0.025, s1, rec + 0.03, zt + 0.025, mat_frame, 1.0)
-        add_box_uv(bm, pf, s0 + ft, rec - 0.01, z_bot + ft, s1 - ft, rec + 0.01, z_top - ft, mat_glass, 2.0)
+            add_box_uv(bm, pf, s0 + ft * 0.5, rec - 0.020, zt - 0.016, s1 - ft * 0.5, rec + 0.020, zt + 0.016, mat_frame, 1.2)
+        add_box_uv(bm, pf, s0 + ft * 0.8, rec - 0.008, z_bot + ft * 0.8, s1 - ft * 0.8, rec + 0.008, z_top - ft * 0.8, mat_glass, 2.0)
     else:
-        x_out = coord + outward_sign * 0.30
-        x_in = coord + outward_sign * 0.16
-        add_box_uv(bm, pf, min(x_in, x_out) - 0.06, s0 - 0.22, z_bot - 0.15, max(x_in, x_out) + 0.10, s1 + 0.22, z_bot + 0.03, mat_sand, 1.0)
-        for cs in (s0 + 0.08, s1 - 0.08):
-            add_box_uv(bm, pf, min(x_in, x_out), cs - 0.08, z_bot - 0.30, max(x_in, x_out) + 0.06, cs + 0.08, z_bot - 0.14, mat_sand, 0.8)
-        add_box_uv(bm, pf, min(x_in, x_out), s0 - 0.14, z_bot, max(x_in, x_out), s0 + 0.02, z_top + 0.12, mat_sand, 1.0)
-        add_box_uv(bm, pf, min(x_in, x_out), s1 - 0.02, z_bot, max(x_in, x_out), s1 + 0.14, z_top + 0.12, mat_sand, 1.0)
-        add_box_uv(bm, pf, min(x_in, x_out), s0 - 0.22, z_top - 0.18, max(x_in, x_out) + 0.03, s1 + 0.22, z_top + 0.14, mat_sand, 1.0)
-        add_box_uv(bm, pf, min(x_in, x_out) - 0.04, s0 - 0.24, z_top + 0.08, max(x_in, x_out) + 0.11, s1 + 0.24, z_top + 0.22, mat_sand, 1.0)
-        add_box_uv(bm, pf, min(x_in, x_out), s_center - 0.12, z_top - 0.04, max(x_in, x_out) + 0.13, s_center + 0.12, z_top + 0.28, mat_sand, 0.8)
-        add_box_uv(bm, pf, rec - 0.045, s0, z_bot, rec + 0.045, s1, z_bot + ft, mat_frame, 1.0)
-        add_box_uv(bm, pf, rec - 0.045, s0, z_top - ft, rec + 0.045, s1, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, rec - 0.045, s0, z_bot, rec + 0.045, s0 + ft, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, rec - 0.045, s1 - ft, z_bot, rec + 0.045, s1, z_top, mat_frame, 1.0)
-        add_box_uv(bm, pf, rec - 0.04, s_center - 0.035, z_bot, rec + 0.04, s_center + 0.035, z_top, mat_frame, 1.0)
+        x_wall = outer_face - outward_sign * 0.02
+        x_trim = outer_face + outward_sign * (0.032 if not slim_tower else 0.025)
+        x_sill = outer_face + outward_sign * (0.095 if not slim_tower else 0.055)
+        add_box_uv(bm, pf, min(x_wall, x_sill), s0 - 0.09, z_bot - 0.085, max(x_wall, x_sill), s1 + 0.09, z_bot - 0.005, mat_sand, 1.5)
+        if not slim_tower:
+            add_box_uv(bm, pf, min(x_wall, x_trim), s0 - 0.065, z_bot - 0.01, max(x_wall, x_trim), s0 + 0.01, z_top + 0.065, mat_sand, 1.5)
+            add_box_uv(bm, pf, min(x_wall, x_trim), s1 - 0.01, z_bot - 0.01, max(x_wall, x_trim), s1 + 0.065, z_top + 0.065, mat_sand, 1.5)
+            add_box_uv(bm, pf, min(x_wall, x_trim), s0 - 0.075, z_top - 0.01, max(x_wall, x_trim), s1 + 0.075, z_top + 0.075, mat_sand, 1.5)
+            x_drip = outer_face + outward_sign * 0.055
+            add_box_uv(bm, pf, min(x_wall, x_drip), s0 - 0.09, z_top + 0.065, max(x_wall, x_drip), s1 + 0.09, z_top + 0.105, mat_sand, 1.5)
+        else:
+            add_box_uv(bm, pf, min(x_wall, x_trim), s0 - 0.05, z_top, max(x_wall, x_trim), s1 + 0.05, z_top + 0.055, mat_sand, 1.5)
+        add_box_uv(bm, pf, rec - 0.038, s0, z_bot, rec + 0.038, s1, z_bot + ft, mat_frame, 1.2)
+        add_box_uv(bm, pf, rec - 0.038, s0, z_top - ft, rec + 0.038, s1, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, rec - 0.038, s0, z_bot, rec + 0.038, s0 + ft, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, rec - 0.038, s1 - ft, z_bot, rec + 0.038, s1, z_top, mat_frame, 1.2)
+        if w >= 0.72:
+            add_box_uv(bm, pf, rec - 0.032, s_center - 0.024, z_bot, rec + 0.032, s_center + 0.024, z_top, mat_frame, 1.2)
         for frac in (0.34, 0.68):
             zt = z_bot + (z_top - z_bot) * frac
-            add_box_uv(bm, pf, rec - 0.03, s0, zt - 0.025, rec + 0.03, s1, zt + 0.025, mat_frame, 1.0)
-        add_box_uv(bm, pf, rec - 0.01, s0 + ft, z_bot + ft, rec + 0.01, s1 - ft, z_top - ft, mat_glass, 2.0)
+            add_box_uv(bm, pf, rec - 0.020, s0 + ft * 0.5, zt - 0.016, rec + 0.020, s1 - ft * 0.5, zt + 0.016, mat_frame, 1.2)
+        add_box_uv(bm, pf, rec - 0.008, s0 + ft * 0.8, z_bot + ft * 0.8, rec + 0.008, s1 - ft * 0.8, z_top - ft * 0.8, mat_glass, 2.0)
 
 
-def add_gable_roof(bm, pf, u0, v0, u1, v1, z_eave, z_ridge, ridge_axis, mat_roof, mat_gable, mat_copper, overhang=0.45):
+def add_triple_renaissance_window(bm, pf, outer_face, recess_coord, u_center, w, z_bot, z_top,
+                                  mat_frame, mat_glass, mat_sand, outward_sign=1.0):
+    """Signature ornate triple Renaissance window on F1 left of courtyard entrance (F1-041):
+    carved sandstone apron panel, 2 stone mullions (3 lights), pilasters, curved hood molding & keystone cartouche."""
+    u0, u1 = u_center - w * 0.5, u_center + w * 0.5
+    yw = outer_face - outward_sign * 0.02
+    yp = outer_face + outward_sign * 0.09
+    ys = outer_face + outward_sign * 0.14
+    rec = recess_coord
+    # Carved stone apron panel underneath sill with decorative relief blocks
+    add_box_uv(bm, pf, u0 - 0.16, min(yw, yp), z_bot - 0.62, u1 + 0.16, max(yw, yp), z_bot - 0.10, mat_sand, 1.5)
+    add_box_uv(bm, pf, u0 - 0.20, min(yw, ys), z_bot - 0.68, u1 + 0.20, max(yw, ys), z_bot - 0.58, mat_sand, 1.5)
+    for k in range(5):
+        bu = u0 - 0.04 + k * (w + 0.08) / 4.0
+        add_box_uv(bm, pf, bu - 0.09, min(yw, ys), z_bot - 0.54, bu + 0.09, max(yw, ys), z_bot - 0.16, mat_sand, 1.5)
+    # Projecting molded sandstone sill
+    add_box_uv(bm, pf, u0 - 0.22, min(yw, ys + outward_sign * 0.03), z_bot - 0.10, u1 + 0.22, max(yw, ys + outward_sign * 0.03), z_bot + 0.01, mat_sand, 1.5)
+    # Flanking sculpted stone jamb pilasters
+    add_box_uv(bm, pf, u0 - 0.16, min(yw, yp), z_bot, u0 + 0.01, max(yw, yp), z_top + 0.06, mat_sand, 1.5)
+    add_box_uv(bm, pf, u1 - 0.01, min(yw, yp), z_bot, u1 + 0.16, max(yw, yp), z_top + 0.06, mat_sand, 1.5)
+    # Two slender stone mullions dividing into 3 tall lights (wider center)
+    m_left = u_center - w * 0.18
+    m_right = u_center + w * 0.18
+    for mu in (m_left, m_right):
+        add_box_uv(bm, pf, mu - 0.045, min(rec, yp - outward_sign * 0.02), z_bot, mu + 0.045, max(rec, yp - outward_sign * 0.02), z_top + 0.04, mat_sand, 1.5)
+    # Slightly arched molded sandstone hood + sculpted keystone cartouche
+    add_arch_band_uv(bm, pf, "u", min(yw, ys), max(yw, ys), u_center, z_top - 0.28,
+                     w * 0.52, 0.30, w * 0.62, 0.42, mat_sand, segs=12, a_start=0.22 * math.pi, a_end=0.78 * math.pi, uv_tile=1.5)
+    add_box_uv(bm, pf, u_center - 0.16, min(yw, ys + outward_sign * 0.05), z_top - 0.02,
+               u_center + 0.16, max(yw, ys + outward_sign * 0.05), z_top + 0.28, mat_sand, 1.2)
+    # Recessed dark-wood frames + muntins + reflective glass across all 3 lights
+    ft = 0.045
+    for la, lb in [(u0 + 0.01, m_left - 0.045), (m_left + 0.045, m_right - 0.045), (m_right + 0.045, u1 - 0.01)]:
+        add_box_uv(bm, pf, la, rec - 0.035, z_bot, lb, rec + 0.035, z_bot + ft, mat_frame, 1.2)
+        add_box_uv(bm, pf, la, rec - 0.035, z_top - ft, lb, rec + 0.035, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, la, rec - 0.035, z_bot, la + ft, rec + 0.035, z_top, mat_frame, 1.2)
+        add_box_uv(bm, pf, lb - ft, rec - 0.035, z_bot, lb, rec + 0.035, z_top, mat_frame, 1.2)
+        for frac in (0.35, 0.70):
+            zt = z_bot + (z_top - z_bot) * frac
+            add_box_uv(bm, pf, la + ft * 0.5, rec - 0.018, zt - 0.014, lb - ft * 0.5, rec + 0.018, zt + 0.014, mat_frame, 1.2)
+        add_box_uv(bm, pf, la + ft * 0.8, rec - 0.008, z_bot + ft * 0.8, lb - ft * 0.8, rec + 0.008, z_top - ft * 0.8, mat_glass, 2.0)
+
+
+def add_arched_staircase_window(bm, pf, outer_face, recess_coord, u_center, w, z_bot, z_top,
+                                mat_frame, mat_glass, mat_sand, outward_sign=1.0):
+    """Tall arched 3-light traceried staircase window on the courtyard polygonal turret (F1-045)."""
+    u0, u1 = u_center - w * 0.5, u_center + w * 0.5
+    yw = outer_face - outward_sign * 0.03
+    yp = outer_face + outward_sign * 0.11
+    ys = outer_face + outward_sign * 0.16
+    rec = recess_coord
+    z_spring = z_top - 0.52
+    # Projecting molded sill with 3 corbel brackets
+    add_box_uv(bm, pf, u0 - 0.18, min(yw, ys), z_bot - 0.12, u1 + 0.18, max(yw, ys), z_bot + 0.02, mat_sand, 1.5)
+    for cu in (u0 - 0.04, u_center, u1 + 0.04):
+        add_box_uv(bm, pf, cu - 0.09, min(yw, ys - outward_sign * 0.02), z_bot - 0.34, cu + 0.09, max(yw, ys - outward_sign * 0.02), z_bot - 0.12, mat_sand, 1.5)
+    # Molded jambs
+    add_box_uv(bm, pf, u0 - 0.14, min(yw, yp), z_bot, u0 + 0.02, max(yw, yp), z_spring + 0.06, mat_sand, 1.5)
+    add_box_uv(bm, pf, u1 - 0.02, min(yw, yp), z_bot, u1 + 0.14, max(yw, yp), z_spring + 0.06, mat_sand, 1.5)
+    # Semicircular/segmental stone archivolt + keystone
+    add_arch_band_uv(bm, pf, "u", min(yw, ys), max(yw, ys), u_center, z_spring,
+                     w * 0.48, 0.50, w * 0.62, 0.66, mat_sand, segs=16, uv_tile=1.5)
+    add_box_uv(bm, pf, u_center - 0.14, min(yw, ys + outward_sign * 0.05), z_top - 0.06,
+               u_center + 0.14, max(yw, ys + outward_sign * 0.05), z_top + 0.24, mat_sand, 1.2)
+    # Two vertical stone mullions + horizontal stone transom bar
+    m_left = u_center - w * 0.175
+    m_right = u_center + w * 0.175
+    z_transom = z_bot + (z_spring - z_bot) * 0.72
+    for mu in (m_left, m_right):
+        add_box_uv(bm, pf, mu - 0.055, min(rec, yp - outward_sign * 0.02), z_bot, mu + 0.055, max(rec, yp - outward_sign * 0.02), z_top - 0.08, mat_sand, 1.5)
+    add_box_uv(bm, pf, u0, min(rec, yp - outward_sign * 0.02), z_transom - 0.05, u1, max(rec, yp - outward_sign * 0.02), z_transom + 0.05, mat_sand, 1.5)
+    # Dark-wood inner frames + leaded muntins + stained glass
+    ft = 0.045
+    for la, lb in [(u0 + 0.02, m_left - 0.055), (m_left + 0.055, m_right - 0.055), (m_right + 0.055, u1 - 0.02)]:
+        add_box_uv(bm, pf, la, rec - 0.032, z_bot, lb, rec + 0.032, z_bot + ft, mat_frame, 1.2)
+        add_box_uv(bm, pf, la, rec - 0.032, z_bot, la + ft, rec + 0.032, z_top - 0.06, mat_frame, 1.2)
+        add_box_uv(bm, pf, lb - ft, rec - 0.032, z_bot, lb, rec + 0.032, z_top - 0.06, mat_frame, 1.2)
+        for frac in (0.25, 0.50, 0.85):
+            zt = z_bot + (z_top - z_bot) * frac
+            add_box_uv(bm, pf, la + ft * 0.5, rec - 0.018, zt - 0.015, lb - ft * 0.5, rec + 0.018, zt + 0.015, mat_frame, 1.2)
+        add_box_uv(bm, pf, la + ft * 0.7, rec - 0.010, z_bot + ft, lb - ft * 0.7, rec + 0.010, z_top - 0.06, mat_glass, 2.0)
+
+
+def add_gable_roof(bm, pf, u0, v0, u1, v1, z_eave, z_ridge, ridge_axis, mat_roof, mat_gable, mat_gutter, overhang=0.45):
     uv_layer = bm.loops.layers.uv.verify()
     ua, ub = u0 - overhang, u1 + overhang
     va, vb = v0 - overhang, v1 + overhang
@@ -279,8 +611,8 @@ def add_gable_roof(bm, pf, u0, v0, u1, v1, z_eave, z_ridge, ridge_axis, mat_roof
         p_sw, p_se = bm.verts.new(pf.pt(ua, va, z_eave)), bm.verts.new(pf.pt(ub, va, z_eave))
         p_nw, p_ne = bm.verts.new(pf.pt(ua, vb, z_eave)), bm.verts.new(pf.pt(ub, vb, z_eave))
         p_rw, p_re = bm.verts.new(pf.pt(ua, vm, z_ridge)), bm.verts.new(pf.pt(ub, vm, z_ridge))
-        slope_l = math.hypot(vm - va, z_ridge - z_eave) / 2.2
-        span_l = (ub - ua) / 2.2
+        slope_l = math.hypot(vm - va, z_ridge - z_eave) / 2.0
+        span_l = (ub - ua) / 2.0
         for verts in [(p_sw, p_se, p_re, p_rw), (p_ne, p_nw, p_rw, p_re)]:
             f = bm.faces.new(verts)
             f.material_index = mat_roof
@@ -289,17 +621,19 @@ def add_gable_roof(bm, pf, u0, v0, u1, v1, z_eave, z_ridge, ridge_axis, mat_roof
         for verts in [(p_nw, p_sw, p_rw), (p_se, p_ne, p_re)]:
             f = bm.faces.new(verts)
             f.material_index = mat_gable
-        # Copper ridge cap & eave gutters!
-        add_box_uv(bm, pf, ua, vm - 0.14, z_ridge - 0.08, ub, vm + 0.14, z_ridge + 0.12, mat_copper, 1.0)
-        add_box_uv(bm, pf, ua, va - 0.10, z_eave - 0.12, ub, va + 0.04, z_eave + 0.04, mat_copper, 1.0)
-        add_box_uv(bm, pf, ua, vb - 0.04, z_eave - 0.12, ub, vb + 0.10, z_eave + 0.04, mat_copper, 1.0)
+        # Profiled ridge tiles (gąsiory)
+        add_beveled_box_uv(bm, pf, ua, vm - 0.16, z_ridge - 0.06, ub, vm + 0.16, z_ridge + 0.13, inset=0.07, mat_idx=mat_gutter, uv_tile=1.5)
+        # Continuous profiled zinc eaves gutters (rynny) + brackets
+        for vy, sgn in [(va, -1.0), (vb, 1.0)]:
+            add_box_uv(bm, pf, ua, vy + sgn * 0.02 - 0.07, z_eave - 0.11, ub, vy + sgn * 0.02 + 0.07, z_eave + 0.01, mat_gutter, 1.5)
+            add_box_uv(bm, pf, ua, vy + sgn * 0.08 - 0.015, z_eave - 0.04, ub, vy + sgn * 0.08 + 0.015, z_eave + 0.02, mat_gutter, 1.5)
     else:
         um = 0.5 * (u0 + u1)
         p_sw, p_se = bm.verts.new(pf.pt(ua, va, z_eave)), bm.verts.new(pf.pt(ub, va, z_eave))
         p_nw, p_ne = bm.verts.new(pf.pt(ua, vb, z_eave)), bm.verts.new(pf.pt(ub, vb, z_eave))
         p_rs, p_rn = bm.verts.new(pf.pt(um, va, z_ridge)), bm.verts.new(pf.pt(um, vb, z_ridge))
-        slope_l = math.hypot(um - ua, z_ridge - z_eave) / 2.2
-        span_l = (vb - va) / 2.2
+        slope_l = math.hypot(um - ua, z_ridge - z_eave) / 2.0
+        span_l = (vb - va) / 2.0
         for verts in [(p_nw, p_sw, p_rs, p_rn), (p_se, p_ne, p_rn, p_rs)]:
             f = bm.faces.new(verts)
             f.material_index = mat_roof
@@ -308,432 +642,606 @@ def add_gable_roof(bm, pf, u0, v0, u1, v1, z_eave, z_ridge, ridge_axis, mat_roof
         for verts in [(p_sw, p_se, p_rs), (p_ne, p_nw, p_rn)]:
             f = bm.faces.new(verts)
             f.material_index = mat_gable
-        add_box_uv(bm, pf, um - 0.14, va, z_ridge - 0.08, um + 0.14, vb, z_ridge + 0.12, mat_copper, 1.0)
-        add_box_uv(bm, pf, ua - 0.10, va, z_eave - 0.12, ua + 0.04, vb, z_eave + 0.04, mat_copper, 1.0)
-        add_box_uv(bm, pf, ub - 0.04, va, z_eave - 0.12, ub + 0.10, vb, z_eave + 0.04, mat_copper, 1.0)
+        add_beveled_box_uv(bm, pf, um - 0.16, va, z_ridge - 0.06, um + 0.16, vb, z_ridge + 0.13, inset=0.07, mat_idx=mat_gutter, uv_tile=1.5)
+        for ux, sgn in [(ua, -1.0), (ub, 1.0)]:
+            add_box_uv(bm, pf, ux + sgn * 0.02 - 0.07, va, z_eave - 0.11, ux + sgn * 0.02 + 0.07, vb, z_eave + 0.01, mat_gutter, 1.5)
+            add_box_uv(bm, pf, ux + sgn * 0.08 - 0.015, va, z_eave - 0.04, ux + sgn * 0.08 + 0.015, vb, z_eave + 0.02, mat_gutter, 1.5)
 
 
-def add_ogee_dome(bm, pf, u_c, v_c, rx, ry, z_base, height, mat_dome, mat_finial, segs=20):
-    """Smooth Baroque bell cupola (hełm dzwonowy) with copper ribs & finial spire!"""
-    profile = [
-        (0.00, 1.04), (0.08, 1.07), (0.20, 0.99), (0.34, 0.84), (0.48, 0.64),
-        (0.62, 0.44), (0.76, 0.28), (0.88, 0.16), (0.96, 0.08), (1.00, 0.025),
-    ]
+def add_downspout(bm, pf, du, dv, z_eave, mat_gutter, elbow_du=0.0, elbow_dv=0.0):
+    """Vertical zinc/copper downspout with swan-neck gutter elbow, splash shoe, and wall-mount brackets."""
+    add_cylinder_uv(bm, pf, du, dv, 0.055, 0.055, 0.18, z_eave - 0.35, mat_gutter, 10, cap=False)
+    # Swan-neck elbow up to gutter overhang
+    add_box_uv(bm, pf, min(du, du + elbow_du) - 0.05, min(dv, dv + elbow_dv) - 0.05, z_eave - 0.38,
+               max(du, du + elbow_du) + 0.05, max(dv, dv + elbow_dv) + 0.05, z_eave - 0.24, mat_gutter, 1.0)
+    add_cylinder_uv(bm, pf, du + elbow_du, dv + elbow_dv, 0.065, 0.075, z_eave - 0.26, z_eave - 0.05, mat_gutter, 10)
+    # Bottom splash shoe
+    add_cylinder_uv(bm, pf, du, dv, 0.068, 0.058, 0.04, 0.20, mat_gutter, 10)
+    # Wall mounting strap rings every 1.75m
+    z = 1.20
+    while z < z_eave - 0.6:
+        add_cylinder_uv(bm, pf, du, dv, 0.072, 0.072, z - 0.025, z + 0.025, mat_gutter, 10)
+        z += 1.75
+
+
+def _add_tube_segment_uv(bm, pf, p0, p1, r0, r1, mat_idx, segs=6):
+    """Slender tubular segment connecting two local (u, v, z) points p0 -> p1."""
+    v0 = pf.pt(*p0)
+    v1 = pf.pt(*p1)
+    axis = v1 - v0
+    length = axis.length
+    if length < 1e-4:
+        return
+    z_ax = axis / length
+    up = Vector((0.0, 0.0, 1.0)) if abs(z_ax.z) < 0.92 else Vector((1.0, 0.0, 0.0))
+    x_ax = z_ax.cross(up).normalized()
+    y_ax = z_ax.cross(x_ax).normalized()
     uv_l = bm.loops.layers.uv.verify()
-    rings = []
-    for fz, sc in profile:
-        z = z_base + height * fz
-        rings.append([
-            bm.verts.new(pf.pt(u_c + rx * sc * math.cos(2.0 * math.pi * i / segs),
-                               v_c + ry * sc * math.sin(2.0 * math.pi * i / segs), z))
-            for i in range(segs)
-        ])
-    for r in range(len(rings) - 1):
+    ring0, ring1 = [], []
+    for i in range(segs):
+        a = 2.0 * math.pi * i / segs
+        ca, sa = math.cos(a), math.sin(a)
+        d = x_ax * ca + y_ax * sa
+        ring0.append(bm.verts.new(v0 + d * r0))
+        ring1.append(bm.verts.new(v1 + d * r1))
+    for i in range(segs):
+        j = (i + 1) % segs
+        f = bm.faces.new([ring0[i], ring0[j], ring1[j], ring1[i]])
+        f.material_index = mat_idx
+        f.smooth = True
+        for loop, uv in zip(f.loops, [(i / segs, 0.0), ((i + 1) / segs, 0.0), ((i + 1) / segs, 1.0), (i / segs, 1.0)]):
+            loop[uv_l].uv = uv
+
+
+def add_faceted_bell_cupola(bm, pf, u_c, v_c, rx, ry, z_base, height, mat_slate, mat_copper, mat_iron, segs=8, with_drum=True):
+    """Graceful concave faceted bell-shaped cupola (hełm dzwonowy) in dark roof_slate with flush subtle seam ribs & slender iron spire."""
+    uv_l = bm.loops.layers.uv.verify()
+    phase = math.pi / segs  # flat face facing cardinal N/S/E/W
+    if with_drum:
+        lower_prof = [
+            (0.00, 1.04), (0.05, 1.00), (0.12, 0.91), (0.20, 0.80),
+            (0.29, 0.69), (0.38, 0.60), (0.46, 0.54), (0.52, 0.52),
+        ]
+        upper_prof = [
+            (0.60, 0.50), (0.68, 0.45), (0.76, 0.37), (0.84, 0.27),
+            (0.91, 0.16), (0.97, 0.07), (1.00, 0.025),
+        ]
+    else:
+        lower_prof = [
+            (0.00, 1.04), (0.07, 0.97), (0.16, 0.86), (0.27, 0.72),
+            (0.40, 0.58), (0.54, 0.45), (0.68, 0.32), (0.81, 0.20),
+            (0.92, 0.10), (1.00, 0.025),
+        ]
+        upper_prof = []
+
+    def build_tier(prof, mat_idx):
+        rings = []
+        for fz, sc in prof:
+            z = z_base + height * fz
+            rings.append([
+                bm.verts.new(pf.pt(u_c + rx * sc * math.cos(2.0 * math.pi * i / segs + phase),
+                                   v_c + ry * sc * math.sin(2.0 * math.pi * i / segs + phase), z))
+                for i in range(segs)
+            ])
+        for r in range(len(rings) - 1):
+            for i in range(segs):
+                j = (i + 1) % segs
+                f = bm.faces.new([rings[r][i], rings[r][j], rings[r + 1][j], rings[r + 1][i]])
+                f.material_index = mat_idx
+                f.smooth = False  # crisp faceted slate planes
+                w_seg = (2.0 * math.pi * max(rx, ry) * prof[r][1] / segs) / 2.0
+                h_seg = (height * (prof[r + 1][0] - prof[r][0])) / 2.0
+                for loop, uv in zip(f.loops, [(0, r * 0.25), (w_seg, r * 0.25), (w_seg, r * 0.25 + h_seg), (0, r * 0.25 + h_seg)]):
+                    loop[uv_l].uv = uv
+        # Subtle flush standing-seam ribs following exact corner ridge lines (zero jagged protruding boxes!)
         for i in range(segs):
-            j = (i + 1) % segs
-            f = bm.faces.new([rings[r][i], rings[r][j], rings[r + 1][j], rings[r + 1][i]])
-            f.material_index = mat_dome
-            f.smooth = True
-            for loop, uv in zip(f.loops, [(i / segs * 4, r * 0.4), ((i + 1) / segs * 4, r * 0.4),
-                                          ((i + 1) / segs * 4, (r + 1) * 0.4), (i / segs * 4, (r + 1) * 0.4)]):
-                loop[uv_l].uv = uv
-    # Copper globe & tall finial spire
-    add_cylinder_uv(bm, pf, u_c, v_c, 0.18, 0.18, z_base + height - 0.05, z_base + height + 0.28, mat_finial, 12)
-    add_cylinder_uv(bm, pf, u_c, v_c, 0.045, 0.015, z_base + height + 0.28, z_base + height + 1.65, mat_finial, 10)
+            a = 2.0 * math.pi * i / segs + phase
+            ca, sa = math.cos(a), math.sin(a)
+            for r in range(len(prof) - 1):
+                p0 = (u_c + (rx * prof[r][1] + 0.012) * ca, v_c + (ry * prof[r][1] + 0.012) * sa, z_base + height * prof[r][0])
+                p1 = (u_c + (rx * prof[r + 1][1] + 0.012) * ca, v_c + (ry * prof[r + 1][1] + 0.012) * sa, z_base + height * prof[r + 1][0])
+                _add_tube_segment_uv(bm, pf, p0, p1, 0.020, 0.018, mat_iron, segs=5)
+
+    build_tier(lower_prof, mat_slate)
+    if with_drum:
+        # Refined dark-slate/iron cornice collar & recessed octagonal lantern drum (no bright turquoise mushroom cap!)
+        z_d0 = z_base + height * 0.51
+        z_d1 = z_base + height * 0.61
+        # Molded dark-iron cornice belt
+        collar_lo = [(u_c + rx * 0.55 * math.cos(2.0 * math.pi * i / segs + phase),
+                      v_c + ry * 0.55 * math.sin(2.0 * math.pi * i / segs + phase)) for i in range(segs)]
+        collar_dr = [(u_c + rx * 0.49 * math.cos(2.0 * math.pi * i / segs + phase),
+                      v_c + ry * 0.49 * math.sin(2.0 * math.pi * i / segs + phase)) for i in range(segs)]
+        add_prism_uv(bm, pf, collar_lo, z_d0, z_d0 + 0.09, mat_iron, 1.5)
+        add_prism_uv(bm, pf, collar_dr, z_d0 + 0.09, z_d1, mat_slate, 2.0)
+        add_prism_uv(bm, pf, collar_lo, z_d1 - 0.06, z_d1 + 0.02, mat_iron, 1.5)
+        build_tier(upper_prof, mat_slate)
+
+    # Slender dark-iron orb & graceful finial needle spire
+    z_top = z_base + height
+    add_cylinder_uv(bm, pf, u_c, v_c, 0.13, 0.07, z_top - 0.06, z_top + 0.14, mat_iron, 12)
+    add_cylinder_uv(bm, pf, u_c, v_c, 0.07, 0.14, z_top + 0.14, z_top + 0.28, mat_iron, 12)
+    add_cylinder_uv(bm, pf, u_c, v_c, 0.14, 0.05, z_top + 0.28, z_top + 0.42, mat_iron, 12)
+    add_cylinder_uv(bm, pf, u_c, v_c, 0.032, 0.010, z_top + 0.42, z_top + 1.55, mat_iron, 10)
+    # Delicate wrought-iron decorative scroll ring on spire
+    add_box_uv(bm, pf, u_c - 0.18, v_c - 0.014, z_top + 0.96, u_c + 0.18, v_c + 0.014, z_top + 0.99, mat_iron, 0.8)
+    add_box_uv(bm, pf, u_c - 0.014, v_c - 0.18, z_top + 0.96, u_c + 0.014, v_c + 0.18, z_top + 0.99, mat_iron, 0.8)
 
 
 def add_baroque_volute_gable(bm, pf, u_center, v_plane, width, z_base, height, mat_plaster, mat_sand, mat_frame, mat_glass):
-    """Smooth 16-slice Neo-Baroque scrolled volute gable with sculpted urn finials & molded oculi (page_26.jpg)."""
+    """Authentic Krzyżowice Baroque volute gable (matching 122259.jpg): smooth curved volutes, oval oculus windows, pilasters & obelisk finials."""
     slices = [
-        (0.00, 0.08, 1.00), (0.08, 0.16, 0.96), (0.16, 0.24, 0.89), (0.24, 0.32, 0.80),
-        (0.32, 0.40, 0.72), (0.40, 0.48, 0.66), (0.48, 0.56, 0.59), (0.56, 0.64, 0.52),
-        (0.64, 0.72, 0.44), (0.72, 0.80, 0.37), (0.80, 0.88, 0.30), (0.88, 0.95, 0.22), (0.95, 1.00, 0.14),
+        (0.00, 0.07, 1.00), (0.07, 0.14, 0.96), (0.14, 0.21, 0.88), (0.21, 0.28, 0.78),
+        (0.28, 0.36, 0.68), (0.36, 0.44, 0.63), (0.44, 0.52, 0.57), (0.52, 0.60, 0.50),
+        (0.60, 0.68, 0.43), (0.68, 0.76, 0.37), (0.76, 0.84, 0.31), (0.84, 0.92, 0.23), (0.92, 1.00, 0.15),
     ]
     for f0, f1, wf in slices:
         hw = width * 0.5 * wf
         za, zb = z_base + height * f0, z_base + height * f1
-        add_box_uv(bm, pf, u_center - hw, v_plane - 0.24, za, u_center + hw, v_plane + 0.24, zb, mat_plaster, 2.5)
-        add_box_uv(bm, pf, u_center - hw - 0.15, v_plane - 0.32, za, u_center - hw + 0.06, v_plane + 0.32, zb + 0.05, mat_sand, 1.0)
-        add_box_uv(bm, pf, u_center + hw - 0.06, v_plane - 0.32, za, u_center + hw + 0.15, v_plane + 0.32, zb + 0.05, mat_sand, 1.0)
-    # Pilaster strips dividing gable bays + horizontal stringcourses + carved urn finials!
-    for pu in (-width * 0.18, width * 0.18):
-        add_box_uv(bm, pf, u_center + pu - 0.16, v_plane - 0.30, z_base, u_center + pu + 0.16, v_plane + 0.30, z_base + height * 0.68, mat_sand, 1.0)
-    for fy, wf in [(0.32, 0.84), (0.68, 0.48), (1.00, 0.20)]:
+        add_box_uv(bm, pf, u_center - hw, v_plane - 0.22, za, u_center + hw, v_plane + 0.22, zb, mat_plaster, 3.0)
+        # Crisp thin sandstone volute coping trim along curved edges
+        add_box_uv(bm, pf, u_center - hw - 0.13, v_plane - 0.28, za, u_center - hw + 0.04, v_plane + 0.28, zb + 0.04, mat_sand, 1.5)
+        add_box_uv(bm, pf, u_center + hw - 0.04, v_plane - 0.28, za, u_center + hw + 0.13, v_plane + 0.28, zb + 0.04, mat_sand, 1.5)
+    # Vertical pilasters & horizontal stringcourse bands
+    for pu in (-width * 0.17, width * 0.17):
+        add_box_uv(bm, pf, u_center + pu - 0.11, v_plane - 0.27, z_base, u_center + pu + 0.11, v_plane + 0.27, z_base + height * 0.68, mat_sand, 1.5)
+    for fy, wf in [(0.34, 0.74), (0.68, 0.46), (1.00, 0.19)]:
         hw = width * 0.5 * wf
         zc = z_base + height * fy
-        add_box_uv(bm, pf, u_center - hw - 0.14, v_plane - 0.36, zc - 0.10, u_center + hw + 0.14, v_plane + 0.36, zc + 0.10, mat_sand, 1.0)
+        add_box_uv(bm, pf, u_center - hw - 0.12, v_plane - 0.32, zc - 0.08, u_center + hw + 0.12, v_plane + 0.32, zc + 0.08, mat_sand, 1.5)
         if fy < 0.95:
             for side in (-1.0, 1.0):
-                add_urn_finial(bm, pf, u_center + side * (hw - 0.02), v_plane, zc + 0.10, mat_sand, scale=0.95)
-    add_urn_finial(bm, pf, u_center, v_plane, z_base + height + 0.08, mat_sand, scale=1.25)
-    for du, dz in [(-width * 0.28, height * 0.19), (0.0, height * 0.19), (width * 0.28, height * 0.19), (0.0, height * 0.54)]:
-        add_box_uv(bm, pf, u_center + du - 0.48, v_plane - 0.32, z_base + dz - 0.36, u_center + du + 0.48, v_plane + 0.32, z_base + dz + 0.36, mat_sand, 1.0)
-        add_box_uv(bm, pf, u_center + du - 0.36, v_plane - 0.35, z_base + dz - 0.24, u_center + du + 0.36, v_plane + 0.35, z_base + dz + 0.24, mat_frame, 0.8)
-        add_box_uv(bm, pf, u_center + du - 0.30, v_plane - 0.37, z_base + dz - 0.18, u_center + du + 0.30, v_plane + 0.37, z_base + dz + 0.18, mat_glass, 1.0)
+                add_obelisk_finial(bm, pf, u_center + side * (hw - 0.02), v_plane, zc + 0.08, mat_sand, scale=0.95)
+    add_urn_finial(bm, pf, u_center, v_plane, z_base + height + 0.08, mat_sand, scale=1.15)
+    # Oval oculus windows (wolie oczy) with elliptical stone frames, cross muntins & glass!
+    for du, dz, rx, rz in [
+        (-width * 0.26, height * 0.20, 0.58, 0.38),
+        (width * 0.26, height * 0.20, 0.58, 0.38),
+        (0.0, height * 0.52, 0.56, 0.36),
+    ]:
+        ou, oz = u_center + du, z_base + dz
+        add_ring_uv(bm, pf, "u", v_plane - 0.30, v_plane + 0.30, ou, oz, rx - 0.10, rz - 0.09, rx, rz, mat_sand, segs=18, uv_tile=1.5)
+        add_box_uv(bm, pf, ou - rx + 0.08, v_plane - 0.25, oz - 0.025, ou + rx - 0.08, v_plane + 0.25, oz + 0.025, mat_frame, 1.2)
+        add_box_uv(bm, pf, ou - 0.025, v_plane - 0.25, oz - rz + 0.07, ou + 0.025, v_plane + 0.25, oz + rz - 0.07, mat_frame, 1.2)
+        for sgn in (-1.0, 1.0):
+            add_disc_uv(bm, pf, "u", v_plane + sgn * 0.24, ou, oz, rx - 0.10, rz - 0.09, mat_glass, segs=18, outward_sign=sgn, fit_uv=False)
 
 
 def add_baroque_dormer(bm, pf, u_c, v_c, z_base, facing_dir, mat_ochre, mat_sand, mat_roof, mat_frame, mat_glass):
-    """Authentic Krzyżowice dormer with ochre plaster front, curled volute cheeks & dark brown window (SM Krzyżowice 2019!)."""
-    w, d, h = 2.2, 2.3, 2.45
+    """Authentic Krzyżowice Neo-Renaissance / Baroque dormer (lukarna):
+    sloped slate cheeks & pitched roof, plastered gable face, recessed dark-wood multi-pane window,
+    flanking scrolled sandstone volutes (spływy wolutowe), arched semicircular pediment with oculus & ball finials."""
+    w, d, h = 2.05, 2.55, 2.25
+    win_w, win_h = 0.94, 1.32
+    win_z0 = z_base + 0.42
+    win_z1 = win_z0 + win_h
+
     if facing_dir in ("N", "S"):
         sgn = 1.0 if facing_dir == "N" else -1.0
-        v0, v1 = (v_c - d, v_c) if facing_dir == "N" else (v_c, v_c + d)
-        add_box_uv(bm, pf, u_c - w * 0.5, v0, z_base, u_c + w * 0.5, v1, z_base + h, mat_ochre, 2.0)
         vf = v_c
-        # Volute scroll cheeks on left & right of dormer
+        vb = v_c - sgn * d
+        v0, v1 = min(vf, vb), max(vf, vb)
+        # 1. Dormer cheek box clad in dark slate (sides & back) + pitched slate roof above
+        add_box_uv(bm, pf, u_c - w * 0.48, v0, z_base - 0.35, u_c + w * 0.48, v1 - (0.18 if sgn > 0 else 0.0), z_base + h, mat_roof, 2.0)
+        # Pitched slate gable roof over dormer cheeks
+        uv_l = bm.loops.layers.uv.verify()
+        z_dridge = z_base + h + 0.72
         for side in (-1.0, 1.0):
-            add_box_uv(bm, pf, u_c + side * (w * 0.52) - 0.18, vf - 0.14, z_base, u_c + side * (w * 0.52) + 0.18, vf + 0.14, z_base + h * 0.65, mat_sand, 1.0)
-            add_box_uv(bm, pf, u_c + side * (w * 0.44) - 0.14, vf - 0.12, z_base + h * 0.65, u_c + side * (w * 0.44) + 0.14, vf + 0.14, z_base + h, mat_sand, 1.0)
-        # Molded curved pediment + top finial
-        add_box_uv(bm, pf, u_c - w * 0.64, vf - 0.16, z_base + h, u_c + w * 0.64, vf + 0.20, z_base + h + 0.28, mat_sand, 1.0)
-        add_box_uv(bm, pf, u_c - w * 0.36, vf - 0.14, z_base + h + 0.28, u_c + w * 0.36, vf + 0.18, z_base + h + 0.88, mat_ochre, 1.5)
-        add_urn_finial(bm, pf, u_c, vf, z_base + h + 0.88, mat_sand, scale=0.65)
-        # Recessed dark brown wood window
-        add_box_uv(bm, pf, u_c - 0.60, vf + sgn * 0.02 - 0.05, z_base + 0.32, u_c + 0.60, vf + sgn * 0.02 + 0.05, z_base + h - 0.32, mat_frame, 1.0)
-        add_box_uv(bm, pf, u_c - 0.48, vf + sgn * 0.04 - 0.02, z_base + 0.42, u_c + 0.48, vf + sgn * 0.04 + 0.02, z_base + h - 0.42, mat_glass, 1.0)
-        add_box_uv(bm, pf, u_c - w * 0.58, v0 - 0.10, z_base + h - 0.05, u_c + w * 0.58, v1 + 0.10, z_base + h + 0.26, mat_roof, 2.0)
+            p0 = bm.verts.new(pf.pt(u_c + side * (w * 0.54), vf - sgn * 0.08, z_base + h - 0.04))
+            p1 = bm.verts.new(pf.pt(u_c + side * (w * 0.54), vb - sgn * 0.25, z_base + h - 0.04))
+            p2 = bm.verts.new(pf.pt(u_c, vb - sgn * 0.25, z_dridge))
+            p3 = bm.verts.new(pf.pt(u_c, vf - sgn * 0.08, z_dridge))
+            verts = [p0, p1, p2, p3] if (side * sgn < 0) else [p3, p2, p1, p0]
+            f = bm.faces.new(verts)
+            f.material_index = mat_roof
+            for loop, uv in zip(f.loops, [(0, 0), (d / 2.0, 0), (d / 2.0, 0.7), (0, 0.7)]):
+                loop[uv_l].uv = uv
+        # 2. Plastered front gable wall (split cleanly around the RECESSED window reveal!)
+        vw0, vw1 = min(vf - sgn * 0.22, vf), max(vf - sgn * 0.22, vf)
+        # Below window, above window, left & right piers
+        add_box_uv(bm, pf, u_c - w * 0.50, vw0, z_base - 0.25, u_c + w * 0.50, vw1, win_z0, mat_ochre, 2.5)
+        add_box_uv(bm, pf, u_c - w * 0.50, vw0, win_z1, u_c + w * 0.50, vw1, z_base + h, mat_ochre, 2.5)
+        add_box_uv(bm, pf, u_c - w * 0.50, vw0, win_z0, u_c - win_w * 0.5, vw1, win_z1, mat_ochre, 2.5)
+        add_box_uv(bm, pf, u_c + win_w * 0.5, vw0, win_z0, u_c + w * 0.50, vw1, win_z1, mat_ochre, 2.5)
+        # Base sandstone plinth apron
+        add_box_uv(bm, pf, u_c - w * 0.56, min(vf - sgn * 0.20, vf + sgn * 0.06), z_base - 0.22,
+                   u_c + w * 0.56, max(vf - sgn * 0.20, vf + sgn * 0.06), z_base + 0.08, mat_sand, 1.5)
+        # 3. Recessed multi-pane dark-wood glazed window inside reveal
+        v_rec = vf - sgn * 0.14
+        add_baroque_window_v4(bm, pf, "u", vf, v_rec, u_c, win_w, win_z0, win_z1, mat_frame, mat_glass, mat_sand, outward_sign=sgn)
+        # 4. Flanking scrolled sandstone volutes (spływy wolutowe) with curved S-profile + scroll coils!
+        vol_steps = [
+            (0.05, 0.22, 0.34), (0.22, 0.42, 0.28), (0.42, 0.62, 0.22),
+            (0.62, 0.82, 0.16), (0.82, 0.98, 0.10),
+        ]
+        for side in (-1.0, 1.0):
+            for f0, f1, off in vol_steps:
+                za, zb = z_base + h * f0, z_base + h * f1
+                ua = u_c + side * (w * 0.50)
+                ub = u_c + side * (w * 0.50 + off)
+                add_box_uv(bm, pf, min(ua, ub), min(vf - sgn * 0.16, vf + sgn * 0.08), za,
+                           max(ua, ub), max(vf - sgn * 0.16, vf + sgn * 0.08), zb, mat_sand, 1.5)
+            # Bottom & top spiral scroll coils
+            add_ring_uv(bm, pf, "u", min(vf - sgn * 0.12, vf + sgn * 0.10), max(vf - sgn * 0.12, vf + sgn * 0.10),
+                        u_c + side * (w * 0.50 + 0.22), z_base + 0.22, 0.05, 0.05, 0.19, 0.19, mat_sand, segs=12, uv_tile=1.5)
+            add_ring_uv(bm, pf, "u", min(vf - sgn * 0.10, vf + sgn * 0.08), max(vf - sgn * 0.10, vf + sgn * 0.08),
+                        u_c + side * (w * 0.50 + 0.10), z_base + h - 0.16, 0.03, 0.03, 0.12, 0.12, mat_sand, segs=10, uv_tile=1.5)
+        # 5. Molded horizontal cornice + semicircular arched pediment + oculus medallion + finials!
+        add_box_uv(bm, pf, u_c - w * 0.64, min(vf - sgn * 0.22, vf + sgn * 0.16), z_base + h,
+                   u_c + w * 0.64, max(vf - sgn * 0.22, vf + sgn * 0.16), z_base + h + 0.15, mat_sand, 1.5)
+        z_ped = z_base + h + 0.15
+        ped_r = w * 0.34
+        # Plastered semicircular tympanum backing
+        add_disc_uv(bm, pf, "u", vf - sgn * 0.04, u_c, z_ped + 0.04, ped_r, ped_r, mat_ochre, segs=16, outward_sign=sgn, fit_uv=False)
+        add_box_uv(bm, pf, u_c - ped_r, min(vf - sgn * 0.22, vf - sgn * 0.04), z_ped,
+                   u_c + ped_r, max(vf - sgn * 0.22, vf - sgn * 0.04), z_ped + ped_r * 0.72, mat_ochre, 2.5)
+        # Arched sandstone pediment molding
+        add_arch_band_uv(bm, pf, "u", min(vf - sgn * 0.20, vf + sgn * 0.14), max(vf - sgn * 0.20, vf + sgn * 0.14),
+                         u_c, z_ped, ped_r - 0.04, ped_r - 0.04, ped_r + 0.14, ped_r + 0.14, mat_sand, segs=14, uv_tile=1.5)
+        # Central circular sandstone oculus/medallion ring in tympanum
+        add_ring_uv(bm, pf, "u", min(vf - sgn * 0.04, vf + sgn * 0.10), max(vf - sgn * 0.04, vf + sgn * 0.10),
+                    u_c, z_ped + ped_r * 0.44, 0.11, 0.11, 0.22, 0.22, mat_sand, segs=14, uv_tile=1.5)
+        # Flanking side obelisk/ball finials + central crowning urn finial
+        for side in (-1.0, 1.0):
+            add_urn_finial(bm, pf, u_c + side * (w * 0.48), vf, z_ped, mat_sand, scale=0.45)
+        add_urn_finial(bm, pf, u_c, vf, z_ped + ped_r + 0.12, mat_sand, scale=0.68)
     else:
         sgn = 1.0 if facing_dir == "E" else -1.0
-        u0, u1 = (u_c - d, u_c) if facing_dir == "E" else (u_c, u_c + d)
-        add_box_uv(bm, pf, u0, v_c - w * 0.5, z_base, u1, v_c + w * 0.5, z_base + h, mat_ochre, 2.0)
         uf = u_c
+        ub = u_c - sgn * d
+        u0, u1 = min(uf, ub), max(uf, ub)
+        add_box_uv(bm, pf, u0, v_c - w * 0.48, z_base - 0.35, u1 - (0.18 if sgn > 0 else 0.0), v_c + w * 0.48, z_base + h, mat_roof, 2.0)
+        uv_l = bm.loops.layers.uv.verify()
+        z_dridge = z_base + h + 0.72
         for side in (-1.0, 1.0):
-            add_box_uv(bm, pf, uf - 0.14, v_c + side * (w * 0.52) - 0.18, z_base, uf + 0.14, v_c + side * (w * 0.52) + 0.18, z_base + h * 0.65, mat_sand, 1.0)
-        add_box_uv(bm, pf, uf - 0.16, v_c - w * 0.64, z_base + h, uf + 0.20, v_c + w * 0.64, z_base + h + 0.28, mat_sand, 1.0)
-        add_box_uv(bm, pf, uf - 0.14, v_c - w * 0.36, z_base + h + 0.28, uf + 0.18, v_c + w * 0.36, z_base + h + 0.88, mat_ochre, 1.5)
-        add_urn_finial(bm, pf, uf, v_c, z_base + h + 0.88, mat_sand, scale=0.65)
-        add_box_uv(bm, pf, uf + sgn * 0.02 - 0.05, v_c - 0.60, z_base + 0.32, uf + sgn * 0.02 + 0.05, v_c + 0.60, z_base + h - 0.32, mat_frame, 1.0)
-        add_box_uv(bm, pf, uf + sgn * 0.04 - 0.02, v_c - 0.48, z_base + 0.42, uf + sgn * 0.04 + 0.02, v_c + 0.48, z_base + h - 0.42, mat_glass, 1.0)
-        add_box_uv(bm, pf, u0 - 0.10, v_c - w * 0.58, z_base + h - 0.05, u1 + 0.10, v_c + w * 0.58, z_base + h + 0.26, mat_roof, 2.0)
+            p0 = bm.verts.new(pf.pt(uf - sgn * 0.08, v_c + side * (w * 0.54), z_base + h - 0.04))
+            p1 = bm.verts.new(pf.pt(ub - sgn * 0.25, v_c + side * (w * 0.54), z_base + h - 0.04))
+            p2 = bm.verts.new(pf.pt(ub - sgn * 0.25, v_c, z_dridge))
+            p3 = bm.verts.new(pf.pt(uf - sgn * 0.08, v_c, z_dridge))
+            verts = [p0, p1, p2, p3] if (side * sgn > 0) else [p3, p2, p1, p0]
+            f = bm.faces.new(verts)
+            f.material_index = mat_roof
+            for loop, uv in zip(f.loops, [(0, 0), (d / 2.0, 0), (d / 2.0, 0.7), (0, 0.7)]):
+                loop[uv_l].uv = uv
+        uw0, uw1 = min(uf - sgn * 0.22, uf), max(uf - sgn * 0.22, uf)
+        add_box_uv(bm, pf, uw0, v_c - w * 0.50, z_base - 0.25, uw1, v_c + w * 0.50, win_z0, mat_ochre, 2.5)
+        add_box_uv(bm, pf, uw0, v_c - w * 0.50, win_z1, uw1, v_c + w * 0.50, z_base + h, mat_ochre, 2.5)
+        add_box_uv(bm, pf, uw0, v_c - w * 0.50, win_z0, uw1, v_c - win_w * 0.5, win_z1, mat_ochre, 2.5)
+        add_box_uv(bm, pf, uw0, v_c + win_w * 0.5, win_z0, uw1, v_c + w * 0.50, win_z1, mat_ochre, 2.5)
+        add_box_uv(bm, pf, min(uf - sgn * 0.20, uf + sgn * 0.06), v_c - w * 0.56, z_base - 0.22,
+                   max(uf - sgn * 0.20, uf + sgn * 0.06), v_c + w * 0.56, z_base + 0.08, mat_sand, 1.5)
+        u_rec = uf - sgn * 0.14
+        add_baroque_window_v4(bm, pf, "v", uf, u_rec, v_c, win_w, win_z0, win_z1, mat_frame, mat_glass, mat_sand, outward_sign=sgn)
+        vol_steps = [
+            (0.05, 0.22, 0.34), (0.22, 0.42, 0.28), (0.42, 0.62, 0.22),
+            (0.62, 0.82, 0.16), (0.82, 0.98, 0.10),
+        ]
+        for side in (-1.0, 1.0):
+            for f0, f1, off in vol_steps:
+                za, zb = z_base + h * f0, z_base + h * f1
+                va = v_c + side * (w * 0.50)
+                vb = v_c + side * (w * 0.50 + off)
+                add_box_uv(bm, pf, min(uf - sgn * 0.16, uf + sgn * 0.08), min(va, vb), za,
+                           max(uf - sgn * 0.16, uf + sgn * 0.08), max(va, vb), zb, mat_sand, 1.5)
+            add_ring_uv(bm, pf, "v", min(uf - sgn * 0.12, uf + sgn * 0.10), max(uf - sgn * 0.12, uf + sgn * 0.10),
+                        v_c + side * (w * 0.50 + 0.22), z_base + 0.22, 0.05, 0.05, 0.19, 0.19, mat_sand, segs=12, uv_tile=1.5)
+        add_box_uv(bm, pf, min(uf - sgn * 0.22, uf + sgn * 0.16), v_c - w * 0.64, z_base + h,
+                   max(uf - sgn * 0.22, uf + sgn * 0.16), v_c + w * 0.64, z_base + h + 0.15, mat_sand, 1.5)
+        z_ped = z_base + h + 0.15
+        ped_r = w * 0.34
+        add_disc_uv(bm, pf, "v", uf - sgn * 0.04, v_c, z_ped + 0.04, ped_r, ped_r, mat_ochre, segs=16, outward_sign=sgn, fit_uv=False)
+        add_box_uv(bm, pf, min(uf - sgn * 0.22, uf - sgn * 0.04), v_c - ped_r, z_ped,
+                   max(uf - sgn * 0.22, uf - sgn * 0.04), v_c + ped_r, z_ped + ped_r * 0.72, mat_ochre, 2.5)
+        add_arch_band_uv(bm, pf, "v", min(uf - sgn * 0.20, uf + sgn * 0.14), max(uf - sgn * 0.20, uf + sgn * 0.14),
+                         v_c, z_ped, ped_r - 0.04, ped_r - 0.04, ped_r + 0.14, ped_r + 0.14, mat_sand, segs=14, uv_tile=1.5)
+        add_ring_uv(bm, pf, "v", min(uf - sgn * 0.04, uf + sgn * 0.10), max(uf - sgn * 0.04, uf + sgn * 0.10),
+                    v_c, z_ped + ped_r * 0.44, 0.11, 0.11, 0.22, 0.22, mat_sand, segs=14, uv_tile=1.5)
+        for side in (-1.0, 1.0):
+            add_urn_finial(bm, pf, uf, v_c + side * (w * 0.48), z_ped, mat_sand, scale=0.45)
+        add_urn_finial(bm, pf, uf, v_c, z_ped + ped_r + 0.12, mat_sand, scale=0.68)
 
 
-def build_palace_exterior(pf: PalaceFrame, mats: dict, col):
-    mat_list = [
-        mats["plaster_cream"],        # 0  - Real palace plaster photo
-        mats["sandstone"],            # 1  - Real dressed sandstone photo
-        mats["brick_gothic"],         # 2  - Real red brick tower crown photo
-        mats["roof_slate"],           # 3  - Real dark fish-scale slate photo
-        mats["copper_aged"],          # 4  - Patinated copper cupola / gutters
-        mats["window_frame_wood"],    # 5  - Authentic dark brown wood mullions (SM Krzyżowice 2019!)
-        mats["glass_window"],         # 6  - Deep reflective slate architectural glass
-        mats["wrought_iron"],         # 7  - Wrought iron balconies & lanterns
-        mats["oak_dark"],             # 8  - Dark oak timber framing (Erker mur pruski)
-        mats["coat_of_arms"],         # 9  - REAL sculpted sandstone coat-of-arms (122254.jpg!)
-        mats["lamp_warm"],            # 10 - Warm soft lantern glow
-        mats["cobble_granite"],       # 11 - Real granite steps & belvedere deck
-        mats["tower_stone"],          # 12 - Real weathered lower tower rubble stone (page_38 photo 53!)
-        mats["plaster_ochre_dormer"], # 13 - Warm yellow-ochre Baroque dormer plaster
-        mats["stained_glass"],        # 14 - Stained glass staircase window
-    ]
-    bm = bmesh.new()
+def add_eyebrow_dormer(bm, pf, u_c, v_c, z_base, facing_dir, mat_roof, mat_frame, mat_glass, mat_sand):
+    """Authentic Krzyżowice eyebrow dormer ('wole oko') as seen on the right courtyard wing in SM Krzyżowice pałac 2019.jpg."""
+    uv_l = bm.loops.layers.uv.verify()
+    half_w = 1.65
+    peak_h = 0.82
+    depth = 1.85
+    segs = 16
+    sgn = 1.0 if facing_dir in ("N", "E") else -1.0
+    is_ns = facing_dir in ("N", "S")
 
+    def roof_pt(t_span, t_depth):
+        # Smooth bell/cosine arch tapering seamlessly to 0 at edges and at back of roof slope
+        arch = 0.5 * (1.0 + math.cos(math.pi * t_span))  # 1 at center, 0 at +-1
+        dz = peak_h * arch * (1.0 - 0.55 * t_depth)
+        s_off = t_span * half_w
+        d_off = -sgn * t_depth * depth
+        if is_ns:
+            return pf.pt(u_c + s_off, v_c + d_off, z_base + dz + t_depth * 0.92)
+        else:
+            return pf.pt(u_c + d_off, v_c + s_off, z_base + dz + t_depth * 0.92)
+
+    grid = []
+    for idp in range(5):
+        td = idp / 4.0
+        row = []
+        for isp in range(segs + 1):
+            ts = -1.0 + 2.0 * (isp / segs)
+            row.append(bm.verts.new(roof_pt(ts, td)))
+        grid.append(row)
+    for idp in range(4):
+        for isp in range(segs):
+            f = bm.faces.new([grid[idp][isp], grid[idp][isp + 1], grid[idp + 1][isp + 1], grid[idp + 1][isp]])
+            f.material_index = mat_roof
+            f.smooth = True
+            for loop, uv in zip(f.loops, [(isp / segs * 1.6, idp / 4.0), ((isp + 1) / segs * 1.6, idp / 4.0),
+                                          ((isp + 1) / segs * 1.6, (idp + 1) / 4.0), (isp / segs * 1.6, (idp + 1) / 4.0)]):
+                loop[uv_l].uv = uv
+
+    # Recessed crescent/semicircular dark-wood window + glass at front of eyebrow
+    axis = "u" if is_ns else "v"
+    front_c = (v_c if is_ns else u_c) - sgn * 0.16
+    s_ctr = u_c if is_ns else v_c
+    win_rx, win_rz = 0.72, 0.56
+    # Arch frame
+    add_arch_band_uv(bm, pf, axis, front_c - 0.06, front_c + 0.06, s_ctr, z_base + 0.04,
+                     win_rx - 0.07, win_rz - 0.07, win_rx, win_rz, mat_frame, segs=12, uv_tile=1.2)
+    # Bottom sill & central vertical mullion
+    if is_ns:
+        add_box_uv(bm, pf, s_ctr - win_rx, front_c - 0.06, z_base, s_ctr + win_rx, front_c + 0.10, z_base + 0.07, mat_sand, 1.5)
+        add_box_uv(bm, pf, s_ctr - 0.025, front_c - 0.04, z_base + 0.06, s_ctr + 0.025, front_c + 0.04, z_base + win_rz, mat_frame, 1.2)
+    else:
+        add_box_uv(bm, pf, front_c - 0.06, s_ctr - win_rx, z_base, front_c + 0.10, s_ctr + win_rx, z_base + 0.07, mat_sand, 1.5)
+        add_box_uv(bm, pf, front_c - 0.04, s_ctr - 0.025, z_base + 0.06, front_c + 0.04, s_ctr + 0.025, z_base + win_rz, mat_frame, 1.2)
+    # Semicircular glass pane
+    gl_pts = []
+    for i in range(13):
+        a = math.pi * i / 12.0
+        ds = (win_rx - 0.06) * math.cos(a)
+        dz = (win_rz - 0.06) * math.sin(a)
+        gl_pts.append(bm.verts.new(pf.pt(s_ctr + ds, front_c, z_base + 0.06 + dz) if is_ns else pf.pt(front_c, s_ctr + ds, z_base + 0.06 + dz)))
+    fg = bm.faces.new(gl_pts)
+    fg.material_index = mat_glass
+
+
+def add_wrought_iron_lantern(bm, pf, u_wall, v_wall, z_mount, dir_u, dir_v, mat_iron, mat_glass, mat_lamp):
+    """Ornate wrought-iron hanging lantern on scrolled wall bracket (faithful to 122253.jpg)."""
+    # Wall mounting backplate
+    add_box_uv(bm, pf, u_wall - 0.04, v_wall - 0.04, z_mount - 0.36, u_wall + 0.04, v_wall + 0.04, z_mount + 0.42, mat_iron, 1.0)
+    # Projecting top arm & curved scroll braces
+    lu = u_wall + dir_u * 0.62
+    lv = v_wall + dir_v * 0.62
+    add_box_uv(bm, pf, min(u_wall, lu) - 0.02, min(v_wall, lv) - 0.02, z_mount + 0.30,
+               max(u_wall, lu) + 0.02, max(v_wall, lv) + 0.02, z_mount + 0.35, mat_iron, 1.0)
+    # Diagonal scroll strut
+    for k in range(5):
+        t = k / 4.0
+        su = u_wall + dir_u * 0.52 * t
+        sv = v_wall + dir_v * 0.52 * t
+        sz = (z_mount - 0.18) + 0.48 * t + 0.06 * math.sin(math.pi * t)
+        add_box_uv(bm, pf, su - 0.02, sv - 0.02, sz - 0.02, su + 0.02, sv + 0.02, sz + 0.02, mat_iron, 1.0)
+    # Hanging chain & lantern crown
+    add_cylinder_uv(bm, pf, lu, lv, 0.015, 0.015, z_mount + 0.06, z_mount + 0.32, mat_iron, 8)
+    add_cylinder_uv(bm, pf, lu, lv, 0.20, 0.05, z_mount - 0.06, z_mount + 0.10, mat_iron, 6)
+    # Tapered hexagonal glass lantern cage + 6 iron corner ribs + warm bulb
+    add_cylinder_uv(bm, pf, lu, lv, 0.12, 0.18, z_mount - 0.48, z_mount - 0.06, mat_glass, 6)
+    for i in range(6):
+        a = 2.0 * math.pi * i / 6.0
+        add_box_uv(bm, pf, lu + 0.16 * math.cos(a) - 0.014, lv + 0.16 * math.sin(a) - 0.014, z_mount - 0.50,
+                   lu + 0.16 * math.cos(a) + 0.014, lv + 0.16 * math.sin(a) + 0.014, z_mount - 0.04, mat_iron, 1.0)
+    add_cylinder_uv(bm, pf, lu, lv, 0.05, 0.13, z_mount - 0.58, z_mount - 0.48, mat_iron, 6)
+    add_cylinder_uv(bm, pf, lu, lv, 0.055, 0.055, z_mount - 0.34, z_mount - 0.18, mat_lamp, 8)
+
+
+def add_corbelled_chimney(bm, pf, cu, cv, z_bot, z_top, mat_brick, mat_sand):
+    """Authentic Krzyżowice red-brick chimney: recessed shaft panels, stepped corbelled crown, crenellated corner pinnacles & flue pots."""
+    w, d = 0.62, 0.46
+    # Main brick shaft
+    add_box_uv(bm, pf, cu - w, cv - d, z_bot, cu + w, cv + d, z_top - 0.32, mat_brick, 1.6)
+    # Corner brick pilasters creating subtle recessed shaft panels
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            add_box_uv(bm, pf, cu + sx * (w - 0.08) - 0.09, cv + sy * (d - 0.08) - 0.09, z_bot + 0.5,
+                       cu + sx * (w - 0.08) + 0.09, cv + sy * (d - 0.08) + 0.09, z_top - 0.32, mat_brick, 1.6)
+    # 3-tier stepped corbelled brick cornice crown
+    add_box_uv(bm, pf, cu - w - 0.06, cv - d - 0.06, z_top - 0.32, cu + w + 0.06, cv + d + 0.06, z_top - 0.20, mat_brick, 1.6)
+    add_box_uv(bm, pf, cu - w - 0.12, cv - d - 0.12, z_top - 0.20, cu + w + 0.12, cv + d + 0.12, z_top - 0.06, mat_brick, 1.6)
+    add_box_uv(bm, pf, cu - w - 0.15, cv - d - 0.15, z_top - 0.06, cu + w + 0.15, cv + d + 0.15, z_top + 0.06, mat_sand, 1.5)
+    # Crenellated brick corner pinnacles (matching 122254.jpg!)
+    for dx in (-w + 0.02, 0.0, w - 0.02):
+        for dy in (-d + 0.02, d - 0.02):
+            add_box_uv(bm, pf, cu + dx - 0.11, cv + dy - 0.09, z_top + 0.06, cu + dx + 0.11, cv + dy + 0.09, z_top + 0.34, mat_brick, 1.6)
+            add_box_uv(bm, pf, cu + dx - 0.12, cv + dy - 0.10, z_top + 0.34, cu + dx + 0.12, cv + dy + 0.10, z_top + 0.39, mat_sand, 1.5)
+    # Clay chimney pots on top
+    for px in (-0.28, 0.28):
+        add_cylinder_uv(bm, pf, cu + px, cv, 0.11, 0.09, z_top + 0.06, z_top + 0.44, mat_brick, 10)
+
+
+def build_masonry_and_openings(pf: PalaceFrame, plans: dict[int, dict]):
+    """
+    Extrude all V4 wall_polygons, partition_polygons, cubicle_polygons and opening sill/lintel fills
+    using Curve->Mesh->Extrude + remove_doubles + recalc_normals, and split faces cleanly into
+    exterior and interior lists using the 0.10 m room-containment normal test.
+    """
+    ext_faces = []
+    int_faces = []
+
+    levels = plans[0]["levels_z"]
     z_base = -0.60
-    z_g = 0.35
-    z_f1 = 4.15
-    z_eave = 7.75
-    z_ridge_main = 15.05
-    z_ridge_wing = 13.85
-    wt = 0.56
+    z_g = float(levels["z_floor_0"]["value"])      # 0.35
+    z_ceil_0 = float(levels["z_ceiling_0"]["value"])  # 3.25
+    z_f1 = float(levels["z_floor_1"]["value"])      # 3.50
+    z_ceil_1 = float(levels["z_ceiling_1"]["value"])  # 6.90
+    z_eave = float(levels["z_eave"]["value"])       # 7.12
 
-    win_g = (z_g + 0.88, z_g + 2.82)
-    win_f1 = (z_f1 + 0.85, z_f1 + 2.85)
+    for floor in (0, 1):
+        plan = plans[floor]
+        room_polys = [(r["polygon_uv"], poly_bbox(r["polygon_uv"])) for r in plan["rooms"]]
+        int_gap_polys = [
+            (o["gap_polygon_uv"], poly_bbox(o["gap_polygon_uv"]))
+            for o in plan["openings"]
+            if o["kind"] in ("interior_door", "passage", "cubicle_door")
+        ]
 
-    # 1. CENTRAL SOUTH CORPS (u=9.85..40.40, v=0.30..12.20)
-    s_win_us = [12.4, 15.1, 24.4, 30.8, 33.8, 36.8, 39.2]
-    s_ops = [(17.9, 22.0, z_g, z_eave - 0.3), (24.0, 26.2, z_g, z_g + 2.95)]  # Erker open + Garden portal at OGROD-0 (u=25.1)
-    for u in s_win_us:
-        if abs(u - 25.1) > 1.3:
-            s_ops.append((u - 0.72, u + 0.72, win_g[0], win_g[1]))
-        s_ops.append((u - 0.72, u + 0.72, win_f1[0], win_f1[1]))
-    s_ops.append((24.3, 25.9, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "u", 0.30, wt, 9.85, 40.40, z_base, z_eave, s_ops, 0, 3.0)
-    for u in s_win_us:
-        if abs(u - 25.1) > 1.3:
-            add_baroque_window(bm, pf, "u", 0.30, u, 1.44, win_g[0], win_g[1], 5, 6, 1, -1.0)
-        add_baroque_window(bm, pf, "u", 0.30, u, 1.44, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
-    add_baroque_window(bm, pf, "u", 0.30, 25.1, 1.60, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
+        def classify_wall_face(f) -> str:
+            if abs(f.normal.z) < 0.5:
+                c = f.calc_center_median()
+                tu = c.x + 0.10 * f.normal.x
+                tv = c.y + 0.10 * f.normal.y
+                if point_in_any_poly(tu, tv, room_polys) or point_in_any_poly(tu, tv, int_gap_polys):
+                    return "int"
+            return "ext"
 
-    # North Courtyard Wall of Central Corps (v=12.15, u=10.35..40.40) — Main Entrance Portal at HALL-0 (u=25.3)!
-    n_win_us = [13.2, 16.0, 30.4, 33.6, 36.8, 39.0]
-    n_ops = [(17.9, 23.2, z_g, z_eave - 0.2), (24.1, 26.5, z_g, z_g + 2.95)]
-    for u in n_win_us:
-        n_ops.append((u - 0.72, u + 0.72, win_g[0], win_g[1]))
-        n_ops.append((u - 0.72, u + 0.72, win_f1[0], win_f1[1]))
-    n_ops.append((24.3, 26.3, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "u", 12.15, wt, 10.35, 40.40, z_base, z_eave, n_ops, 0, 3.0)
-    for u in n_win_us:
-        add_baroque_window(bm, pf, "u", 12.15, u, 1.44, win_g[0], win_g[1], 5, 6, 1, 1.0)
-        add_baroque_window(bm, pf, "u", 12.15, u, 1.44, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
-    add_baroque_window(bm, pf, "u", 12.15, 25.3, 2.0, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
+        # 1. Thick masonry wall_polygons (stop F0 top 1.5cm below z_f1 so F0 wall caps never z-fight through F1 room floors!)
+        wz0, wz1 = (z_base, z_f1 - 0.015) if floor == 0 else (z_f1, z_eave)
+        for wp in plan["wall_polygons"]:
+            bm_loc = extrude_poly_2d_local(wp["exterior"], wp.get("holes", []), wz0, wz1)
+            if bm_loc:
+                extract_classified_faces(bm_loc, pf, classify_wall_face, ext_faces, int_faces, mat_ext=0, mat_int=0, uv_tile=3.0)
+                bm_loc.free()
 
-    # 2. WEST BAROQUE WING (u=0.05..10.38, v=7.75..34.95)
-    w_vs = [10.4, 13.8, 17.2, 20.6, 24.0, 27.4, 30.8, 33.4]
-    w_ops = []
-    for v in w_vs:
-        w_ops.append((v - 0.70, v + 0.70, win_g[0], win_g[1]))
-        w_ops.append((v - 0.70, v + 0.70, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "v", 0.05, wt, 7.75, 34.95, z_base, z_eave, w_ops, 0, 3.0)
-    for v in w_vs:
-        add_baroque_window(bm, pf, "v", 0.05, v, 1.40, win_g[0], win_g[1], 5, 6, 1, -1.0)
-        add_baroque_window(bm, pf, "v", 0.05, v, 1.40, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
+        # 2. Thin partition_polygons (floor to ceiling of their storey)
+        pz0, pz1 = (z_g, z_ceil_0) if floor == 0 else (z_f1, z_ceil_1)
+        for pp in plan["partition_polygons"]:
+            bm_loc = extrude_poly_2d_local(pp["exterior"], pp.get("holes", []), pz0, pz1)
+            if bm_loc:
+                extract_classified_faces(bm_loc, pf, lambda f: "int", ext_faces, int_faces, mat_ext=0, mat_int=0, uv_tile=2.5)
+                bm_loc.free()
 
-    # West Wing Inner Courtyard Wall (u=10.35, v=12.15..34.95) — EXACT page_23 projecting Bay at v=24.2..28.2 & side door at v=28.8!
-    wi_vs = [15.4, 19.8, 22.4, 32.0]
-    wi_ops = [
-        (24.2, 27.8, z_g, z_eave - 0.35),  # Projecting West Courtyard Bay opening (page_23 & BDOT10k!)
-        (28.0, 29.6, z_g, z_g + 2.65),     # West Wing Courtyard Door right at SCHODY-W!
-        (28.1, 29.5, win_f1[0], win_f1[1]),
+        # 3. Cubicle_polygons (2.00 m high)
+        cz0 = z_g if floor == 0 else z_f1
+        cz1 = cz0 + 2.00
+        for cp in plan["cubicle_polygons"]:
+            bm_loc = extrude_poly_2d_local(cp["exterior"], cp.get("holes", []), cz0, cz1)
+            if bm_loc:
+                extract_classified_faces(bm_loc, pf, lambda f: "int", ext_faces, int_faces, mat_ext=0, mat_int=1, uv_tile=2.0)
+                bm_loc.free()
+
+        # 4. Opening sill & lintel masonry fills using gap_polygon_uv
+        for o in plan["openings"]:
+            kind = o["kind"]
+            if kind == "cubicle_door":
+                continue
+            z_bot, z_top = o["z_bottom"], o["z_top"]
+            if o["id"] == "F1-045":
+                z_bot, z_top = 3.70, 6.50
+            elif kind == "window" and o["width_m"] < 0.6 and o["center_uv"][0] < 10.2 and o["center_uv"][1] < 6.0:
+                z_bot, z_top = (1.35, 2.55) if floor == 0 else (4.50, 5.85)
+
+            is_thin = o["wall_thickness_m"] <= 0.25
+            if floor == 0:
+                z_w_bot = z_base if (kind in ("window", "exterior_entrance") and not is_thin) else z_g
+                z_w_top = z_ceil_0 if is_thin else (z_f1 - 0.015)
+            else:
+                z_w_bot = z_f1
+                z_w_top = z_ceil_1 if is_thin else z_eave
+
+            is_ext_op = kind in ("window", "exterior_entrance")
+
+            def classify_op_face(f, ext_op=is_ext_op) -> str:
+                if not ext_op:
+                    return "int"
+                if abs(f.normal.z) < 0.5:
+                    c = f.calc_center_median()
+                    tu = c.x + 0.10 * f.normal.x
+                    tv = c.y + 0.10 * f.normal.y
+                    if point_in_any_poly(tu, tv, room_polys) or point_in_any_poly(tu, tv, int_gap_polys):
+                        return "int"
+                return "ext"
+
+            gap_ring = o["gap_polygon_uv"]
+            if z_bot - z_w_bot > 0.02:
+                bm_loc = extrude_poly_2d_local(gap_ring, [], z_w_bot, z_bot)
+                if bm_loc:
+                    extract_classified_faces(bm_loc, pf, classify_op_face, ext_faces, int_faces, mat_ext=0, mat_int=0, uv_tile=3.0)
+                    bm_loc.free()
+            if z_w_top - z_top > 0.02:
+                bm_loc = extrude_poly_2d_local(gap_ring, [], z_top, z_w_top)
+                if bm_loc:
+                    extract_classified_faces(bm_loc, pf, classify_op_face, ext_faces, int_faces, mat_ext=0, mat_int=0, uv_tile=3.0)
+                    bm_loc.free()
+
+    print(f"  [MASONRY] Extruded & split V4 masonry: {len(ext_faces):,} exterior faces, {len(int_faces):,} interior faces")
+    return ext_faces, int_faces
+
+
+def build_helpers_dict() -> dict:
+    """Shared geometric & polygon helpers passed to all scripts/palace_modules/*.py."""
+    return {
+        "add_box_uv": add_box_uv,
+        "add_beveled_box_uv": add_beveled_box_uv,
+        "add_quad_fit": add_quad_fit,
+        "add_cylinder_uv": add_cylinder_uv,
+        "add_prism_uv": add_prism_uv,
+        "add_disc_uv": add_disc_uv,
+        "add_ring_uv": add_ring_uv,
+        "add_arch_band_uv": add_arch_band_uv,
+        "add_corner_quoins": add_corner_quoins,
+        "add_urn_finial": add_urn_finial,
+        "add_obelisk_finial": add_obelisk_finial,
+        "add_baroque_window_v4": add_baroque_window_v4,
+        "add_triple_renaissance_window": add_triple_renaissance_window,
+        "add_arched_staircase_window": add_arched_staircase_window,
+        "add_gable_roof": add_gable_roof,
+        "add_downspout": add_downspout,
+        "add_faceted_bell_cupola": add_faceted_bell_cupola,
+        "add_baroque_volute_gable": add_baroque_volute_gable,
+        "add_baroque_dormer": add_baroque_dormer,
+        "add_eyebrow_dormer": add_eyebrow_dormer,
+        "add_wrought_iron_lantern": add_wrought_iron_lantern,
+        "add_corbelled_chimney": add_corbelled_chimney,
+        "add_chandelier": add_chandelier,
+        "add_cross_vault": add_cross_vault,
+        "add_tiled_stove": add_tiled_stove,
+        "add_radiator": add_radiator,
+        "poly_bbox": poly_bbox,
+        "point_in_poly_uv": point_in_poly_uv,
+        "point_in_any_poly": point_in_any_poly,
+    }
+
+
+def build_palace_exterior(pf: PalaceFrame, plans: dict[int, dict], ext_faces: list, mats: dict, col):
+    ext_mat_specs = [
+        ("plaster_cream", mats["plaster_cream"]),
+        ("sandstone", mats["sandstone"]),
+        ("sandstone_plinth", mats.get("sandstone_plinth", mats["sandstone"])),
+        ("brick_gothic", mats["brick_gothic"]),
+        ("roof_slate", mats["roof_slate"]),
+        ("copper_aged", mats["copper_aged"]),
+        ("zinc_gutter", mats.get("zinc_gutter", mats["copper_aged"])),
+        ("window_frame_wood", mats["window_frame_wood"]),
+        ("glass_window", mats["glass_window"]),
+        ("stained_glass", mats["stained_glass"]),
+        ("wrought_iron", mats["wrought_iron"]),
+        ("oak_dark", mats["oak_dark"]),
+        ("coat_of_arms", mats["coat_of_arms"]),
+        ("lamp_warm", mats["lamp_warm"]),
+        ("cobble_granite", mats["cobble_granite"]),
+        ("tower_stone", mats["tower_stone"]),
+        ("plaster_ochre_dormer", mats["plaster_ochre_dormer"]),
+        ("tower_clock", mats.get("tower_clock", mats["plaster_cream"])),
+        ("door_baroque_oak", mats.get("door_baroque_oak", mats["oak_dark"])),
+        ("hedge_boxwood", mats.get("hedge_boxwood", mats["plaster_cream"])),
+        ("brass", mats["brass"]),
     ]
-    for v in wi_vs:
-        wi_ops.append((v - 0.70, v + 0.70, win_g[0], win_g[1]))
-        wi_ops.append((v - 0.70, v + 0.70, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "v", 10.35, wt, 12.15, 34.95, z_base, z_eave, wi_ops, 0, 3.0)
-    for v in wi_vs:
-        add_baroque_window(bm, pf, "v", 10.35, v, 1.40, win_g[0], win_g[1], 5, 6, 1, 1.0)
-        add_baroque_window(bm, pf, "v", 10.35, v, 1.40, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
-    add_baroque_window(bm, pf, "v", 10.35, 28.8, 1.40, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
-    # Build the projecting West Courtyard Bay Window (BDOT10k u=10.35..11.87, v=23.6..28.0!)
-    bay_poly = [(10.35, 23.6), (11.85, 24.4), (11.85, 27.2), (10.35, 28.0)]
-    add_prism_uv(bm, pf, bay_poly, z_base, z_g + 0.9, 1, 1.8)
-    add_box_uv(bm, pf, 10.35, 23.55, z_g + 0.9, 11.88, 24.45, z_eave, 0, 2.5)
-    add_box_uv(bm, pf, 10.35, 27.15, z_g + 0.9, 11.88, 28.05, z_eave, 0, 2.5)
-    add_wall_with_openings(bm, pf, "v", 11.82, 0.32, 24.3, 27.3, z_g + 0.9, z_eave,
-                           [(25.0, 26.6, win_g[0], win_g[1]), (25.0, 26.6, win_f1[0], win_f1[1])], 0, 2.5)
-    add_baroque_window(bm, pf, "v", 11.82, 25.8, 1.60, win_g[0], win_g[1], 5, 6, 1, 1.0)
-    add_baroque_window(bm, pf, "v", 11.82, 25.8, 1.60, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
-    add_prism_uv(bm, pf, bay_poly, z_eave, z_eave + 1.6, 3, 2.0)  # Slate bay hip roof
+    mat_idx = {k: i for i, (k, _) in enumerate(ext_mat_specs)}
+    mat_list = [m for _, m in ext_mat_specs]
 
-    # West Wing South & North Ends
-    add_wall_with_openings(bm, pf, "u", 7.75, wt, 0.05, 9.90, z_base, z_eave,
-                           [(2.8, 4.2, win_g[0], win_g[1]), (2.8, 4.2, win_f1[0], win_f1[1])], 0, 3.0)
-    add_baroque_window(bm, pf, "u", 7.75, 3.5, 1.40, win_g[0], win_g[1], 5, 6, 1, -1.0)
-    add_baroque_window(bm, pf, "u", 7.75, 3.5, 1.40, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
-    wn_ops = [(2.6, 4.0, win_g[0], win_g[1]), (6.4, 7.8, win_g[0], win_g[1]),
-              (2.6, 4.0, win_f1[0], win_f1[1]), (6.4, 7.8, win_f1[0], win_f1[1])]
-    add_wall_with_openings(bm, pf, "u", 34.95, wt, 0.05, 10.38, z_base, z_eave, wn_ops, 0, 3.0)
-    for uc in (3.3, 7.1):
-        add_baroque_window(bm, pf, "u", 34.95, uc, 1.40, win_g[0], win_g[1], 5, 6, 1, 1.0)
-        add_baroque_window(bm, pf, "u", 34.95, uc, 1.40, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
+    bm = bmesh.new()
+    write_face_records_to_bm(bm, ext_faces)
+    helpers = build_helpers_dict()
 
-    # 3. EAST BAROQUE WING (u=40.40..51.55, v=0.10..35.10) — EXACT page_23 & page_28!
-    e_vs = [3.6, 7.8, 12.0, 16.2, 20.4, 24.6, 28.8, 32.6]
-    e_ops = []
-    for v in e_vs:
-        e_ops.append((v - 0.72, v + 0.72, win_g[0], win_g[1]))
-        e_ops.append((v - 0.72, v + 0.72, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "v", 51.55, wt, 0.10, 35.10, z_base, z_eave, e_ops, 0, 3.0)
-    for v in e_vs:
-        add_baroque_window(bm, pf, "v", 51.55, v, 1.44, win_g[0], win_g[1], 5, 6, 1, 1.0)
-        add_baroque_window(bm, pf, "v", 51.55, v, 1.44, win_f1[0], win_f1[1], 5, 6, 1, 1.0)
-
-    # East Wing Inner Courtyard Wall (u=40.40, v=12.15..35.10) — Courtyard Door at exact page_23 SCHODY-E (v=25.0)!
-    ei_vs = [15.4, 19.6, 29.2, 32.6]
-    ei_ops = [(24.2, 25.8, z_g, z_g + 2.65), (24.3, 25.7, win_f1[0], win_f1[1])]
-    for v in ei_vs:
-        ei_ops.append((v - 0.70, v + 0.70, win_g[0], win_g[1]))
-        ei_ops.append((v - 0.70, v + 0.70, win_f1[0], win_f1[1]))
-    add_wall_with_openings(bm, pf, "v", 40.40, wt, 12.15, 35.10, z_base, z_eave, ei_ops, 0, 3.0)
-    for v in ei_vs:
-        add_baroque_window(bm, pf, "v", 40.40, v, 1.40, win_g[0], win_g[1], 5, 6, 1, -1.0)
-        add_baroque_window(bm, pf, "v", 40.40, v, 1.40, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
-    add_baroque_window(bm, pf, "v", 40.40, 25.0, 1.40, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
-    # Sandstone surround for East & West courtyard side doors!
-    add_box_uv(bm, pf, 39.95, 23.95, 0.0, 40.30, 24.25, z_g + 2.85, 1, 1.0)
-    add_box_uv(bm, pf, 39.95, 25.75, 0.0, 40.30, 26.05, z_g + 2.85, 1, 1.0)
-    add_box_uv(bm, pf, 39.88, 23.85, z_g + 2.75, 40.35, 26.15, z_g + 3.15, 1, 1.0)
-    add_box_uv(bm, pf, 10.45, 27.75, 0.0, 10.80, 28.05, z_g + 2.85, 1, 1.0)
-    add_box_uv(bm, pf, 10.45, 29.55, 0.0, 10.80, 29.85, z_g + 2.85, 1, 1.0)
-    add_box_uv(bm, pf, 10.40, 27.65, z_g + 2.75, 10.88, 29.95, z_g + 3.15, 1, 1.0)
-
-    # East Wing South & North Gable Ends
-    for v_end, sgn in [(0.10, -1.0), (35.10, 1.0)]:
-        end_ops = [(43.1, 44.5, win_g[0], win_g[1]), (47.5, 48.9, win_g[0], win_g[1]),
-                   (43.1, 44.5, win_f1[0], win_f1[1]), (47.5, 48.9, win_f1[0], win_f1[1])]
-        add_wall_with_openings(bm, pf, "u", v_end, wt, 40.40, 51.55, z_base, z_eave, end_ops, 0, 3.0)
-        for uc in (43.8, 48.2):
-            add_baroque_window(bm, pf, "u", v_end, uc, 1.40, win_g[0], win_g[1], 5, 6, 1, sgn)
-            add_baroque_window(bm, pf, "u", v_end, uc, 1.40, win_f1[0], win_f1[1], 5, 6, 1, sgn)
-
-    # 4. SANDSTONE PLINTH, DENTIL STRINGCOURSE, EAVE CORNICES, CORNER QUOINS & COPPER DOWNSPOUTS!
-    cornice_bands = [
-        (z_base, 0.68, 0.11),
-        (z_f1 - 0.22, z_f1 + 0.06, 0.14),
-        (z_eave - 0.28, z_eave + 0.12, 0.24),
-    ]
-    for za, zb, proj in cornice_bands:
-        add_box_uv(bm, pf, 9.6, 0.30 - wt * 0.5 - proj, za, 51.55 + wt * 0.5 + proj, 0.30, zb, 1, 2.0)
-        add_box_uv(bm, pf, 10.35, 12.15, za, 40.40, 12.15 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 0.05 - wt * 0.5 - proj, 7.75 - wt * 0.5 - proj, za, 0.05, 34.95 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 0.05 - wt * 0.5 - proj, 34.95, za, 10.38 + wt * 0.5 + proj, 34.95 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 10.35, 12.15, za, 10.35 + wt * 0.5 + proj, 34.95 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 51.55, 0.10 - wt * 0.5 - proj, za, 51.55 + wt * 0.5 + proj, 35.10 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 40.40 - wt * 0.5 - proj, 35.10, za, 51.55 + wt * 0.5 + proj, 35.10 + wt * 0.5 + proj, zb, 1, 2.0)
-        add_box_uv(bm, pf, 40.40 - wt * 0.5 - proj, 12.15, za, 40.40, 35.10 + wt * 0.5 + proj, zb, 1, 2.0)
-    # 3D Alternating Sandstone Corner Quoins (boniowania) on ALL outer building corners (kept flush outside interior rooms!)
-    for qu, qv in [(0.05, 7.75), (0.05, 34.95), (10.35, 34.95), (40.40, 35.10), (51.55, 35.10), (51.55, 0.10)]:
-        add_corner_quoins(bm, pf, qu, qv, 0.68, z_eave - 0.25, 1, du=0.72, dv=0.72)
-    # Vertical Copper Downspouts at courtyard inner corners & wing ends
-    for du, dv in [(10.75, 12.55), (40.00, 12.55), (10.75, 34.80), (40.00, 34.95), (51.95, 12.0), (51.95, 28.0)]:
-        add_cylinder_uv(bm, pf, du, dv, 0.065, 0.065, 0.0, z_eave, 4, 8, cap=False)
-
-    # 5. MAIN COURTYARD ENTRANCE PORTAL (u=23.9..26.7, v=12.15) — Fluted Columns, Balustraded Balcony, Lantern (122254.jpg!)
-    for si in range(3):
-        add_box_uv(bm, pf, 23.6 - si * 0.25, 12.35, -0.15, 27.0 + si * 0.25, 13.15 + si * 0.35, z_g - si * 0.12, 11, 1.0)
-    # Paired fluted sandstone columns & projecting porch piers
-    for cu in (23.75, 24.18, 26.42, 26.85):
-        add_box_uv(bm, pf, cu - 0.16, 12.25, 0.0, cu + 0.16, 13.25, z_g + 0.65, 1, 1.0)
-        add_cylinder_uv(bm, pf, cu, 12.95, 0.15, 0.135, z_g + 0.65, z_g + 3.05, 1, 12)
-    # Portal entablature + balustraded stone balcony right on top of portal (SM Krzyżowice 2019 & 122254.jpg!)
-    add_box_uv(bm, pf, 23.45, 12.20, z_g + 3.05, 27.15, 13.40, z_g + 3.60, 1, 1.2)
-    add_box_uv(bm, pf, 23.50, 13.20, z_g + 4.35, 27.10, 13.42, z_g + 4.52, 1, 1.0)  # Balcony handrail
-    for bi in range(9):
-        bu = 23.68 + bi * 0.40
-        add_cylinder_uv(bm, pf, bu, 13.30, 0.06, 0.08, z_g + 3.60, z_g + 4.38, 1, 8)
-    # Wrought-iron historic bracket lantern beside entrance
-    add_box_uv(bm, pf, 27.05, 12.60, z_g + 2.65, 27.78, 12.72, z_g + 2.75, 7, 1.0)
-    add_box_uv(bm, pf, 27.55, 12.50, z_g + 2.15, 27.90, 12.84, z_g + 2.65, 10, 1.0)
-
-    # 6. SEMI-OCTAGONAL GRAND STAIRCASE TURRET (u=17.7..23.4, v=12.15..15.95, SM Krzyżowice 2019 & 122254.jpg!)
-    turret_poly = [(17.7, 12.15), (17.7, 14.05), (19.3, 15.90), (21.9, 15.90), (23.4, 14.05), (23.4, 12.15)]
-    add_prism_uv(bm, pf, turret_poly, z_base, z_g + 1.1, 1, 2.0)
-    # Full watertight octagonal side & chamfered diagonal walls up to cupola base!
-    add_box_uv(bm, pf, 17.65, 12.15, z_g + 1.05, 18.30, 14.10, z_eave + 1.85, 0, 2.5)
-    add_box_uv(bm, pf, 22.80, 12.15, z_g + 1.05, 23.45, 14.10, z_eave + 1.85, 0, 2.5)
-    add_prism_uv(bm, pf, [(17.68, 14.02), (19.30, 15.92), (19.72, 15.48), (18.25, 13.88)], z_g + 1.05, z_eave + 1.85, 0, 2.5)
-    add_prism_uv(bm, pf, [(21.90, 15.92), (23.42, 14.02), (22.85, 13.88), (21.48, 15.48)], z_g + 1.05, z_eave + 1.85, 0, 2.5)
-    add_box_uv(bm, pf, 19.05, 15.35, z_g + 1.05, 22.05, 15.95, z_g + 1.38, 0, 2.0)
-    add_box_uv(bm, pf, 18.80, 15.40, z_eave - 0.50, 22.30, 16.02, z_eave + 2.10, 0, 2.0)
-    # Corner sandstone quoins on turret edges (seen clearly in 122254.jpg!)
-    for qu, qv in [(17.75, 14.05), (19.25, 15.85), (21.90, 15.85), (23.35, 14.05)]:
-        add_corner_quoins(bm, pf, qu, qv, z_g + 1.1, z_eave + 1.75, 1, du=0.45, dv=0.45)
-    # Giant tripartite arched stained-glass staircase window
-    add_baroque_window(bm, pf, "u", 15.65, 20.55, 2.55, z_g + 1.38, z_eave - 0.50, 5, 14, 1, 1.0)
-    # REAL SCULPTED SANDSTONE HERALDIC COAT-OF-ARMS CARTOUCHE above staircase window (fitted 0..1 from 122254.jpg!)
-    add_box_uv(bm, pf, 19.55, 15.96, z_eave - 0.05, 21.55, 16.22, z_eave + 1.95, 1, 1.2)
-    add_quad_fit(bm, pf, (21.50, 16.24, z_eave + 0.02), (19.60, 16.24, z_eave + 0.02),
-                 (19.60, 16.24, z_eave + 1.88), (21.50, 16.24, z_eave + 1.88), 9)
-    # Smooth Baroque ogee bell cupola in dark slate/copper over staircase turret (SM Krzyżowice 2019!)
-    add_ogee_dome(bm, pf, 20.55, 13.85, 2.95, 2.35, z_eave + 1.8, 4.5, 3, 4, segs=20)
-
-    # 7. SOUTH GARDEN ERKER BAY WINDOW (u=17.8..22.1, v=-1.7..0.35, page_27.jpg!)
-    erker_poly = [(17.8, 0.35), (17.8, -0.75), (18.4, -1.70), (21.5, -1.70), (22.1, -0.75), (22.1, 0.35)]
-    add_prism_uv(bm, pf, erker_poly, z_base, z_g + 0.72, 1, 1.8)
-    add_box_uv(bm, pf, 17.75, -1.65, z_g + 0.72, 18.45, 0.35, z_eave + 1.1, 0, 2.2)
-    add_box_uv(bm, pf, 21.45, -1.65, z_g + 0.72, 22.15, 0.35, z_eave + 1.1, 0, 2.2)
-    add_box_uv(bm, pf, 18.25, -1.72, z_g + 0.72, 21.65, -1.25, win_g[0] - 0.14, 0, 2.0)
-    add_corner_quoins(bm, pf, 18.05, -1.55, z_g + 0.72, z_eave, 1, du=0.45, dv=0.45)
-    add_corner_quoins(bm, pf, 21.85, -1.55, z_g + 0.72, z_eave, 1, du=0.45, dv=0.45)
-    add_box_uv(bm, pf, 18.25, -1.72, z_f1 - 0.45, 21.65, -1.25, z_f1 + 0.85, 0, 2.0)
-    # Authentic 3D Half-Timbered Frieze (Mur Pruski) on upper Erker (page_27.jpg!)
-    add_box_uv(bm, pf, 18.25, -1.70, z_eave - 0.45, 21.65, -1.25, z_eave + 1.10, 0, 2.0)
-    add_box_uv(bm, pf, 18.20, -1.76, z_eave - 0.48, 21.70, -1.66, z_eave - 0.34, 8, 1.0)
-    add_box_uv(bm, pf, 18.20, -1.76, z_eave + 0.96, 21.70, -1.66, z_eave + 1.12, 8, 1.0)
-    for tu in [18.30 + k * 0.55 for k in range(7)]:
-        add_box_uv(bm, pf, tu - 0.06, -1.76, z_eave - 0.36, tu + 0.06, -1.66, z_eave + 0.98, 8, 1.0)
-    add_baroque_window(bm, pf, "u", -1.55, 19.95, 2.85, win_g[0], win_g[1], 5, 6, 1, -1.0)
-    add_baroque_window(bm, pf, "u", -1.55, 19.95, 2.85, win_f1[0], win_f1[1], 5, 6, 1, -1.0)
-    add_ogee_dome(bm, pf, 19.95, -0.55, 2.38, 1.48, z_eave + 1.08, 4.65, 3, 4, segs=20)
-
-    # South Garden Portal Steps & Ornate Surround (at OGROD-0 u=25.1)
-    for si in range(4):
-        add_box_uv(bm, pf, 23.4 - si * 0.25, -0.75 - si * 0.35, -0.30, 26.8 + si * 0.25, 0.20, z_g - si * 0.14, 1, 1.2)
-    add_box_uv(bm, pf, 23.55, -0.20, 0.0, 24.05, 0.25, z_g + 3.25, 1, 1.2)
-    add_box_uv(bm, pf, 26.15, -0.20, 0.0, 26.65, 0.25, z_g + 3.25, 1, 1.2)
-    add_box_uv(bm, pf, 23.35, -0.28, z_g + 3.25, 26.85, 0.28, z_g + 3.85, 1, 1.2)
-
-    # 8. EAST WING STONE BALUSTRADE TERRACE (page_23 & page_28 — along East facade v=0..16.5, u=51.6..55.3)
-    add_box_uv(bm, pf, 51.6, 0.0, -0.6, 55.25, 16.5, z_g - 0.05, 1, 2.0)
-    add_box_uv(bm, pf, 54.9, 0.0, z_g + 0.85, 55.28, 16.5, z_g + 1.02, 1, 1.0)
-    add_box_uv(bm, pf, 51.6, -0.15, z_g + 0.85, 55.28, 0.18, z_g + 1.02, 1, 1.0)
-    for bv in [v * 0.95 for v in range(18)]:
-        add_cylinder_uv(bm, pf, 55.09, bv, 0.07, 0.09, z_g - 0.05, z_g + 0.88, 1, 8)
-    for si in range(4):
-        add_box_uv(bm, pf, 52.0, 16.5 + si * 0.35, -0.4, 54.8, 16.9 + si * 0.35, z_g - si * 0.12, 1, 1.0)
-
-    # 9. ICONIC 29.86m TWO-TONE NEO-GOTHIC BELVEDERE TOWER (SM Krzyżowice 2019 & page_38 photo 51-53!)
-    # Lower 75% (0..22.5m): Weathered stone-rubble shaft (`tower_stone`, mat 12) + round clock face + iron balcony!
-    # Upper 25% (22.5..29.86m): Projecting red-brick machicolated battlement crown (`brick_gothic`, mat 2)!
-    tu0, tu1, tv0, tv1 = 5.75, 10.05, 0.30, 5.20
-    # Solid lower base + hollow upper stone-rubble shaft (0..22.6m)
-    add_box_uv(bm, pf, tu0, tv0, z_base, tu1, tv0 + 0.60, 22.6, 12, 2.8)
-    add_box_uv(bm, pf, tu0, tv1 - 0.60, z_base, tu1, tv1, 22.6, 12, 2.8)
-    add_box_uv(bm, pf, tu0, tv0 + 0.60, z_base, tu0 + 0.60, tv1 - 0.60, 22.6, 12, 2.8)
-    add_box_uv(bm, pf, tu1 - 0.60, tv0 + 0.60, z_base, tu1, tv1 - 0.60, 22.6, 12, 2.8)
-    # Sandstone quoins along the lower stone shaft corners
-    for qu, qv in [(tu0, tv0), (tu1, tv0), (tu0, tv1), (tu1, tv1)]:
-        add_corner_quoins(bm, pf, qu, qv, 7.6, 22.2, 1, du=0.45, dv=0.45)
-    # Projecting South iron viewing balcony at z=14.8m (page_27.jpg!)
-    add_box_uv(bm, pf, 6.8, tv0 - 1.15, 14.55, 9.0, tv0 + 0.05, 14.82, 1, 1.2)
-    add_box_uv(bm, pf, 6.8, tv0 - 1.15, 15.72, 9.0, tv0 - 1.07, 15.80, 7, 1.0)
-    for bi in range(10):
-        bx = 6.85 + bi * 0.23
-        add_box_uv(bm, pf, bx - 0.02, tv0 - 1.13, 14.82, bx + 0.02, tv0 - 1.09, 15.75, 7, 1.0)
-    # Gothic pointed lancet windows + Round Clock Face on courtyard (North) face (SM Krzyżowice 2019!)
-    for lz in (15.5, 18.2):
-        add_box_uv(bm, pf, 6.65, tv1 - 0.04, lz, 7.35, tv1 + 0.12, lz + 1.90, 1, 1.0)
-        add_box_uv(bm, pf, 6.80, tv1 + 0.02, lz + 0.12, 7.20, tv1 + 0.14, lz + 1.75, 6, 1.0)
-        add_box_uv(bm, pf, 8.45, tv1 - 0.04, lz, 9.15, tv1 + 0.12, lz + 1.90, 1, 1.0)
-        add_box_uv(bm, pf, 8.60, tv1 + 0.02, lz + 0.12, 9.00, tv1 + 0.14, lz + 1.75, 6, 1.0)
-    # Round white/sandstone clock dial at z=20.6m facing North courtyard!
-    add_box_uv(bm, pf, 7.25, tv1 - 0.02, 20.0, 8.55, tv1 + 0.14, 21.3, 1, 1.0)
-    add_box_uv(bm, pf, 7.45, tv1 + 0.12, 20.2, 8.35, tv1 + 0.19, 21.1, 5, 1.0)  # Clock bezel
-    add_box_uv(bm, pf, 7.55, tv1 + 0.16, 20.3, 8.25, tv1 + 0.22, 21.0, 0, 1.0)  # Clock face
-    # Sandstone corbelled machicolation band at z=22.4..23.3m (page_38 photo 53!)
-    add_box_uv(bm, pf, tu0 - 0.24, tv0 - 0.24, 22.85, tu1 + 0.24, tv1 + 0.24, 23.35, 1, 1.5)
-    for k in range(8):
-        cu = tu0 - 0.26 + k * ((tu1 - tu0 + 0.52) / 7.0)
-        add_box_uv(bm, pf, cu - 0.11, tv0 - 0.30, 22.15, cu + 0.11, tv0 + 0.05, 22.90, 1, 0.8)
-        add_box_uv(bm, pf, cu - 0.11, tv1 - 0.05, 22.15, cu + 0.11, tv1 + 0.30, 22.90, 1, 0.8)
-    for k in range(8):
-        cv = tv0 - 0.26 + k * ((tv1 - tv0 + 0.52) / 7.0)
-        add_box_uv(bm, pf, tu0 - 0.30, cv - 0.11, 22.15, tu0 + 0.05, cv + 0.11, 22.90, 1, 0.8)
-        add_box_uv(bm, pf, tu1 - 0.05, cv - 0.11, 22.15, tu1 + 0.30, cv + 0.11, 22.90, 1, 0.8)
-    # Upper overhanging RED-BRICK machicolation crown (23.35m -> 28.55m, SM Krzyżowice 2019!)
-    add_box_uv(bm, pf, tu0 - 0.32, tv0 - 0.32, 23.35, tu1 + 0.32, tv0 + 0.32, 28.55, 2, 2.2)
-    add_box_uv(bm, pf, tu0 - 0.32, tv1 - 0.32, 23.35, tu1 + 0.32, tv1 + 0.32, 28.55, 2, 2.2)
-    add_box_uv(bm, pf, tu0 - 0.32, tv0 + 0.32, 23.35, tu0 + 0.32, tv1 - 0.32, 28.55, 2, 2.2)
-    add_box_uv(bm, pf, tu1 - 0.32, tv0 + 0.32, 23.35, tu1 + 0.32, tv1 - 0.32, 28.55, 2, 2.2)
-    # Walkable belvedere roof deck (z=28.15m)
-    add_box_uv(bm, pf, tu0 + 0.20, tv0 + 0.20, 27.85, tu1 - 0.20, tv1 - 0.20, 28.15, 11, 1.5)
-    # Crenellated Gothic brick battlements (blanki) with sandstone coping caps reaching exact LiDAR 29.86m!
-    for k in range(5):
-        mu = tu0 - 0.32 + k * ((tu1 - tu0 + 0.64 - 0.56) / 4.0)
-        add_box_uv(bm, pf, mu, tv0 - 0.34, 28.55, mu + 0.56, tv0 + 0.30, 29.74, 2, 1.2)
-        add_box_uv(bm, pf, mu - 0.04, tv0 - 0.38, 29.74, mu + 0.60, tv0 + 0.34, 29.86, 1, 1.0)
-        add_box_uv(bm, pf, mu, tv1 - 0.30, 28.55, mu + 0.56, tv1 + 0.34, 29.74, 2, 1.2)
-        add_box_uv(bm, pf, mu - 0.04, tv1 - 0.34, 29.74, mu + 0.60, tv1 + 0.38, 29.86, 1, 1.0)
-    for k in range(5):
-        mv = tv0 - 0.32 + k * ((tv1 - tv0 + 0.64 - 0.56) / 4.0)
-        add_box_uv(bm, pf, tu0 - 0.34, mv, 28.55, tu0 + 0.30, mv + 0.56, 29.74, 2, 1.2)
-        add_box_uv(bm, pf, tu0 - 0.38, mv - 0.04, 29.74, tu0 + 0.34, mv + 0.60, 29.86, 1, 1.0)
-        add_box_uv(bm, pf, tu1 - 0.30, mv, 28.55, tu1 + 0.34, mv + 0.56, 29.74, 2, 1.2)
-        add_box_uv(bm, pf, tu1 - 0.34, mv - 0.04, 29.74, tu1 + 0.38, mv + 0.60, 29.86, 1, 1.0)
-
-    # 10. STEEP DARK FISH-SCALE SLATE ROOFS + BAROQUE VOLUTE GABLES + OCHRE DORMERS + RED-BRICK CHIMNEYS
-    add_gable_roof(bm, pf, 9.6, 0.10, 41.0, 12.40, z_eave, z_ridge_main, "u", 3, 0, 4, overhang=0.45)
-    add_gable_roof(bm, pf, 0.0, 7.75, 10.45, 35.0, z_eave, z_ridge_wing, "v", 3, 0, 4, overhang=0.40)
-    add_gable_roof(bm, pf, 40.35, 0.10, 51.60, 35.15, z_eave, z_ridge_wing, "v", 3, 0, 4, overhang=0.40)
-
-    add_baroque_volute_gable(bm, pf, 5.22, 34.95, 10.6, z_eave, 6.2, 0, 1, 5, 6)
-    add_baroque_volute_gable(bm, pf, 45.98, 35.10, 11.4, z_eave, 6.4, 0, 1, 5, 6)
-    add_baroque_volute_gable(bm, pf, 45.98, 0.10, 11.4, z_eave, 6.2, 0, 1, 5, 6)
-
-    for du in (14.5, 27.5, 35.5):
-        add_baroque_dormer(bm, pf, du, 11.8, z_eave + 0.6, "N", 13, 1, 3, 5, 6)
-    for du in (13.8, 30.5, 36.5):
-        add_baroque_dormer(bm, pf, du, 0.7, z_eave + 0.6, "S", 13, 1, 3, 5, 6)
-    for dv in (14.0, 24.5):
-        add_baroque_dormer(bm, pf, 51.0, dv, z_eave + 0.5, "E", 13, 1, 3, 5, 6)
-    for dv in (15.5, 26.5):
-        add_baroque_dormer(bm, pf, 0.6, dv, z_eave + 0.5, "W", 13, 1, 3, 5, 6)
-
-    # Authentic Red-Brick Crenellated Chimneys (SM Krzyżowice pałac 2019.jpg!)
-    for cu, cv, zr in [(14.0, 6.2, 16.5), (25.5, 6.2, 16.7), (34.5, 6.2, 16.5),
-                       (5.2, 18.0, 15.3), (5.2, 28.5, 15.3), (46.0, 13.0, 15.4), (46.0, 25.0, 15.4)]:
-        add_box_uv(bm, pf, cu - 0.60, cv - 0.45, z_eave + 3.0, cu + 0.60, cv + 0.45, zr, 2, 1.5)
-        add_box_uv(bm, pf, cu - 0.72, cv - 0.56, zr - 0.12, cu + 0.72, cv + 0.56, zr + 0.08, 2, 1.0)
-        for ci in (-0.48, 0.0, 0.48):
-            add_box_uv(bm, pf, cu + ci - 0.14, cv - 0.52, zr + 0.08, cu + ci + 0.14, cv + 0.52, zr + 0.34, 2, 0.8)
+    from palace_modules import ext_tower, ext_courtyard_portal, ext_garden_facades, ext_roof_dormers
+    for mod_name, mod in [
+        ("ext_tower", ext_tower),
+        ("ext_courtyard_portal", ext_courtyard_portal),
+        ("ext_garden_facades", ext_garden_facades),
+        ("ext_roof_dormers", ext_roof_dormers),
+    ]:
+        f_before = len(bm.faces)
+        mod.build_segment(bm, pf, plans, mat_idx, helpers)
+        print(f"  [EXT MODULE] {mod_name:24s} -> +{len(bm.faces) - f_before:,} faces")
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("Palace_Exterior_Shell")
@@ -743,33 +1251,54 @@ def build_palace_exterior(pf: PalaceFrame, mats: dict, col):
     for m in mat_list:
         obj.data.materials.append(m)
     col.objects.link(obj)
-    print(f"  [BLENDER] Built High-Detail Palace_Exterior_Shell ({len(mesh.polygons):,} faces)")
+    print(f"  [BLENDER] Built V4 Palace_Exterior_Shell ({len(mesh.polygons):,} faces)")
     return obj
 
 
-# --- High-Craft Interior Architectural Helpers ---
+# --- Interior Architectural Helpers ---
 def add_chandelier(bm, pf, uc, vc, z_ceil, mat_brass, mat_lamp, radius=0.46, arms=6):
-    """Multi-arm historic brass chandelier (NOT a flat glowing block!)."""
-    z_hub = z_ceil - 0.78
-    add_cylinder_uv(bm, pf, uc, vc, 0.16, 0.12, z_ceil - 0.06, z_ceil, mat_brass, 10)  # Ceiling rosette
-    add_cylinder_uv(bm, pf, uc, vc, 0.022, 0.022, z_hub, z_ceil - 0.04, mat_brass, 8)  # Central drop rod
-    add_cylinder_uv(bm, pf, uc, vc, 0.10, 0.05, z_hub - 0.12, z_hub + 0.14, mat_brass, 10)  # Turned brass hub
+    """Refined historic Baroque brass chandelier: ceiling rose, slender rod, turned baluster stem,
+    curved multi-segment tubular S-arms, candle saucers, slim candle sleeves & warm flame bulbs."""
+    z_hub = z_ceil - 0.68
+    # Ceiling canopy rose & slender suspension rod
+    add_cylinder_uv(bm, pf, uc, vc, 0.11, 0.045, z_ceil - 0.055, z_ceil, mat_brass, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.012, 0.012, z_hub + 0.14, z_ceil - 0.05, mat_brass, 8)
+    # Turned central baluster stem + lower finial drop
+    add_cylinder_uv(bm, pf, uc, vc, 0.045, 0.022, z_hub + 0.08, z_hub + 0.18, mat_brass, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.085, 0.045, z_hub - 0.02, z_hub + 0.08, mat_brass, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.055, 0.085, z_hub - 0.10, z_hub - 0.02, mat_brass, 12)
+    add_cylinder_uv(bm, pf, uc, vc, 0.012, 0.040, z_hub - 0.19, z_hub - 0.10, mat_brass, 10)
+    # Slender curved S-scroll tubular brass arms + bobeche saucers + candle sleeves + flame bulbs
+    arm_pts_norm = [
+        (0.14, -0.02), (0.34, -0.10), (0.56, -0.13),
+        (0.78, -0.09), (0.93, -0.02), (1.00, 0.03),
+    ]
     for i in range(arms):
         a = 2.0 * math.pi * i / arms
-        ax, ay = uc + radius * math.cos(a), vc + radius * math.sin(a)
-        mx, my = uc + radius * 0.5 * math.cos(a), vc + radius * 0.5 * math.sin(a)
-        add_box_uv(bm, pf, min(uc, ax) - 0.015, min(vc, ay) - 0.015, z_hub - 0.03,
-                   max(uc, ax) + 0.015, max(vc, ay) + 0.015, z_hub + 0.01, mat_brass, 0.5)
-        add_cylinder_uv(bm, pf, ax, ay, 0.065, 0.03, z_hub - 0.02, z_hub + 0.04, mat_brass, 8)  # Candle bobeche
-        add_cylinder_uv(bm, pf, ax, ay, 0.026, 0.034, z_hub + 0.04, z_hub + 0.18, mat_lamp, 8)   # Warm candle globe
+        ca, sa = math.cos(a), math.sin(a)
+        for k in range(len(arm_pts_norm) - 1):
+            r_a, dz_a = arm_pts_norm[k]
+            r_b, dz_b = arm_pts_norm[k + 1]
+            p0 = (uc + radius * r_a * ca, vc + radius * r_a * sa, z_hub + dz_a)
+            p1 = (uc + radius * r_b * ca, vc + radius * r_b * sa, z_hub + dz_b)
+            _add_tube_segment_uv(bm, pf, p0, p1, 0.009, 0.008, mat_brass, segs=6)
+        ax, ay = uc + radius * ca, vc + radius * sa
+        z_cup = z_hub + 0.03
+        # Crisp candle saucer (bobeche) & brass socket
+        add_cylinder_uv(bm, pf, ax, ay, 0.022, 0.055, z_cup - 0.012, z_cup + 0.006, mat_brass, 10)
+        add_cylinder_uv(bm, pf, ax, ay, 0.018, 0.020, z_cup + 0.006, z_cup + 0.035, mat_brass, 8)
+        # Slim candle sleeve & tapered flame bulb
+        add_cylinder_uv(bm, pf, ax, ay, 0.013, 0.013, z_cup + 0.035, z_cup + 0.115, mat_lamp, 8)
+        add_cylinder_uv(bm, pf, ax, ay, 0.014, 0.018, z_cup + 0.115, z_cup + 0.148, mat_lamp, 8)
+        add_cylinder_uv(bm, pf, ax, ay, 0.018, 0.004, z_cup + 0.148, z_cup + 0.185, mat_lamp, 8)
 
 
-def add_cross_vault(bm, pf, u0, v0, u1, v1, z_spring, z_crown, mat_vault, segs=6):
-    """REAL 3D curved groin/cross vault ceiling mesh (sklepienie krzyżowe — page_23 & page_46-47!)."""
-    # Split long rectangular rooms into near-square vault bays
+def add_cross_vault(bm, pf, u0, v0, u1, v1, z_spring, z_crown, mat_vault, segs=6, nx=None, ny=None):
     w, d = u1 - u0, v1 - v0
-    nx = max(1, int(round(w / max(3.6, min(w, d)))))
-    ny = max(1, int(round(d / max(3.6, min(w, d)))))
+    if nx is None:
+        nx = max(1, int(round(w / max(3.6, min(w, d)))))
+    if ny is None:
+        ny = max(1, int(round(d / max(3.6, min(w, d)))))
     uv_l = bm.loops.layers.uv.verify()
     du = w / nx
     dv = d / ny
@@ -779,11 +1308,10 @@ def add_cross_vault(bm, pf, u0, v0, u1, v1, z_spring, z_crown, mat_vault, segs=6
             ya, yb = v0 + iy * dv, v0 + (iy + 1) * dv
             grid = []
             for gx in range(segs + 1):
-                tx = (gx / segs) * 2.0 - 1.0  # -1..+1
+                tx = (gx / segs) * 2.0 - 1.0
                 row = []
                 for gy in range(segs + 1):
-                    ty = (gy / segs) * 2.0 - 1.0  # -1..+1
-                    # True groin vault height: max of two intersecting parabolic/circular barrel arches!
+                    ty = (gy / segs) * 2.0 - 1.0
                     zu = math.sqrt(max(0.0, 1.0 - tx * tx))
                     zv = math.sqrt(max(0.0, 1.0 - ty * ty))
                     h_frac = max(zu, zv) * 0.88 + min(zu, zv) * 0.12
@@ -794,7 +1322,6 @@ def add_cross_vault(bm, pf, u0, v0, u1, v1, z_spring, z_crown, mat_vault, segs=6
                 grid.append(row)
             for gx in range(segs):
                 for gy in range(segs):
-                    # Downward-facing interior ceiling winding!
                     f = bm.faces.new([grid[gx][gy], grid[gx][gy + 1], grid[gx + 1][gy + 1], grid[gx + 1][gy]])
                     f.material_index = mat_vault
                     f.smooth = True
@@ -804,563 +1331,248 @@ def add_cross_vault(bm, pf, u0, v0, u1, v1, z_spring, z_crown, mat_vault, segs=6
 
 
 def add_tiled_stove(bm, pf, uc, vc, z_fl, mat_tile, mat_brass, mat_iron):
-    """Historic cylindrical green-glazed Silesian tiled stove (piec kaflowy — page_47 photo 91!)."""
-    add_box_uv(bm, pf, uc - 0.56, vc - 0.56, z_fl, uc + 0.56, vc + 0.56, z_fl + 0.16, mat_tile, 0.8)
-    add_cylinder_uv(bm, pf, uc, vc, 0.46, 0.46, z_fl + 0.16, z_fl + 1.05, mat_tile, 14)
-    add_cylinder_uv(bm, pf, uc, vc, 0.50, 0.44, z_fl + 1.05, z_fl + 1.22, mat_tile, 14)  # Waist molding
-    add_cylinder_uv(bm, pf, uc, vc, 0.42, 0.42, z_fl + 1.22, z_fl + 2.55, mat_tile, 14)
-    add_cylinder_uv(bm, pf, uc, vc, 0.48, 0.34, z_fl + 2.55, z_fl + 2.88, mat_tile, 14)  # Crown cornice
-    add_cylinder_uv(bm, pf, uc, vc, 0.14, 0.04, z_fl + 2.88, z_fl + 3.12, mat_tile, 10)  # Finial urn
-    # Brass cast-iron firebox door
-    add_box_uv(bm, pf, uc - 0.16, vc - 0.48, z_fl + 0.34, uc + 0.16, vc - 0.42, z_fl + 0.68, mat_iron, 0.5)
-    add_box_uv(bm, pf, uc - 0.18, vc - 0.49, z_fl + 0.32, uc + 0.18, vc - 0.46, z_fl + 0.36, mat_brass, 0.5)
+    add_box_uv(bm, pf, uc - 0.52, vc - 0.52, z_fl, uc + 0.52, vc + 0.52, z_fl + 0.16, mat_tile, 0.8)
+    add_cylinder_uv(bm, pf, uc, vc, 0.44, 0.44, z_fl + 0.16, z_fl + 1.02, mat_tile, 14)
+    add_cylinder_uv(bm, pf, uc, vc, 0.48, 0.42, z_fl + 1.02, z_fl + 1.18, mat_tile, 14)
+    add_cylinder_uv(bm, pf, uc, vc, 0.40, 0.40, z_fl + 1.18, z_fl + 2.45, mat_tile, 14)
+    add_cylinder_uv(bm, pf, uc, vc, 0.46, 0.32, z_fl + 2.45, z_fl + 2.75, mat_tile, 14)
+    add_cylinder_uv(bm, pf, uc, vc, 0.13, 0.04, z_fl + 2.75, z_fl + 2.98, mat_tile, 10)
+    add_box_uv(bm, pf, uc - 0.16, vc - 0.46, z_fl + 0.34, uc + 0.16, vc - 0.40, z_fl + 0.68, mat_iron, 0.5)
+    add_box_uv(bm, pf, uc - 0.18, vc - 0.47, z_fl + 0.32, uc + 0.18, vc - 0.44, z_fl + 0.36, mat_brass, 0.5)
 
 
 def add_radiator(bm, pf, axis, coord, s_c, z_fl, mat_steel, length=1.15):
-    """Ribbed cast-iron radiator tucked beneath windows."""
     n_ribs = 10
     s0 = s_c - length * 0.5
     for i in range(n_ribs):
         s = s0 + (i + 0.5) * (length / n_ribs)
         if axis == "u":
-            add_box_uv(bm, pf, s - 0.032, coord - 0.07, z_fl + 0.14, s + 0.032, coord + 0.07, z_fl + 0.74, mat_steel, 0.5)
+            add_box_uv(bm, pf, s - 0.032, coord - 0.07, z_fl + 0.14, s + 0.032, coord + 0.07, z_fl + 0.72, mat_steel, 0.5)
         else:
-            add_box_uv(bm, pf, coord - 0.07, s - 0.032, z_fl + 0.14, coord + 0.07, s + 0.032, z_fl + 0.74, mat_steel, 0.5)
+            add_box_uv(bm, pf, coord - 0.07, s - 0.032, z_fl + 0.14, coord + 0.07, s + 0.032, z_fl + 0.72, mat_steel, 0.5)
 
 
-def build_palace_interiors(pf: PalaceFrame, graph: dict, mats: dict, col):
-    """
-    Build ALL walkable Ground Floor & First Floor rooms matching page_23.jpg & page_25.jpg 1:1!
-    """
-    mat_list = [
-        mats["plaster_cream"],            # 0
-        mats["plaster_white"],            # 1
-        mats["plaster_lime"],             # 2
-        mats["marble_checker"],           # 3
-        mats["marble_white"],             # 4
-        mats["marble_grey"],              # 5
-        mats["parquet_oak"],              # 6
-        mats["oak_dark"],                 # 7
-        mats["oak_honey"],                # 8
-        mats["delft_panel_wall"],         # 9
-        mats["delft_full_wall"],          # 10
-        mats["tile_modern"],              # 11
-        mats["stone_tile"],               # 12
-        mats["wood_desk"],                # 13
-        mats["chalkboard_green"],         # 14
-        mats["screen_black"],             # 15
-        mats["whiteboard"],               # 16
-        mats["brass"],                    # 17
-        mats["lamp_warm"],                # 18
-        mats["wrought_iron"],             # 19
-        mats["chair_blue"],               # 20
-        mats["chair_red"],                # 21
-        mats["chair_green"],              # 22
-        mats["steel_lab"],                # 23
-        mats["portraits_gallery"],        # 24 - REAL 15 Polish Monarch Portraits rectified!
-        mats["book_red"],                 # 25
-        mats["book_blue"],                # 26
-        mats["book_green"],               # 27
-        mats["sandstone"],                # 28
-        mats["stucco_rococo_ceiling"],    # 29 - REAL Rococo stucco ceiling (page_43 photo 67!)
-        mats["staircase_dome_turquoise"], # 30 - REAL turquoise & gold half-dome (page_45 photo 76!)
-        mats["staircase_marble_wall"],    # 31 - REAL marble-plastered staircase walls (page_44 photo 74!)
-        mats["fireplace_historyczna"],    # 32 - REAL marbled baroque fireplace (page_45 photo 81!)
-        mats["fireplace_ballroom"],       # 33 - REAL ballroom stone/brick fireplace (page_47 photo 89!)
-        mats["door_baroque_oak"],         # 34 - REAL carved baroque double oak doors (page_46 photo 82!)
-        mats["plaster_terracotta"],       # 35 - Real terracotta red ballroom pilasters (page_47 photo 88-89!)
-        mats["tile_stove_green"],         # 36 - Historic glazed ceramic tiled stove (page_47 photo 91!)
-        mats["logistics_charts"],         # 37 - Real classroom wall charts
+def build_palace_interiors(pf: PalaceFrame, plans: dict[int, dict], graph: dict, int_faces: list,
+                           slab_f1_bm: bmesh.types.BMesh, ceil_f1_bm: bmesh.types.BMesh, mats: dict, col):
+    int_mat_specs = [
+        ("plaster_cream", mats["plaster_cream"]),
+        ("plaster_white", mats["plaster_white"]),
+        ("plaster_lime", mats["plaster_lime"]),
+        ("marble_checker", mats["marble_checker"]),
+        ("marble_white", mats["marble_white"]),
+        ("marble_grey", mats["marble_grey"]),
+        ("parquet_oak", mats["parquet_oak"]),
+        ("oak_dark", mats["oak_dark"]),
+        ("oak_honey", mats["oak_honey"]),
+        ("delft_panel_wall", mats["delft_panel_wall"]),
+        ("delft_full_wall", mats["delft_full_wall"]),
+        ("tile_modern", mats["tile_modern"]),
+        ("stone_tile", mats["stone_tile"]),
+        ("wood_desk", mats["wood_desk"]),
+        ("chalkboard_green", mats["chalkboard_green"]),
+        ("screen_black", mats["screen_black"]),
+        ("whiteboard", mats["whiteboard"]),
+        ("brass", mats["brass"]),
+        ("lamp_warm", mats["lamp_warm"]),
+        ("wrought_iron", mats["wrought_iron"]),
+        ("chair_blue", mats["chair_blue"]),
+        ("chair_red", mats["chair_red"]),
+        ("chair_green", mats["chair_green"]),
+        ("steel_lab", mats["steel_lab"]),
+        ("portraits_gallery", mats["portraits_gallery"]),
+        ("book_red", mats["book_red"]),
+        ("book_blue", mats["book_blue"]),
+        ("book_green", mats["book_green"]),
+        ("sandstone", mats["sandstone"]),
+        ("stucco_rococo_ceiling", mats["stucco_rococo_ceiling"]),
+        ("staircase_dome_turquoise", mats["staircase_dome_turquoise"]),
+        ("staircase_marble_wall", mats["staircase_marble_wall"]),
+        ("fireplace_historyczna", mats["fireplace_historyczna"]),
+        ("fireplace_ballroom", mats["fireplace_ballroom"]),
+        ("door_baroque_oak", mats["door_baroque_oak"]),
+        ("plaster_terracotta", mats["plaster_terracotta"]),
+        ("tile_stove_green", mats["tile_stove_green"]),
+        ("logistics_charts", mats["logistics_charts"]),
+        ("chair_orange", mats["chair_orange"]),
+        ("brick_gothic", mats["brick_gothic"]),
+        ("glass_window", mats["glass_window"]),
+        ("portrait_frame", mats["portrait_frame"]),
+        ("wood_ceiling_coffer", mats.get("wood_ceiling_coffer", mats["oak_dark"])),
+        ("curtain_fabric", mats.get("curtain_fabric", mats["chair_red"])),
     ]
+    mat_idx = {k: i for i, (k, _) in enumerate(int_mat_specs)}
+    mat_list = [m for _, m in int_mat_specs]
+
     bm = bmesh.new()
+    write_face_records_to_bm(bm, int_faces)
     doors_meta = []
 
-    z_g = 0.35
-    z_f1 = 4.15
+    levels = plans[0]["levels_z"]
+    z_g = float(levels["z_floor_0"]["value"])       # 0.35
+    z_ceil_0 = float(levels["z_ceiling_0"]["value"])  # 3.25
+    z_f1 = float(levels["z_floor_1"]["value"])      # 3.50
+    z_ceil_1 = float(levels["z_ceiling_1"]["value"])  # 6.90
 
-    # 1. SOLID CONTINUOUS FLOOR SLABS (Ground Floor z=0.35, First Floor z=4.15 with EXACT page_23/25 stairwell cutouts!)
-    add_box_uv(bm, pf, 0.20, 7.80, -0.15, 10.30, 34.90, z_g, 6, 2.4)       # West Wing G
-    add_box_uv(bm, pf, 40.40, 0.25, -0.15, 51.45, 34.95, z_g, 6, 2.4)      # East Wing G
-    add_box_uv(bm, pf, 9.90, 0.40, -0.15, 40.45, 12.10, z_g, 6, 2.4)       # Central Corps G
-    add_box_uv(bm, pf, 18.0, 11.8, -0.15, 23.2, 15.7, z_g, 4, 2.0)         # Grand Staircase turret G
+    # 1. SOLID GROUND FLOOR SLAB (z = -0.15 .. 0.35) + SIGNATURE FLOOR FINISHES
+    add_box_uv(bm, pf, 0.05, 7.35, -0.15, 10.40, 34.85, z_g, 6, 2.4)       # West Wing G
+    add_box_uv(bm, pf, 40.30, 0.15, -0.15, 51.55, 35.05, z_g, 6, 2.4)      # East Wing G
+    add_box_uv(bm, pf, 9.90, 0.35, -0.15, 40.40, 11.75, z_g, 6, 2.4)       # Central Corps G
+    add_box_uv(bm, pf, 18.0, 11.7, -0.15, 23.3, 15.6, z_g, 4, 2.0)         # Grand Staircase turret G
     add_box_uv(bm, pf, 18.0, -1.55, -0.15, 22.0, 0.45, z_g, 6, 2.0)        # South Erker G
-    add_box_uv(bm, pf, 10.30, 23.8, -0.15, 11.82, 27.8, z_g, 12, 1.8)      # West Courtyard Bay G
-    add_box_uv(bm, pf, 5.95, 0.50, -0.15, 10.0, 5.20, z_g, 12, 2.0)        # Tower base G
+    add_box_uv(bm, pf, 9.75, 24.0, -0.15, 11.75, 27.6, z_g, 12, 1.8)       # West Courtyard Bay G (WIATR-W)
+    add_box_uv(bm, pf, 4.65, 0.45, -0.15, 9.90, 5.20, z_g, 12, 2.0)        # Tower base G (WIEZA-0)
+    add_box_uv(bm, pf, 23.5, 11.5, -0.15, 26.0, 13.1, z_g, 3, 1.8)         # Portal floor
 
-    # Authentic signature floor finishes (1.5cm above structural slab)
-    add_box_uv(bm, pf, 22.4, 6.2, z_g - 0.01, 28.2, 12.05, z_g + 0.015, 3, 1.8)   # Sień Główna Marble Checker
-    add_box_uv(bm, pf, 23.0, 0.42, z_g - 0.01, 26.8, 6.22, z_g + 0.015, 3, 1.8)   # Sień Ogrodowa Marble Checker
-    add_box_uv(bm, pf, 10.3, 6.2, z_g - 0.01, 22.4, 12.05, z_g + 0.015, 11, 2.0)  # West vestibule & WC tiles
-    add_box_uv(bm, pf, 40.4, 6.4, z_g - 0.01, 51.4, 16.6, z_g + 0.015, 12, 2.0)   # Wielka Sala Kominkowa stone flagstones!
-    add_box_uv(bm, pf, 40.4, 22.2, z_g - 0.01, 51.4, 27.6, z_g + 0.015, 12, 2.0)  # East staircase stone floor
-    add_box_uv(bm, pf, 0.25, 24.2, z_g - 0.01, 10.3, 29.6, z_g + 0.015, 12, 2.0)  # West staircase stone floor
+    # Signature floor finishes (1.5 cm above structural slab)
+    add_box_uv(bm, pf, 21.0, 6.1, z_g - 0.01, 27.5, 11.3, z_g + 0.015, 3, 1.8)   # HALL-0 Marble Checker
+    add_box_uv(bm, pf, 23.4, 0.9, z_g - 0.01, 26.2, 5.7, z_g + 0.015, 3, 1.8)    # OGROD-0 Marble Checker
+    add_box_uv(bm, pf, 11.2, 6.3, z_g - 0.01, 20.6, 11.5, z_g + 0.015, 11, 2.0)  # KOR-0W + WC tiles
+    add_box_uv(bm, pf, 41.9, 5.5, z_g - 0.01, 50.6, 16.2, z_g + 0.015, 12, 2.0)  # KOMINK stone flagstones
+    add_box_uv(bm, pf, 41.3, 22.5, z_g - 0.01, 46.3, 27.3, z_g + 0.015, 12, 2.0) # SCHODY-E stone
+    add_box_uv(bm, pf, 5.1, 23.2, z_g - 0.01, 9.7, 28.3, z_g + 0.015, 12, 2.0)   # SCHODY-W stone
 
-    # First floor slab (z=3.92..4.15m) with EXACT openings for the 3 walkable staircases!
-    # A) Grand Staircase stairwell: u=18.2..23.2, v=11.0..15.7
-    # B) West Wing Staircase (page_23/25 SCHODY-W): u=3.6..7.2, v=24.4..28.8
-    # C) East Wing Staircase (page_23/25 SCHODY-E): u=44.4..48.6, v=22.4..26.6
-    add_box_uv(bm, pf, 10.2, 0.40, 3.92, 40.45, 11.0, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 10.2, 11.0, 3.92, 18.2, 12.10, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 23.2, 11.0, 3.92, 40.45, 12.10, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 18.0, -1.55, 3.92, 22.0, 0.45, z_f1, 6, 2.0)        # South Erker F1 (Sala Historyczna!)
-    add_box_uv(bm, pf, 10.30, 23.8, 3.92, 11.82, 27.8, z_f1, 6, 2.0)       # West Courtyard Bay F1
-    # West Wing F1 around SCHODY-W stairwell (u=3.6..7.2, v=24.4..28.8)
-    add_box_uv(bm, pf, 0.25, 7.80, 3.92, 10.30, 24.4, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 0.25, 28.8, 3.92, 10.30, 34.90, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 0.25, 24.4, 3.92, 3.6, 28.8, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 7.2, 24.4, 3.92, 10.30, 28.8, z_f1, 6, 2.4)
-    # East Wing F1 around SCHODY-E stairwell (u=44.4..48.6, v=22.4..26.6)
-    add_box_uv(bm, pf, 40.40, 0.25, 3.92, 51.45, 22.4, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 40.40, 26.6, 3.92, 51.45, 34.95, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 40.40, 22.4, 3.92, 44.4, 26.6, z_f1, 6, 2.4)
-    add_box_uv(bm, pf, 48.6, 22.4, 3.92, 51.45, 26.6, z_f1, 6, 2.4)
+    # 2. FIRST FLOOR SLAB (z=3.25..3.50: parquet_oak top, plaster_white ceiling underside!) & CEILING SLAB (z=6.90..7.12)
+    append_local_bm_to_world_bm(slab_f1_bm, bm, pf, mat_idx=6, uv_tile=2.4, bottom_mat_idx=1)
+    append_local_bm_to_world_bm(ceil_f1_bm, bm, pf, mat_idx=1, uv_tile=3.0)
 
-    # First Floor Ceiling Slab (z=7.70..7.90m — leaving turret open up to turquoise dome!)
-    add_box_uv(bm, pf, 0.25, 7.80, 7.68, 10.30, 34.90, 7.90, 1, 3.0)
-    add_box_uv(bm, pf, 40.40, 0.25, 7.68, 51.45, 34.95, 7.90, 1, 3.0)
-    add_box_uv(bm, pf, 9.90, 0.40, 7.68, 40.45, 12.10, 7.90, 1, 3.0)
-    add_box_uv(bm, pf, 18.0, -1.55, 7.68, 22.0, 0.45, 7.90, 1, 2.5)
+    # 3. SECONDARY WALKABLE STAIRCASES (20 risers of 0.1575m, z=0.35 -> 3.50)
+    n_total = 20
+    riser_h = (z_f1 - z_g) / n_total  # 0.1575 m
+    tread_t = 0.22
 
-    # 2. THREE PHYSICALLY WALKABLE STAIRCASES + TURQUOISE GRAND DOME!
-    # A) GRAND MARBLE STAIRCASE (SCHODY-G: u=18.2..23.2, v=11.0..15.65, page_44-45 photo 73-79!)
-    # Marble-plastered interior walls lining turret (staircase_marble_wall, mat 31)
-    add_box_uv(bm, pf, 18.18, 12.0, z_g, 18.30, 15.65, 8.6, 31, 2.5)
-    add_box_uv(bm, pf, 23.10, 12.0, z_g, 23.22, 15.65, 8.6, 31, 2.5)
-    n1 = 12
-    dz1, dv1 = 1.90 / n1, 3.20 / n1
-    for i in range(n1):
-        zb = z_g + (i + 1) * dz1
-        add_box_uv(bm, pf, 21.0, 11.1 + i * dv1, z_g, 23.10, 11.1 + (i + 1) * dv1 + 0.02, zb, 4, 1.4)
-    add_box_uv(bm, pf, 18.25, 14.30, 2.00, 23.10, 15.65, z_g + 1.90, 4, 1.8)
-    for i in range(n1):
-        zb = z_g + 1.90 + (i + 1) * dz1
-        v_front = 14.30 - (i + 1) * dv1
-        add_box_uv(bm, pf, 18.30, v_front - 0.02, z_g + 1.85, 20.55, 14.30 - i * dv1, zb, 4, 1.4)
-    # Marble balustrade + carved console pedestal & marble lion sculpture (page_44 photo 73!)
-    add_box_uv(bm, pf, 20.55, 11.10, z_g, 21.00, 14.30, z_f1 + 0.96, 5, 1.4)
-    add_box_uv(bm, pf, 20.44, 10.90, z_g, 21.12, 11.58, z_g + 1.38, 4, 1.0)
-    add_cylinder_uv(bm, pf, 20.78, 11.24, 0.22, 0.18, z_g + 1.38, z_g + 1.82, 4, 10)  # Marble lion torso
-    add_cylinder_uv(bm, pf, 20.78, 11.20, 0.14, 0.11, z_g + 1.82, z_g + 2.08, 4, 10)  # Lion head
-    add_box_uv(bm, pf, 20.6, 10.90, z_f1, 23.3, 11.08, z_f1 + 1.00, 4, 1.2)
-    add_box_uv(bm, pf, 23.15, 11.0, z_f1, 23.32, 12.2, z_f1 + 1.00, 4, 1.2)
-    # REAL 3D CURVED TURQUOISE-AND-GOLD HALF-DOME CEILING OVER GRAND STAIRCASE (page_45 photo 76!)
-    # Curved concave vault overhead from z=7.65 to z=9.15 mapped 0..1 with staircase_dome_turquoise.jpg!
-    uv_l = bm.loops.layers.uv.verify()
-    d_segs = 10
-    d_grid = []
-    for ix in range(d_segs + 1):
-        fu = ix / d_segs
-        tu = fu * 2.0 - 1.0
-        row = []
-        for iy in range(d_segs + 1):
-            fv = iy / d_segs
-            tv = fv * 2.0 - 1.0
-            r2 = min(1.0, tu * tu * 0.72 + tv * tv * 0.72)
-            z = 7.65 + 1.45 * math.sqrt(max(0.0, 1.0 - r2))
-            row.append(bm.verts.new(pf.pt(18.20 + fu * 5.00, 11.10 + fv * 4.55, z)))
-        d_grid.append(row)
-    for ix in range(d_segs):
-        for iy in range(d_segs):
-            f = bm.faces.new([d_grid[ix][iy], d_grid[ix][iy + 1], d_grid[ix + 1][iy + 1], d_grid[ix + 1][iy]])
-            f.material_index = 30
-            f.smooth = True
-            for loop, uv in zip(f.loops, [(ix / d_segs, iy / d_segs), (ix / d_segs, (iy + 1) / d_segs),
-                                          ((ix + 1) / d_segs, (iy + 1) / d_segs), ((ix + 1) / d_segs, iy / d_segs)]):
-                loop[uv_l].uv = uv
-    add_chandelier(bm, pf, 20.65, 13.35, 8.95, 17, 18, radius=0.55, arms=8)
-
-    # B) WEST WING WALKABLE STAIRCASE (SCHODY-W: u=3.6..7.2, v=24.4..28.8 — EXACT page_23/25 location!)
+    # A) SCHODY-E (u=43.40..46.25, v=22.40..24.75; F1 landing at v>=24.75 and u<=43.35)
+    for i in range(9):
+        zt = z_g + (i + 1) * riser_h
+        zb = max(z_g, zt - tread_t)
+        ua = 43.40 + i * (2.00 / 9.0)
+        ub = 43.40 + (i + 1) * (2.00 / 9.0) + 0.02
+        add_box_uv(bm, pf, ua, 22.40, zb, ub, 23.45, zt, 12, 1.4)
+    add_box_uv(bm, pf, 45.40, 22.40, z_g + 9 * riser_h - tread_t, 46.25, 24.75, z_g + 10 * riser_h, 12, 1.4)
     for i in range(10):
-        zb = z_g + (i + 1) * 0.19
-        add_box_uv(bm, pf, 3.65, 24.5 + i * 0.29, z_g, 5.30, 24.5 + (i + 1) * 0.29, zb, 12, 1.4)
-    add_box_uv(bm, pf, 3.65, 27.4, 2.0, 7.15, 28.75, z_g + 1.90, 12, 1.4)
+        zt = z_g + (10 + i + 1) * riser_h
+        zb = max(z_g, zt - tread_t)
+        ub = 45.40 - i * (2.00 / 10.0) + 0.02
+        ua = 45.40 - (i + 1) * (2.00 / 10.0)
+        add_box_uv(bm, pf, ua, 23.65, zb, ub, 24.75, zt, 12, 1.4)
+    add_box_uv(bm, pf, 43.35, 23.50, z_g, 45.40, 23.62, z_f1 + 0.90, 7, 1.2)
+
+    # B) SCHODY-W (u=5.15..7.65, v=25.65..28.20; F1 landing at v<=25.60 and u>=7.70)
+    for i in range(9):
+        zt = z_g + (i + 1) * riser_h
+        zb = max(z_g, zt - tread_t)
+        va = 25.65 + i * (1.75 / 9.0)
+        vb = 25.65 + (i + 1) * (1.75 / 9.0) + 0.02
+        add_box_uv(bm, pf, 5.15, va, zb, 6.30, vb, zt, 12, 1.4)
+    add_box_uv(bm, pf, 5.15, 27.40, z_g + 9 * riser_h - tread_t, 7.65, 28.20, z_g + 10 * riser_h, 12, 1.4)
     for i in range(10):
-        zb = z_g + 1.90 + (i + 1) * 0.19
-        add_box_uv(bm, pf, 5.50, 27.4 - (i + 1) * 0.29, z_g + 1.85, 7.15, 27.4 - i * 0.29, zb, 12, 1.4)
-    add_box_uv(bm, pf, 5.30, 24.5, z_g, 5.50, 27.4, z_f1 + 0.96, 7, 1.2)
-    add_box_uv(bm, pf, 3.60, 28.75, z_f1, 7.20, 28.90, z_f1 + 0.96, 7, 1.2)
+        zt = z_g + (10 + i + 1) * riser_h
+        zb = max(z_g, zt - tread_t)
+        vb = 27.40 - i * (1.75 / 10.0) + 0.02
+        va = 27.40 - (i + 1) * (1.75 / 10.0)
+        add_box_uv(bm, pf, 6.50, va, zb, 7.65, vb, zt, 12, 1.4)
+    add_box_uv(bm, pf, 6.32, 25.65, z_g, 6.48, 27.40, z_f1 + 0.90, 7, 1.2)
 
-    # C) EAST WING WALKABLE STAIRCASE (SCHODY-E: u=44.4..48.6, v=22.4..26.6 — EXACT page_23/25 location!)
-    for i in range(10):
-        zb = z_g + (i + 1) * 0.19
-        add_box_uv(bm, pf, 44.45 + i * 0.29, 22.5, z_g, 44.45 + (i + 1) * 0.29, 24.4, zb, 12, 1.4)
-    add_box_uv(bm, pf, 47.35, 22.5, 2.0, 48.55, 26.55, z_g + 1.90, 12, 1.4)
-    for i in range(10):
-        zb = z_g + 1.90 + (i + 1) * 0.19
-        add_box_uv(bm, pf, 47.35 - (i + 1) * 0.29, 24.6, z_g + 1.85, 47.35 - i * 0.29, 26.55, zb, 12, 1.4)
-    add_box_uv(bm, pf, 44.45, 24.4, z_g, 47.35, 24.6, z_f1 + 0.96, 7, 1.2)
-    add_box_uv(bm, pf, 44.45, 26.55, z_f1, 48.60, 26.70, z_f1 + 0.96, 7, 1.2)
+    # C) KL-S0 / KL-S1 (u=33.35..34.95, v=2.45..4.60; F1 landing at v<=2.45)
+    for i in range(20):
+        zt = z_g + (i + 1) * riser_h
+        zb = max(z_g, zt - tread_t)
+        vb = 4.60 - i * (2.15 / 20.0) + 0.02
+        va = 4.60 - (i + 1) * (2.15 / 20.0)
+        add_box_uv(bm, pf, 33.40, va, zb, 34.90, vb, zt, 12, 1.4)
 
-    # 3. EXACT 1:200 INTERIOR PARTITION WALLS & INTERACTIVE DOORS!
-    def register_door(did, label, axis, coord, s_center, z_fl, width=1.36, height=2.50, double=False):
-        s0, s1 = s_center - width * 0.5, s_center + width * 0.5
-        if axis == "u":
-            add_box_uv(bm, pf, s0 - 0.10, coord - 0.18, z_fl, s0 + 0.02, coord + 0.18, z_fl + height + 0.10, 7, 1.0)
-            add_box_uv(bm, pf, s1 - 0.02, coord - 0.18, z_fl, s1 + 0.10, coord + 0.18, z_fl + height + 0.10, 7, 1.0)
-            add_box_uv(bm, pf, s0 - 0.14, coord - 0.20, z_fl + height, s1 + 0.14, coord + 0.20, z_fl + height + 0.18, 7, 1.0)
-            hinge = pf.pt(s0 + 0.03, coord, z_fl)
-            yaw = pf.theta
-        else:
-            add_box_uv(bm, pf, coord - 0.18, s0 - 0.10, z_fl, coord + 0.18, s0 + 0.02, z_fl + height + 0.10, 7, 1.0)
-            add_box_uv(bm, pf, coord - 0.18, s1 - 0.02, z_fl, coord + 0.18, s1 + 0.10, z_fl + height + 0.10, 7, 1.0)
-            add_box_uv(bm, pf, coord - 0.20, s0 - 0.14, z_fl + height, coord + 0.20, s1 + 0.14, z_fl + height + 0.18, 7, 1.0)
-            hinge = pf.pt(coord, s0 + 0.03, z_fl)
-            yaw = pf.theta + math.pi * 0.5
-        doors_meta.append({
-            "id": did, "label": label,
-            "hinge_world": [round(hinge.x, 3), round(hinge.y, 3), round(hinge.z, 3)],
-            "yaw_rad": round(yaw, 4), "width_m": width, "height_m": height, "double": double,
-        })
+    # 4. REGISTER ALL 8 ENTRANCES & 69 INTERIOR DOORS + ADD CUBICLE LEAVES
+    for floor in (0, 1):
+        plan = plans[floor]
+        for o in plan["openings"]:
+            kind = o["kind"]
+            axis = o["axis"]
+            uc, vc = o["center_uv"]
+            w = o["width_m"]
+            z_bot, z_top = o["z_bottom"], o["z_top"]
+            h = round(z_top - z_bot, 2)
 
-    # Exterior Entrance Doors (EXACT page_23 coordinates!)
-    register_door("door_palace_main", "Wejście Główne do Pałacu (Portal)", "u", 12.15, 25.3, z_g, 2.20, 2.85, True)
-    register_door("door_palace_garden", "Wyjście do Parku (Sień Ogrodowa)", "u", 0.30, 25.1, z_g, 2.10, 2.85, True)
-    register_door("door_palace_west_yard", "Wejście Boczne — Skrzydło Zachodnie", "v", 10.35, 28.8, z_g, 1.50, 2.55, True)
-    register_door("door_palace_east_yard", "Wejście Boczne — Skrzydło Wschodnie", "v", 40.40, 25.0, z_g, 1.50, 2.55, True)
+            if kind in ("exterior_entrance", "interior_door"):
+                if axis == "u":
+                    hinge = pf.pt(uc - w * 0.5, vc, z_bot)
+                    yaw = pf.theta
+                    add_box_uv(bm, pf, uc - w * 0.5 - 0.04, vc - 0.08, z_bot, uc - w * 0.5, vc + 0.08, z_top + 0.03, 7, 1.0)
+                    add_box_uv(bm, pf, uc + w * 0.5, vc - 0.08, z_bot, uc + w * 0.5 + 0.04, vc + 0.08, z_top + 0.03, 7, 1.0)
+                    add_box_uv(bm, pf, uc - w * 0.5 - 0.05, vc - 0.09, z_top, uc + w * 0.5 + 0.05, vc + 0.09, z_top + 0.06, 7, 1.0)
+                else:
+                    hinge = pf.pt(uc, vc - w * 0.5, z_bot)
+                    yaw = pf.theta + math.pi * 0.5
+                    add_box_uv(bm, pf, uc - 0.08, vc - w * 0.5 - 0.04, z_bot, uc + 0.08, vc - w * 0.5, z_top + 0.03, 7, 1.0)
+                    add_box_uv(bm, pf, uc - 0.08, vc + w * 0.5, z_bot, uc + 0.08, vc + w * 0.5 + 0.04, z_top + 0.03, 7, 1.0)
+                    add_box_uv(bm, pf, uc - 0.09, vc - w * 0.5 - 0.05, z_top, uc + 0.09, vc + w * 0.5 + 0.05, z_top + 0.06, 7, 1.0)
 
-    # --- GROUND FLOOR WALLS (EXACTLY MATCHING page_23.jpg!) ---
-    # Central Corps Spine Wall (v=6.20, u=10.3..40.4)
-    g_spine_ops = [
-        (13.0, 14.4, z_g, z_g + 2.50),  # GAB-W0 <-> KOR-0W
-        (18.6, 20.1, z_g, z_g + 2.55),  # GAB-DYR <-> KOR-0W
-        (24.0, 26.2, z_g, z_g + 2.85),  # HALL-0 <-> OGROD-0 (grand open archway!)
-        (30.2, 31.6, z_g, z_g + 2.55),  # DELFT <-> Sala 5
-        (36.4, 37.8, z_g, z_g + 2.55),  # SAL-E0 <-> SEKR
-    ]
-    add_wall_with_openings(bm, pf, "u", 6.20, 0.34, 10.3, 40.4, z_g, 3.92, g_spine_ops, 0, 2.5)
-    register_door("door_g_gab_w", "Gabinet Zachodni (Sufit Belkowy)", "u", 6.20, 13.7, z_g, 1.35, 2.45, False)
-    register_door("door_g_gab_dyr", "Gabinet Dyrektora z Wykuszem", "u", 6.20, 19.35, z_g, 1.45, 2.50, True)
-    register_door("door_g_s05_delft", "Sala 5 / Pokój Holenderski", "u", 6.20, 30.9, z_g, 1.35, 2.50, False)
-    register_door("door_g_sekr_sal", "Sekretariat / Salon Wschodni", "u", 6.20, 37.1, z_g, 1.35, 2.50, False)
+                did = "door_palace_main" if o["id"] == "F0-002" else o["id"]
+                lbl = o["label"].strip()
+                if not lbl:
+                    near = nearest_room_codes(uc, vc, plan["rooms"], 2)
+                    lbl = f"Drzwi: {' / '.join(near)}"
+                doors_meta.append({
+                    "id": did,
+                    "label": lbl,
+                    "hinge_world": [round(hinge.x, 3), round(hinge.y, 3), round(hinge.z, 3)],
+                    "yaw_rad": round(yaw, 4),
+                    "width_m": round(w, 2),
+                    "height_m": h,
+                    "double": (w >= 1.45),
+                })
+            elif kind == "cubicle_door":
+                if axis == "u":
+                    add_box_uv(bm, pf, uc - w * 0.48, vc - 0.02, z_bot, uc + w * 0.48, vc + 0.02, z_top, 13, 1.0)
+                else:
+                    add_box_uv(bm, pf, uc - 0.02, vc - w * 0.48, z_bot, uc + 0.02, vc + w * 0.48, z_top, 13, 1.0)
 
-    # Central Corps North Tract Dividers (v=6.2..12.1): u=15.8 (WC/KOR-0W), u=22.4 (KOR-0W/HALL-0), u=28.2 (HALL-0/DELFT), u=33.6 (DELFT/SAL-E0)
-    add_wall_with_openings(bm, pf, "v", 15.8, 0.28, 6.2, 12.1, z_g, 3.92, [(8.0, 9.3, z_g, z_g + 2.40)], 0, 2.5)
-    register_door("door_g_wc", "Sanitariaty Parteru", "v", 15.8, 8.65, z_g, 1.25, 2.35, False)
-    add_wall_with_openings(bm, pf, "v", 22.4, 0.32, 6.2, 12.1, z_g, 3.92, [(7.2, 9.4, z_g, z_g + 2.80)], 7, 2.0)  # Open oak arch to stairs/KOR-0W
-    add_wall_with_openings(bm, pf, "v", 28.2, 0.32, 6.2, 12.1, z_g, 3.92, [(8.2, 9.8, z_g, z_g + 2.65)], 7, 2.0)
-    register_door("door_g_delft", "Pokój Holenderski (Kafle z Delft)", "v", 28.2, 9.0, z_g, 1.55, 2.60, True)
-    add_wall_with_openings(bm, pf, "v", 33.6, 0.30, 6.2, 12.1, z_g, 3.92, [(8.2, 9.7, z_g, z_g + 2.60)], 0, 2.5)
-    register_door("door_g_sal_e0", "Salon Narożny ze Sztukaterią", "v", 33.6, 8.95, z_g, 1.45, 2.55, True)
-
-    # Central Corps South Tract Dividers (v=0.4..6.2): u=10.3 (Tower/GAB-W0), u=16.5 (GAB-W0/GAB-DYR), u=23.0 (GAB-DYR/OGROD-0), u=26.8 (OGROD-0/5), u=34.4 (5/SEKR)
-    add_wall_with_openings(bm, pf, "v", 10.3, 0.42, 0.4, 6.2, z_g, 3.92, [(2.3, 3.6, z_g, z_g + 2.40)], 0, 2.5)
-    register_door("door_g_tower", "Przyziemie Wieży Neogotyckiej", "v", 10.3, 2.95, z_g, 1.25, 2.35, False)
-    add_wall_with_openings(bm, pf, "v", 16.5, 0.28, 0.4, 6.2, z_g, 3.92, [(2.4, 3.8, z_g, z_g + 2.50)], 8, 2.0)
-    register_door("door_g_gab_link", "Gabinet Dyrektora / Gabinet Zach.", "v", 16.5, 3.1, z_g, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "v", 23.0, 0.30, 0.4, 6.2, z_g, 3.92, [(2.4, 3.8, z_g, z_g + 2.50)], 10, 2.2)
-    register_door("door_g_ogrod_w", "Gabinet Dyrektora (od Sieni Ogrodowej)", "v", 23.0, 3.1, z_g, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "v", 26.8, 0.30, 0.4, 6.2, z_g, 3.92, [(2.4, 3.8, z_g, z_g + 2.50)], 10, 2.2)
-    register_door("door_g_s05", "Sala 5 (od Sieni Ogrodowej)", "v", 26.8, 3.1, z_g, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "v", 34.4, 0.28, 0.4, 6.2, z_g, 3.92, [(2.4, 3.8, z_g, z_g + 2.50)], 0, 2.5)
-    register_door("door_g_sekr", "Sekretariat Szkoły", "v", 34.4, 3.1, z_g, 1.35, 2.45, False)
-
-    # Junction walls into West & East Wings Ground Floor (u=10.3 & u=40.4)
-    add_wall_with_openings(bm, pf, "v", 10.3, 0.34, 6.2, 12.1, z_g, 3.92, [(8.0, 9.6, z_g, z_g + 2.65)], 0, 2.5)
-    register_door("door_g_west_wing", "Skrzydło Zachodnie — Sala 7", "v", 10.3, 8.8, z_g, 1.50, 2.60, True)
-    add_wall_with_openings(bm, pf, "v", 40.4, 0.36, 0.3, 12.1, z_g, 3.92,
-                           [(2.5, 4.0, z_g, z_g + 2.55), (8.2, 9.9, z_g, z_g + 2.65)], 0, 2.5)
-    register_door("door_g_bibl", "Biblioteka Szkolna", "v", 40.4, 3.25, z_g, 1.45, 2.50, True)
-    register_door("door_g_komink", "Wielka Sala Kominkowa z Filarem", "v", 40.4, 9.05, z_g, 1.65, 2.60, True)
-
-    # EAST WING GROUND FLOOR WALLS (EXACT page_23.jpg — NO FAKE CORRIDOR!)
-    # v=6.4 (BIBL / KOMINK), v=16.6 (KOMINK / 12 & 13), v=22.2 (12 & 13 / SCHODY-E), v=27.6 (SCHODY-E / 14 & SKLEP-E)
-    add_wall_with_openings(bm, pf, "u", 6.4, 0.34, 40.4, 51.4, z_g, 3.92, [(44.8, 46.6, z_g, z_g + 2.65)], 0, 2.5)
-    register_door("door_g_bibl_komink", "Biblioteka / Sala Kominkowa", "u", 6.4, 45.7, z_g, 1.70, 2.60, True)
-    add_wall_with_openings(bm, pf, "u", 16.6, 0.34, 40.4, 51.4, z_g, 3.92,
-                           [(42.4, 43.8, z_g, z_g + 2.50), (47.8, 49.2, z_g, z_g + 2.50)], 0, 2.5)
-    register_door("door_g_s12", "Sala 12", "u", 16.6, 43.1, z_g, 1.35, 2.45, False)
-    register_door("door_g_s13", "Sala 13", "u", 16.6, 48.5, z_g, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "v", 45.9, 0.28, 16.6, 22.2, z_g, 3.92, [(18.6, 20.0, z_g, z_g + 2.45)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "u", 22.2, 0.32, 40.4, 51.4, z_g, 3.92,
-                           [(42.2, 43.8, z_g, z_g + 2.55), (48.8, 50.2, z_g, z_g + 2.50)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "u", 27.6, 0.34, 40.4, 51.4, z_g, 3.92,
-                           [(42.2, 43.7, z_g, z_g + 2.50), (47.8, 49.2, z_g, z_g + 2.50)], 0, 2.5)
-    register_door("door_g_s14", "Sala 14 (Sklepiona)", "u", 27.6, 42.95, z_g, 1.40, 2.45, False)
-    register_door("door_g_sklep_e", "Komnata Sklepiona NE", "u", 27.6, 48.5, z_g, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "v", 45.6, 0.30, 27.6, 34.9, z_g, 3.92, [(30.4, 31.8, z_g, z_g + 2.45)], 0, 2.5)
-
-    # WEST WING GROUND FLOOR WALLS (EXACT page_23.jpg!)
-    # v=15.6 (7 / KOR-W0), v=18.8 (KOR-W0 / SKLEP-W), v=24.2 (SKLEP-W / SCHODY-W), v=29.6 (SCHODY-W / 8)
-    for vw, did, lbl in [(15.6, "door_g_kor_w0", "Sień Skrzydła Zach."), (18.8, "door_g_sklep_w", "Komnata Sklepiona Zach."),
-                         (24.2, "door_g_schody_w", "Klatka Schodowa Zach."), (29.6, "door_g_s08", "Sala 8")]:
-        add_wall_with_openings(bm, pf, "u", vw, 0.32, 0.25, 10.3, z_g, 3.92, [(7.2, 8.7, z_g, z_g + 2.55)], 0, 2.5)
-        register_door(did, lbl, "u", vw, 7.95, z_g, 1.45, 2.50, False)
-
-    # --- FIRST FLOOR WALLS (EXACTLY MATCHING page_25.jpg!) ---
-    # Central Corps Spine Wall (v=6.20, u=10.3..40.4)
-    f1_spine_ops = [
-        (11.6, 13.0, z_f1, z_f1 + 2.50),  # Sala 16
-        (19.6, 21.6, z_f1, z_f1 + 2.75),  # SALA HISTORYCZNA grand double oak doors!
-        (29.4, 30.8, z_f1, z_f1 + 2.50),  # Sala 15
-        (36.0, 37.4, z_f1, z_f1 + 2.50),  # Sala 17 (Chemia) <-> Sala 24
-    ]
-    add_wall_with_openings(bm, pf, "u", 6.20, 0.32, 10.3, 40.4, z_f1, 7.68, f1_spine_ops, 0, 2.5)
-    register_door("door_f1_s16", "Sala 16", "u", 6.20, 12.3, z_f1, 1.35, 2.45, False)
-    register_door("door_f1_hist", "Sala Historyczna (Salon Neorokokowy)", "u", 6.20, 20.6, z_f1, 1.90, 2.70, True)
-    register_door("door_f1_s15", "Sala 15", "u", 6.20, 30.1, z_f1, 1.35, 2.45, False)
-    register_door("door_f1_s17", "Sala 17 — Pracownia Chemiczna", "u", 6.20, 36.7, z_f1, 1.35, 2.45, False)
-
-    # Central Corps First Floor Dividers: South (u=14.4, 26.8, 33.4) — doorway at u=26.8 shifted North (v=4.4..5.7) clear of marbled fireplace!
-    add_wall_with_openings(bm, pf, "v", 14.4, 0.28, 0.35, 6.2, z_f1, 7.68, [(2.4, 3.8, z_f1, z_f1 + 2.55)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "v", 26.8, 0.28, 0.35, 6.2, z_f1, 7.68, [(4.3, 5.6, z_f1, z_f1 + 2.55)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "v", 33.4, 0.28, 0.35, 6.2, z_f1, 7.68, [(2.4, 3.8, z_f1, z_f1 + 2.50)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "v", 28.6, 0.28, 6.2, 12.1, z_f1, 7.68, [(8.3, 9.9, z_f1, z_f1 + 2.65)], 0, 2.5)
-    register_door("door_f1_s18", "Sala 18", "v", 28.6, 9.1, z_f1, 1.55, 2.60, True)
-    add_wall_with_openings(bm, pf, "v", 33.4, 0.28, 6.2, 12.1, z_f1, 7.68, [(8.3, 9.9, z_f1, z_f1 + 2.65)], 0, 2.5)
-    register_door("door_f1_s24", "Sala 24 — Salon Sztukateryjny", "v", 33.4, 9.1, z_f1, 1.55, 2.60, True)
-    # Junction passages into West & East Wings F1
-    add_wall_with_openings(bm, pf, "v", 10.3, 0.30, 6.2, 12.1, z_f1, 7.68, [(8.0, 10.0, z_f1, z_f1 + 2.75)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "v", 40.4, 0.30, 0.35, 12.1, z_f1, 7.68,
-                           [(2.5, 4.0, z_f1, z_f1 + 2.50), (8.2, 9.9, z_f1, z_f1 + 2.65)], 0, 2.5)
-    register_door("door_f1_s23", "Sala 23", "v", 40.4, 3.25, z_f1, 1.40, 2.45, False)
-    register_door("door_f1_inf", "Pracownia Informatyczna (INF)", "v", 40.4, 9.05, z_f1, 1.60, 2.60, True)
-
-    # EAST WING FIRST FLOOR WALLS (EXACT page_25.jpg!)
-    add_wall_with_openings(bm, pf, "u", 6.4, 0.28, 40.4, 51.4, z_f1, 7.68, [(44.8, 46.2, z_f1, z_f1 + 2.50)], 0, 2.5)
-    add_wall_with_openings(bm, pf, "u", 13.5, 0.28, 40.4, 51.4, z_f1, 7.68, [(42.0, 43.8, z_f1, z_f1 + 2.65)], 0, 2.5)
-    # Longitudinal East corridor wall at u=45.2 (v=13.5..22.0) separating SCHODY-E1 passage & Sala 25!
-    add_wall_with_openings(bm, pf, "v", 45.2, 0.25, 13.5, 22.0, z_f1, 7.68, [(17.0, 18.4, z_f1, z_f1 + 2.50)], 0, 2.5)
-    register_door("door_f1_s25", "Sala 25", "v", 45.2, 17.7, z_f1, 1.35, 2.45, False)
-    add_wall_with_openings(bm, pf, "u", 22.0, 0.28, 45.2, 51.4, z_f1, 7.68, [], 0, 2.5)
-    add_wall_with_openings(bm, pf, "u", 27.4, 0.30, 40.4, 51.4, z_f1, 7.68, [(42.2, 43.9, z_f1, z_f1 + 2.60)], 0, 2.5)
-    register_door("door_f1_pn", "Pokój Nauczycielski (Sztukateria i Piece)", "u", 27.4, 43.05, z_f1, 1.60, 2.55, True)
-
-    # WEST WING FIRST FLOOR WALLS (EXACT page_25.jpg!)
-    for vw, did, lbl in [(13.6, "door_f1_s21", "Sala 21 — Diagnostyka Wet."),
-                         (18.8, "door_f1_s22", "Sala 22 — Pracownia Językowa"),
-                         (24.4, "door_f1_schody_w1", "Podest I Piętra (Zach.)"),
-                         (29.8, "door_f1_s22a", "Sala 22a")]:
-        add_wall_with_openings(bm, pf, "u", vw, 0.28, 0.25, 10.3, z_f1, 7.68, [(7.6, 9.0, z_f1, z_f1 + 2.55)], 0, 2.5)
-        register_door(did, lbl, "u", vw, 8.3, z_f1, 1.35, 2.50, False)
-
-    # 4. SIGNATURE MUSEUM-QUALITY HISTORIC ROOMS (WITH REAL PHOTOS & HIGH 3D DETAIL!)
-    # A) SIEŃ GŁÓWNA / WIELKI HALL PARTERU (u=22.4..28.2, v=6.2..12.1 — page_39 photo 54-55!)
-    add_box_uv(bm, pf, 22.56, 6.40, z_g, 22.64, 11.90, z_g + 2.75, 7, 1.6)
-    add_box_uv(bm, pf, 27.98, 6.40, z_g, 28.06, 11.90, z_g + 2.75, 7, 1.6)
-    for bu in [23.1, 24.3, 25.5, 26.7, 27.7]:
-        add_box_uv(bm, pf, bu - 0.14, 6.32, 3.60, bu + 0.14, 11.95, 3.92, 7, 1.4)
-    add_box_uv(bm, pf, 22.55, 6.35, 3.86, 28.05, 11.95, 3.92, 8, 1.8)
-    add_chandelier(bm, pf, 25.3, 9.15, 3.86, 17, 18, radius=0.52, arms=8)
-
-    # B) POKÓJ HOLENDERSKI / JADALNIA Z KAFLAMI Z DELFT (u=28.2..33.6, v=6.2..12.1 — page_39 photo 56-57!)
-    # REAL Rococo Stucco Ceiling fitted cleanly to room ceiling!
-    add_quad_fit(bm, pf, (28.35, 6.35, 3.88), (28.35, 11.95, 3.88), (33.45, 11.95, 3.88), (33.45, 6.35, 3.88), 29)
-    # Real Delft-panel walls + 3D wainscoting moldings
-    add_box_uv(bm, pf, 28.36, 6.35, z_g, 28.44, 11.90, 3.86, 9, 2.2)
-    add_box_uv(bm, pf, 33.36, 6.35, z_g, 33.44, 11.90, 3.86, 9, 2.2)
-    add_box_uv(bm, pf, 28.40, 6.36, z_g, 33.40, 6.44, 3.86, 9, 2.2)
-    # Corner Delft-tiled fireplace with dark firebox hearth + gilt beveled mirror (page_39 photo 57!)
-    add_box_uv(bm, pf, 32.0, 6.44, z_g, 33.35, 7.42, z_g + 1.48, 10, 1.1)
-    add_box_uv(bm, pf, 32.35, 6.65, z_g, 33.00, 7.46, z_g + 0.92, 19, 1.0)
-    add_box_uv(bm, pf, 31.92, 6.44, z_g + 1.48, 33.38, 7.50, z_g + 1.62, 4, 1.0)
-    add_box_uv(bm, pf, 32.22, 6.44, z_g + 1.66, 33.24, 6.56, z_g + 3.06, 17, 0.8)
-    add_box_uv(bm, pf, 32.32, 6.52, z_g + 1.76, 33.14, 6.60, z_g + 2.96, 23, 1.0)
-    # Banquet table + 4-legged wooden chairs + 2 ornate brass chandeliers!
-    add_box_uv(bm, pf, 29.8, 7.8, z_g + 0.73, 32.6, 10.4, z_g + 0.80, 4, 1.5)
-    for lx in (29.95, 32.45):
-        for ly in (7.95, 10.25):
-            add_box_uv(bm, pf, lx - 0.05, ly - 0.05, z_g, lx + 0.05, ly + 0.05, z_g + 0.73, 7, 1.0)
-    for cy in (8.25, 9.10, 9.95):
-        for cx, bdx in [(29.35, -0.20), (33.05, 0.20)]:
-            add_box_uv(bm, pf, cx - 0.19, cy - 0.19, z_g + 0.44, cx + 0.19, cy + 0.19, z_g + 0.49, 13, 1.0)
-            add_box_uv(bm, pf, cx + bdx - 0.03, cy - 0.19, z_g + 0.44, cx + bdx + 0.03, cy + 0.19, z_g + 0.94, 13, 1.0)
-            for ldx in (-0.15, 0.15):
-                for ldy in (-0.15, 0.15):
-                    add_box_uv(bm, pf, cx + ldx - 0.02, cy + ldy - 0.02, z_g, cx + ldx + 0.02, cy + ldy + 0.02, z_g + 0.44, 7, 1.0)
-    add_chandelier(bm, pf, 30.9, 8.2, 3.86, 17, 18, radius=0.40, arms=6)
-    add_chandelier(bm, pf, 30.9, 10.1, 3.86, 17, 18, radius=0.40, arms=6)
-
-    # C) WIELKA SALA KOMINKOWA Z FILAREM (East Wing u=40.4..51.4, v=6.4..16.6 — page_47 photo 88-89!)
-    # Smooth white plastered ceiling directly beneath F1 structural slab (matching page_47 photo 88!)
-    add_box_uv(bm, pf, 40.55, 6.55, 3.86, 51.25, 16.45, 3.92, 1, 3.0)
-    # Central white square structural pillar with marble plinth & capital!
-    add_box_uv(bm, pf, 45.35, 11.05, z_g, 46.35, 12.05, z_g + 0.28, 5, 1.0)
-    add_box_uv(bm, pf, 45.45, 11.15, z_g + 0.28, 46.25, 11.95, 3.70, 1, 2.0)
-    add_box_uv(bm, pf, 45.32, 11.02, 3.70, 46.38, 12.08, 3.88, 1, 1.0)
-    # REAL Grand Stone/Brick Fireplace on West (courtyard) wall flanked by terracotta pilasters (clear of courtyard window at v=15.4!)
-    add_box_uv(bm, pf, 40.58, 10.25, z_g, 41.32, 12.75, z_g + 2.35, 4, 1.2)
-    add_quad_fit(bm, pf, (41.34, 12.68, z_g + 0.02), (41.34, 10.32, z_g + 0.02),
-                 (41.34, 10.32, z_g + 2.30), (41.34, 12.68, z_g + 2.30), 33)  # REAL ballroom fireplace photo!
-    add_box_uv(bm, pf, 40.55, 10.15, z_g + 2.35, 41.45, 12.85, z_g + 2.52, 4, 1.0)  # Mantel shelf
-    # Terracotta red decorative pilaster bands framing fireplace & doorway cleanly (page_47 photo 88-89!)
-    for pv in (7.4, 9.9, 13.1, 14.3):
-        add_box_uv(bm, pf, 40.58, pv - 0.24, z_g, 40.70, pv + 0.24, 3.86, 35, 1.5)
-    for chu, chv in [(43.2, 9.0), (48.6, 9.0), (43.2, 14.0), (48.6, 14.0)]:
-        add_chandelier(bm, pf, chu, chv, 3.86, 17, 18, radius=0.46, arms=6)
-
-    # D) GABINET DYREKTORA Z WYKUSZEM (u=16.5..23.0, v=0.4..6.2 + Erker — page_43 photo 64-67!)
-    add_quad_fit(bm, pf, (16.65, 0.55, 3.88), (16.65, 6.02, 3.88), (22.85, 6.02, 3.88), (22.85, 0.55, 3.88), 29)
-    add_box_uv(bm, pf, 16.66, 5.96, z_g, 22.82, 6.04, z_g + 2.55, 8, 1.8)
-    add_box_uv(bm, pf, 16.66, 0.55, z_g, 16.74, 6.02, z_g + 2.55, 8, 1.8)
-    add_box_uv(bm, pf, 18.6, 2.2, z_g + 0.74, 21.0, 3.3, z_g + 0.82, 7, 1.2)
-    add_box_uv(bm, pf, 18.65, 2.25, z_g, 19.25, 3.25, z_g + 0.74, 7, 1.2)
-    add_box_uv(bm, pf, 20.35, 2.25, z_g, 20.95, 3.25, z_g + 0.74, 7, 1.2)
-    add_chandelier(bm, pf, 19.8, 3.2, 3.86, 17, 18, radius=0.44, arms=6)
-
-    # E) GABINET ZACHODNI (Beamed white timber ceiling, u=10.3..16.5, v=0.4..6.2 — page_43 photo 68-69!)
-    for bu in [11.0 + i * 0.95 for i in range(6)]:
-        add_box_uv(bm, pf, bu - 0.10, 0.55, 3.68, bu + 0.10, 6.02, 3.92, 1, 1.5)
-    add_box_uv(bm, pf, 10.50, 5.96, z_g, 16.35, 6.04, z_g + 2.20, 7, 1.6)
-    add_chandelier(bm, pf, 13.4, 3.3, 3.85, 17, 18, radius=0.38, arms=5)
-
-    # F) SALA HISTORYCZNA (First Floor u=14.4..26.8, v=0.3..6.2 + South Erker — 4_sala_hostoryczna_03 & page_45 photo 80-81!)
-    # REAL Neo-Rococo Stucco Ceiling framed by dark oak coffered beams!
-    add_quad_fit(bm, pf, (14.6, 0.55, 7.64), (14.6, 6.02, 7.64), (26.6, 6.02, 7.64), (26.6, 0.55, 7.64), 29)
-    for bu in [15.4 + i * 2.1 for i in range(6)]:
-        add_box_uv(bm, pf, bu - 0.12, 0.52, 7.42, bu + 0.12, 6.06, 7.66, 7, 1.5)
-    # Dark oak wainscoting (1.28m high) + REAL 15 POLISH MONARCH PORTRAITS GALLERY in carved oak wall frame!
-    add_box_uv(bm, pf, 14.55, 5.96, z_f1, 19.55, 6.04, z_f1 + 1.28, 7, 1.6)
-    add_box_uv(bm, pf, 21.65, 5.96, z_f1, 26.65, 6.04, z_f1 + 1.28, 7, 1.6)
-    # Left & Right large perspective-rectified portrait gallery boards (15 real Polish Kings from 4_sala_hostoryczna_03!)
-    for pu0, pu1 in [(14.95, 19.25), (22.05, 26.35)]:
-        add_box_uv(bm, pf, pu0 - 0.08, 5.94, z_f1 + 1.38, pu1 + 0.08, 6.03, z_f1 + 3.22, 7, 1.0)
-        add_quad_fit(bm, pf, (pu0, 5.92, z_f1 + 1.45), (pu1, 5.92, z_f1 + 1.45),
-                     (pu1, 5.92, z_f1 + 3.15), (pu0, 5.92, z_f1 + 3.15), 24)
-    # REAL Marbled Baroque Pseudo-Fireplace (page_45 photo 81!) on East wall of Sala Historyczna!
-    add_box_uv(bm, pf, 25.95, 2.05, z_f1, 26.65, 3.85, z_f1 + 1.58, 4, 1.2)
-    add_quad_fit(bm, pf, (25.93, 2.10, z_f1 + 0.02), (25.93, 3.80, z_f1 + 0.02),
-                 (25.93, 3.80, z_f1 + 1.54), (25.93, 2.10, z_f1 + 1.54), 32)
-    add_box_uv(bm, pf, 25.85, 1.98, z_f1 + 1.58, 26.68, 3.92, z_f1 + 1.72, 4, 1.0)
-    # 3 Multi-arm brass chandeliers + seminar tables & wooden chairs!
-    for chu in (17.0, 20.6, 24.2):
-        add_chandelier(bm, pf, chu, 3.3, 7.64, 17, 18, radius=0.48, arms=6)
-    for row_v in (2.0, 3.9):
-        for tu in (16.8, 19.8, 22.8):
-            add_box_uv(bm, pf, tu - 0.85, row_v - 0.38, z_f1 + 0.74, tu + 0.85, row_v + 0.38, z_f1 + 0.80, 7, 1.2)
-            for lx in (tu - 0.78, tu + 0.78):
-                for ly in (row_v - 0.32, row_v + 0.32):
-                    add_box_uv(bm, pf, lx - 0.03, ly - 0.03, z_f1, lx + 0.03, ly + 0.03, z_f1 + 0.74, 7, 1.0)
-
-    # G) REAL ROCOCO STUCCO CEILINGS in all remaining stucco rooms per page_23 & page_25!
-    stucco_rooms = ["palac_g_salon_wsch", "palac_g_s05", "palac_g_sekretariat", "palac_g_biblioteka",
-                    "palac_f1_s16", "palac_f1_s24", "palac_f1_nauczycielski"]
+    # 5. BASE CEILINGS (skipping specialist-owned ceilings: BIBL, HIST, DELFT, KOMINK, HALL-0, SCHODY-G)
+    specialist_ceiling_codes = {"BIBL", "HIST", "DELFT", "KOMINK", "HALL-0", "SCHODY-G", "SCHODY-G1"}
     for r in graph["rooms"]:
-        if r["id"] in stucco_rooms and "local_uv_box" in r:
-            u0, v0, u1, v1 = r["local_uv_box"]
-            zc = 3.88 if r["floor"] == 0 else 7.64
-            add_quad_fit(bm, pf, (u0 + 0.25, v0 + 0.25, zc), (u0 + 0.25, v1 - 0.25, zc),
-                         (u1 - 0.25, v1 - 0.25, zc), (u1 - 0.25, v0 + 0.25, zc), 29)
-
-    # H) REAL 3D CURVED GROIN / CROSS VAULTS in EVERY vaulted room per page_23!
-    for r in graph["rooms"]:
-        if r["building"] != "palac" or r.get("ceiling_type") != "cross_vault" or "local_uv_box" not in r:
+        if r["building"] != "palac" or r["floor"] > 1 or "local_uv_box" not in r:
+            continue
+        if r["code"] in specialist_ceiling_codes:
             continue
         u0, v0, u1, v1 = r["local_uv_box"]
         zf = z_g if r["floor"] == 0 else z_f1
-        add_cross_vault(bm, pf, u0 + 0.18, v0 + 0.18, u1 - 0.18, v1 - 0.18, zf + 2.55, zf + 3.55, 1, segs=6)
+        zc = z_ceil_0 if r["floor"] == 0 else z_ceil_1
+        ct = r["ceiling_type"]
+        if ct == "cross_vault":
+            if r["code"] == "SKLEP-W":
+                add_cross_vault(bm, pf, u0 + 0.12, v0 + 0.12, u1 - 0.12, v1 - 0.12, zf + 2.15, zc - 0.03, 1, segs=6, nx=1, ny=2)
+            else:
+                add_cross_vault(bm, pf, u0 + 0.12, v0 + 0.12, u1 - 0.12, v1 - 0.12, zf + 2.15, zc - 0.03, 1, segs=6)
+        elif ct == "vault_arches":
+            for va in (v0 + 0.18, v1 - 0.28):
+                add_box_uv(bm, pf, u0 + 0.15, va, zc - 0.36, u1 - 0.15, va + 0.14, zc - 0.02, 1, 1.5)
+        elif ct == "ribbed_panels":
+            for ix in range(3):
+                va = v0 + 0.20 + ix * ((v1 - v0 - 0.40) / 3.0)
+                vb = v0 + 0.20 + (ix + 1) * ((v1 - v0 - 0.40) / 3.0)
+                add_box_uv(bm, pf, u0 + 0.18, va - 0.06, zc - 0.10, u1 - 0.18, va + 0.06, zc - 0.01, 1, 1.5)
+                add_box_uv(bm, pf, u0 + 0.18, vb - 0.06, zc - 0.10, u1 - 0.18, vb + 0.06, zc - 0.01, 1, 1.5)
+            add_box_uv(bm, pf, u0 + 0.18, v0 + 0.20, zc - 0.08, u0 + 0.30, v1 - 0.20, zc - 0.01, 1, 1.5)
+            add_box_uv(bm, pf, u1 - 0.30, v0 + 0.20, zc - 0.08, u1 - 0.18, v1 - 0.20, zc - 0.01, 1, 1.5)
+        elif ct == "stucco":
+            add_quad_fit(bm, pf, (u0 + 0.22, v0 + 0.22, zc - 0.02), (u0 + 0.22, v1 - 0.22, zc - 0.02),
+                         (u1 - 0.22, v1 - 0.22, zc - 0.02), (u1 - 0.22, v0 + 0.22, zc - 0.02), 29)
+        elif ct == "beams":
+            n_b = 5
+            for i in range(n_b):
+                bu = u0 + 0.45 + i * ((u1 - u0 - 0.90) / max(1, n_b - 1))
+                add_box_uv(bm, pf, bu - 0.10, v0 + 0.18, zc - 0.24, bu + 0.10, v1 - 0.18, zc - 0.01, 1, 1.5)
 
-    # 5. HIGH-DETAIL CLASSROOM, LAB, STAFF ROOM (TILED STOVES!), LIBRARY & TRIM FURNISHING!
-    def add_room_trim(u0, v0, u1, v1, zf):
-        """3D oak baseboards & ceiling crown moldings around room perimeter."""
-        # Baseboards (height 14cm, depth 4cm)
-        add_box_uv(bm, pf, u0 + 0.20, v0 + 0.18, zf, u1 - 0.20, v0 + 0.23, zf + 0.14, 7, 1.5)
-        add_box_uv(bm, pf, u0 + 0.20, v1 - 0.23, zf, u1 - 0.20, v1 - 0.18, zf + 0.14, 7, 1.5)
-        # Crown molding
-        zc = zf + 3.46
-        add_box_uv(bm, pf, u0 + 0.20, v0 + 0.18, zc, u1 - 0.20, v0 + 0.26, zc + 0.10, 1, 2.0)
-        add_box_uv(bm, pf, u0 + 0.20, v1 - 0.26, zc, u1 - 0.20, v1 - 0.18, zc + 0.10, 1, 2.0)
-
-    def furnish_classroom(u0, v0, u1, v1, zf, preset, lime_accent=False):
-        w, d = u1 - u0, v1 - v0
-        if w < 3.4 or d < 3.4:
-            return
-        add_room_trim(u0, v0, u1, v1, zf)
-        if lime_accent:
-            add_box_uv(bm, pf, u0 + 0.22, v0 + 0.20, zf + 0.14, u1 - 0.22, v0 + 0.26, zf + 3.42, 2, 2.0)
-        uc = 0.5 * (u0 + u1)
-        # Chalkboard with wooden frame & chalk tray + 75" Interactive Screen
-        add_box_uv(bm, pf, uc - 1.65, v0 + 0.24, zf + 1.02, uc + 0.25, v0 + 0.30, zf + 2.22, 14, 1.5)
-        add_box_uv(bm, pf, uc - 1.68, v0 + 0.28, zf + 0.98, uc + 0.28, v0 + 0.38, zf + 1.04, 13, 1.0)  # Chalk tray
-        add_box_uv(bm, pf, uc + 0.45, v0 + 0.24, zf + 1.08, uc + 1.75, v0 + 0.32, zf + 2.05, 15, 1.0)
-        # Real educational wall chart on side wall
-        add_quad_fit(bm, pf, (u0 + 0.26, v0 + 1.5, zf + 1.35), (u0 + 0.26, v0 + 3.4, zf + 1.35),
-                     (u0 + 0.26, v0 + 3.4, zf + 2.40), (u0 + 0.26, v0 + 1.5, zf + 2.40), 37)
-        # Ribbed cast-iron radiator under window wall
-        add_radiator(bm, pf, "u", v1 - 0.32, uc, zf, 23, length=1.25)
-        # Teacher desk
-        add_box_uv(bm, pf, u0 + 0.85, v0 + 1.05, zf + 0.74, u0 + 2.25, v0 + 1.80, zf + 0.80, 13, 1.2)
-        for lx in (u0 + 0.92, u0 + 2.18):
-            add_box_uv(bm, pf, lx - 0.04, v0 + 1.12, zf, lx + 0.04, v0 + 1.74, zf + 0.74, 19, 1.0)
-        # Student desks & 4-legged chairs
-        cols = 2 if w >= 5.2 else 1
-        rows = min(3, max(1, int((d - 2.6) / 1.50)))
-        for ci in range(cols):
-            dx = u0 + 0.95 + ci * ((w - 1.9) / max(1, cols)) + (0.55 if cols == 2 else (w - 3.0) * 0.5)
-            for ri in range(rows):
-                dy = v0 + 2.25 + ri * 1.42
-                if dx + 1.32 > u1 - 0.45 or dy + 0.95 > v1 - 0.45:
-                    continue
-                add_box_uv(bm, pf, dx, dy, zf + 0.73, dx + 1.28, dy + 0.60, zf + 0.77, 13, 1.2)
-                for lx in (dx + 0.06, dx + 1.22):
-                    add_box_uv(bm, pf, lx - 0.025, dy + 0.06, zf, lx + 0.025, dy + 0.54, zf + 0.73, 19, 1.0)
-                cmat = 20 if preset in ("classroom_computer", "classroom_language") else 22
-                for ox_c in (0.28, 0.94):
-                    add_box_uv(bm, pf, dx + ox_c - 0.18, dy + 0.66, zf + 0.43, dx + ox_c + 0.18, dy + 1.00, zf + 0.47, cmat, 1.0)
-                    add_box_uv(bm, pf, dx + ox_c - 0.18, dy + 0.96, zf + 0.47, dx + ox_c + 0.18, dy + 1.02, zf + 0.84, cmat, 1.0)
-                    for clx in (-0.15, 0.15):
-                        for cly in (0.69, 0.97):
-                            add_box_uv(bm, pf, dx + ox_c + clx - 0.015, dy + cly - 0.015, zf, dx + ox_c + clx + 0.015, dy + cly + 0.015, zf + 0.43, 19, 1.0)
-                if preset in ("classroom_computer", "classroom_language"):
-                    for ox_m in (0.30, 0.94):
-                        add_box_uv(bm, pf, dx + ox_m - 0.21, dy + 0.12, zf + 0.77, dx + ox_m + 0.21, dy + 0.18, zf + 1.12, 15, 1.0)
-        if preset == "classroom_chemistry":
-            add_box_uv(bm, pf, u1 - 1.3, v0 + 0.8, zf, u1 - 0.3, v0 + 2.6, zf + 0.90, 1, 1.5)
-            add_box_uv(bm, pf, u1 - 1.25, v0 + 0.85, zf + 0.90, u1 - 0.32, v0 + 2.55, zf + 2.25, 23, 1.2)
-        elif preset == "classroom_vet":
-            add_box_uv(bm, pf, u1 - 1.2, v0 + 1.0, zf, u1 - 0.35, v0 + 3.2, zf + 0.92, 23, 1.2)
-            add_box_uv(bm, pf, u1 - 1.1, v0 + 1.4, zf + 0.92, u1 - 0.5, v0 + 2.6, zf + 1.38, 28, 1.0)
-        add_chandelier(bm, pf, uc, v0 + d * 0.5, zf + 3.52, 17, 18, radius=0.40, arms=5)
-
-    for r in graph["rooms"]:
-        if r["building"] != "palac" or "local_uv_box" not in r or r["floor"] > 1:
-            continue
-        u0, v0, u1, v1 = r["local_uv_box"]
-        zf = z_g if r["floor"] == 0 else z_f1
-        preset = r["furniture_preset"]
-        if preset.startswith("classroom_"):
-            furnish_classroom(u0, v0, u1, v1, zf, preset, lime_accent=(r["wall_style"] == "plaster_lime"))
-        elif preset == "library":
-            add_room_trim(u0, v0, u1, v1, zf)
-            for bi, bu in enumerate([u0 + 1.0, u0 + 3.0, u0 + 5.0, u0 + 7.0, u0 + 9.0]):
-                if bu + 1.4 < u1 - 0.3:
-                    add_box_uv(bm, pf, bu, v0 + 0.28, zf, bu + 1.35, v0 + 0.72, zf + 2.40, 7, 1.2)
-                    for sz in (0.38, 0.84, 1.30, 1.76):
-                        add_box_uv(bm, pf, bu + 0.08, v0 + 0.32, zf + sz, bu + 1.27, v0 + 0.68, zf + sz + 0.28, 25 + ((bi + int(sz * 3)) % 3), 1.0)
-            add_box_uv(bm, pf, u0 + 3.0, v0 + 2.6, zf + 0.74, u0 + 7.5, v0 + 4.0, zf + 0.82, 13, 1.2)
-            for chu in (u0 + 3.2, u0 + 7.6):
-                add_chandelier(bm, pf, chu, v0 + 3.2, zf + 3.52, 17, 18, radius=0.42, arms=6)
-        elif preset == "staff_room_stoves":
-            # Pokój Nauczycielski (page_47 photo 90-91!): Stucco ceiling + TWO sculpted ceramic tiled stoves + conference table with legs!
-            add_room_trim(u0, v0, u1, v1, zf)
-            add_tiled_stove(bm, pf, u0 + 1.1, v0 + 1.1, zf, 36, 17, 19)
-            add_tiled_stove(bm, pf, u1 - 1.1, v0 + 1.1, zf, 36, 17, 19)
-            uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-            add_box_uv(bm, pf, uc - 2.6, vc - 0.9, zf + 0.74, uc + 2.6, vc + 0.9, zf + 0.81, 8, 1.2)
-            for lx in (uc - 2.45, uc, uc + 2.45):
-                for ly in (vc - 0.78, vc + 0.78):
-                    add_box_uv(bm, pf, lx - 0.05, ly - 0.05, zf, lx + 0.05, ly + 0.05, zf + 0.74, 7, 1.0)
-            for chu in (uc - 2.2, uc + 2.2):
-                add_chandelier(bm, pf, chu, vc, zf + 3.50, 17, 18, radius=0.44, arms=6)
-        elif preset in ("corridor_school", "grand_hall_f1"):
-            add_room_trim(u0, v0, u1, v1, zf)
-            uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-            span = max(u1 - u0, v1 - v0)
-            n_l = max(2, int(span / 5.2))
-            for li in range(n_l):
-                t = (li + 0.5) / n_l
-                lu = u0 + (u1 - u0) * t if (u1 - u0) >= (v1 - v0) else uc
-                lv = vc if (u1 - u0) >= (v1 - v0) else v0 + (v1 - v0) * t
-                add_chandelier(bm, pf, lu, lv, zf + 3.52, 17, 18, radius=0.40, arms=6)
-            add_box_uv(bm, pf, u0 + 0.25, v0 + 0.45, zf + 1.10, u0 + 0.45, v0 + 1.05, zf + 1.75, 21, 1.0)
-        elif preset == "office_secretariat":
-            add_room_trim(u0, v0, u1, v1, zf)
-            uc, vc = 0.5 * (u0 + u1), 0.5 * (v0 + v1)
-            add_box_uv(bm, pf, uc - 1.4, vc - 0.75, zf + 0.74, uc + 1.4, vc + 0.75, zf + 0.80, 8, 1.2)
-            add_chandelier(bm, pf, uc, vc, zf + 3.50, 17, 18, radius=0.38, arms=5)
-        elif preset == "restroom":
-            for sx in (u0 + 1.2, u0 + 2.6, u0 + 4.0):
-                add_box_uv(bm, pf, sx, v1 - 1.6, zf + 0.15, sx + 0.08, v1 - 0.15, zf + 2.15, 1, 1.0)
-                add_box_uv(bm, pf, sx - 0.6, v0 + 0.25, zf + 0.80, sx - 0.1, v0 + 0.65, zf + 0.90, 1, 1.0)
+    # 6. DELEGATE SPECIALIST INTERIOR ROOM GROUPS TO scripts/palace_modules/int_*.py
+    helpers = build_helpers_dict()
+    from palace_modules import int_staircase_hall, int_delft_fireplace, int_library_history, int_teachers_classrooms
+    for mod_name, mod in [
+        ("int_staircase_hall", int_staircase_hall),
+        ("int_delft_fireplace", int_delft_fireplace),
+        ("int_library_history", int_library_history),
+        ("int_teachers_classrooms", int_teachers_classrooms),
+    ]:
+        f_before = len(bm.faces)
+        mod.build_rooms(bm, pf, plans, graph, mat_idx, helpers)
+        print(f"  [INT MODULE] {mod_name:24s} -> +{len(bm.faces) - f_before:,} faces")
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
     mesh = bpy.data.meshes.new("Palace_Interiors_1to1")
@@ -1370,8 +1582,66 @@ def build_palace_interiors(pf: PalaceFrame, graph: dict, mats: dict, col):
     for m in mat_list:
         obj.data.materials.append(m)
     col.objects.link(obj)
-    print(f"  [BLENDER] Built High-Detail 1:200 Palace_Interiors_1to1 ({len(mesh.polygons):,} faces, {len(doors_meta)} interactive doors)")
+    print(f"  [BLENDER] Built V4 Palace_Interiors_1to1 ({len(mesh.polygons):,} faces, {len(doors_meta)} interactive doors)")
     return obj, doors_meta
+
+
+def build_first_floor_slabs(plans: dict[int, dict]):
+    """Build F1 floor slab (z=3.25..3.50) with 4 stair cutouts and F1 ceiling slab (z=6.90..7.12) with SCHODY-G1 cutout."""
+    levels = plans[0]["levels_z"]
+    z_ceil_0 = float(levels["z_ceiling_0"]["value"])  # 3.25
+    z_f1 = float(levels["z_floor_1"]["value"])        # 3.50
+    z_ceil_1 = float(levels["z_ceiling_1"]["value"])  # 6.90
+    z_eave = float(levels["z_eave"]["value"])         # 7.12
+
+    # Full palace F1 interior envelope polygon (covering central corps, west wing, east wing, turret, erker, west bay, tower)
+    palace_f1_outline = [
+        [0.10, 7.45],
+        [4.70, 7.45],
+        [4.70, 0.35],
+        [18.10, 0.35],
+        [18.10, -1.55],
+        [21.95, -1.55],
+        [21.95, 0.35],
+        [40.40, 0.35],
+        [40.40, 0.15],
+        [51.45, 0.15],
+        [51.45, 35.00],
+        [40.40, 35.00],
+        [40.40, 12.10],
+        [23.30, 12.10],
+        [23.30, 14.05],
+        [21.90, 15.75],
+        [19.35, 15.75],
+        [17.85, 14.05],
+        [17.85, 12.10],
+        [10.45, 12.10],
+        [10.45, 24.10],
+        [11.75, 24.55],
+        [11.75, 27.15],
+        [10.45, 27.60],
+        [10.45, 34.80],
+        [0.10, 34.80],
+    ]
+
+    schody_g1_poly = next(r["polygon_uv"] for r in plans[1]["rooms"] if r["code"] == "SCHODY-G1")
+    schody_e1_hole = [[43.35, 22.35], [46.30, 22.35], [46.30, 24.75], [43.35, 24.75]]
+    schody_w1_hole = [[5.10, 25.60], [7.70, 25.60], [7.70, 28.25], [5.10, 28.25]]
+    kl_s1_hole = [[33.32, 2.45], [34.97, 2.45], [34.97, 4.68], [33.32, 4.68]]
+
+    slab_f1_bm = extrude_poly_2d_local(
+        palace_f1_outline,
+        [schody_g1_poly, schody_e1_hole, schody_w1_hole, kl_s1_hole],
+        z_ceil_0,
+        z_f1,
+    )
+    ceil_f1_bm = extrude_poly_2d_local(
+        palace_f1_outline,
+        [schody_g1_poly],
+        z_ceil_1,
+        z_eave,
+    )
+    return slab_f1_bm, ceil_f1_bm
 
 
 def export_glb(filepath: Path):
@@ -1391,24 +1661,36 @@ def export_glb(filepath: Path):
 
 def main():
     graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
+    plans = {
+        0: json.loads((PLANS_DIR / "palace_ground_corrected.json").read_text(encoding="utf-8")),
+        1: json.loads((PLANS_DIR / "palace_first_corrected.json").read_text(encoding="utf-8")),
+    }
     pf = PalaceFrame(graph["palace_transform"])
 
     clear_scene()
+    ext_faces, int_faces = build_masonry_and_openings(pf, plans)
+    slab_f1_bm, ceil_f1_bm = build_first_floor_slabs(plans)
+
+    # Exterior Scene
+    clear_scene()
     mats = create_material_palette()
     col_ext = new_collection("Palace_Exterior")
-    build_palace_exterior(pf, mats, col_ext)
+    build_palace_exterior(pf, plans, ext_faces, mats, col_ext)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "02_palace_exterior.blend"))
     export_glb(MODELS_OUT / "palace_exterior.glb")
 
+    # Interior Scene
     clear_scene()
     mats = create_material_palette()
     col_int = new_collection("Palace_Interiors")
-    _, doors_meta = build_palace_interiors(pf, graph, mats, col_int)
+    _, doors_meta = build_palace_interiors(pf, plans, graph, int_faces, slab_f1_bm, ceil_f1_bm, mats, col_int)
+    slab_f1_bm.free()
+    ceil_f1_bm.free()
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "03_palace_interiors.blend"))
     export_glb(MODELS_OUT / "palace_interiors.glb")
 
     (MODELS_OUT / "palace_doors.json").write_text(json.dumps(doors_meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("[DONE] Phase 4A v2 Palace 1:1 exterior & interiors complete!")
+    print("[DONE] Phase 4A V4 Palace 1:1 exterior & interiors complete!")
 
 
 if __name__ == "__main__":
