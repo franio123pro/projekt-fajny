@@ -586,9 +586,8 @@ def _build_staircase_bay(bm, pf, plans, mat_idx, helpers, z_f1, z_eave):
     _add_poly_band(bm, pf, bay_poly_full, z_f1 - 0.18, z_f1 - 0.02, -0.02, 0.09, m_sand, uv_tile=1.5)
     _add_poly_beveled_cap(bm, pf, bay_poly_full, z_f1 - 0.02, z_f1 + 0.06, -0.02, 0.12, 0.04, m_sand, uv_tile=1.5)
 
-    # 4. Tall Arched 3-Light Traceried Staircase Window (F1-045: u=20.59, v=15.93, w=1.84, z=3.70..6.50)
-    # Check exact opening from plans[1] if present
-    win_u, win_v, win_w, win_z0, win_z1 = 20.59, 15.93, 1.84, 3.70, 6.50
+    # 4. Tall Arched 3-Light Traceried Staircase Window (F1-045: u=20.59, v=15.93, w=1.84)
+    win_u, win_v, win_w, win_z0, win_z1 = 20.59, 15.93, 1.84, z_f1 + 0.18, z_eave - 0.30
     for o in plans[1]["openings"]:
         if o["id"] == "F1-045":
             win_u = o["center_uv"][0]

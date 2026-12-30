@@ -48,6 +48,10 @@ export class HudManager {
     this.roomPositions = graph.rooms.map((r) => blenderToThree(...r.world_spawn));
     this.listEl = document.getElementById("rooms-list")!;
     this.searchInput = document.getElementById("room-search") as HTMLInputElement;
+    const titleEl = document.getElementById("map-title");
+    if (titleEl) {
+      titleEl.textContent = `Mapa Kampusu, Rzuty 1:200 i Spis Sal (${graph.rooms.length} stref)`;
+    }
 
     this.preloadMapImages();
     this.bindUI();
@@ -145,28 +149,36 @@ export class HudManager {
     const q = this.searchInput.value.trim().toLowerCase();
     const filtered = this.graph.rooms.filter((r) => {
       if (this.activeFilter === "palac_0" && !(r.building === "palac" && r.floor === 0)) return false;
-      if (this.activeFilter === "palac_1" && !(r.building === "palac" && r.floor >= 1)) return false;
+      if (this.activeFilter === "palac_1" && !(r.building === "palac" && r.floor === 1)) return false;
+      if (this.activeFilter === "palac_2" && !(r.building === "palac" && r.floor >= 2)) return false;
       if (this.activeFilter === "willa" && r.building !== "willa") return false;
       if (this.activeFilter === "campus" && !["sala_gimnastyczna", "stajnia", "internat", "oficyna_gz", "oficyna_ckm"].includes(r.building)) return false;
       if (this.activeFilter === "exterior" && r.building !== "exterior") return false;
       if (q) {
-        const hay = `${r.code} ${r.name} ${r.building} ${r.subjects.join(" ")}`.toLowerCase();
+        const hay = `${r.code} ${r.display_code || ""} ${r.name} ${r.building} ${r.confidence || ""} ${r.subjects.join(" ")}`.toLowerCase();
         return hay.includes(q);
       }
       return true;
     });
 
     this.listEl.innerHTML = "";
+    const confIcon: Record<string, string> = {
+      potwierdzone: "🟢",
+      prawdopodobne: "🟡",
+      nieustalone: "⚪",
+      sprzeczne: "🔴",
+    };
     for (const r of filtered) {
       const div = document.createElement("div");
       div.className = "room-item";
+      const badge = confIcon[r.confidence || r.verification] || "⚪";
       const subText = r.subjects.length > 0 ? r.subjects.slice(0, 3).join(" • ") : this.formatBuildingFloor(r);
       div.innerHTML = `
         <div>
-          <div class="room-item-title">${r.name}</div>
+          <div class="room-item-title">${badge} ${r.name}</div>
           <div class="room-item-sub">${subText}</div>
         </div>
-        <span class="room-item-tag">${r.code}</span>
+        <span class="room-item-tag">${r.display_code || r.code}</span>
       `;
       div.addEventListener("click", () => {
         this.onTeleport(r);
@@ -187,7 +199,16 @@ export class HudManager {
       oficyna_ckm: "Oficyna — CKM",
       exterior: "Teren Kampusu 2025/2026",
     };
-    const fl = r.building === "exterior" ? "Zewnątrz" : (r.floor === 0 ? "Parter" : (r.floor === 4 ? "Wieża +28m" : `Piętro ${r.floor}`));
+    const fl =
+      r.building === "exterior"
+        ? "Zewnątrz"
+        : r.floor === 0
+          ? "Parter"
+          : r.floor === 2
+            ? "Poddasze (II p.)"
+            : r.floor === 4
+              ? "Wieża +27,7m"
+              : `Piętro ${r.floor}`;
     return `${bNames[r.building] || r.building} • ${fl}`;
   }
 
@@ -211,17 +232,20 @@ export class HudManager {
 
     if (nearest && nearest.id !== this.lastRoomId) {
       this.lastRoomId = nearest.id;
-      this.locCode.textContent = nearest.code;
+      this.locCode.textContent = nearest.display_code || nearest.code;
       this.locName.textContent = nearest.name;
       this.locMeta.textContent = this.formatBuildingFloor(nearest);
       const badgeMap: Record<string, string> = {
-        photo_video_verified: "Zweryfikowano: Foto/Wideo + 1:200",
-        blueprint_1_200: "Biała Karta 1:200",
-        timetable_mapped: "Plan lekcji + 1:200",
-        lidar_verified: "LiDAR GUGiK 1:1",
+        potwierdzone: "🟢 Potwierdzone",
+        prawdopodobne: "🟡 Prawdopodobne",
+        nieustalone: "⚪ Nieustalone (przybliżenie)",
+        sprzeczne: "🔴 Sprzeczne z planem V4",
       };
-      this.locBadge.textContent = badgeMap[nearest.verification] || nearest.verification;
-      this.locSubjects.textContent = nearest.subjects.length > 0 ? `Zajęcia: ${nearest.subjects.slice(0, 4).join(", ")}` : "";
+      const confKey = nearest.confidence || nearest.verification;
+      this.locBadge.textContent = badgeMap[confKey] || confKey;
+      const srcLine = nearest.source ? `Źródło: ${nearest.source}` : "";
+      const subjLine = nearest.subjects.length > 0 ? `Zajęcia: ${nearest.subjects.slice(0, 4).join(", ")}` : "";
+      this.locSubjects.textContent = [subjLine, srcLine].filter(Boolean).join(" • ");
     }
 
     if (this.isMapOpen) {

@@ -283,11 +283,17 @@ def _add_snow_guard_run(bm, pf, axis, coord_on_slope, z_on_slope, s0, s1, outwar
 # Main & Wing Slate Roofs (with Hip, Valleys, Soffits, Gutters & Snow Guards)
 # ---------------------------------------------------------------------------
 
-def _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_wing, mat_idx, helpers):
+def _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_west, z_ridge_east, mat_idx, helpers):
+    """Build authentic Krzyżowice broken-pitch (połacie łamane: 34° lower / ~47° upper, break 1.8m from eave)
+    slate roofs calibrated to USTALENIA.md §3 LiDAR (eave 6.45 m, main & east ridge 12.85 m, west ridge 12.15 m)."""
     mat_slate = mat_idx["roof_slate"]
     mat_plaster = mat_idx["plaster_cream"]
     mat_zinc = mat_idx["zinc_gutter"]
     mat_iron = mat_idx["wrought_iron"]
+
+    d_brk = 1.80
+    dz_brk = d_brk * math.tan(math.radians(34.0))  # 1.214 m
+    z_brk = z_eave + dz_brk                        # 7.664 m
 
     # 1. MAIN CORPS ROOF: u = 9.80..40.80, v = 0.08..12.22, ridge along u at vm = 6.15
     mu0, mu1 = 9.80, 40.80
@@ -296,11 +302,18 @@ def _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_wing, mat_idx, help
     mua, mub = mu0 - m_ov, mu1 + m_ov
     mva, mvb = mv0 - m_ov, mv1 + m_ov
     mvm = 0.5 * (mv0 + mv1)  # 6.15
+    mv_bs = mva + d_brk
+    mv_bn = mvb - d_brk
 
-    # South slope (garden) & North slope (courtyard)
+    # South broken slope (lower 34° apron + upper ~47° pitch)
     _add_roof_quad_metric(bm, pf, (mua, mva, z_eave), (mub, mva, z_eave),
+                          (mub, mv_bs, z_brk), (mua, mv_bs, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (mua, mv_bs, z_brk), (mub, mv_bs, z_brk),
                           (mub, mvm, z_ridge_main), (mua, mvm, z_ridge_main), mat_slate, uv_tile=2.0)
+    # North broken slope (lower 34° apron + upper ~47° pitch)
     _add_roof_quad_metric(bm, pf, (mub, mvb, z_eave), (mua, mvb, z_eave),
+                          (mua, mv_bn, z_brk), (mub, mv_bn, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (mub, mv_bn, z_brk), (mua, mv_bn, z_brk),
                           (mua, mvm, z_ridge_main), (mub, mvm, z_ridge_main), mat_slate, uv_tile=2.0)
     # End gable triangles (closed cleanly behind wings/tower)
     _add_roof_tri_metric(bm, pf, (mua, mvb, z_eave), (mua, mva, z_eave), (mua, mvm, z_ridge_main), mat_plaster, 3.0)
@@ -313,8 +326,7 @@ def _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_wing, mat_idx, help
     _add_eaves_gutter_and_soffit(bm, pf, "u", mvb, mv1, 10.55, 17.65, z_eave, 1.0, mat_zinc, mat_plaster, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "u", mvb, mv1, 23.45, 40.30, z_eave, 1.0, mat_zinc, mat_plaster, helpers)
 
-    # 2. WEST WING ROOF: u = 0.0..10.55, v = 7.28..34.93, ridge along v at um = 5.275
-    # Authentic hipped south end near the tower (v=6.88 sloping up to ridge at v=12.40, matching 122255.jpg!)
+    # 2. WEST WING ROOF: u = 0.0..10.55, v = 7.28..34.93, ridge along v at um = 5.275 (z_ridge_west = 12.15 m)
     wu0, wu1 = 0.0, 10.55
     wv0, wv1 = 7.28, 34.93
     w_ov = 0.40
@@ -322,76 +334,83 @@ def _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_wing, mat_idx, help
     wva, wvb = wv0 - w_ov, wv1 + w_ov
     wum = 0.5 * (wu0 + wu1)  # 5.275
     wv_hip = 12.40
+    wu_bw = wua + d_brk
+    wu_be = wub - d_brk
+    wv_bs = wva + d_brk
 
-    # West outer slope (quad from hip to north volute gable)
+    # West outer broken slope (lower 34° apron + upper ~49° pitch)
     _add_roof_quad_metric(bm, pf, (wua, wvb, z_eave), (wua, wva, z_eave),
-                          (wum, wv_hip, z_ridge_wing), (wum, wvb, z_ridge_wing), mat_slate, uv_tile=2.0)
-    # East courtyard slope
+                          (wu_bw, wv_bs, z_brk), (wu_bw, wvb, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (wu_bw, wvb, z_brk), (wu_bw, wv_bs, z_brk),
+                          (wum, wv_hip, z_ridge_west), (wum, wvb, z_ridge_west), mat_slate, uv_tile=2.0)
+    # East courtyard broken slope
     _add_roof_quad_metric(bm, pf, (wub, wva, z_eave), (wub, wvb, z_eave),
-                          (wum, wvb, z_ridge_wing), (wum, wv_hip, z_ridge_wing), mat_slate, uv_tile=2.0)
-    # South hipped slate triangle facing tower
-    _add_roof_tri_metric(bm, pf, (wua, wva, z_eave), (wub, wva, z_eave), (wum, wv_hip, z_ridge_wing), mat_slate, uv_tile=2.0)
-    # North gable triangle backing the volute gable
-    _add_roof_tri_metric(bm, pf, (wub, wvb, z_eave), (wua, wvb, z_eave), (wum, wvb, z_ridge_wing), mat_plaster, 3.0)
+                          (wu_be, wvb, z_brk), (wu_be, wv_bs, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (wu_be, wv_bs, z_brk), (wu_be, wvb, z_brk),
+                          (wum, wvb, z_ridge_west), (wum, wv_hip, z_ridge_west), mat_slate, uv_tile=2.0)
+    # South hipped slate (lower apron + upper triangle)
+    _add_roof_quad_metric(bm, pf, (wua, wva, z_eave), (wub, wva, z_eave),
+                          (wu_be, wv_bs, z_brk), (wu_bw, wv_bs, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_tri_metric(bm, pf, (wu_bw, wv_bs, z_brk), (wu_be, wv_bs, z_brk), (wum, wv_hip, z_ridge_west), mat_slate, uv_tile=2.0)
 
-    _add_ridge_tiles(bm, pf, "v", wum, wv_hip, wvb, z_ridge_wing, mat_zinc, helpers)
+    _add_ridge_tiles(bm, pf, "v", wum, wv_hip, wvb, z_ridge_west, mat_zinc, helpers)
     # Zinc hip flashings along the two south hip ridges of the West wing
-    _add_sloped_beam(bm, pf, (wua, wva, z_eave + 0.04), (wum, wv_hip, z_ridge_wing + 0.06), 0.11, 0.06, mat_zinc, 1.5)
-    _add_sloped_beam(bm, pf, (wub, wva, z_eave + 0.04), (wum, wv_hip, z_ridge_wing + 0.06), 0.11, 0.06, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (wua, wva, z_eave + 0.04), (wu_bw, wv_bs, z_brk + 0.04), 0.11, 0.06, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (wu_bw, wv_bs, z_brk + 0.04), (wum, wv_hip, z_ridge_west + 0.06), 0.11, 0.06, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (wub, wva, z_eave + 0.04), (wu_be, wv_bs, z_brk + 0.04), 0.11, 0.06, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (wu_be, wv_bs, z_brk + 0.04), (wum, wv_hip, z_ridge_west + 0.06), 0.11, 0.06, mat_zinc, 1.5)
     # Eaves gutters & soffits on West wing (skip West courtyard bay at v=23.3..28.2 on East side)
     _add_eaves_gutter_and_soffit(bm, pf, "v", wua, wu0, wva, wvb, z_eave, -1.0, mat_zinc, mat_plaster, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "v", wub, wu1, 12.22, 23.35, z_eave, 1.0, mat_zinc, mat_plaster, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "v", wub, wu1, 28.15, wvb, z_eave, 1.0, mat_zinc, mat_plaster, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "u", wva, wv0, wua, wub, z_eave, -1.0, mat_zinc, mat_plaster, helpers)
 
-    # 3. EAST WING ROOF: u = 40.25..51.62, v = 0.05..35.15, ridge along v at um = 45.935
+    # 3. EAST WING ROOF: u = 40.25..51.62, v = 0.05..35.15, ridge along v at um = 45.935 (z_ridge_east = 12.85 m)
     eu0, eu1 = 40.25, 51.62
     ev0, ev1 = 0.05, 35.15
     e_ov = 0.40
     eua, eub = eu0 - e_ov, eu1 + e_ov
     eva, evb = ev0 - e_ov, ev1 + e_ov
     eum = 0.5 * (eu0 + eu1)  # 45.935
+    eu_bw = eua + d_brk
+    eu_be = eub - d_brk
 
     _add_roof_quad_metric(bm, pf, (eua, evb, z_eave), (eua, eva, z_eave),
-                          (eum, eva, z_ridge_wing), (eum, evb, z_ridge_wing), mat_slate, uv_tile=2.0)
+                          (eu_bw, eva, z_brk), (eu_bw, evb, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (eu_bw, evb, z_brk), (eu_bw, eva, z_brk),
+                          (eum, eva, z_ridge_east), (eum, evb, z_ridge_east), mat_slate, uv_tile=2.0)
     _add_roof_quad_metric(bm, pf, (eub, eva, z_eave), (eub, evb, z_eave),
-                          (eum, evb, z_ridge_wing), (eum, eva, z_ridge_wing), mat_slate, uv_tile=2.0)
-    _add_roof_tri_metric(bm, pf, (eua, eva, z_eave), (eub, eva, z_eave), (eum, eva, z_ridge_wing), mat_plaster, 3.0)
-    _add_roof_tri_metric(bm, pf, (eub, evb, z_eave), (eua, evb, z_eave), (eum, evb, z_ridge_wing), mat_plaster, 3.0)
+                          (eu_be, evb, z_brk), (eu_be, eva, z_brk), mat_slate, uv_tile=2.0)
+    _add_roof_quad_metric(bm, pf, (eu_be, eva, z_brk), (eu_be, evb, z_brk),
+                          (eum, evb, z_ridge_east), (eum, eva, z_ridge_east), mat_slate, uv_tile=2.0)
+    _add_roof_tri_metric(bm, pf, (eua, eva, z_eave), (eub, eva, z_eave), (eum, eva, z_ridge_east), mat_plaster, 3.0)
+    _add_roof_tri_metric(bm, pf, (eub, evb, z_eave), (eua, evb, z_eave), (eum, evb, z_ridge_east), mat_plaster, 3.0)
 
-    _add_ridge_tiles(bm, pf, "v", eum, eva, evb, z_ridge_wing, mat_zinc, helpers)
+    _add_ridge_tiles(bm, pf, "v", eum, eva, evb, z_ridge_east, mat_zinc, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "v", eub, eu1, eva, evb, z_eave, 1.0, mat_zinc, mat_plaster, helpers)
     _add_eaves_gutter_and_soffit(bm, pf, "v", eua, eu0, 12.22, evb, z_eave, -1.0, mat_zinc, mat_plaster, helpers)
 
     # 4. ZINC VALLEY FLASHINGS (kosze dachowe) at Main <-> Wing roof intersections
-    # West wing <-> Main corps courtyard valley
-    _add_sloped_beam(bm, pf, (10.55, 12.40, z_eave + 0.18), (5.275, 12.40, z_ridge_wing + 0.04), 0.14, 0.05, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (10.55, 12.40, z_eave + 0.18), (5.275, 12.40, z_ridge_west + 0.04), 0.14, 0.05, mat_zinc, 1.5)
     _add_sloped_beam(bm, pf, (10.55, 12.40, z_eave + 0.18), (10.55, 6.15, z_ridge_main - 0.10), 0.14, 0.05, mat_zinc, 1.5)
-    # East wing <-> Main corps courtyard & garden valleys
-    _add_sloped_beam(bm, pf, (40.25, 12.40, z_eave + 0.18), (45.935, 6.15, z_ridge_wing + 0.04), 0.14, 0.05, mat_zinc, 1.5)
-    _add_sloped_beam(bm, pf, (40.25, -0.15, z_eave + 0.18), (45.935, 6.15, z_ridge_wing + 0.04), 0.14, 0.05, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (40.25, 12.40, z_eave + 0.18), (45.935, 6.15, z_ridge_east + 0.04), 0.14, 0.05, mat_zinc, 1.5)
+    _add_sloped_beam(bm, pf, (40.25, -0.15, z_eave + 0.18), (45.935, 6.15, z_ridge_east + 0.04), 0.14, 0.05, mat_zinc, 1.5)
 
-    # 5. SNOW-GUARD RAILS (płotki przeciwśniegowe) ~0.65m up-slope from eaves
-    # Main corps slope = (15.05 - 7.12) / 6.52 = 1.2163
-    m_slope = (z_ridge_main - z_eave) / (mvb - mvm)
+    # 5. SNOW-GUARD RAILS (płotki przeciwśniegowe) ~0.65m up-slope on the 34° lower apron
+    low_slope = math.tan(math.radians(34.0))
     sg_d = 0.65
-    # Main corps courtyard (N)
-    _add_snow_guard_run(bm, pf, "u", mvb - sg_d, z_eave + sg_d * m_slope, 11.2, 39.8, 1.0, mat_iron, helpers,
+    z_sg = z_eave + sg_d * low_slope
+    _add_snow_guard_run(bm, pf, "u", mvb - sg_d, z_sg, 11.2, 39.8, 1.0, mat_iron, helpers,
                         skip_intervals=[(17.4, 23.6), (26.5, 29.5), (34.1, 37.1)])
-    # Main corps garden (S)
-    _add_snow_guard_run(bm, pf, "u", mva + sg_d, z_eave + sg_d * m_slope, 10.6, 39.8, -1.0, mat_iron, helpers,
+    _add_snow_guard_run(bm, pf, "u", mva + sg_d, z_sg, 10.6, 39.8, -1.0, mat_iron, helpers,
                         skip_intervals=[(12.3, 15.3), (17.8, 22.1), (26.7, 29.7), (34.1, 37.1)])
-    # West wing slopes
-    w_slope = (z_ridge_wing - z_eave) / (wub - wum)
-    _add_snow_guard_run(bm, pf, "v", wub - sg_d, z_eave + sg_d * w_slope, 13.0, 34.4, 1.0, mat_iron, helpers,
+    _add_snow_guard_run(bm, pf, "v", wub - sg_d, z_sg, 13.0, 34.4, 1.0, mat_iron, helpers,
                         skip_intervals=[(16.0, 19.6), (23.2, 28.4)])
-    _add_snow_guard_run(bm, pf, "v", wua + sg_d, z_eave + sg_d * w_slope, 8.2, 34.4, -1.0, mat_iron, helpers,
+    _add_snow_guard_run(bm, pf, "v", wua + sg_d, z_sg, 8.2, 34.4, -1.0, mat_iron, helpers,
                         skip_intervals=[(15.0, 18.0), (25.0, 28.0)])
-    # East wing slopes
-    e_slope = (z_ridge_wing - z_eave) / (eub - eum)
-    _add_snow_guard_run(bm, pf, "v", eub - sg_d, z_eave + sg_d * e_slope, 0.8, 34.4, 1.0, mat_iron, helpers,
+    _add_snow_guard_run(bm, pf, "v", eub - sg_d, z_sg, 0.8, 34.4, 1.0, mat_iron, helpers,
                         skip_intervals=[(9.0, 12.0), (18.0, 21.0), (27.0, 30.0)])
-    _add_snow_guard_run(bm, pf, "v", eua + sg_d, z_eave + sg_d * e_slope, 13.0, 34.4, -1.0, mat_iron, helpers,
+    _add_snow_guard_run(bm, pf, "v", eua + sg_d, z_sg, 13.0, 34.4, -1.0, mat_iron, helpers,
                         skip_intervals=[(16.7, 20.3), (26.2, 29.8)])
 
 
@@ -934,78 +953,77 @@ def _add_detailed_corbelled_chimney(bm, pf, cu, cv, z_roof_intersect, z_top, ori
 # ---------------------------------------------------------------------------
 
 def build_segment(bm, pf, plans, mat_idx, helpers):
-    """Build complete Krzyżowice palace roofscape: slate roofs, valleys/hips,
-    zinc ridge tiles & gutters, snow guards, 3 Baroque volute wing gables,
-    ornate Baroque dormers, eyebrow dormers, and 7 corbelled brick chimneys."""
+    """Build complete Krzyżowice palace roofscape calibrated to USTALENIA.md §3 LiDAR:
+    broken-pitch (34°/47°) slate roofs, valleys/hips, zinc ridge tiles & gutters, snow guards,
+    3 Baroque volute wing gables, ornate Baroque dormers, eyebrow dormers, and 7 corbelled chimneys."""
     levels = plans[0]["levels_z"]
-    z_eave = float(levels["z_eave"]["value"])  # 7.12
-    z_ridge_main = 15.05
-    z_ridge_wing = 13.85
+    z_eave = float(levels["z_eave"]["value"])                                   # 6.45
+    z_ridge_main = float(levels["z_ridge"]["value"])                            # 12.85
+    z_ridge_west = float(levels.get("z_ridge_west", {"value": 12.15})["value"]) # 12.15
+    z_ridge_east = float(levels.get("z_ridge_east", {"value": 12.85})["value"]) # 12.85
 
-    # Exact roof slope rates (dz / d_horiz) for flush dormer/flashing placement
-    m_slope = (z_ridge_main - z_eave) / (12.67 - 6.15)   # 1.2163
-    w_slope = (z_ridge_wing - z_eave) / (10.95 - 5.275)  # 1.1859
-    e_slope = (z_ridge_wing - z_eave) / (52.02 - 45.935) # 1.1060
+    low_slope = math.tan(math.radians(34.0))
+    d_brk = 1.80
+    dz_brk = d_brk * low_slope
 
-    # 1. Main & Wing Slate Roofs + Hips + Valleys + Gutters + Soffits + Snow Guards
-    _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_wing, mat_idx, helpers)
+    def roof_z_at(dist_from_eave: float, half_span: float, z_ridge: float) -> float:
+        if dist_from_eave <= d_brk:
+            return z_eave + dist_from_eave * low_slope
+        rem_run = max(0.5, half_span - d_brk)
+        up_slope = (z_ridge - (z_eave + dz_brk)) / rem_run
+        return z_eave + dz_brk + (dist_from_eave - d_brk) * up_slope
 
-    # 2. Three Baroque Volute Wing Gables (West North, East North, East South)
-    _add_ornate_volute_gable(bm, pf, 5.28, 34.93, 10.55, z_eave, 6.73, 1.0, mat_idx, helpers)
-    _add_ornate_volute_gable(bm, pf, 45.94, 35.15, 11.37, z_eave, 6.73, 1.0, mat_idx, helpers)
-    _add_ornate_volute_gable(bm, pf, 45.94, 0.05, 11.37, z_eave, 6.73, -1.0, mat_idx, helpers)
+    # 1. Main & Wing Broken-Pitch Slate Roofs + Hips + Valleys + Gutters + Soffits + Snow Guards
+    _build_slate_roofs(bm, pf, z_eave, z_ridge_main, z_ridge_west, z_ridge_east, mat_idx, helpers)
+
+    # 2. Three Baroque Volute Wing Gables (West North 5.70m, East North & South 6.40m)
+    _add_ornate_volute_gable(bm, pf, 5.28, 34.93, 10.55, z_eave, z_ridge_west - z_eave, 1.0, mat_idx, helpers)
+    _add_ornate_volute_gable(bm, pf, 45.94, 35.15, 11.37, z_eave, z_ridge_east - z_eave, 1.0, mat_idx, helpers)
+    _add_ornate_volute_gable(bm, pf, 45.94, 0.05, 11.37, z_eave, z_ridge_east - z_eave, -1.0, mat_idx, helpers)
 
     # 3. Ornate Neo-Renaissance / Baroque Gabled Dormers (lukarny)
-    # Main Corps Courtyard (N): 2 signature dormers left of grand staircase turret (matching 2019 photo!)
     v_main_n = 12.02
-    z_dorm_mn = z_eave + (12.67 - v_main_n) * m_slope - 0.08
+    z_dorm_mn = roof_z_at(12.67 - v_main_n, 6.52, z_ridge_main) - 0.08
     for du in (28.0, 35.6):
         _add_ornate_baroque_dormer(bm, pf, du, v_main_n, z_dorm_mn, "N", mat_idx, helpers)
 
-    # Main Corps Garden (S): 3 dormers clear of Tower & South Erker
     v_main_s = 0.28
-    z_dorm_ms = z_eave + (v_main_s - (-0.37)) * m_slope - 0.08
+    z_dorm_ms = roof_z_at(v_main_s - (-0.37), 6.52, z_ridge_main) - 0.08
     for du in (13.8, 28.2, 35.6):
         _add_ornate_baroque_dormer(bm, pf, du, v_main_s, z_dorm_ms, "S", mat_idx, helpers)
 
-    # East Wing Outer (E): 3 dormers (matching 122259.jpg)
     u_east_e = 51.42
-    z_dorm_ee = z_eave + (52.02 - u_east_e) * e_slope - 0.08
+    z_dorm_ee = roof_z_at(52.02 - u_east_e, 6.085, z_ridge_east) - 0.08
     for dv in (10.5, 19.5, 28.5):
         _add_ornate_baroque_dormer(bm, pf, u_east_e, dv, z_dorm_ee, "E", mat_idx, helpers)
 
-    # West Wing Outer (W): 2 dormers
     u_west_w = 0.20
-    z_dorm_ww = z_eave + (u_west_w - (-0.40)) * w_slope - 0.08
+    z_dorm_ww = roof_z_at(u_west_w - (-0.40), 5.675, z_ridge_west) - 0.08
     for dv in (16.5, 26.5):
         _add_ornate_baroque_dormer(bm, pf, u_west_w, dv, z_dorm_ww, "W", mat_idx, helpers)
 
-    # 4. Eyebrow Dormers (wole oko) on Courtyard Wing Roofs
-    # West Wing Courtyard slope (facing E): signature eyebrow dormer seen in SM Krzyżowice pałac 2019.jpg!
+    # 4. Eyebrow Dormers (wole oko) on Courtyard Wing Roofs (sitting on 34° lower apron)
     u_eye_w = 9.55
-    z_eye_w = z_eave + (10.95 - u_eye_w) * w_slope
-    _add_eyebrow_dormer_exact(bm, pf, u_eye_w, 17.8, z_eye_w, w_slope, "E", mat_idx, helpers)
+    z_eye_w = roof_z_at(10.95 - u_eye_w, 5.675, z_ridge_west)
+    _add_eyebrow_dormer_exact(bm, pf, u_eye_w, 17.8, z_eye_w, low_slope, "E", mat_idx, helpers)
 
-    # East Wing Courtyard slope (facing W): 2 eyebrow dormers
     u_eye_e = 41.25
-    z_eye_e = z_eave + (u_eye_e - 39.85) * e_slope
+    z_eye_e = roof_z_at(u_eye_e - 39.85, 6.085, z_ridge_east)
     for dv in (18.5, 28.0):
-        _add_eyebrow_dormer_exact(bm, pf, u_eye_e, dv, z_eye_e, e_slope, "W", mat_idx, helpers)
+        _add_eyebrow_dormer_exact(bm, pf, u_eye_e, dv, z_eye_e, low_slope, "W", mat_idx, helpers)
 
-    # 5. Seven Detailed Corbelled Brick Chimneys (matching 2019 & Pałac photos)
-    # Main corps ridge chimneys (u-oriented)
+    # 5. Seven Detailed Corbelled Brick Chimneys (matching 2019 photo & LiDAR ~15.09 m peak!)
     for cu, cv, z_top in [
-        (14.2, 6.15, 16.55),
-        (25.5, 6.15, 16.85),
-        (34.5, 6.15, 16.65),
+        (14.2, 6.15, z_ridge_main + 1.85),
+        (25.5, 6.15, z_ridge_main + 2.10),
+        (34.5, 6.15, z_ridge_main + 1.95),
     ]:
         _add_detailed_corbelled_chimney(bm, pf, cu, cv, z_ridge_main - 0.25, z_top, "u", mat_idx, helpers)
 
-    # West & East wing ridge chimneys (v-oriented)
-    for cu, cv, z_top in [
-        (5.275, 18.0, 15.35),
-        (5.275, 28.5, 15.35),
-        (45.935, 13.0, 15.45),
-        (45.935, 25.0, 15.45),
+    for cu, cv, z_r, z_top in [
+        (5.275, 18.0, z_ridge_west, z_ridge_west + 1.75),
+        (5.275, 28.5, z_ridge_west, z_ridge_west + 1.75),
+        (45.935, 13.0, z_ridge_east, z_ridge_east + 1.80),
+        (45.935, 25.0, z_ridge_east, z_ridge_east + 1.80),
     ]:
-        _add_detailed_corbelled_chimney(bm, pf, cu, cv, z_ridge_wing - 0.25, z_top, "v", mat_idx, helpers)
+        _add_detailed_corbelled_chimney(bm, pf, cu, cv, z_r - 0.25, z_top, "v", mat_idx, helpers)

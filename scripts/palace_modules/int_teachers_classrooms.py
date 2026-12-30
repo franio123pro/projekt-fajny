@@ -31,6 +31,7 @@ _SKIP_CODES = {
 _F1_STAIR_NO_FURNITURE = [
     (43.00, 22.00, 46.60, 25.15),  # SCHODY-E1 stairwell & landing edge
     (4.80, 25.25, 8.05, 28.55),    # SCHODY-W1 stairwell & landing edge
+    (0.75, 23.25, 4.60, 27.15),    # ZAP-W1 -> PODD-20 attic stairwell (2006/2018)
     (33.00, 2.15, 35.30, 4.95),    # KL-S1 stairwell
     (18.20, 11.80, 22.70, 15.20),  # SCHODY-G1 stairwell
 ]
@@ -1395,7 +1396,7 @@ def build_rooms(bm, pf, plans, graph, mat_idx, helpers):
     # ------------------------------------------------------------------
     # Dispatch all rooms owned by @room-teachers-classrooms
     # ------------------------------------------------------------------
-    counts = {"teachers": 0, "classrooms": 0, "offices": 0, "corridors": 0}
+    counts = {"teachers": 0, "classrooms": 0, "offices": 0, "corridors": 0, "neutral": 0}
     for r in graph["rooms"]:
         if r.get("building") != "palac" or r.get("floor", 99) > 1:
             continue
@@ -1420,9 +1421,21 @@ def build_rooms(bm, pf, plans, graph, mat_idx, helpers):
         elif preset in ("corridor_school", "grand_hall_f1"):
             furnish_corridor_or_hall(r, ring, bbox)
             counts["corridors"] += 1
+        elif preset == "neutral_unverified":
+            # Clean neutral architectural finish only (moldings, radiators, pendant lamp — zero invented furniture!)
+            u0, v0, u1, v1 = r["local_uv_box"]
+            fl = r["floor"]
+            zf = z_g if fl == 0 else z_f1
+            zc = z_ceil_0 if fl == 0 else z_ceil_1
+            add_wall_moldings(u0, v0, u1, v1, fl, zf, zc, ring, bbox, with_dado=False, ornate_cornice=False)
+            add_room_radiators(u0, v0, u1, v1, fl, zf, ring, bbox)
+            su, sv = r["spawn_uv"]
+            if point_in_poly(su, sv, ring, bbox) and rect_clear_of_stairs(su - 0.2, sv - 0.2, su + 0.2, sv + 0.2, fl):
+                add_pendant_lamp(su, sv, zc, drop=0.44, linear=False)
+            counts["neutral"] += 1
 
     print(
         f"  [INT:teachers_classrooms] Furnished {counts['teachers']} staff room, "
         f"{counts['classrooms']} classrooms, {counts['offices']} offices/studies, "
-        f"{counts['corridors']} corridors/halls"
+        f"{counts['corridors']} corridors/halls, {counts['neutral']} neutral unverified rooms"
     )

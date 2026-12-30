@@ -513,15 +513,15 @@ def _add_battlements_and_deck(bm, pf, tu0, tu1, tv0, tv1, z_parapet, z_top,
     add_beveled_box_uv(bm, pf, um - 1.42, vm - 1.42, z_deck + 0.42, um - 0.28, vm - 0.28, z_deck + 0.56,
                        inset=0.08, mat_idx=mat_copper, uv_tile=1.5)
 
-    # 4. Central flagpole / lightning rod mast with copper orb finial & weathervane (capped <= z_top + 1.55 to stay within LiDAR 29..32 m bound)
+    # 4. Central flagpole / lightning rod mast capped at LiDAR peak (29.62 m per USTALENIA.md §3)
     add_beveled_box_uv(bm, pf, um - 0.26, vm - 0.26, z_deck, um + 0.26, vm + 0.26, z_deck + 0.32,
                        inset=0.06, mat_idx=mat_sand, uv_tile=1.5)
-    add_cylinder_uv(bm, pf, um, vm, 0.048, 0.020, z_deck + 0.30, z_top + 1.15, mat_iron, 12)
-    add_cylinder_uv(bm, pf, um, vm, 0.085, 0.085, z_top + 0.96, z_top + 1.12, mat_copper, 12)
-    add_cylinder_uv(bm, pf, um, vm, 0.020, 0.008, z_top + 1.12, z_top + 1.55, mat_iron, 10)
+    add_cylinder_uv(bm, pf, um, vm, 0.048, 0.020, z_deck + 0.30, z_top + 0.65, mat_iron, 12)
+    add_cylinder_uv(bm, pf, um, vm, 0.085, 0.085, z_top + 0.55, z_top + 0.70, mat_copper, 12)
+    add_cylinder_uv(bm, pf, um, vm, 0.020, 0.008, z_top + 0.70, z_top + 0.92, mat_iron, 10)
     # Crossed weathervane arms
-    add_box_uv(bm, pf, um - 0.28, vm - 0.015, z_top + 0.72, um + 0.28, vm + 0.015, z_top + 0.76, mat_iron, 0.8)
-    add_box_uv(bm, pf, um - 0.015, vm - 0.28, z_top + 0.72, um + 0.015, vm + 0.28, z_top + 0.76, mat_iron, 0.8)
+    add_box_uv(bm, pf, um - 0.28, vm - 0.015, z_top + 0.42, um + 0.28, vm + 0.015, z_top + 0.46, mat_iron, 0.8)
+    add_box_uv(bm, pf, um - 0.015, vm - 0.28, z_top + 0.42, um + 0.015, vm + 0.28, z_top + 0.46, mat_iron, 0.8)
 
     # Subtle vertical zinc rainwater/lightning conductor along the East-North brick corner (visible in Krzyżowice11.k.o.JPG)
     add_cylinder_uv(bm, pf, bu1 + 0.045, bv1 - 0.82, 0.032, 0.032, 22.80, z_parapet - 0.05, mat_zinc, 8, cap=False)
@@ -663,7 +663,7 @@ def build_segment(bm, pf, plans, mat_idx, helpers):
     m_brass = mat_idx["brass"]
 
     levels = plans[0]["levels_z"]
-    z_eave = float(levels["z_eave"]["value"])  # 7.12 m
+    z_eave = float(levels["z_eave"]["value"])  # 6.45 m (USTALENIA.md §3)
 
     # Tower footprint aligned to F1 tower masonry bounds
     tu0, tu1 = 4.55, 9.70
@@ -671,10 +671,11 @@ def build_segment(bm, pf, plans, mat_idx, helpers):
     um_t = 0.5 * (tu0 + tu1)  # 7.125
     vm_t = 0.5 * (tv0 + tv1)  # 2.875
 
-    z_shaft_top = 22.22
-    z_mach_top = z_shaft_top + 1.32   # 23.54
-    z_crown_top = 28.58
-    z_battlement_top = 29.86
+    # Calibrated to USTALENIA.md §3 courtyard-relative LiDAR (platform 27.73, battlements 28.70, peak 29.62)
+    z_shaft_top = 21.15
+    z_mach_top = z_shaft_top + 1.32   # 22.47
+    z_crown_top = 27.45
+    z_battlement_top = 28.70
 
     # 1. Subtle sandstone transition water-table / plinth band at z_eave where tower shaft rises
     add_beveled_box_uv(bm, pf, tu0 - 0.06, tv0 - 0.06, z_eave, tu1 + 0.06, tv1 + 0.06, z_eave + 0.28,
@@ -688,33 +689,33 @@ def build_segment(bm, pf, plans, mat_idx, helpers):
     # Define window & doorway niches on all 4 faces (matched to real reference photos & clear of roofs)
     # North (+v, Courtyard face): paired lancets below clock + single lancet above clock
     north_windows = [
-        (um_t - 0.90, 0.44, 16.85, 18.25),
-        (um_t + 0.90, 0.44, 16.85, 18.25),
-        (um_t,        0.42, 20.65, 21.85),
+        (um_t - 0.90, 0.44, 15.95, 17.35),
+        (um_t + 0.90, 0.44, 15.95, 17.35),
+        (um_t,        0.42, 19.65, 20.80),
     ]
     north_niches = [(sc - w * 0.5, sc + w * 0.5, zb, zt) for (sc, w, zb, zt) in north_windows]
 
     # South (-v, Garden face): lower slit + cantilevered balcony doorway + upper arched slit
     south_windows = [
-        (um_t, 0.46, 10.60, 12.05),
-        (um_t, 0.48, 19.55, 21.15),
+        (um_t, 0.46, 10.10, 11.55),
+        (um_t, 0.48, 18.60, 20.15),
     ]
-    z_balc_slab = 14.84
+    z_balc_slab = 14.15
     south_niches = [(sc - w * 0.5, sc + w * 0.5, zb, zt) for (sc, w, zb, zt) in south_windows]
     south_niches.append((um_t - 0.52, um_t + 0.52, z_balc_slab, z_balc_slab + 2.22))
 
-    # East (+u, facing main roof): above main roof ridge (z > 15.2)
+    # East (+u, facing main roof): above main roof ridge (z > 13.0)
     east_windows = [
-        (vm_t, 0.42, 16.95, 18.25),
-        (vm_t, 0.42, 20.40, 21.65),
+        (vm_t, 0.42, 16.00, 17.30),
+        (vm_t, 0.42, 19.40, 20.65),
     ]
     east_niches = [(sc - w * 0.5, sc + w * 0.5, zb, zt) for (sc, w, zb, zt) in east_windows]
 
     # West (-u, Park/Driveway side): staggered stairwell slit windows
     west_windows = [
-        (vm_t, 0.44, 11.40, 12.80),
-        (vm_t, 0.44, 16.20, 17.60),
-        (vm_t, 0.44, 20.30, 21.60),
+        (vm_t, 0.44, 10.90, 12.30),
+        (vm_t, 0.44, 15.30, 16.70),
+        (vm_t, 0.44, 19.30, 20.60),
     ]
     west_niches = [(sc - w * 0.5, sc + w * 0.5, zb, zt) for (sc, w, zb, zt) in west_windows]
 
@@ -768,8 +769,8 @@ def build_segment(bm, pf, plans, mat_idx, helpers):
     for sc, w, zb, zt in west_windows:
         _add_tower_lancet_window(bm, pf, "v", tu0, -1.0, sc, w, zb, zt, m_sand, m_frame, m_glass, helpers)
 
-    # 5. Authentic round courtyard tower clock (+v face, centered at um_t, z=19.55 m)
-    _add_tower_clock(bm, pf, tv1, um_t, 19.55, m_sand, m_iron, m_clock, m_brass, helpers)
+    # 5. Authentic round courtyard tower clock (+v face, centered at um_t, z=18.55 m)
+    _add_tower_clock(bm, pf, tv1, um_t, 18.55, m_sand, m_iron, m_clock, m_brass, helpers)
 
     # 6. Garden-side cantilevered viewing balcony (-v face at z=14.84 m) + recessed balcony doorway
     _add_garden_balcony(

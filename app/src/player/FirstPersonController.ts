@@ -7,8 +7,8 @@ export class FirstPersonController {
   public flyMode = false;
   public isPointerLocked = false;
 
-  // 1:1 Human physical proportions
-  public readonly eyeHeightStand = 1.70;
+  // 1:1 Human physical proportions (USTALENIA.md / PLAN_BUDOWY_BLENDER.md)
+  public readonly eyeHeightStand = 1.65;
   public readonly eyeHeightCrouch = 1.15;
   public readonly playerRadius = 0.22;
   public readonly maxStepHeight = 0.32;
@@ -19,12 +19,14 @@ export class FirstPersonController {
   private pitch = 0;
   private keys = new Set<string>();
   private grounded = false;
-  private currentEyeHeight = 1.70;
+  private currentEyeHeight = 1.65;
   private horizontalSpeed = 0;
 
   private colliderMesh: THREE.Mesh | null = null;
   private bvh: MeshBVH | null = null;
+  private doorBlockedFn: ((feetPos: THREE.Vector3, radius: number) => boolean) | null = null;
   private raycaster = new THREE.Raycaster();
+  private readonly _testPos = new THREE.Vector3();
 
   // Reusable scratch objects (zero per-frame GC allocations)
   private readonly _down = new THREE.Vector3(0, -1, 0);
@@ -48,6 +50,10 @@ export class FirstPersonController {
     this.colliderMesh = mesh;
     this.bvh = bvh;
     (mesh.geometry as THREE.BufferGeometry & { boundsTree?: MeshBVH }).boundsTree = bvh;
+  }
+
+  public setDoorCollisionCheck(fn: (feetPos: THREE.Vector3, radius: number) => boolean) {
+    this.doorBlockedFn = fn;
   }
 
   private bindEvents() {
@@ -170,20 +176,34 @@ export class FirstPersonController {
   }
 
   private canMoveHorizontal(from: THREE.Vector3, dx: number, dz: number): boolean {
-    if (!this.colliderMesh) return true;
     const dist = Math.hypot(dx, dz);
     if (dist < 1e-5) return true;
-    this._rayDir.set(dx / dist, 0, dz / dist);
-    // Cast horizontal rays at knee/waist (above step height) and chest height
-    for (const hOff of [0.55, 1.35]) {
-      this._rayOrigin.set(from.x, from.y + hOff, from.z);
-      this.raycaster.set(this._rayOrigin, this._rayDir);
-      this.raycaster.near = 0.01;
-      this.raycaster.far = dist + this.playerRadius;
-      (this.raycaster as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true;
-      const hits = this.raycaster.intersectObject(this.colliderMesh, false);
-      if (hits.length > 0) {
+    // 1. Check dynamic closed-door collider at candidate target position
+    if (this.doorBlockedFn) {
+      this._testPos.set(from.x + dx, from.y, from.z + dz);
+      if (this.doorBlockedFn(this._testPos, this.playerRadius)) {
         return false;
+      }
+    }
+    if (!this.colliderMesh) return true;
+    const dirX = dx / dist;
+    const dirZ = dz / dist;
+    this._rayDir.set(dirX, 0, dirZ);
+    // Perpendicular shoulder offsets prevent diagonal corner clipping through jambs & thin walls
+    const perpX = -dirZ;
+    const perpZ = dirX;
+    const latOff = this.playerRadius * 0.78;
+    for (const hOff of [0.48, 1.32]) {
+      for (const side of [0, -latOff, latOff]) {
+        this._rayOrigin.set(from.x + perpX * side, from.y + hOff, from.z + perpZ * side);
+        this.raycaster.set(this._rayOrigin, this._rayDir);
+        this.raycaster.near = 0.01;
+        this.raycaster.far = dist + this.playerRadius;
+        (this.raycaster as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true;
+        const hits = this.raycaster.intersectObject(this.colliderMesh, false);
+        if (hits.length > 0) {
+          return false;
+        }
       }
     }
     return true;

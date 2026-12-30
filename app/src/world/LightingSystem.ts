@@ -127,8 +127,11 @@ export class LightingSystem {
       [28.5, 8.7, 6.20, 9.0, 15],   // Sala 18
       [36.7, 8.3, 6.20, 8.5, 13],   // Salon Sztukateryjny (Sala 24)
       [46.7, 9.8, 6.20, 8.5, 14],   // Pracownia INF (I Piętro)
-      [47.9, 30.8, 6.20, 9.5, 14],  // Pokój Nauczycielski (Piece kaflowe!)
-      [3.5, 20.0, 6.20, 8.5, 16],   // Skrzydło Zachodnie I Piętro
+      [47.9, 30.8, 6.10, 9.5, 14],  // Pokój Nauczycielski (Piece kaflowe!)
+      [3.5, 20.0, 6.10, 8.5, 16],   // Skrzydło Zachodnie I Piętro
+      [5.28, 19.9, 9.10, 8.5, 14],  // Poddasze Zachodnie — Sala PODD-14
+      [6.90, 25.9, 9.10, 7.5, 12],  // Poddasze Zachodnie — Korytarz PODD-15
+      [5.28, 31.4, 9.10, 8.5, 14],  // Poddasze Zachodnie — Sala PODD-18 (owalne okna!)
     ];
     for (const [u, v, z, intensity, dist] of palaceSpots) {
       this.virtualLights.push({

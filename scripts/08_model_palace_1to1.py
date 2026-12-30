@@ -18,9 +18,9 @@ from mathutils import Vector
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from blender_materials import create_material_palette
+from spec_loader import load_levels_spec, load_palace_plans
 
 GRAPH_PATH = ROOT / "docs" / "rooms_graph.json"
-PLANS_DIR = ROOT / "data" / "processed" / "plans"
 MODELS_OUT = ROOT / "app" / "public" / "models"
 MODELS_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -1125,9 +1125,9 @@ def build_masonry_and_openings(pf: PalaceFrame, plans: dict[int, dict]):
                 continue
             z_bot, z_top = o["z_bottom"], o["z_top"]
             if o["id"] == "F1-045":
-                z_bot, z_top = 3.70, 6.50
+                z_bot, z_top = z_f1 + 0.18, z_eave - 0.30
             elif kind == "window" and o["width_m"] < 0.6 and o["center_uv"][0] < 10.2 and o["center_uv"][1] < 6.0:
-                z_bot, z_top = (1.35, 2.55) if floor == 0 else (4.50, 5.85)
+                z_bot, z_top = (z_g + 1.00, z_g + 2.20) if floor == 0 else (z_f1 + 0.95, z_f1 + 2.25)
 
             is_thin = o["wall_thickness_m"] <= 0.25
             if floor == 0:
@@ -1456,32 +1456,36 @@ def build_palace_interiors(pf: PalaceFrame, plans: dict[int, dict], graph: dict,
         add_box_uv(bm, pf, ua, 23.65, zb, ub, 24.75, zt, 12, 1.4)
     add_box_uv(bm, pf, 43.35, 23.50, z_g, 45.40, 23.62, z_f1 + 0.90, 7, 1.2)
 
-    # B) SCHODY-W (u=5.15..7.65, v=25.65..28.20; F1 landing at v<=25.60 and u>=7.70)
+    # B) SCHODY-W (18 risers × 18.56 cm per rzut-pietra.pdf, z=0.35 -> 3.69)
+    n_west = 18
+    riser_w = (z_f1 - z_g) / n_west
+    for i in range(8):
+        zt = z_g + (i + 1) * riser_w
+        zb = max(z_g, zt - tread_t)
+        va = 25.65 + i * (1.75 / 8.0)
+        vb = 25.65 + (i + 1) * (1.75 / 8.0) + 0.02
+        add_box_uv(bm, pf, 5.15, va, zb, 6.30, vb, zt, 8, 1.4)
+    add_box_uv(bm, pf, 5.15, 27.40, z_g + 8 * riser_w - tread_t, 7.65, 28.20, z_g + 9 * riser_w, 8, 1.4)
     for i in range(9):
-        zt = z_g + (i + 1) * riser_h
+        zt = z_g + (9 + i + 1) * riser_w
         zb = max(z_g, zt - tread_t)
-        va = 25.65 + i * (1.75 / 9.0)
-        vb = 25.65 + (i + 1) * (1.75 / 9.0) + 0.02
-        add_box_uv(bm, pf, 5.15, va, zb, 6.30, vb, zt, 12, 1.4)
-    add_box_uv(bm, pf, 5.15, 27.40, z_g + 9 * riser_h - tread_t, 7.65, 28.20, z_g + 10 * riser_h, 12, 1.4)
-    for i in range(10):
-        zt = z_g + (10 + i + 1) * riser_h
-        zb = max(z_g, zt - tread_t)
-        vb = 27.40 - i * (1.75 / 10.0) + 0.02
-        va = 27.40 - (i + 1) * (1.75 / 10.0)
-        add_box_uv(bm, pf, 6.50, va, zb, 7.65, vb, zt, 12, 1.4)
+        vb = 27.40 - i * (1.75 / 9.0) + 0.02
+        va = 27.40 - (i + 1) * (1.75 / 9.0)
+        add_box_uv(bm, pf, 6.50, va, zb, 7.65, vb, zt, 8, 1.4)
     add_box_uv(bm, pf, 6.32, 25.65, z_g, 6.48, 27.40, z_f1 + 0.90, 7, 1.2)
 
-    # C) KL-S0 / KL-S1 (u=33.35..34.95, v=2.45..4.60; F1 landing at v<=2.45)
-    for i in range(20):
-        zt = z_g + (i + 1) * riser_h
-        zb = max(z_g, zt - tread_t)
-        vb = 4.60 - i * (2.15 / 20.0) + 0.02
-        va = 4.60 - (i + 1) * (2.15 / 20.0)
-        add_box_uv(bm, pf, 33.40, va, zb, 34.90, vb, zt, 12, 1.4)
+    # C) KL-S0 / KL-S1: Open-riser metal staircase (metalowe z ażurowymi podstopnicami — TikTok 48-50s!)
+    for i in range(18):
+        zt = z_g + (i + 1) * riser_w
+        vb = 4.60 - i * (2.15 / 18.0) + 0.02
+        va = 4.60 - (i + 1) * (2.15 / 18.0)
+        add_box_uv(bm, pf, 33.42, va, zt - 0.045, 34.88, vb, zt, 19, 1.0)
+    # Metal stringer beams along both sides of KL-S0
+    add_box_uv(bm, pf, 33.38, 2.45, z_g, 33.45, 4.60, z_f1, 19, 1.0)
+    add_box_uv(bm, pf, 34.85, 2.45, z_g, 34.92, 4.60, z_f1, 19, 1.0)
 
-    # 4. REGISTER ALL 8 ENTRANCES & 69 INTERIOR DOORS + ADD CUBICLE LEAVES
-    for floor in (0, 1):
+    # 4. REGISTER ALL 6 ACTIVE ENTRANCES + INTERIOR DOORS (F0, F1 & ATTIC F2!)
+    for floor in (0, 1, 2):
         plan = plans[floor]
         for o in plan["openings"]:
             kind = o["kind"]
@@ -1518,6 +1522,7 @@ def build_palace_interiors(pf: PalaceFrame, plans: dict[int, dict], graph: dict,
                     "width_m": round(w, 2),
                     "height_m": h,
                     "double": (w >= 1.45),
+                    "swing": int(o.get("swing", 1)),
                 })
             elif kind == "cubicle_door":
                 if axis == "u":
@@ -1563,12 +1568,13 @@ def build_palace_interiors(pf: PalaceFrame, plans: dict[int, dict], graph: dict,
 
     # 6. DELEGATE SPECIALIST INTERIOR ROOM GROUPS TO scripts/palace_modules/int_*.py
     helpers = build_helpers_dict()
-    from palace_modules import int_staircase_hall, int_delft_fireplace, int_library_history, int_teachers_classrooms
+    from palace_modules import int_staircase_hall, int_delft_fireplace, int_library_history, int_teachers_classrooms, int_attic_west
     for mod_name, mod in [
         ("int_staircase_hall", int_staircase_hall),
         ("int_delft_fireplace", int_delft_fireplace),
         ("int_library_history", int_library_history),
         ("int_teachers_classrooms", int_teachers_classrooms),
+        ("int_attic_west", int_attic_west),
     ]:
         f_before = len(bm.faces)
         mod.build_rooms(bm, pf, plans, graph, mat_idx, helpers)
@@ -1628,6 +1634,8 @@ def build_first_floor_slabs(plans: dict[int, dict]):
     schody_e1_hole = [[43.35, 22.35], [46.30, 22.35], [46.30, 24.75], [43.35, 24.75]]
     schody_w1_hole = [[5.10, 25.60], [7.70, 25.60], [7.70, 28.25], [5.10, 28.25]]
     kl_s1_hole = [[33.32, 2.45], [34.97, 2.45], [34.97, 4.68], [33.32, 4.68]]
+    # Attic stairwell cutout in F1 ceiling above ZAP-W1 -> PODD-20 (rzut-pietra.pdf / rzut-poddasza.pdf)
+    attic_stair_hole = [[0.78, 23.30], [4.54, 23.30], [4.54, 27.10], [0.78, 27.10]]
 
     slab_f1_bm = extrude_poly_2d_local(
         palace_f1_outline,
@@ -1635,11 +1643,13 @@ def build_first_floor_slabs(plans: dict[int, dict]):
         z_ceil_0,
         z_f1,
     )
+    # Ceiling slab spans z_ceil_1 (6.57) .. z_floor_2 (6.89), leaving SCHODY-G1 & West Attic stairwell open!
+    z_f2 = float(levels.get("z_floor_2", {"value": z_eave})["value"])
     ceil_f1_bm = extrude_poly_2d_local(
         palace_f1_outline,
-        [schody_g1_poly],
+        [schody_g1_poly, attic_stair_hole],
         z_ceil_1,
-        z_eave,
+        z_f2,
     )
     return slab_f1_bm, ceil_f1_bm
 
@@ -1660,11 +1670,9 @@ def export_glb(filepath: Path):
 
 
 def main():
+    spec = load_levels_spec()
     graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
-    plans = {
-        0: json.loads((PLANS_DIR / "palace_ground_corrected.json").read_text(encoding="utf-8")),
-        1: json.loads((PLANS_DIR / "palace_first_corrected.json").read_text(encoding="utf-8")),
-    }
+    plans = load_palace_plans(spec)
     pf = PalaceFrame(graph["palace_transform"])
 
     clear_scene()

@@ -28,18 +28,24 @@ def test_puwg1992_projection_roundtrip_submillimeter():
 
 
 def test_lidar_palace_dimensions_match_biala_karta_1to200():
-    origin = json.loads((ROOT / "data/processed/geodetic_origin.json").read_text(encoding="utf-8"))
+    origin = json.loads((ROOT / "pomiary/geodetic_origin.json").read_text(encoding="utf-8"))
     assert 140.0 <= origin["Z0_evrf2007"] <= 150.0
 
-    buildings = json.loads((ROOT / "data/processed/campus_buildings_measured.json").read_text(encoding="utf-8"))
+    buildings = json.loads((ROOT / "pomiary/campus_buildings_measured.json").read_text(encoding="utf-8"))
     palace = next(b for b in buildings if b["is_palace"])
     # Biała Karta page_20.jpg states 51.77m x 35m (+~1.8m Erker bay)
     assert abs(palace["length_m"] - 51.77) < 0.6, f"Palace length mismatch: {palace['length_m']}"
     assert 35.0 <= palace["width_m"] <= 37.5, f"Palace width mismatch: {palace['width_m']}"
-    assert 6.5 <= palace["h_eave_m"] <= 8.0
-    assert 14.0 <= palace["h_ridge_m"] <= 16.0
 
-    prof = json.loads((ROOT / "data/processed/palace_lidar_profile.json").read_text(encoding="utf-8"))
+    spec = json.loads((ROOT / "data/spec/levels.json").read_text(encoding="utf-8"))
+    lv = spec["levels"]
+    assert abs(lv["z_floor_1"] - 3.69) < 0.01
+    assert abs(lv["z_floor_2"] - 6.89) < 0.01
+    assert abs(lv["z_eave"] - 6.45) < 0.05
+    assert abs(lv["z_ridge_main"] - 12.85) < 0.05
+    assert abs(lv["z_ridge_west"] - 12.15) < 0.05
+
+    prof = json.loads((ROOT / "pomiary/palace_lidar_profile.json").read_text(encoding="utf-8"))
     tower_h = prof["tower_detected"]["z_top_95"]
     assert 28.0 <= tower_h <= 31.5, f"Neo-Gothic tower height unexpected: {tower_h}"
 
@@ -55,15 +61,23 @@ def test_nmt_terrain_and_lidar_trees_valid():
 
 
 def test_rooms_graph_covers_all_26_timetable_rooms_and_100pct_bfs_reachable():
-    timetable = json.loads((ROOT / "data/processed/timetable_rooms.json").read_text(encoding="utf-8"))
+    timetable = json.loads((ROOT / "dokumentacja/plan-lekcji/timetable_rooms.json").read_text(encoding="utf-8"))
     graph = json.loads((ROOT / "docs/rooms_graph.json").read_text(encoding="utf-8"))
     rooms = graph["rooms"]
     by_id = {r["id"]: r for r in rooms}
 
     assert len(timetable) == 26
-    mapped_codes = {r["code"] for r in rooms}
+    mapped_codes = {r["code"] for r in rooms} | {r.get("display_code", r["code"]) for r in rooms}
     missing = set(timetable.keys()) - mapped_codes
     assert not missing, f"Unmapped timetable rooms: {missing}"
+
+    # Verify all 6 adapted west-wing attic rooms (PODD-14..20) exist
+    attic_codes = {r["code"] for r in rooms if r["building"] == "palac" and r["floor"] == 2}
+    assert attic_codes == {"PODD-14", "PODD-15", "PODD-16", "PODD-17", "PODD-18", "PODD-20"}
+
+    # Verify canonical sale.csv room swap: polygon 22a -> display_code 21 (IT), polygon 21 -> 22a (English)
+    assert by_id["palac_f1_s22a"]["display_code"] == "21"
+    assert by_id["palac_f1_s21"]["display_code"] == "22a"
 
     # BFS reachability from Main Gate
     visited = set()
@@ -88,8 +102,8 @@ def test_rooms_graph_covers_all_26_timetable_rooms_and_100pct_bfs_reachable():
 
 
 def test_karta_biala_and_delft_textures_present():
-    pages = list((ROOT / "data/references/karta_biala/pages").glob("page_*.jpg"))
-    assert len(pages) == 48, f"Expected 48 Biała Karta pages, found {len(pages)}"
+    pages = list((ROOT / "dokumentacja/nid/palac-161512").glob("strona-*.jpg"))
+    assert len(pages) == 48, f"Expected 48 Biała Karta pages in dokumentacja/nid/palac-161512, found {len(pages)}"
     tex_dir = ROOT / "data/processed/textures"
     for req in [
         "delft_panel_wall.jpg",

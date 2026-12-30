@@ -14,11 +14,11 @@ import cv2
 from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
-KB_DIR = ROOT / "data" / "references" / "karta_biala" / "pages"
-WIKI_DIR = ROOT / "data" / "references" / "wikimedia"
-BAZA_DIR = ROOT / "data" / "references" / "school_site" / "baza"
-INT_DIR = ROOT / "data" / "references" / "school_site" / "internat"
-VF_DIR = ROOT / "data" / "references" / "video_frames"
+KB_DIR = ROOT / "dokumentacja" / "nid" / "palac-161512"
+WIKI_DIR = ROOT / "zdjecia" / "wikimedia"
+BAZA_DIR = ROOT / "zdjecia" / "baza"
+INT_DIR = ROOT / "zdjecia" / "internat"
+VF_DIR = ROOT / "filmy" / "klatki"
 TEX_DIR = ROOT / "data" / "processed" / "textures"
 TEX_DIR.mkdir(parents=True, exist_ok=True)
 

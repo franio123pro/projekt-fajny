@@ -1,5 +1,5 @@
 {
-  "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (V4 Corrected Plans)",
+  "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (V5 Golden Source)",
   "palace_transform": {
     "origin_world": [
       -27.647,
@@ -18,8 +18,8 @@
     ],
     "span_u_m": 51.58,
     "span_v_m": 35.18,
-    "eave_h_m": 7.12,
-    "ridge_h_m": 15.09,
+    "eave_h_m": 6.45,
+    "ridge_h_m": 12.85,
     "tower_world": [
       -19.77,
       -8.03
@@ -28,21 +28,23 @@
       8.7,
       2.33
     ],
-    "tower_height_m": 29.86
+    "tower_height_m": 29.62
   },
   "stats": {
-    "total_nodes": 89,
+    "total_nodes": 95,
     "timetable_rooms_covered": 26,
-    "palace_rooms": 70,
+    "palace_rooms": 76,
+    "palace_attic_rooms": 6,
     "campus_interior_rooms": 13,
     "outdoor_landmarks": 6,
-    "bfs_reachable_from_gate": 89
+    "bfs_reachable_from_gate": 95
   },
   "rooms": [
     {
       "id": "palac_g_biblioteka",
       "code": "BIBL",
-      "name": "Biblioteka Szkolna (Sufit z Czteroliściem)",
+      "display_code": "BIBL",
+      "name": "Biblioteka",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -149,7 +151,7 @@
       "size_m": [
         9.34,
         4.16,
-        2.9
+        3.09
       ],
       "world_spawn": [
         20.358,
@@ -165,12 +167,15 @@
         "palac_g_sekretariat",
         "palac_g_sala_kominkowa"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 44-46 s; sufit jak na karcie s. 29 (prawy dolny schemat)",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_sekretariat",
       "code": "SEKR",
-      "name": "Sekretariat Szkoły (Medalion Sufitowy)",
+      "display_code": "SEKR",
+      "name": "Funkcja nieznana. Nazwa SEKR z planu V4 jest sprzeczna z filmem",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -289,7 +294,7 @@
       "size_m": [
         5.09,
         4.15,
-        2.9
+        3.09
       ],
       "world_spawn": [
         10.629,
@@ -299,18 +304,21 @@
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_biblioteka",
         "palac_g_kl_s0"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "sprzeczne",
+      "source": "film 7237773466546556187 36 s; karta s. 12",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_g_kl_s0",
       "code": "KL-S0",
-      "name": "Klatka Boczna Południowa (Parter)",
+      "display_code": "KL-S0",
+      "name": "Schody boczne metalowe z ażurowymi podstopnicami",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -449,7 +457,7 @@
       "size_m": [
         2.01,
         3.73,
-        2.9
+        3.09
       ],
       "world_spawn": [
         6.379,
@@ -466,12 +474,15 @@
         "palac_g_sekretariat",
         "palac_f1_kl_s1"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "karta s. 7-8; film 7237773466546556187 48-50 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_s05",
       "code": "5",
-      "name": "Sala 5 (Matematyka / Chemia — Sztukateria Sufitu)",
+      "display_code": "5",
+      "name": "Sala 5 według V4. Możliwa dawna sala 18 (sztukateria, obok schodów bocznych, zbliżona powierzchnia)",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -558,7 +569,7 @@
       "size_m": [
         6.0,
         4.47,
-        2.9
+        3.09
       ],
       "world_spawn": [
         1.768,
@@ -568,7 +579,7 @@
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Chemia",
         "Chów i hodowla koni T",
@@ -581,12 +592,15 @@
         "palac_g_kl_s0",
         "palac_g_przesionek_ogrod"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "PFU s. 7 (24,91 m2), errata poz. 3 i 6",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_przesionek_ogrod",
       "code": "OGROD-0",
-      "name": "Sień Ogrodowa z Kaflami z Delft",
+      "display_code": "OGROD-0",
+      "name": "Przechód z flizami, wyjście E1 do ogrodu",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -649,7 +663,7 @@
       "size_m": [
         2.86,
         4.64,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -2.758,
@@ -667,12 +681,15 @@
         "palac_g_sien",
         "ext_park_parterre"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 12; film 7237773466546556187 34 i 38 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_gabinet_wykusz",
       "code": "GAB-DYR",
-      "name": "Gabinet Dyrektora z Wykuszem (Boazeria i Sztukateria)",
+      "display_code": "GAB-DYR",
+      "name": "Sekretariat (dawna kancelaria z wykuszem). Film podpisuje ujęcie wykusza „Sekretariat szkolny oraz biuro Pani Dyrektor”",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -795,7 +812,7 @@
       "size_m": [
         6.05,
         6.98,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -7.52,
@@ -805,19 +822,22 @@
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "honey_oak_paneling",
-      "furniture_preset": "director_study",
+      "furniture_preset": "office_secretariat",
       "subjects": [],
       "connected_to": [
         "palac_g_przesionek_ogrod",
         "palac_g_gabinet_belkowy",
         "palac_g_korytarz_w"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 36 s; karta s. 12; artykuł powiatu",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_gabinet_belkowy",
       "code": "GAB-W0",
-      "name": "Gabinet Zachodni (Sufit Belkowy — Przejście do Wieży)",
+      "display_code": "GAB-W0",
+      "name": "Gabinet dyrektora (dawny gabinet z boazerią i stropem belkowym, wejście do wieży)",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -880,7 +900,7 @@
       "size_m": [
         6.46,
         4.86,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -13.098,
@@ -890,18 +910,21 @@
       "ceiling_type": "beams",
       "floor_material": "parquet_oak",
       "wall_style": "oak_paneling",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "director_study",
       "subjects": [],
       "connected_to": [
         "palac_g_gabinet_wykusz",
         "palac_g_wieza_baza"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 36 s; karta s. 12",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_wieza_baza",
       "code": "WIEZA-0",
-      "name": "Przyziemie Wieży Neogotyckiej (Sklepienie Krzyżowe)",
+      "display_code": "WIEZA-0",
+      "name": "Przyziemie wieży, sklepienie krzyżowe",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1004,7 +1027,7 @@
       "size_m": [
         3.47,
         2.76,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -20.404,
@@ -1020,12 +1043,15 @@
         "palac_g_gabinet_belkowy",
         "palac_f1_wieza_1"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 12 i 14",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_sala_kominkowa",
       "code": "KOMINK",
-      "name": "Wielka Sala Kominkowa z Filarem (Skrzydło Wsch.)",
+      "display_code": "KOMINK",
+      "name": "Sala z kominkiem i słupem. Dzisiejsza funkcja nieustalona",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1192,7 +1218,7 @@
       "size_m": [
         8.68,
         10.71,
-        2.9
+        3.09
       ],
       "world_spawn": [
         20.96,
@@ -1210,12 +1236,15 @@
         "palac_g_s13",
         "palac_g_s12"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "karta s. 13",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_salon_wsch",
       "code": "SAL-E0",
-      "name": "Salon Narożny ze Sztukaterią (Skrzydło Śr.)",
+      "display_code": "SAL-E0",
+      "name": "Wnętrze ze sztukaterią. Możliwe pomieszczenie ze sztandarem",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1294,7 +1323,7 @@
       "size_m": [
         7.3,
         5.96,
-        2.9
+        3.09
       ],
       "world_spawn": [
         10.838,
@@ -1304,18 +1333,21 @@
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_sala_kominkowa",
         "palac_g_delft"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "film 7237773466546556187 40-42 s",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_delft",
       "code": "DELFT",
-      "name": "Pokój Holenderski (Jadalnia z Kaflami z Delft)",
+      "display_code": "DELFT",
+      "name": "Pokój holenderski, „Błękitna Laguna”",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1378,7 +1410,7 @@
       "size_m": [
         4.77,
         4.55,
-        2.9
+        3.09
       ],
       "world_spawn": [
         3.902,
@@ -1394,12 +1426,15 @@
         "palac_g_salon_wsch",
         "palac_g_sien"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 12; film 7237773466546556187 18-20 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_sien",
       "code": "HALL-0",
-      "name": "Sień Główna (Wielki Hall Parteru)",
+      "display_code": "HALL-0",
+      "name": "Hol główny z boazerią, stropem belkowym i posadzką w szachownicę",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1478,7 +1513,7 @@
       "size_m": [
         6.64,
         5.26,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -1.692,
@@ -1497,12 +1532,15 @@
         "palac_g_delft",
         "palac_g_korytarz_w"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 12; film 7237773466546556187 16 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_korytarz_w",
       "code": "KOR-0W",
-      "name": "Przejście Zachodnie (Parter)",
+      "display_code": "KOR-0W",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1537,7 +1575,7 @@
       "size_m": [
         3.83,
         5.03,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -7.761,
@@ -1545,21 +1583,25 @@
         0.613
       ],
       "ceiling_type": "flat",
-      "floor_material": "tile_modern",
+      "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_gabinet_wykusz",
         "palac_g_sien",
-        "palac_g_klatka_glowna"
+        "palac_g_klatka_glowna",
+        "palac_g_wc_0a"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_wc_0a",
       "code": "WC-0A",
-      "name": "Sanitariaty Parteru — Przedsionek Wsch.",
+      "display_code": "WC-0A",
+      "name": "Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1594,7 +1636,7 @@
       "size_m": [
         2.82,
         1.41,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -10.395,
@@ -1608,14 +1650,18 @@
       "subjects": [],
       "connected_to": [
         "palac_g_wc_0c",
-        "ext_courtyard"
+        "palac_g_korytarz_w",
+        "palac_g_wc_0b"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "prawdopodobne",
+      "source": "zrodla-snapshot.json, 2023/BZP 00138592",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_wc_0c",
       "code": "WC-0C",
-      "name": "Sanitariaty Parteru — Kabiny Wsch.",
+      "display_code": "WC-0C",
+      "name": "Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1654,7 +1700,7 @@
       "size_m": [
         0.87,
         3.41,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -11.675,
@@ -1669,12 +1715,15 @@
       "connected_to": [
         "palac_g_wc_0a"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "prawdopodobne",
+      "source": "zrodla-snapshot.json, 2023/BZP 00138592",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_portal",
       "code": "PORTAL",
-      "name": "Przedsionek Portalu Głównego (E2)",
+      "display_code": "PORTAL",
+      "name": "Portyk wejścia głównego E2",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1725,7 +1774,7 @@
       "size_m": [
         2.0,
         1.05,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -0.712,
@@ -1741,12 +1790,15 @@
         "palac_g_sien",
         "ext_courtyard"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "karta s. 9; film 7237773466546556187 14 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_wc_0b",
       "code": "WC-0B",
-      "name": "Sanitariaty Parteru — Łazienka Zach.",
+      "display_code": "WC-0B",
+      "name": "Sanitariaty według stanu z 1983 r. Przebudowa w 2023 r.",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1781,7 +1833,7 @@
       "size_m": [
         1.91,
         4.98,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -13.758,
@@ -1794,14 +1846,17 @@
       "furniture_preset": "restroom",
       "subjects": [],
       "connected_to": [
-        "ext_courtyard"
+        "palac_g_wc_0a"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "prawdopodobne",
+      "source": "zrodla-snapshot.json, 2023/BZP 00138592",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_s07",
       "code": "7",
-      "name": "Sala 7 (Sklepienia Krzyżowe — Matematyka / Angielski)",
+      "display_code": "7",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -1908,7 +1963,7 @@
       "size_m": [
         5.22,
         4.65,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -18.644,
@@ -1918,7 +1973,7 @@
       "ceiling_type": "cross_vault",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Chemia",
         "Edukacja zdrowotna",
@@ -1930,12 +1985,15 @@
       "connected_to": [
         "palac_g_sien_w"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_sklepiona_w",
       "code": "SKLEP-W",
-      "name": "Komnata Sklepiona Dwupolowo (Skrzydło Zachodnie)",
+      "display_code": "SKLEP-W",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2098,7 +2156,7 @@
       "size_m": [
         4.53,
         8.28,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -22.187,
@@ -2108,17 +2166,20 @@
       "ceiling_type": "cross_vault",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_sien_w"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_sien_w",
       "code": "KOR-W0",
-      "name": "Korytarz Wejściowy E6 (Skrzydło Zachodnie)",
+      "display_code": "KOR-W0",
+      "name": "Korytarz za wejściem E6, tzw. „Bunkier”",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2157,7 +2218,7 @@
       "size_m": [
         4.38,
         1.48,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -16.047,
@@ -2174,12 +2235,15 @@
         "palac_g_sklepiona_w",
         "ext_courtyard"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 54 s",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_mag_w0",
       "code": "MAG-W0",
-      "name": "Magazyn Skrzydła Zachodniego (MAG-W0)",
+      "display_code": "MAG-W0",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2218,7 +2282,7 @@
       "size_m": [
         2.91,
         1.11,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -17.26,
@@ -2226,19 +2290,22 @@
         0.613
       ],
       "ceiling_type": "flat",
-      "floor_material": "stone_tile",
+      "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_p_w1"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_p_w1",
       "code": "P-W1",
-      "name": "Pomieszczenie Skrzydła Zachodniego (P-W1)",
+      "display_code": "P-W1",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2285,7 +2352,7 @@
       "size_m": [
         4.54,
         4.64,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -17.032,
@@ -2295,18 +2362,21 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_mag_w0",
         "palac_g_schody_w"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_sklep_w2",
       "code": "SKLEP-W2",
-      "name": "Komnata ze Sklepieniem Krzyżowym (SKLEP-W2)",
+      "display_code": "SKLEP-W2",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2393,7 +2463,7 @@
       "size_m": [
         3.05,
         4.75,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -21.712,
@@ -2403,17 +2473,20 @@
       "ceiling_type": "cross_vault",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_p_w2"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_p_w2",
       "code": "P-W2",
-      "name": "Pomieszczenie z Łękami Sklepiennymi (P-W2)",
+      "display_code": "P-W2",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2448,7 +2521,7 @@
       "size_m": [
         2.95,
         1.86,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -20.157,
@@ -2458,18 +2531,21 @@
       "ceiling_type": "vault_arches",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_sklep_w2",
         "palac_g_schody_w"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_p_w3",
       "code": "P-W3",
-      "name": "Pomieszczenie z Łękami Sklepiennymi (P-W3)",
+      "display_code": "P-W3",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2524,7 +2600,7 @@
       "size_m": [
         3.08,
         3.2,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -20.338,
@@ -2534,17 +2610,20 @@
       "ceiling_type": "vault_arches",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_s08"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_schody_w",
       "code": "SCHODY-W",
-      "name": "Klatka Schodowa Skrzydła Zachodniego",
+      "display_code": "SCHODY-W",
+      "name": "Klatka prawego (zachodniego) skrzydła, wejście E8",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2639,7 +2718,7 @@
       "size_m": [
         4.6,
         5.07,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -15.844,
@@ -2658,12 +2737,15 @@
         "palac_g_wiatr_w",
         "palac_f1_schody_w"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "film 7237773466546556187 56-62 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_wiatr_w",
       "code": "WIATR-W",
-      "name": "Wiatrołap Wykusza Zachodniego (E8)",
+      "display_code": "WIATR-W",
+      "name": "Przedsionek wejścia E8",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2706,7 +2788,7 @@
       "size_m": [
         1.43,
         2.9,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -12.981,
@@ -2722,12 +2804,15 @@
         "palac_g_schody_w",
         "ext_courtyard"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "film 7237773466546556187 56 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_s08",
       "code": "8",
-      "name": "Sala 8 (Diagnostyka wet. / Historia / Polski)",
+      "display_code": "8",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2814,7 +2899,7 @@
       "size_m": [
         8.75,
         5.88,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -14.977,
@@ -2824,7 +2909,7 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Diagnostyka weterynaryjna T",
         "Edukacja dla bezpieczeństwa",
@@ -2836,12 +2921,15 @@
         "palac_g_schody_w",
         "palac_g_p_w3"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_s13",
       "code": "13",
-      "name": "Sala 13 (Pracownia Zootechniczna i Hodowli)",
+      "display_code": "13",
+      "name": "Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2876,7 +2964,7 @@
       "size_m": [
         4.26,
         2.64,
-        2.9
+        3.09
       ],
       "world_spawn": [
         22.643,
@@ -2886,7 +2974,7 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Chów i hodowla zwierząt T",
         "Historia",
@@ -2903,12 +2991,15 @@
         "palac_g_s12",
         "palac_g_13a"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "sprzeczne",
+      "source": "zrodla-rekonstrukcji.md, sprawozdanie za 2020 r.",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_g_13a",
       "code": "13A",
-      "name": "Sala 13A (Zaplecze Pracowni Zootechnicznej)",
+      "display_code": "13A",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -2955,7 +3046,7 @@
       "size_m": [
         4.29,
         2.23,
-        2.9
+        3.09
       ],
       "world_spawn": [
         23.216,
@@ -2965,18 +3056,21 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_p_e1",
         "palac_g_s13"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_s12",
       "code": "12",
-      "name": "Sala 12 (Biologia / Geografia / BHP)",
+      "display_code": "12",
+      "name": "Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3043,7 +3137,7 @@
       "size_m": [
         4.27,
         4.91,
-        2.9
+        3.09
       ],
       "world_spawn": [
         18.539,
@@ -3053,7 +3147,7 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_science",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Bezpieczeństwo i higiena pracy T",
         "Biologia",
@@ -3069,12 +3163,15 @@
         "palac_g_s13",
         "palac_g_schody_e"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "sprzeczne",
+      "source": "zrodla-rekonstrukcji.md, sprawozdanie za 2020 r.",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_g_p_e1",
       "code": "P-E1",
-      "name": "Pomieszczenie Wschodnie P-E1",
+      "display_code": "P-E1",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3117,7 +3214,7 @@
       "size_m": [
         3.54,
         2.98,
-        2.9
+        3.09
       ],
       "world_spawn": [
         24.831,
@@ -3127,18 +3224,21 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_13a",
         "palac_g_p_e2"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_p_e2",
       "code": "P-E2",
-      "name": "Pomieszczenie Wschodnie P-E2",
+      "display_code": "P-E2",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3229,7 +3329,7 @@
       "size_m": [
         4.19,
         2.04,
-        2.9
+        3.09
       ],
       "world_spawn": [
         25.229,
@@ -3239,19 +3339,22 @@
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_g_schody_e",
         "palac_g_sklepiona_e",
         "palac_g_p_e1"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_g_schody_e",
       "code": "SCHODY-E",
-      "name": "Klatka Schodowa Skrzydła Wschodniego",
+      "display_code": "SCHODY-E",
+      "name": "Klatka lewego (wschodniego) skrzydła, wejście E7",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3370,7 +3473,7 @@
       "size_m": [
         4.95,
         4.79,
-        2.9
+        3.09
       ],
       "world_spawn": [
         19.842,
@@ -3388,12 +3491,15 @@
         "palac_f1_schody_e",
         "ext_courtyard"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "film 7237773466546556187 74-76 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_g_sklepiona_e",
       "code": "SKLEP-E",
-      "name": "Komnata ze Sklepieniem Krzyżowym (Narożnik NE)",
+      "display_code": "PED-1",
+      "name": "Gabinet pedagoga (nr 1), sklepienie",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3488,7 +3594,7 @@
       "size_m": [
         5.21,
         6.09,
-        2.9
+        3.09
       ],
       "world_spawn": [
         24.974,
@@ -3504,12 +3610,15 @@
         "palac_g_p_e2",
         "palac_g_s14"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 78-80 s; Standardy PZS pkt 1.3",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_g_s14",
       "code": "14",
-      "name": "Sala 14 (Sufit Kasetonowy — Matematyka)",
+      "display_code": "14",
+      "name": "Numer z V4 wątpliwy: powiat wymienia sale 12, 13 i 14 przy korytarzu głównej klatki",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3680,7 +3789,7 @@
       "size_m": [
         3.58,
         6.1,
-        2.9
+        3.09
       ],
       "world_spawn": [
         20.069,
@@ -3690,7 +3799,7 @@
       "ceiling_type": "ribbed_panels",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Matematyka",
         "Zajęcia z wychowawcą"
@@ -3698,12 +3807,15 @@
       "connected_to": [
         "palac_g_sklepiona_e"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "sprzeczne",
+      "source": "zrodla-rekonstrukcji.md, sprawozdanie za 2020 r.",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_g_klatka_glowna",
       "code": "SCHODY-G",
-      "name": "Reprezentacyjna Marmurowa Klatka Schodowa",
+      "display_code": "SCHODY-G",
+      "name": "Główna klatka schodowa, marmur",
       "building": "palac",
       "floor": 0,
       "polygon_uv": [
@@ -3926,7 +4038,7 @@
       "size_m": [
         4.14,
         3.25,
-        2.9
+        3.09
       ],
       "world_spawn": [
         -4.967,
@@ -3944,12 +4056,15 @@
         "palac_f1_schody_g1",
         "ext_courtyard"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 13; film 7237773466546556187 22-26 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_s23",
       "code": "23",
-      "name": "Sala 23 (Geografia / Ekonomika w Rolnictwie)",
+      "display_code": "23",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4032,17 +4147,17 @@
       "size_m": [
         9.43,
         4.27,
-        3.4
+        2.88
       ],
       "world_spawn": [
         17.354,
         -13.955,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Biznes i zarządzanie",
         "Chemia",
@@ -4062,12 +4177,15 @@
         "palac_f1_s17",
         "palac_f1_inf"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_s17",
       "code": "17",
-      "name": "Sala 17 (Pracownia Chemiczna z Dygestorium)",
+      "display_code": "17",
+      "name": "Sala chemiczna",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4150,12 +4268,12 @@
       "size_m": [
         5.56,
         3.73,
-        3.4
+        2.88
       ],
       "world_spawn": [
         9.574,
         -12.674,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "tile_modern",
@@ -4174,12 +4292,15 @@
         "palac_f1_s23",
         "palac_f1_kl_s1"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 28-32 s; plan lekcji",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_f1_kl_s1",
       "code": "KL-S1",
-      "name": "Klatka Boczna Południowa (I Piętro)",
+      "display_code": "KL-S1",
+      "name": "Schody boczne metalowe, I piętro",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4238,12 +4359,12 @@
       "size_m": [
         1.69,
         3.6,
-        3.4
+        2.88
       ],
       "world_spawn": [
         6.306,
         -13.049,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -4255,12 +4376,15 @@
         "palac_f1_s17",
         "palac_g_kl_s0"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "karta s. 7-8",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_s15",
       "code": "15",
-      "name": "Sala 15 (Biologia / Higiena Zwierząt)",
+      "display_code": "15",
+      "name": "Sala biologiczna",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4315,12 +4439,12 @@
       "size_m": [
         6.84,
         4.6,
-        3.4
+        2.88
       ],
       "world_spawn": [
         2.521,
         -10.967,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -4336,12 +4460,15 @@
         "palac_f1_s18",
         "palac_f1_historyczna"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "prawdopodobne",
+      "source": "film 7237773466546556187 28-32 s; plan lekcji",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_f1_historyczna",
       "code": "HIST",
-      "name": "Sala Historyczna (Salon Neorokokowy z Wykuszem)",
+      "display_code": "HIST",
+      "name": "Dawny salon z wykuszem, sala historyczna",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4440,12 +4567,12 @@
       "size_m": [
         12.74,
         7.02,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -7.554,
         -9.611,
-        3.763
+        3.953
       ],
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
@@ -4458,12 +4585,15 @@
         "palac_f1_hall",
         "palac_f1_s15"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "karta s. 13; film 7237773466546556187 28-32 s; zdjecia/baza/4_sala_hostoryczna_03_600x500.jpg",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_f1_s16",
       "code": "16",
-      "name": "Sala 16 (Historia / Edukacja Obywatelska)",
+      "display_code": "16",
+      "name": "Sala 16, z niej wejście na wieżę",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4502,12 +4632,12 @@
       "size_m": [
         3.78,
         4.81,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -15.892,
         -8.105,
-        3.763
+        3.953
       ],
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
@@ -4527,12 +4657,15 @@
         "palac_f1_wieza_1",
         "palac_f1_lacz_1a"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "prawdopodobne",
+      "source": "zrodla-rekonstrukcji.md, informacja powiatu s. 10",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_f1_wieza_1",
       "code": "WIEZA-1",
-      "name": "Wieża Neogotycka — I Piętro (WIEZA-1)",
+      "display_code": "WIEZA-1",
+      "name": "Wieża, I piętro, schody",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4695,12 +4828,12 @@
       "size_m": [
         3.95,
         3.08,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -20.24,
         -7.5,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "stone_tile",
@@ -4712,12 +4845,15 @@
         "palac_g_wieza_baza",
         "palac_tower_top"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "rzut 1983",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_inf",
       "code": "INF",
-      "name": "Pracownia Informatyczna (24 Laptopy i Drukarka 3D)",
+      "display_code": "INF",
+      "name": "Funkcja nieznana. Pracownia informatyczna jest w prawym skrzydle, nie tutaj",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4804,17 +4940,17 @@
       "size_m": [
         8.08,
         10.82,
-        3.4
+        2.88
       ],
       "world_spawn": [
         20.056,
         -7.488,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_computer",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_s23",
@@ -4822,12 +4958,15 @@
         "palac_f1_p_e3",
         "palac_f1_inf_z"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "sprzeczne",
+      "source": "film 7237773466546556187 64-70 s; plan lekcji sala 21",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_f1_inf_z",
       "code": "INF-Z",
-      "name": "Zaplecze Pracowni Informatycznej (INF-Z)",
+      "display_code": "INF-Z",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -4882,27 +5021,30 @@
       "size_m": [
         1.5,
         4.29,
-        3.4
+        2.88
       ],
       "world_spawn": [
         15.896,
         -2.833,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_inf"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_komin_1",
       "code": "KOMIN-1",
-      "name": "Przejście / Kominek I Piętra (KOMIN-1)",
+      "display_code": "KOMIN-1",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5037,28 +5179,31 @@
       "size_m": [
         1.45,
         6.52,
-        3.4
+        2.88
       ],
       "world_spawn": [
         14.289,
         -10.305,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_inf",
         "palac_f1_s24"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_s24",
       "code": "24",
-      "name": "Sala 24 (Salon Sztukateryjny / Anatomia i Fizjologia)",
+      "display_code": "24",
+      "name": "Wnętrze ze sztukaterią. Numer 24 pasuje raczej do poddasza",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5097,17 +5242,17 @@
       "size_m": [
         7.36,
         6.28,
-        3.4
+        2.88
       ],
       "world_spawn": [
         9.97,
         -7.29,
-        3.763
+        3.953
       ],
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_vet",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Administracja weterynaryjna T",
         "Analityka weterynaryjna T",
@@ -5123,12 +5268,15 @@
         "palac_f1_komin_1",
         "palac_f1_s18"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "sprzeczne",
+      "source": "zdjecia/baza/7_pracownia_anatomiczno_zootechniczna_03_600x500.jpg; plan lekcji",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_f1_s18",
       "code": "18",
-      "name": "Sala 18 (Język Polski / Hodowla Koni)",
+      "display_code": "18",
+      "name": "Część górnego holu lub sala. Numer z V4 niepotwierdzony",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5183,17 +5331,17 @@
       "size_m": [
         12.12,
         5.32,
-        3.4
+        2.88
       ],
       "world_spawn": [
         1.894,
         -5.436,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_standard",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Chów i hodowla koni T",
         "Chów i hodowla zwierząt T",
@@ -5210,12 +5358,15 @@
         "palac_f1_s24",
         "palac_f1_hall"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "PFU s. 7 umieszcza salę 18 na parterze",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_hall",
       "code": "HALL-1",
-      "name": "Wielki Hall Piętra (Galeria Reprezentacyjna)",
+      "display_code": "HALL-1",
+      "name": "Hol I piętra, parkiet w plecionkę",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5258,12 +5409,12 @@
       "size_m": [
         7.61,
         5.35,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -10.665,
         -3.071,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -5276,12 +5427,15 @@
         "palac_f1_kor_1b",
         "palac_f1_s18"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "film 7237773466546556187 28-32 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_kor_1a",
       "code": "KOR-1A",
-      "name": "Korytarz Zachodni I Piętra (KOR-1A)",
+      "display_code": "KOR-1A",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5316,28 +5470,31 @@
       "size_m": [
         3.26,
         1.58,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -14.372,
         -4.189,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_lacz_1b",
         "palac_f1_kor_1b"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_kor_1b",
       "code": "KOR-1B",
-      "name": "Korytarz Zachodni I Piętra (KOR-1B)",
+      "display_code": "KOR-1B",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5372,17 +5529,17 @@
       "size_m": [
         3.21,
         1.8,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -14.125,
         -2.317,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_hall",
@@ -5390,12 +5547,15 @@
         "palac_f1_kor_1a",
         "palac_f1_kor_1c"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_kor_1c",
       "code": "KOR-1C",
-      "name": "Korytarz Zachodni I Piętra (KOR-1C)",
+      "display_code": "KOR-1C",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5434,27 +5594,30 @@
       "size_m": [
         3.09,
         1.5,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -13.547,
         -0.599,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_kor_1b"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_lacz_1a",
       "code": "LACZ-1A",
-      "name": "Łącznik Wieży (LACZ-1A)",
+      "display_code": "LACZ-1A",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5489,27 +5652,30 @@
       "size_m": [
         1.53,
         0.82,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -17.996,
         -4.863,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_s16"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_lacz_1b",
       "code": "LACZ-1B",
-      "name": "Łącznik Wieży (LACZ-1B)",
+      "display_code": "LACZ-1B",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5568,27 +5734,30 @@
       "size_m": [
         1.76,
         1.65,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -17.695,
         -3.731,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_kor_1a"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_s20",
       "code": "20",
-      "name": "Sala 20 (Pracownia Architektury Krajobrazu)",
+      "display_code": "20",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5643,17 +5812,17 @@
       "size_m": [
         9.46,
         4.39,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -22.437,
         0.644,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_computer",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Obiekty małej architektury krajobrazu T",
         "Prace w obiektach małej architektury krajobrazu P",
@@ -5662,12 +5831,15 @@
       "connected_to": [
         "palac_f1_kor_1b"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_s21",
       "code": "21",
-      "name": "Sala 21 (Pracownia Diagnostyki Wet. / EDB)",
+      "display_code": "22a",
+      "name": "SALA 22A (angielski)",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5730,36 +5902,34 @@
       "size_m": [
         7.46,
         4.09,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -21.216,
         4.916,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
-      "wall_style": "plaster_lime",
-      "furniture_preset": "classroom_vet",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
       "subjects": [
-        "Biznes i zarządzanie",
-        "Diagnostyka weterynaryjna T",
-        "Edukacja dla bezpieczeństwa",
-        "Edukacja obywatelska",
-        "Historia",
-        "Informatyka",
-        "Pracownia informatyczna w hotelarstwie P",
+        "Język angielski",
+        "Język angielski zawodowy T",
         "Zajęcia z wychowawcą"
       ],
       "connected_to": [
         "palac_f1_21_p"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf; plan lekcji",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_21_p",
       "code": "21-P",
-      "name": "Przedsionek Sali 21 (21-P)",
+      "display_code": "21-P",
+      "name": "Korytarz przy sali 22A",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5810,12 +5980,12 @@
       "size_m": [
         3.17,
         3.99,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -15.921,
         5.071,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -5826,12 +5996,15 @@
         "palac_f1_s22",
         "palac_f1_s21"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_s22",
       "code": "22",
-      "name": "Sala 22 (Pracownia Językowa ze Słuchawkami)",
+      "display_code": "22",
+      "name": "Sala 22 (angielski)",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -5906,12 +6079,12 @@
       "size_m": [
         9.46,
         5.97,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -20.754,
         10.044,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -5929,12 +6102,15 @@
         "palac_f1_21_p",
         "palac_f1_schody_w"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf; plan lekcji",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_schody_w",
       "code": "SCHODY-W1",
-      "name": "Podest I Piętra — Skrzydło Zachodnie",
+      "display_code": "SCHODY-W1",
+      "name": "Hol i klatka prawego skrzydła, poziom +3,34",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6141,12 +6317,12 @@
       "size_m": [
         6.51,
         5.16,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -15.001,
         14.506,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -6157,14 +6333,18 @@
         "palac_f1_s22",
         "palac_f1_s22a",
         "palac_f1_zap_w1",
-        "palac_g_schody_w"
+        "palac_g_schody_w",
+        "palac_f2_podd_20"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf; film 7237773466546556187 64-66 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_zap_w1",
       "code": "ZAP-W1",
-      "name": "Zaplecze Sanitarne Skrzydła Zach. (ZAP-W1)",
+      "display_code": "ZAP-W1",
+      "name": "Dziś otwarta część klatki ze schodami na poddasze; kabiny z 1983 r. nie istnieją na rysunku z 2006 r.",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6295,27 +6475,31 @@
       "size_m": [
         3.76,
         3.65,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -20.045,
         15.742,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
-      "floor_material": "tile_modern",
-      "wall_style": "tile_white",
-      "furniture_preset": "restroom",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
       "subjects": [],
       "connected_to": [
-        "palac_f1_schody_w"
+        "palac_f1_schody_w",
+        "palac_f2_podd_20"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf; film 7237773466546556187 68 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_s22a",
       "code": "22a",
-      "name": "Sala 22a (Pracownia Języków Zawodowych)",
+      "display_code": "21",
+      "name": "SALA 21 (informatyczna). Na rysunku z 2006 r. to północny koniec skrzydła",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6390,31 +6574,39 @@
       "size_m": [
         9.5,
         5.62,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -14.695,
         20.569,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_language",
+      "furniture_preset": "classroom_computer",
       "subjects": [
-        "Język angielski",
-        "Język angielski zawodowy T",
+        "Biznes i zarządzanie",
+        "Diagnostyka weterynaryjna T",
+        "Edukacja dla bezpieczeństwa",
+        "Edukacja obywatelska",
+        "Historia",
+        "Informatyka",
+        "Pracownia informatyczna w hotelarstwie P",
         "Zajęcia z wychowawcą"
       ],
       "connected_to": [
         "palac_f1_schody_w"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "potwierdzone",
+      "source": "rzut-pietra.pdf; plan lekcji sala 21",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_s25",
       "code": "25",
-      "name": "Sala 25 (Język Angielski Zawodowy / Hotelarstwo)",
+      "display_code": "25",
+      "name": "Numer 25 pasuje raczej do poddasza",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6465,17 +6657,17 @@
       "size_m": [
         3.8,
         5.32,
-        3.4
+        2.88
       ],
       "world_spawn": [
         23.718,
         1.114,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "classroom_language",
+      "furniture_preset": "neutral_unverified",
       "subjects": [
         "Bezpieczeństwo i higiena pracy w hotelarstwie T",
         "Edukacja zdrowotna",
@@ -6485,12 +6677,15 @@
       "connected_to": [
         "palac_f1_p_e3"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "sprzeczne",
+      "source": "zdjecia/baza/1_pracownie_jezykowe_04_600x500.jpg; plan lekcji",
+      "verification": "sprzeczne"
     },
     {
       "id": "palac_f1_p_e3",
       "code": "P-E3",
-      "name": "Pomieszczenie Wschodnie I Piętra (P-E3)",
+      "display_code": "P-E3",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6577,29 +6772,32 @@
       "size_m": [
         5.68,
         5.35,
-        3.4
+        2.88
       ],
       "world_spawn": [
         18.805,
         2.461,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "corridor_school",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_s25",
         "palac_f1_inf",
         "palac_f1_schody_e"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_p_e4",
       "code": "P-E4",
-      "name": "Pomieszczenie Wschodnie I Piętra (P-E4)",
+      "display_code": "P-E4",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6718,27 +6916,30 @@
       "size_m": [
         4.24,
         5.68,
-        3.4
+        2.88
       ],
       "world_spawn": [
         24.663,
         6.221,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_schody_e"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_schody_e",
       "code": "SCHODY-E1",
-      "name": "Korytarz i Klatka Schodowa I Piętra (Skrzydło Wsch.)",
+      "display_code": "SCHODY-E1",
+      "name": "Klatka lewego skrzydła, I piętro",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -6909,12 +7110,12 @@
       "size_m": [
         5.22,
         5.14,
-        3.4
+        2.88
       ],
       "world_spawn": [
         19.776,
         7.822,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
@@ -6927,12 +7128,15 @@
         "palac_f1_p_e3",
         "palac_g_schody_e"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "potwierdzone",
+      "source": "film 7237773466546556187 82-86 s",
+      "verification": "potwierdzone"
     },
     {
       "id": "palac_f1_nauczycielski",
       "code": "PN",
-      "name": "Pokój Nauczycielski (Sztukateria i Zabytkowe Piece)",
+      "display_code": "PN",
+      "name": "Wnętrze z dwoma piecami, powstałe z połączenia dwóch pokoi. Funkcja „pokój nauczycielski” z V4 niepotwierdzona",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -7015,12 +7219,12 @@
       "size_m": [
         9.55,
         6.22,
-        3.4
+        2.88
       ],
       "world_spawn": [
         24.925,
         12.899,
-        3.763
+        3.953
       ],
       "ceiling_type": "stucco",
       "floor_material": "parquet_oak",
@@ -7031,12 +7235,15 @@
         "palac_f1_schody_e",
         "palac_f1_pn_z"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "karta s. 13, il. 91 (s. 47)",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_pn_z",
       "code": "PN-Z",
-      "name": "Zaplecze Pokoju Nauczycielskiego (PN-Z)",
+      "display_code": "PN-Z",
+      "name": "Funkcja nieustalona. Kształt z rzutu 1983",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -7075,27 +7282,30 @@
       "size_m": [
         3.5,
         1.92,
-        3.4
+        2.88
       ],
       "world_spawn": [
         21.227,
         16.135,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "parquet_oak",
       "wall_style": "plaster_cream",
-      "furniture_preset": "office_secretariat",
+      "furniture_preset": "neutral_unverified",
       "subjects": [],
       "connected_to": [
         "palac_f1_nauczycielski"
       ],
-      "verification": "blueprint_1_200"
+      "confidence": "nieustalone",
+      "source": "plany/",
+      "verification": "nieustalone"
     },
     {
       "id": "palac_f1_schody_g1",
       "code": "SCHODY-G1",
-      "name": "Górny Podest Klatki Schodowej (SCHODY-G1)",
+      "display_code": "SCHODY-G1",
+      "name": "Główna klatka, I piętro",
       "building": "palac",
       "floor": 1,
       "polygon_uv": [
@@ -7254,12 +7464,12 @@
       "size_m": [
         3.8,
         2.52,
-        3.4
+        2.88
       ],
       "world_spawn": [
         -5.379,
         0.662,
-        3.763
+        3.953
       ],
       "ceiling_type": "flat",
       "floor_material": "marble_white",
@@ -7270,12 +7480,369 @@
         "palac_f1_hall",
         "palac_g_klatka_glowna"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "potwierdzone",
+      "source": "karta s. 13; film 7237773466546556187 26-28 s",
+      "verification": "potwierdzone"
+    },
+    {
+      "id": "palac_f2_podd_14",
+      "code": "PODD-14",
+      "display_code": "PODD-14",
+      "name": "Większa sala na poddaszu",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          0.9,
+          16.6
+        ],
+        [
+          9.65,
+          16.6
+        ],
+        [
+          9.65,
+          23.15
+        ],
+        [
+          0.9,
+          23.15
+        ]
+      ],
+      "area_m2": 55.32,
+      "spawn_uv": [
+        5.28,
+        19.9
+      ],
+      "local_uv_box": [
+        0.9,
+        16.6,
+        9.65,
+        23.15
+      ],
+      "size_m": [
+        8.75,
+        6.55,
+        2.66
+      ],
+      "world_spawn": [
+        -18.967,
+        9.676,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_computer",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_15"
+      ],
+      "confidence": "prawdopodobne",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "prawdopodobne"
+    },
+    {
+      "id": "palac_f2_podd_15",
+      "code": "PODD-15",
+      "display_code": "PODD-15",
+      "name": "Korytarz poddasza",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          4.65,
+          23.25
+        ],
+        [
+          9.65,
+          23.25
+        ],
+        [
+          9.65,
+          28.55
+        ],
+        [
+          4.65,
+          28.55
+        ]
+      ],
+      "area_m2": 17.7,
+      "spawn_uv": [
+        6.9,
+        25.9
+      ],
+      "local_uv_box": [
+        4.65,
+        23.25,
+        9.65,
+        28.55
+      ],
+      "size_m": [
+        5.0,
+        5.3,
+        2.66
+      ],
+      "world_spawn": [
+        -16.323,
+        15.3,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "corridor_school",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_20",
+        "palac_f2_podd_14",
+        "palac_f2_podd_18",
+        "palac_f2_podd_17",
+        "palac_f2_podd_16"
+      ],
+      "confidence": "potwierdzone",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "potwierdzone"
+    },
+    {
+      "id": "palac_f2_podd_20",
+      "code": "PODD-20",
+      "display_code": "PODD-20",
+      "name": "Schody na poddasze, 19 x 16,84 cm",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          0.9,
+          23.25
+        ],
+        [
+          4.55,
+          23.25
+        ],
+        [
+          4.55,
+          25.65
+        ],
+        [
+          0.9,
+          25.65
+        ]
+      ],
+      "area_m2": 8.76,
+      "spawn_uv": [
+        3.55,
+        24.45
+      ],
+      "local_uv_box": [
+        0.9,
+        23.25,
+        4.55,
+        25.65
+      ],
+      "size_m": [
+        3.65,
+        2.4,
+        2.66
+      ],
+      "world_spawn": [
+        -19.875,
+        14.458,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "side_staircase",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_15",
+        "palac_f1_zap_w1",
+        "palac_f1_schody_w"
+      ],
+      "confidence": "potwierdzone",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "potwierdzone"
+    },
+    {
+      "id": "palac_f2_podd_17",
+      "code": "PODD-17",
+      "display_code": "PODD-17",
+      "name": "Projekt: WC. SIWZ 2018: pomieszczenie gospodarcze",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          0.9,
+          25.75
+        ],
+        [
+          4.55,
+          25.75
+        ],
+        [
+          4.55,
+          27.35
+        ],
+        [
+          0.9,
+          27.35
+        ]
+      ],
+      "area_m2": 10.02,
+      "spawn_uv": [
+        2.75,
+        26.55
+      ],
+      "local_uv_box": [
+        0.9,
+        25.75,
+        4.55,
+        27.35
+      ],
+      "size_m": [
+        3.65,
+        1.6,
+        2.66
+      ],
+      "world_spawn": [
+        -20.295,
+        16.666,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "neutral_unverified",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_15"
+      ],
+      "confidence": "nieustalone",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "nieustalone"
+    },
+    {
+      "id": "palac_f2_podd_16",
+      "code": "PODD-16",
+      "display_code": "PODD-16",
+      "name": "Projekt: WC. SIWZ 2018: pomieszczenie gospodarcze",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          0.9,
+          27.45
+        ],
+        [
+          4.55,
+          27.45
+        ],
+        [
+          4.55,
+          28.55
+        ],
+        [
+          0.9,
+          28.55
+        ]
+      ],
+      "area_m2": 5.62,
+      "spawn_uv": [
+        2.75,
+        27.95
+      ],
+      "local_uv_box": [
+        0.9,
+        27.45,
+        4.55,
+        28.55
+      ],
+      "size_m": [
+        3.65,
+        1.1,
+        2.66
+      ],
+      "world_spawn": [
+        -20.05,
+        18.044,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "tile_modern",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "neutral_unverified",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_15"
+      ],
+      "confidence": "nieustalone",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "nieustalone"
+    },
+    {
+      "id": "palac_f2_podd_18",
+      "code": "PODD-18",
+      "display_code": "PODD-18",
+      "name": "Sala na poddaszu przy szczycie z owalnymi oknami",
+      "building": "palac",
+      "floor": 2,
+      "polygon_uv": [
+        [
+          0.9,
+          28.65
+        ],
+        [
+          9.65,
+          28.65
+        ],
+        [
+          9.65,
+          34.35
+        ],
+        [
+          0.9,
+          34.35
+        ]
+      ],
+      "area_m2": 33.82,
+      "spawn_uv": [
+        5.28,
+        31.4
+      ],
+      "local_uv_box": [
+        0.9,
+        28.65,
+        9.65,
+        34.35
+      ],
+      "size_m": [
+        8.75,
+        5.7,
+        2.66
+      ],
+      "world_spawn": [
+        -16.956,
+        20.998,
+        7.153
+      ],
+      "ceiling_type": "skosy",
+      "floor_material": "parquet_oak",
+      "wall_style": "plaster_cream",
+      "furniture_preset": "classroom_language",
+      "subjects": [],
+      "connected_to": [
+        "palac_f2_podd_15"
+      ],
+      "confidence": "prawdopodobne",
+      "source": "rzut-poddasza.pdf, rysunki.pdf s. 2",
+      "verification": "prawdopodobne"
     },
     {
       "id": "palac_tower_top",
       "code": "WIEZA-TOP",
-      "name": "Taras Widokowy Wieży Neogotyckiej (+28 m)",
+      "display_code": "WIEZA-TOP",
+      "name": "Taras Widokowy Wieży Neogotyckiej (+27,7 m)",
       "building": "palac",
       "floor": 4,
       "local_uv_box": [
@@ -7292,7 +7859,7 @@
       "world_spawn": [
         -19.77,
         -8.03,
-        28.46
+        27.99
       ],
       "ceiling_type": "open_sky",
       "floor_material": "stone_tile",
@@ -7302,12 +7869,15 @@
       "connected_to": [
         "palac_f1_wieza_1"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "USTALENIA.md §3 (LiDAR)",
+      "verification": "potwierdzone"
     },
     {
       "id": "willa_hall",
       "code": "W-HALL",
-      "name": "Willa Pałacowa — Hol Wejściowy",
+      "display_code": "W-HALL",
+      "name": "Willa Pałacowa — Hol Wejściowy (przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 0,
@@ -7334,12 +7904,15 @@
         "willa_w14",
         "willa_w15"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "dokumentacja/rzuty/willa-parter-strona-11.jpg; TikTok cz. 2",
+      "verification": "prawdopodobne"
     },
     {
       "id": "willa_w11",
       "code": "W11",
-      "name": "Sala W11 (Pracownia Hotelarska i Recepcja)",
+      "display_code": "W11",
+      "name": "Sala W11 (Pracownia Hotelarska — przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 0,
@@ -7370,12 +7943,15 @@
       "connected_to": [
         "willa_hall"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "plan lekcji; układ sal w willi wymaga weryfikacji",
+      "verification": "nieustalone"
     },
     {
       "id": "willa_w12",
       "code": "W12",
-      "name": "Sala W12 (Języki Obce / Biznes)",
+      "display_code": "W12",
+      "name": "Sala W12 (Języki Obce / Biznes — przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 0,
@@ -7404,12 +7980,15 @@
       "connected_to": [
         "willa_hall"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "plan lekcji",
+      "verification": "nieustalone"
     },
     {
       "id": "willa_w13",
       "code": "W13",
-      "name": "Sala W13 (Język Niemiecki / Polski)",
+      "display_code": "W13",
+      "name": "Sala W13 (Język Niemiecki / Polski — przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 1,
@@ -7439,12 +8018,15 @@
       "connected_to": [
         "willa_hall"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "plan lekcji; TikTok cz. 2",
+      "verification": "nieustalone"
     },
     {
       "id": "willa_w14",
       "code": "W14",
-      "name": "Sala W14 (Pracownia Logistyki i Magazynowania)",
+      "display_code": "W14",
+      "name": "Sala W14 (Pracownia Logistyki — przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 1,
@@ -7470,12 +8052,15 @@
       "connected_to": [
         "willa_hall"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "plan lekcji; zdjecia/baza/",
+      "verification": "nieustalone"
     },
     {
       "id": "willa_w15",
       "code": "W15",
-      "name": "Sala W15 (Pracownia Dokumentacji Transportu)",
+      "display_code": "W15",
+      "name": "Sala W15 (Dokumentacja Transportu — przybliżenie)",
       "building": "willa",
       "bldg_uid": "bldg_067",
       "floor": 1,
@@ -7503,12 +8088,15 @@
       "connected_to": [
         "willa_hall"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "plan lekcji",
+      "verification": "nieustalone"
     },
     {
       "id": "sg_main",
       "code": "SG",
-      "name": "Sala Gimnastyczna (Sklepienie Łukowe)",
+      "display_code": "SG",
+      "name": "Sala Gimnastyczna (dawna ujeżdżalnia — przybliżenie wnętrza)",
       "building": "sala_gimnastyczna",
       "bldg_uid": "bldg_066",
       "floor": 0,
@@ -7534,12 +8122,15 @@
         "ext_courtyard",
         "gz_wet"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "karta zespołu s. 7-8; brak rzutu",
+      "verification": "prawdopodobne"
     },
     {
       "id": "gz_wet",
       "code": "GZ",
-      "name": "Gabinet Zabiegowy, Laboratorium i Prosektorium Wet.",
+      "display_code": "GZ",
+      "name": "Gabinet Zabiegowy / Laboratorium Wet. (przybliżenie)",
       "building": "oficyna_gz",
       "bldg_uid": "bldg_023",
       "floor": 0,
@@ -7570,12 +8161,15 @@
         "sg_main",
         "ckm_hotel"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "PFU powiatu; brak rzutu",
+      "verification": "nieustalone"
     },
     {
       "id": "ckm_hotel",
       "code": "CKM",
-      "name": "CKM — Pracownia Służby Pięter i Hotelarstwa",
+      "display_code": "CKM",
+      "name": "CKM — Centrum Kształcenia Młodzieży (przybliżenie)",
       "building": "oficyna_ckm",
       "bldg_uid": "bldg_061",
       "floor": 0,
@@ -7610,12 +8204,15 @@
         "ext_main_gate",
         "gz_wet"
       ],
-      "verification": "timetable_mapped"
+      "confidence": "nieustalone",
+      "source": "TikTok cz. 2 (48 s); brak rzutu",
+      "verification": "nieustalone"
     },
     {
       "id": "kz_stajnia",
       "code": "KZ",
-      "name": "Stajnia Szkolna (Sklepienia Krzyżowe na Filarach)",
+      "display_code": "KZ",
+      "name": "Stajnia Szkolna (dz. 82/39 — przybliżenie wnętrza)",
       "building": "stajnia",
       "bldg_uid": "bldg_055",
       "floor": 0,
@@ -7644,12 +8241,15 @@
         "ext_main_gate",
         "ext_riding_arena"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "prawdopodobne",
+      "source": "karta zespołu s. 11-12; Echo24; brak rzutu",
+      "verification": "prawdopodobne"
     },
     {
       "id": "internat_stolowka",
       "code": "INT-STOL",
-      "name": "Stołówka Szkolna w Internacie",
+      "display_code": "INT-STOL",
+      "name": "Stołówka Szkolna w Internacie (przybliżenie)",
       "building": "internat",
       "bldg_uid": "bldg_010",
       "floor": 0,
@@ -7673,12 +8273,15 @@
         "internat_pokoje",
         "internat_swietlica"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "zdjecia/internat/; brak rzutu",
+      "verification": "nieustalone"
     },
     {
       "id": "internat_pokoje",
       "code": "INT-POK",
-      "name": "Internat — Korytarz i Pokoje Wychowanków",
+      "display_code": "INT-POK",
+      "name": "Internat — Pokoje Wychowanków (przybliżenie)",
       "building": "internat",
       "bldg_uid": "bldg_010",
       "floor": 0,
@@ -7701,12 +8304,15 @@
         "internat_stolowka",
         "internat_swietlica"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "zdjecia/internat/; brak rzutu",
+      "verification": "nieustalone"
     },
     {
       "id": "internat_swietlica",
       "code": "INT-SW",
-      "name": "Świetlica Poddasza Internatu (Więźba)",
+      "display_code": "INT-SW",
+      "name": "Świetlica Poddasza Internatu (przybliżenie)",
       "building": "internat",
       "bldg_uid": "bldg_010",
       "floor": 2,
@@ -7729,11 +8335,14 @@
         "internat_stolowka",
         "internat_pokoje"
       ],
-      "verification": "photo_video_verified"
+      "confidence": "nieustalone",
+      "source": "zdjecia/internat/; brak rzutu",
+      "verification": "nieustalone"
     },
     {
       "id": "ext_main_gate",
       "code": "BRAMA",
+      "display_code": "BRAMA",
       "name": "Brama Główna PZS Nr 1 (ul. Główna 2)",
       "building": "exterior",
       "floor": 0,
@@ -7760,12 +8369,15 @@
         "kz_stajnia",
         "ext_riding_arena"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     },
     {
       "id": "ext_courtyard",
       "code": "DZIEDZ",
-      "name": "Dziedziniec Pałacowy (Kostka Granitowa 2025/2026)",
+      "display_code": "DZIEDZ",
+      "name": "Dziedziniec Pałacowy (Kostka Granitowa)",
       "building": "exterior",
       "floor": 0,
       "size_m": [
@@ -7787,8 +8399,6 @@
         "ext_main_gate",
         "palac_g_portal",
         "palac_g_klatka_glowna",
-        "palac_g_wc_0a",
-        "palac_g_wc_0b",
         "palac_g_sien_w",
         "palac_g_schody_e",
         "palac_g_wiatr_w",
@@ -7797,11 +8407,14 @@
         "sg_main",
         "ext_boisko"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     },
     {
       "id": "ext_park_parterre",
       "code": "PARK",
+      "display_code": "PARK",
       "name": "Zabytkowy Park Pałacowy i Parter Bukszpanowy",
       "building": "exterior",
       "floor": 0,
@@ -7825,11 +8438,14 @@
         "ext_boisko",
         "ext_zss"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     },
     {
       "id": "ext_boisko",
       "code": "BOISKO",
+      "display_code": "BOISKO",
       "name": "Boisko Wielofunkcyjne i Siłownia Plenerowa",
       "building": "exterior",
       "floor": 0,
@@ -7853,11 +8469,14 @@
         "ext_park_parterre",
         "ext_zss"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     },
     {
       "id": "ext_riding_arena",
       "code": "UJEZDZ",
+      "display_code": "UJEZDZ",
       "name": "Plac do Nauki Jazdy Konnej i Ujeżdżalnia",
       "building": "exterior",
       "floor": 0,
@@ -7880,12 +8499,15 @@
         "ext_main_gate",
         "kz_stajnia"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     },
     {
       "id": "ext_zss",
       "code": "ZSS-2026",
-      "name": "Nowy Zespół Szkół Specjalnych (ul. Ogrodowa, stan 2025/2026)",
+      "display_code": "ZSS-2026",
+      "name": "Nowy Zespół Szkół Specjalnych (ul. Ogrodowa, 2025/2026)",
       "building": "exterior",
       "floor": 0,
       "size_m": [
@@ -7907,7 +8529,9 @@
         "ext_boisko",
         "ext_park_parterre"
       ],
-      "verification": "lidar_verified"
+      "confidence": "potwierdzone",
+      "source": "pomiary/ (LiDAR + Ortofotomapa 2025)",
+      "verification": "potwierdzone"
     }
   ]
 }

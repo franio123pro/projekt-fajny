@@ -286,7 +286,9 @@ def _build_windows_and_steps(bm, pf, plans, mat_idx, helpers):
                 # Slim slit windows on lower tower shaft
                 slim = (w < 0.6 and uc < 10.2 and vc < 6.0)
                 if slim:
-                    z_bot, z_top = (1.35, 2.55) if floor == 0 else (4.50, 5.85)
+                    z_f0 = float(plans[0]["levels_z"]["z_floor_0"]["value"])
+                    z_f1_loc = float(plans[0]["levels_z"]["z_floor_1"]["value"])
+                    z_bot, z_top = (z_f0 + 1.00, z_f0 + 2.20) if floor == 0 else (z_f1_loc + 0.95, z_f1_loc + 2.25)
 
                 add_baroque_window_v4(
                     bm, pf, axis, outer_face, recess_coord, s_center, w, z_bot, z_top,
@@ -480,69 +482,9 @@ def _build_south_portal_and_east_terrace(bm, pf, z_g, mat_idx, helpers):
             bv = 0.26 - k * (1.22 / 6.0)
             add_cylinder_uv(bm, pf, cw_u, bv, 0.011, 0.011, 0.56, 1.30, m_iron, 6)
 
-    # --- B. EAST WING STONE BALUSTRADE TERRACE (u=51.60..55.30, v=0.0..16.5) ---
-    tu0, tu1 = 51.60, 55.30
-    tv0, tv1 = 0.00, 16.50
-    z_deck = z_g - 0.02  # 0.33m, flush with ground floor
-
-    # Coursed sandstone retaining base & beveled sandstone deck paving/coping
-    add_box_uv(bm, pf, tu0, tv0, -0.60, tu1, tv1, z_deck - 0.10, m_plinth, 2.0)
-    add_beveled_box_uv(bm, pf, tu0 - 0.02, tv0 - 0.06, z_deck - 0.10, tu1 + 0.06, tv1 + 0.06, z_deck,
-                       inset=0.02, mat_idx=m_sand, uv_tile=1.8)
-
-    # Balustrade bottom plinth rail & top molded handrail
-    z_b0 = z_deck
-    z_b1 = z_deck + 0.14
-    z_r0 = z_deck + 0.86
-    z_r1 = z_deck + 0.98
-
-    # East edge balustrade (u = 55.12, v = 0.14 .. 16.36)
-    add_box_uv(bm, pf, 54.96, tv0 + 0.10, z_b0, 55.28, tv1 - 0.10, z_b1, m_sand, 1.5)
-    add_beveled_box_uv(bm, pf, 54.94, tv0 + 0.08, z_r0, 55.30, tv1 - 0.08, z_r1, inset=0.02, mat_idx=m_sand, uv_tile=1.5)
-
-    # South edge balustrade (v = 0.14, u = 51.70 .. 55.12)
-    add_box_uv(bm, pf, tu0 + 0.06, tv0 - 0.02, z_b0, 55.26, tv0 + 0.30, z_b1, m_sand, 1.5)
-    add_beveled_box_uv(bm, pf, tu0 + 0.04, tv0 - 0.04, z_r0, 55.28, tv0 + 0.32, z_r1, inset=0.02, mat_idx=m_sand, uv_tile=1.5)
-
-    # Square corner & intermediate pedestals with classical urn finials
-    ped_coords = [
-        (55.12, 0.14), (55.12, 5.55), (55.12, 10.95), (55.12, 16.36),
-        (51.85, 0.14), (51.85, 16.36),
-    ]
-    for pu, pv in ped_coords:
-        add_box_uv(bm, pf, pu - 0.20, pv - 0.20, z_b0, pu + 0.20, pv + 0.20, z_r1 + 0.06, m_sand, 1.5)
-        add_beveled_box_uv(bm, pf, pu - 0.23, pv - 0.23, z_r1 + 0.06, pu + 0.23, pv + 0.23, z_r1 + 0.14,
-                           inset=0.02, mat_idx=m_sand, uv_tile=1.5)
-        add_urn_finial(bm, pf, pu, pv, z_r1 + 0.14, m_sand, scale=0.62)
-
-    # Turned balusters along East edge (skipping pedestals)
-    v_bal = 0.56
-    while v_bal < tv1 - 0.45:
-        if all(abs(v_bal - pv) > 0.32 for _, pv in ped_coords[:4]):
-            _add_turned_baluster(bm, pf, 55.12, v_bal, z_b1, z_r0, m_sand, helpers)
-        v_bal += 0.42
-
-    # Turned balusters along South edge
-    u_bal = 52.26
-    while u_bal < 54.78:
-        _add_turned_baluster(bm, pf, u_bal, 0.14, z_b1, z_r0, m_sand, helpers)
-        u_bal += 0.42
-
-    # North terrace access stairs (v = 16.50 .. 17.90, u = 52.10 .. 54.82)
-    for si, (d0, d1, sz_top) in enumerate([
-        (0.00, 0.35, 0.20),
-        (0.35, 0.70, 0.04),
-        (0.70, 1.05, -0.12),
-        (1.05, 1.40, -0.28),
-    ]):
-        add_box_uv(bm, pf, 52.10, tv1 + d0, -0.50, 54.82, tv1 + d1, sz_top - 0.04, m_plinth, 1.5)
-        add_beveled_box_uv(bm, pf, 52.08, tv1 + d0, sz_top - 0.04, 54.84, tv1 + d1 + 0.02, sz_top,
-                           inset=0.01, mat_idx=m_cobble, uv_tile=1.2)
-    # Flanking cheek walls for terrace stairs
-    for cu in (51.94, 54.98):
-        add_box_uv(bm, pf, cu - 0.14, tv1, -0.50, cu + 0.14, tv1 + 1.42, 0.36, m_plinth, 1.5)
-        add_beveled_box_uv(bm, pf, cu - 0.17, tv1 - 0.02, 0.36, cu + 0.17, tv1 + 1.45, 0.46,
-                           inset=0.02, mat_idx=m_sand, uv_tile=1.5)
+    # --- B. EAST WING STONE BALUSTRADE TERRACE REMOVED ---
+    # Per USTALENIA.md §4 and NID s. 3, the 1954 south-east stone terrace was demolished
+    # and its library door was bricked up into a window. Do NOT model the demolished terrace.
 
 
 def _build_facade_articulation(bm, pf, z_f1, z_eave, mat_idx, helpers):
@@ -570,7 +512,8 @@ def _build_facade_articulation(bm, pf, z_f1, z_eave, mat_idx, helpers):
         ("u", 0.02, 40.25, 51.62, -1.0, ()),
 
         # North Courtyard Central Elevation (west & east of stair bay + main portal)
-        ("u", 12.22, 10.42, 17.75, +1.0, ((11.44, 12.66), (14.62, 16.02))),  # skip F0-005, F0-004
+        # Note: E4 (F0-004) & E5 (F0-005) are modern windows above a continuous plinth (USTALENIA.md §4)!
+        ("u", 12.22, 10.42, 17.75, +1.0, ()),
         ("u", 12.02, 26.20, 40.36, +1.0, ()),
 
         # West Wing Elevations (outer west, south end west of tower, north gable end, courtyard sides)

@@ -281,11 +281,36 @@ export class InteractiveDoors {
     _mDoor.compose(d.hingePos, _quat, _scale.set(1, 1, 1));
 
     const eased = 1 - Math.pow(1 - d.openProgress, 2.2);
+    const swingDir = d.meta.swing === -1 ? 1 : -1;
     const angle = eased * MAX_ANGLE;
-    this.writeLeafMatrices(_mDoor, d.leafA, -angle);
+    this.writeLeafMatrices(_mDoor, d.leafA, d.leafB ? -angle : swingDir * angle);
     if (d.leafB) {
       this.writeLeafMatrices(_mDoor, d.leafB, angle);
     }
+  }
+
+  /** Dynamic solid collision test against closed doors (openProgress < 0.55). */
+  public isBlockedByClosedDoor(feetPos: THREE.Vector3, radius: number): boolean {
+    for (let i = 0; i < this.doors.length; i++) {
+      const d = this.doors[i];
+      if (d.openProgress >= 0.55) continue;
+      // Vertical overlap check against player capsule [feetPos.y, feetPos.y + 1.75]
+      if (feetPos.y + 1.75 < d.hingePos.y || feetPos.y > d.hingePos.y + d.meta.height_m) continue;
+      // Quick horizontal distance reject
+      const dx = feetPos.x - d.hingePos.x;
+      const dz = feetPos.z - d.hingePos.z;
+      const maxR = d.meta.width_m + radius + 0.2;
+      if (dx * dx + dz * dz > maxR * maxR) continue;
+      // Transform player position into door's local hinge frame (X along leaf width, Z perpendicular to leaf)
+      const c = Math.cos(-d.yaw);
+      const s = Math.sin(-d.yaw);
+      const localX = dx * c - dz * s;
+      const localZ = dx * s + dz * c;
+      if (localX >= -radius * 0.6 && localX <= d.meta.width_m + radius * 0.6 && Math.abs(localZ) <= radius + LEAF_THICKNESS) {
+        return true;
+      }
+    }
+    return false;
   }
 
   public getNearestDoor(playerPos: THREE.Vector3, maxDist = 2.65): DoorInstance | null {

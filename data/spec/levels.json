@@ -1,0 +1,62 @@
+{
+  "source": "USTALENIA.md §3 (Golden Source 2026-12-29) + dokumentacja/poddasze-2018/ + pomiary/ LiDAR",
+  "units": "meters_local_above_courtyard",
+  "levels": {
+    "z_base": -0.60,
+    "z_courtyard": 0.00,
+    "z_floor_0": 0.35,
+    "z_ceiling_0": 3.44,
+    "z_floor_1": 3.69,
+    "z_ceiling_1": 6.57,
+    "z_floor_2": 6.89,
+    "z_ceiling_2": 9.55,
+    "z_eave": 6.45,
+    "z_ridge_main": 12.85,
+    "z_ridge_east": 12.85,
+    "z_ridge_west": 12.15
+  },
+  "roof": {
+    "broken_pitch": true,
+    "break_horiz_from_eave_m": 1.80,
+    "lower_angle_deg": 34.0,
+    "upper_angle_deg": 47.0
+  },
+  "tower": {
+    "z_shaft_top": 21.15,
+    "z_mach_top": 22.45,
+    "z_crown_top": 27.45,
+    "z_platform": 27.73,
+    "z_battlement_top": 28.70,
+    "z_peak": 29.62
+  },
+  "openings": {
+    "f0_window_z_bottom": 1.15,
+    "f0_window_z_top": 2.85,
+    "f1_window_z_bottom": 4.65,
+    "f1_window_z_top": 6.08,
+    "f0_door_height": 2.45,
+    "f1_door_height": 2.15,
+    "f2_door_height": 2.00,
+    "entrances_converted_to_windows": ["F0-004", "F0-005"]
+  },
+  "main_staircase": {
+    "axis_uv": [20.54, 13.10],
+    "r_inner_m": 0.15,
+    "r_outer_m": 1.65,
+    "risers": 20
+  },
+  "west_wing_stairs": {
+    "f0_to_f1_risers": 18,
+    "f0_to_f1_riser_m": 0.1856,
+    "f1_to_f2_risers": 19,
+    "f1_to_f2_riser_m": 0.1684,
+    "flight_width_m": 1.30
+  },
+  "attic_west": {
+    "knee_wall_h_m": 0.80,
+    "oval_window_z_center": 8.45,
+    "oval_window_rx": 0.47,
+    "oval_window_rz": 0.31,
+    "oval_window_u_offsets": [-2.34, 2.34]
+  }
+}

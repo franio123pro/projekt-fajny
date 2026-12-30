@@ -1,27 +1,33 @@
 """
-Faza 3B (v4 — Oparte na skorygowanych planach 1:1 palace_{ground,first}_corrected.json!):
-Każdy pokój Pałacu, jego wielokąt polygon_uv, powierzchnia area_m2, punkt spawnu spawn_uv,
-typ sufitu oraz graf połączeń connected_to pochodzą bezpośrednio z poprawionych planów 1:1.
+Faza 3B (V5 — Golden Source):
+Buduje `docs/rooms_graph.json` bezpośrednio z kanonicznych źródeł:
+  - `data/spec/levels.json` (USTALENIA.md §3)
+  - `plany/palace_{ground,first}_corrected.json` + poddasze zachodnie (`PODD-14..20`)
+  - `sale.csv` (kanoniczne nazwy, pewność: potwierdzone/prawdopodobne/nieustalone/sprzeczne, źródła)
+  - `pomiary/campus_buildings_measured.json`, `pomiary/palace_lidar_profile.json`
+  - `dokumentacja/plan-lekcji/timetable_rooms.json`
 
-Generuje:
-  - docs/rooms_graph.json
-  - data/processed/blueprint_ground_walls_overlay.png
-  - data/processed/blueprint_first_walls_overlay.png
+Nie wymaga `shapely` (czysty Python) i zapisuje gotowy graf do `docs/rooms_graph.json`
+oraz kopię do `app/public/data/rooms_graph.json`.
 """
 import json
 import math
-from pathlib import Path
+import sys
 from collections import deque
+from pathlib import Path
 from PIL import Image, ImageDraw
-from shapely.geometry import Polygon
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from spec_loader import load_levels_spec, load_palace_plans, load_sale_csv
+
+POMIARY_DIR = ROOT / "pomiary"
 PROC_DIR = ROOT / "data" / "processed"
-PLANS_DIR = PROC_DIR / "plans"
 TEX_DIR = PROC_DIR / "textures"
 DOCS_DIR = ROOT / "docs"
+APP_DATA_DIR = ROOT / "app" / "public" / "data"
+TIMETABLE_PATH = ROOT / "dokumentacja" / "plan-lekcji" / "timetable_rooms.json"
 
-# Preserve existing room IDs from v2/v3
 EXISTING_PALACE_IDS = {
     (0, "HALL-0"): "palac_g_sien",
     (0, "SCHODY-G"): "palac_g_klatka_glowna",
@@ -63,92 +69,135 @@ EXISTING_PALACE_IDS = {
     (1, "22"): "palac_f1_s22",
     (1, "SCHODY-W1"): "palac_f1_schody_w",
     (1, "22a"): "palac_f1_s22a",
+    (2, "PODD-14"): "palac_f2_podd_14",
+    (2, "PODD-15"): "palac_f2_podd_15",
+    (2, "PODD-16"): "palac_f2_podd_16",
+    (2, "PODD-17"): "palac_f2_podd_17",
+    (2, "PODD-18"): "palac_f2_podd_18",
+    (2, "PODD-20"): "palac_f2_podd_20",
 }
 
-# (name, floor_material, wall_style, furniture_preset, verification)
-PALACE_ROOM_META = {
-    (0, "HALL-0"): ("Sień Główna (Wielki Hall Parteru)", "marble_checker", "oak_paneling", "grand_vestibule", "photo_video_verified"),
-    (0, "SCHODY-G"): ("Reprezentacyjna Marmurowa Klatka Schodowa", "marble_white", "marble_plaster", "grand_staircase", "photo_video_verified"),
-    (0, "DELFT"): ("Pokój Holenderski (Jadalnia z Kaflami z Delft)", "parquet_oak", "delft_panel_wall", "delft_dining_room", "photo_video_verified"),
-    (0, "SAL-E0"): ("Salon Narożny ze Sztukaterią (Skrzydło Śr.)", "parquet_oak", "plaster_cream", "classroom_standard", "blueprint_1_200"),
-    (0, "KOR-0W"): ("Przejście Zachodnie (Parter)", "tile_modern", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (0, "WC-0A"): ("Sanitariaty Parteru — Przedsionek Wsch.", "tile_modern", "tile_white", "restroom", "blueprint_1_200"),
-    (0, "WC-0B"): ("Sanitariaty Parteru — Łazienka Zach.", "tile_modern", "tile_white", "restroom", "blueprint_1_200"),
-    (0, "WC-0C"): ("Sanitariaty Parteru — Kabiny Wsch.", "tile_modern", "tile_white", "restroom", "blueprint_1_200"),
-    (0, "PORTAL"): ("Przedsionek Portalu Głównego (E2)", "marble_checker", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (0, "OGROD-0"): ("Sień Ogrodowa z Kaflami z Delft", "marble_checker", "delft_full_wall", "vestibule_delft", "photo_video_verified"),
-    (0, "GAB-DYR"): ("Gabinet Dyrektora z Wykuszem (Boazeria i Sztukateria)", "parquet_oak", "honey_oak_paneling", "director_study", "photo_video_verified"),
-    (0, "GAB-W0"): ("Gabinet Zachodni (Sufit Belkowy — Przejście do Wieży)", "parquet_oak", "oak_paneling", "office_secretariat", "photo_video_verified"),
-    (0, "WIEZA-0"): ("Przyziemie Wieży Neogotyckiej (Sklepienie Krzyżowe)", "stone_tile", "plaster_cream", "tower_stairs", "photo_video_verified"),
-    (0, "5"): ("Sala 5 (Matematyka / Chemia — Sztukateria Sufitu)", "parquet_oak", "plaster_cream", "classroom_standard", "timetable_mapped"),
-    (0, "KL-S0"): ("Klatka Boczna Południowa (Parter)", "stone_tile", "plaster_cream", "side_staircase", "blueprint_1_200"),
-    (0, "SEKR"): ("Sekretariat Szkoły (Medalion Sufitowy)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "BIBL"): ("Biblioteka Szkolna (Sufit z Czteroliściem)", "parquet_oak", "plaster_cream", "library", "photo_video_verified"),
-    (0, "KOMINK"): ("Wielka Sala Kominkowa z Filarem (Skrzydło Wsch.)", "stone_tile", "ballroom_pilaster", "grand_fireplace_hall", "photo_video_verified"),
-    (0, "12"): ("Sala 12 (Biologia / Geografia / BHP)", "parquet_oak", "plaster_cream", "classroom_science", "timetable_mapped"),
-    (0, "13"): ("Sala 13 (Pracownia Zootechniczna i Hodowli)", "parquet_oak", "plaster_cream", "classroom_vet", "timetable_mapped"),
-    (0, "13A"): ("Sala 13A (Zaplecze Pracowni Zootechnicznej)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "P-E1"): ("Pomieszczenie Wschodnie P-E1", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "P-E2"): ("Pomieszczenie Wschodnie P-E2", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "SCHODY-E"): ("Klatka Schodowa Skrzydła Wschodniego", "stone_tile", "plaster_cream", "side_staircase", "blueprint_1_200"),
-    (0, "14"): ("Sala 14 (Sufit Kasetonowy — Matematyka)", "parquet_oak", "plaster_cream", "classroom_standard", "photo_video_verified"),
-    (0, "SKLEP-E"): ("Komnata ze Sklepieniem Krzyżowym (Narożnik NE)", "parquet_oak", "plaster_cream", "office_secretariat", "photo_video_verified"),
-    (0, "7"): ("Sala 7 (Sklepienia Krzyżowe — Matematyka / Angielski)", "parquet_oak", "plaster_cream", "classroom_standard", "photo_video_verified"),
-    (0, "KOR-W0"): ("Korytarz Wejściowy E6 (Skrzydło Zachodnie)", "stone_tile", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (0, "SKLEP-W"): ("Komnata Sklepiona Dwupolowo (Skrzydło Zachodnie)", "parquet_oak", "plaster_cream", "classroom_vet", "photo_video_verified"),
-    (0, "MAG-W0"): ("Magazyn Skrzydła Zachodniego (MAG-W0)", "stone_tile", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "P-W1"): ("Pomieszczenie Skrzydła Zachodniego (P-W1)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "SKLEP-W2"): ("Komnata ze Sklepieniem Krzyżowym (SKLEP-W2)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "P-W2"): ("Pomieszczenie z Łękami Sklepiennymi (P-W2)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "P-W3"): ("Pomieszczenie z Łękami Sklepiennymi (P-W3)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (0, "SCHODY-W"): ("Klatka Schodowa Skrzydła Zachodniego", "stone_tile", "plaster_cream", "side_staircase", "blueprint_1_200"),
-    (0, "WIATR-W"): ("Wiatrołap Wykusza Zachodniego (E8)", "stone_tile", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (0, "8"): ("Sala 8 (Diagnostyka wet. / Historia / Polski)", "parquet_oak", "plaster_cream", "classroom_vet", "timetable_mapped"),
+# Verified architectural & interior styling presets (neutral for unverified rooms!)
+# (display_code_override, floor_material, wall_style, furniture_preset, timetable_code_override)
+PALACE_STYLE_OVERRIDES = {
+    (0, "HALL-0"): (None, "marble_checker", "oak_paneling", "grand_vestibule", None),
+    (0, "SCHODY-G"): (None, "marble_white", "marble_plaster", "grand_staircase", None),
+    (0, "DELFT"): (None, "parquet_oak", "delft_panel_wall", "delft_dining_room", None),
+    (0, "OGROD-0"): (None, "marble_checker", "delft_full_wall", "vestibule_delft", None),
+    (0, "PORTAL"): (None, "marble_checker", "plaster_cream", "corridor_school", None),
+    (0, "GAB-DYR"): (None, "parquet_oak", "honey_oak_paneling", "office_secretariat", None),
+    (0, "GAB-W0"): (None, "parquet_oak", "oak_paneling", "director_study", None),
+    (0, "WIEZA-0"): (None, "stone_tile", "plaster_cream", "tower_stairs", None),
+    (0, "BIBL"): (None, "parquet_oak", "plaster_cream", "library", None),
+    (0, "KOMINK"): (None, "stone_tile", "ballroom_pilaster", "grand_fireplace_hall", None),
+    (0, "KL-S0"): (None, "stone_tile", "plaster_cream", "side_staircase", None),
+    (0, "SCHODY-E"): (None, "stone_tile", "plaster_cream", "side_staircase", None),
+    (0, "SCHODY-W"): (None, "stone_tile", "plaster_cream", "side_staircase", None),
+    (0, "WIATR-W"): (None, "stone_tile", "plaster_cream", "corridor_school", None),
+    (0, "KOR-W0"): (None, "stone_tile", "plaster_cream", "corridor_school", None),
+    (0, "SKLEP-E"): ("PED-1", "parquet_oak", "plaster_cream", "office_secretariat", None),
+    (0, "WC-0A"): (None, "tile_modern", "tile_white", "restroom", None),
+    (0, "WC-0B"): (None, "tile_modern", "tile_white", "restroom", None),
+    (0, "WC-0C"): (None, "tile_modern", "tile_white", "restroom", None),
 
-    (1, "HALL-1"): ("Wielki Hall Piętra (Galeria Reprezentacyjna)", "parquet_oak", "plaster_cream", "grand_hall_f1", "photo_video_verified"),
-    (1, "SCHODY-G1"): ("Górny Podest Klatki Schodowej (SCHODY-G1)", "marble_white", "marble_plaster", "grand_staircase", "photo_video_verified"),
-    (1, "HIST"): ("Sala Historyczna (Salon Neorokokowy z Wykuszem)", "parquet_oak", "sala_historyczna", "sala_historyczna", "photo_video_verified"),
-    (1, "16"): ("Sala 16 (Historia / Edukacja Obywatelska)", "parquet_oak", "plaster_cream", "classroom_standard", "timetable_mapped"),
-    (1, "15"): ("Sala 15 (Biologia / Higiena Zwierząt)", "parquet_oak", "plaster_cream", "classroom_science", "timetable_mapped"),
-    (1, "KL-S1"): ("Klatka Boczna Południowa (I Piętro)", "parquet_oak", "plaster_cream", "side_staircase", "blueprint_1_200"),
-    (1, "17"): ("Sala 17 (Pracownia Chemiczna z Dygestorium)", "tile_modern", "plaster_cream", "classroom_chemistry", "photo_video_verified"),
-    (1, "18"): ("Sala 18 (Język Polski / Hodowla Koni)", "parquet_oak", "plaster_cream", "classroom_standard", "photo_video_verified"),
-    (1, "24"): ("Sala 24 (Salon Sztukateryjny / Anatomia i Fizjologia)", "parquet_oak", "plaster_cream", "classroom_vet", "photo_video_verified"),
-    (1, "23"): ("Sala 23 (Geografia / Ekonomika w Rolnictwie)", "parquet_oak", "plaster_cream", "classroom_standard", "timetable_mapped"),
-    (1, "INF"): ("Pracownia Informatyczna (24 Laptopy i Drukarka 3D)", "parquet_oak", "plaster_cream", "classroom_computer", "photo_video_verified"),
-    (1, "INF-Z"): ("Zaplecze Pracowni Informatycznej (INF-Z)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (1, "KOMIN-1"): ("Przejście / Kominek I Piętra (KOMIN-1)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "25"): ("Sala 25 (Język Angielski Zawodowy / Hotelarstwo)", "parquet_oak", "plaster_cream", "classroom_language", "timetable_mapped"),
-    (1, "P-E3"): ("Pomieszczenie Wschodnie I Piętra (P-E3)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "P-E4"): ("Pomieszczenie Wschodnie I Piętra (P-E4)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (1, "SCHODY-E1"): ("Korytarz i Klatka Schodowa I Piętra (Skrzydło Wsch.)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "PN"): ("Pokój Nauczycielski (Sztukateria i Zabytkowe Piece)", "parquet_oak", "plaster_cream", "staff_room_stoves", "photo_video_verified"),
-    (1, "PN-Z"): ("Zaplecze Pokoju Nauczycielskiego (PN-Z)", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-    (1, "WIEZA-1"): ("Wieża Neogotycka — I Piętro (WIEZA-1)", "stone_tile", "plaster_cream", "tower_stairs", "blueprint_1_200"),
-    (1, "LACZ-1A"): ("Łącznik Wieży (LACZ-1A)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "LACZ-1B"): ("Łącznik Wieży (LACZ-1B)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "KOR-1A"): ("Korytarz Zachodni I Piętra (KOR-1A)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "KOR-1B"): ("Korytarz Zachodni I Piętra (KOR-1B)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "KOR-1C"): ("Korytarz Zachodni I Piętra (KOR-1C)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "20"): ("Sala 20 (Pracownia Architektury Krajobrazu)", "parquet_oak", "plaster_cream", "classroom_computer", "photo_video_verified"),
-    (1, "21"): ("Sala 21 (Pracownia Diagnostyki Wet. / EDB)", "parquet_oak", "plaster_lime", "classroom_vet", "photo_video_verified"),
-    (1, "21-P"): ("Przedsionek Sali 21 (21-P)", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "22"): ("Sala 22 (Pracownia Językowa ze Słuchawkami)", "parquet_oak", "plaster_cream", "classroom_language", "photo_video_verified"),
-    (1, "SCHODY-W1"): ("Podest I Piętra — Skrzydło Zachodnie", "parquet_oak", "plaster_cream", "corridor_school", "blueprint_1_200"),
-    (1, "ZAP-W1"): ("Zaplecze Sanitarne Skrzydła Zach. (ZAP-W1)", "tile_modern", "tile_white", "restroom", "blueprint_1_200"),
-    (1, "22a"): ("Sala 22a (Pracownia Języków Zawodowych)", "parquet_oak", "plaster_cream", "classroom_language", "timetable_mapped"),
+    (1, "HALL-1"): (None, "parquet_oak", "plaster_cream", "grand_hall_f1", None),
+    (1, "SCHODY-G1"): (None, "marble_white", "marble_plaster", "grand_staircase", None),
+    (1, "HIST"): (None, "parquet_oak", "sala_historyczna", "sala_historyczna", None),
+    (1, "15"): (None, "parquet_oak", "plaster_cream", "classroom_science", "15"),
+    (1, "17"): (None, "tile_modern", "plaster_cream", "classroom_chemistry", "17"),
+    (1, "16"): (None, "parquet_oak", "plaster_cream", "classroom_standard", "16"),
+    (1, "KL-S1"): (None, "parquet_oak", "plaster_cream", "side_staircase", None),
+    (1, "WIEZA-1"): (None, "stone_tile", "plaster_cream", "tower_stairs", None),
+    (1, "SCHODY-E1"): (None, "parquet_oak", "plaster_cream", "corridor_school", None),
+    (1, "SCHODY-W1"): (None, "parquet_oak", "plaster_cream", "corridor_school", None),
+    (1, "ZAP-W1"): (None, "parquet_oak", "plaster_cream", "corridor_school", None),
+    (1, "21-P"): (None, "parquet_oak", "plaster_cream", "corridor_school", None),
+    # Golden Source sale.csv / rzut-pietra.pdf confirmed room swaps:
+    # Polygon `22a` = Sala 21 (IT), Polygon `22` = Sala 22 (English), Polygon `21` = Sala 22A (English)!
+    (1, "22a"): ("21", "parquet_oak", "plaster_cream", "classroom_computer", "21"),
+    (1, "22"): ("22", "parquet_oak", "plaster_cream", "classroom_language", "22"),
+    (1, "21"): ("22a", "parquet_oak", "plaster_cream", "classroom_language", "22a"),
+    # PN has confirmed twin historic stoves (NID il. 91) even though current room function is unconfirmed
+    (1, "PN"): (None, "parquet_oak", "plaster_cream", "staff_room_stoves", None),
+
+    # Adapted West-Wing Attic (II piętro — ZP/3/2018)
+    (2, "PODD-14"): (None, "parquet_oak", "plaster_cream", "classroom_computer", None),
+    (2, "PODD-18"): (None, "parquet_oak", "plaster_cream", "classroom_language", None),
+    (2, "PODD-15"): (None, "tile_modern", "plaster_cream", "corridor_school", None),
+    (2, "PODD-20"): (None, "parquet_oak", "plaster_cream", "side_staircase", None),
+    (2, "PODD-16"): (None, "tile_modern", "plaster_cream", "neutral_unverified", None),
+    (2, "PODD-17"): (None, "tile_modern", "plaster_cream", "neutral_unverified", None),
 }
 
 
 def palace_room_id(floor: int, code: str) -> str:
     if (floor, code) in EXISTING_PALACE_IDS:
         return EXISTING_PALACE_IDS[(floor, code)]
-    prefix = "palac_g_" if floor == 0 else "palac_f1_"
+    prefix = {0: "palac_g_", 1: "palac_f1_", 2: "palac_f2_"}.get(floor, f"palac_f{floor}_")
     slug = code.lower().replace("-", "_").replace(" ", "_")
     return f"{prefix}{slug}"
 
 
-def compute_palace_transform(buildings: list[dict]) -> dict:
+# --- Pure-Python 2D polygon distance helpers (no shapely required) ---
+def _point_in_ring(px: float, py: float, ring: list[list[float]]) -> bool:
+    inside = False
+    n = len(ring)
+    j = n - 1
+    for i in range(n):
+        xi, yi = ring[i][0], ring[i][1]
+        xj, yj = ring[j][0], ring[j][1]
+        if ((yi > py) != (yj > py)) and (px < (xj - xi) * (py - yi) / ((yj - yi) if abs(yj - yi) > 1e-12 else 1e-12) + xi):
+            inside = not inside
+        j = i
+    return inside
+
+
+def _pt_seg_dist(px: float, py: float, ax: float, ay: float, bx: float, by: float) -> float:
+    dx, dy = bx - ax, by - ay
+    l2 = dx * dx + dy * dy
+    if l2 < 1e-12:
+        return math.hypot(px - ax, py - ay)
+    t = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / l2))
+    return math.hypot(px - (ax + t * dx), py - (ay + t * dy))
+
+
+def _poly_dist(ring_a: list[list[float]], ring_b: list[list[float]]) -> float:
+    # Fast bbox reject check
+    ax0 = min(p[0] for p in ring_a)
+    ax1 = max(p[0] for p in ring_a)
+    ay0 = min(p[1] for p in ring_a)
+    ay1 = max(p[1] for p in ring_a)
+    bx0 = min(p[0] for p in ring_b)
+    bx1 = max(p[0] for p in ring_b)
+    by0 = min(p[1] for p in ring_b)
+    by1 = max(p[1] for p in ring_b)
+    dx_bb = max(0.0, max(ax0 - bx1, bx0 - ax1))
+    dy_bb = max(0.0, max(ay0 - by1, by0 - ay1))
+    if math.hypot(dx_bb, dy_bb) > 1.0:
+        return math.hypot(dx_bb, dy_bb)
+
+    # Check containment
+    if any(_point_in_ring(p[0], p[1], ring_b) for p in ring_a) or any(_point_in_ring(p[0], p[1], ring_a) for p in ring_b):
+        return 0.0
+
+    best = float("inf")
+    na, nb = len(ring_a), len(ring_b)
+    for p in ring_a:
+        for j in range(nb):
+            q0, q1 = ring_b[j], ring_b[(j + 1) % nb]
+            d = _pt_seg_dist(p[0], p[1], q0[0], q0[1], q1[0], q1[1])
+            if d < best:
+                best = d
+    for p in ring_b:
+        for i in range(na):
+            q0, q1 = ring_a[i], ring_a[(i + 1) % na]
+            d = _pt_seg_dist(p[0], p[1], q0[0], q0[1], q1[0], q1[1])
+            if d < best:
+                best = d
+    return best
+
+
+def compute_palace_transform(buildings: list[dict], spec: dict) -> dict:
     palace = next(b for b in buildings if b["is_palace"])
     fp = palace["footprint"]
     p_se = fp[0]
@@ -171,11 +220,12 @@ def compute_palace_transform(buildings: list[dict]) -> dict:
     oy = p_se[1] + u_min * vx_y
     z0 = palace["z_ground"]
 
-    prof = json.loads((PROC_DIR / "palace_lidar_profile.json").read_text(encoding="utf-8"))
+    prof = json.loads((POMIARY_DIR / "palace_lidar_profile.json").read_text(encoding="utf-8"))
     tx_w, ty_w = prof["tower_detected"]["x"], prof["tower_detected"]["y"]
     tower_u = (tx_w - ox) * vx_x + (ty_w - oy) * vy_y
     tower_v = (tx_w - ox) * vy_x + (ty_w - oy) * vy_y
 
+    lv = spec["levels"]
     return {
         "origin_world": [round(ox, 3), round(oy, 3), round(z0, 3)],
         "theta_deg": round(theta_deg, 3),
@@ -184,11 +234,11 @@ def compute_palace_transform(buildings: list[dict]) -> dict:
         "vy": [round(vy_x, 6), round(vy_y, 6)],
         "span_u_m": round(u_max - u_min, 2),
         "span_v_m": round(v_max, 2),
-        "eave_h_m": round(palace["h_eave_m"], 2),
-        "ridge_h_m": round(palace["h_ridge_m"], 2),
+        "eave_h_m": round(float(lv["z_eave"]), 2),
+        "ridge_h_m": round(float(lv["z_ridge_main"]), 2),
         "tower_world": [tx_w, ty_w],
         "tower_uv": [round(tower_u, 2), round(tower_v, 2)],
-        "tower_height_m": round(prof["tower_detected"]["z_top_95"], 2),
+        "tower_height_m": round(float(spec["tower"]["z_peak"]), 2),
     }
 
 
@@ -203,47 +253,65 @@ def uv_to_world(tr: dict, u: float, v: float, z_rel: float) -> list[float]:
     ]
 
 
-def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
+def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict, spec: dict) -> dict:
     b_by_uid = {b["uid"]: b for b in buildings}
-    plan_g = json.loads((PLANS_DIR / "palace_ground_corrected.json").read_text(encoding="utf-8"))
-    plan_f1 = json.loads((PLANS_DIR / "palace_first_corrected.json").read_text(encoding="utf-8"))
+    plans = load_palace_plans(spec)
+    sale_map = load_sale_csv()
 
-    levels = plan_g["levels_z"]
-    z_g = float(levels["z_floor_0"]["value"])
-    z_ceil_0 = float(levels["z_ceiling_0"]["value"])
-    z_f1 = float(levels["z_floor_1"]["value"])
-    z_ceil_1 = float(levels["z_ceiling_1"]["value"])
+    lv = spec["levels"]
+    z_by_floor = {
+        0: (float(lv["z_floor_0"]), float(lv["z_ceiling_0"])),
+        1: (float(lv["z_floor_1"]), float(lv["z_ceiling_1"])),
+        2: (float(lv["z_floor_2"]), float(lv["z_ceiling_2"])),
+    }
 
     rooms = []
-    palace_id_by_code = {}
+    palace_id_by_code: dict[tuple[int, str], str] = {}
 
-    for floor, plan in [(0, plan_g), (1, plan_f1)]:
-        z_fl = z_g if floor == 0 else z_f1
-        h_ceil = round((z_ceil_0 - z_g) if floor == 0 else (z_ceil_1 - z_f1), 2)
+    for floor in (0, 1, 2):
+        plan = plans[floor]
+        z_fl, z_cl = z_by_floor[floor]
+        h_ceil = round(z_cl - z_fl, 2)
         for pr in plan["rooms"]:
             code = pr["code"]
             rid = palace_room_id(floor, code)
             palace_id_by_code[(floor, code)] = rid
-            meta = PALACE_ROOM_META.get(
-                (floor, code),
-                (f"Pomieszczenie {code}", "parquet_oak", "plaster_cream", "office_secretariat", "blueprint_1_200"),
-            )
-            name, fl_mat, wall_st, furn, verif = meta
+
+            srec = sale_map.get((floor, code), {})
+            confidence = srec.get("pewnosc", "nieustalone")
+            source = srec.get("podstawa", "plany/")
+            ustalenie = srec.get("ustalenie", f"Pomieszczenie {code}")
+
+            style = PALACE_STYLE_OVERRIDES.get((floor, code))
+            if style is not None:
+                disp_code_ovr, fl_mat, wall_st, furn, tt_ovr = style
+            else:
+                disp_code_ovr = None
+                fl_mat = "parquet_oak"
+                wall_st = "plaster_cream"
+                furn = "neutral_unverified"
+                tt_ovr = None
+
+            display_code = disp_code_ovr or code
+            tt_key = tt_ovr if tt_ovr is not None else code
+            subjects = timetable.get(tt_key, {}).get("subjects", [])
+
             poly_uv = pr["polygon_uv"]
             us = [pt[0] for pt in poly_uv]
             vs = [pt[1] for pt in poly_uv]
             u0, u1 = min(us), max(us)
             v0, v1 = min(vs), max(vs)
             su, sv = pr["spawn_uv"]
-            subjects = timetable.get(code, {}).get("subjects", [])
+
             rooms.append({
                 "id": rid,
                 "code": code,
-                "name": name,
+                "display_code": display_code,
+                "name": ustalenie,
                 "building": "palac",
                 "floor": floor,
                 "polygon_uv": poly_uv,
-                "area_m2": pr["area_m2"],
+                "area_m2": pr.get("area_m2"),
                 "spawn_uv": [round(su, 3), round(sv, 3)],
                 "local_uv_box": [round(u0, 2), round(v0, 2), round(u1, 2), round(v1, 2)],
                 "size_m": [round(u1 - u0, 2), round(v1 - v0, 2), h_ceil],
@@ -254,7 +322,9 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
                 "furniture_preset": furn,
                 "subjects": subjects,
                 "connected_to": [],
-                "verification": verif,
+                "confidence": confidence,
+                "source": source,
+                "verification": confidence,
             })
 
     by_id = {r["id"]: r for r in rooms}
@@ -265,58 +335,74 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
         if id_a in by_id and id_b not in by_id[id_a]["connected_to"]:
             by_id[id_a]["connected_to"].append(id_b)
 
-    # Build palace room-to-room adjacency directly from openings[]
-    for floor, plan in [(0, plan_g), (1, plan_f1)]:
-        polys = {pr["code"]: Polygon(pr["polygon_uv"]).buffer(0) for pr in plan["rooms"]}
+    # Palace room-to-room adjacency directly from openings[]
+    for floor in (0, 1, 2):
+        plan = plans[floor]
+        rings = {pr["code"]: pr["polygon_uv"] for pr in plan["rooms"]}
         for o in plan["openings"]:
             kind = o["kind"]
             if kind not in ("exterior_entrance", "interior_door", "passage"):
                 continue
-            gp = Polygon(o["gap_polygon_uv"]).buffer(0)
-            near = [c for c, q in polys.items() if q.distance(gp) < 0.12]
+            gp = o["gap_polygon_uv"]
+            near = [c for c, ring in rings.items() if _poly_dist(ring, gp) < 0.14]
             if kind == "interior_door" and len(near) < 2:
-                # Relax threshold slightly for slight wall-gap tolerance (e.g. F1-006, F1-081)
-                near = [c for c, q in polys.items() if q.distance(gp) < 0.35]
+                near = [c for c, ring in rings.items() if _poly_dist(ring, gp) < 0.40]
             near_ids = [palace_id_by_code[(floor, c)] for c in near]
             for i in range(len(near_ids)):
                 for j in range(i + 1, len(near_ids)):
                     link(near_ids[i], near_ids[j])
                     link(near_ids[j], near_ids[i])
 
-    # Vertical staircase & tower connections
+    # Open F1 west-wing stair hall between SCHODY-W1 and ZAP-W1 (1983 cubicles removed per rzut-pietra.pdf)
+    link(palace_id_by_code[(1, "SCHODY-W1")], palace_id_by_code[(1, "ZAP-W1")])
+    link(palace_id_by_code[(1, "ZAP-W1")], palace_id_by_code[(1, "SCHODY-W1")])
+
+    # Modern interior access to ground-floor WC zone after E4/E5 were bricked up into windows (2023 BZP)
+    link(palace_id_by_code[(0, "KOR-0W")], palace_id_by_code[(0, "WC-0A")])
+    link(palace_id_by_code[(0, "WC-0A")], palace_id_by_code[(0, "KOR-0W")])
+    link(palace_id_by_code[(0, "WC-0A")], palace_id_by_code[(0, "WC-0B")])
+    link(palace_id_by_code[(0, "WC-0B")], palace_id_by_code[(0, "WC-0A")])
+
+    # Vertical staircase & tower connections (including F1 -> F2 west attic!)
     for (f_a, c_a), (f_b, c_b) in [
         ((0, "SCHODY-G"), (1, "SCHODY-G1")),
         ((0, "SCHODY-E"), (1, "SCHODY-E1")),
         ((0, "SCHODY-W"), (1, "SCHODY-W1")),
         ((0, "KL-S0"), (1, "KL-S1")),
         ((0, "WIEZA-0"), (1, "WIEZA-1")),
+        ((1, "ZAP-W1"), (2, "PODD-20")),
+        ((1, "SCHODY-W1"), (2, "PODD-20")),
     ]:
         ia, ib = palace_id_by_code[(f_a, c_a)], palace_id_by_code[(f_b, c_b)]
         link(ia, ib)
         link(ib, ia)
 
-    # Tower Belvedere Top Platform (+28.2m)
+    # Tower Belvedere Top Platform (27.73 m per USTALENIA.md §3)
     rooms.append({
         "id": "palac_tower_top",
         "code": "WIEZA-TOP",
-        "name": "Taras Widokowy Wieży Neogotyckiej (+28 m)",
+        "display_code": "WIEZA-TOP",
+        "name": "Taras Widokowy Wieży Neogotyckiej (+27,7 m)",
         "building": "palac",
         "floor": 4,
         "local_uv_box": [4.8, 1.4, 9.4, 4.4],
         "size_m": [4.6, 3.0, 3.0],
-        "world_spawn": [tr["tower_world"][0], tr["tower_world"][1], round(tr["origin_world"][2] + 28.2, 2)],
+        "world_spawn": [tr["tower_world"][0], tr["tower_world"][1], round(tr["origin_world"][2] + float(spec["tower"]["z_platform"]), 2)],
         "ceiling_type": "open_sky",
         "floor_material": "stone_tile",
         "wall_style": "brick_gothic",
         "furniture_preset": "tower_belvedere",
         "subjects": [],
         "connected_to": [palace_id_by_code[(1, "WIEZA-1")]],
-        "verification": "lidar_verified",
+        "confidence": "potwierdzone",
+        "source": "USTALENIA.md §3 (LiDAR)",
+        "verification": "potwierdzone",
     })
 
-    # === CAMPUS BUILDINGS (UNCHANGED PER PLAN V4 SECTION 7) ===
+    # === CAMPUS BUILDINGS (tagged honestly per USTALENIA.md §6) ===
     def add_campus_room(rid, code, name, bldg_key, uid, floor, dx, dy, dz, sx, sy, sz,
-                        ceil_t, fl_mat, wall_st, furn, conn, verif="photo_video_verified", tt_code=None):
+                        ceil_t, fl_mat, wall_st, furn, conn, confidence="prawdopodobne",
+                        source="USTALENIA.md §6", tt_code=None):
         b = b_by_uid[uid]
         cx, cy = b["centroid"]
         zg = b["z_ground"]
@@ -324,6 +410,7 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
         rooms.append({
             "id": rid,
             "code": code,
+            "display_code": code,
             "name": name,
             "building": bldg_key,
             "bldg_uid": uid,
@@ -336,56 +423,57 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
             "furniture_preset": furn,
             "subjects": subjects,
             "connected_to": conn,
-            "verification": verif,
+            "confidence": confidence,
+            "source": source,
+            "verification": confidence,
         })
 
-    add_campus_room("willa_hall", "W-HALL", "Willa Pałacowa — Hol Wejściowy", "willa", "bldg_067", 0,
+    add_campus_room("willa_hall", "W-HALL", "Willa Pałacowa — Hol Wejściowy (przybliżenie)", "willa", "bldg_067", 0,
                     0, 0, 0.35, 6.0, 5.0, 3.4, "flat_plaster", "parquet_oak", "plaster_cream", "corridor_school",
-                    ["ext_courtyard", "willa_w11", "willa_w12", "willa_w13", "willa_w14", "willa_w15"])
-    add_campus_room("willa_w11", "W11", "Sala W11 (Pracownia Hotelarska i Recepcja)", "willa", "bldg_067", 0,
+                    ["ext_courtyard", "willa_w11", "willa_w12", "willa_w13", "willa_w14", "willa_w15"],
+                    "prawdopodobne", "dokumentacja/rzuty/willa-parter-strona-11.jpg; TikTok cz. 2")
+    add_campus_room("willa_w11", "W11", "Sala W11 (Pracownia Hotelarska — przybliżenie)", "willa", "bldg_067", 0,
                     -4.0, -5.0, 0.35, 7.0, 6.5, 3.4, "flat_plaster", "tile_modern", "hotel_checker", "classroom_hotel",
-                    ["willa_hall"], "photo_video_verified", "W11")
-    add_campus_room("willa_w12", "W12", "Sala W12 (Języki Obce / Biznes)", "willa", "bldg_067", 0,
+                    ["willa_hall"], "nieustalone", "plan lekcji; układ sal w willi wymaga weryfikacji", "W11")
+    add_campus_room("willa_w12", "W12", "Sala W12 (Języki Obce / Biznes — przybliżenie)", "willa", "bldg_067", 0,
                     4.0, -5.0, 0.35, 6.5, 6.5, 3.4, "flat_plaster", "parquet_oak", "plaster_cream", "classroom_standard",
-                    ["willa_hall"], "timetable_mapped", "W12")
-    add_campus_room("willa_w13", "W13", "Sala W13 (Język Niemiecki / Polski)", "willa", "bldg_067", 1,
+                    ["willa_hall"], "nieustalone", "plan lekcji", "W12")
+    add_campus_room("willa_w13", "W13", "Sala W13 (Język Niemiecki / Polski — przybliżenie)", "willa", "bldg_067", 1,
                     -4.0, 4.5, 4.05, 6.5, 6.5, 3.3, "flat_plaster", "parquet_oak", "plaster_cream", "classroom_standard",
-                    ["willa_hall"], "timetable_mapped", "W13")
-    add_campus_room("willa_w14", "W14", "Sala W14 (Pracownia Logistyki i Magazynowania)", "willa", "bldg_067", 1,
+                    ["willa_hall"], "nieustalone", "plan lekcji; TikTok cz. 2", "W13")
+    add_campus_room("willa_w14", "W14", "Sala W14 (Pracownia Logistyki — przybliżenie)", "willa", "bldg_067", 1,
                     3.5, 4.5, 4.05, 7.5, 6.5, 3.3, "flat_plaster", "parquet_oak", "logistics_green", "classroom_logistics",
-                    ["willa_hall"], "photo_video_verified", "W14")
-    add_campus_room("willa_w15", "W15", "Sala W15 (Pracownia Dokumentacji Transportu)", "willa", "bldg_067", 1,
+                    ["willa_hall"], "nieustalone", "plan lekcji; zdjecia/baza/", "W14")
+    add_campus_room("willa_w15", "W15", "Sala W15 (Dokumentacja Transportu — przybliżenie)", "willa", "bldg_067", 1,
                     0.0, -5.0, 4.05, 7.0, 6.0, 3.3, "flat_plaster", "parquet_oak", "logistics_green", "classroom_logistics",
-                    ["willa_hall"], "timetable_mapped", "W15")
+                    ["willa_hall"], "nieustalone", "plan lekcji", "W15")
 
-    add_campus_room("sg_main", "SG", "Sala Gimnastyczna (Sklepienie Łukowe)", "sala_gimnastyczna", "bldg_066", 0,
+    add_campus_room("sg_main", "SG", "Sala Gimnastyczna (dawna ujeżdżalnia — przybliżenie wnętrza)", "sala_gimnastyczna", "bldg_066", 0,
                     0, 0, 0.25, 27.5, 9.4, 7.6, "barrel_vault", "gym_parquet", "gym_cream", "gymnasium",
-                    ["ext_main_gate", "ext_courtyard"], "photo_video_verified", "SG")
-    add_campus_room("gz_wet", "GZ", "Gabinet Zabiegowy, Laboratorium i Prosektorium Wet.", "oficyna_gz", "bldg_023", 0,
+                    ["ext_main_gate", "ext_courtyard"], "prawdopodobne", "karta zespołu s. 7-8; brak rzutu", "SG")
+    add_campus_room("gz_wet", "GZ", "Gabinet Zabiegowy / Laboratorium Wet. (przybliżenie)", "oficyna_gz", "bldg_023", 0,
                     0, 0, 0.3, 13.5, 11.0, 3.5, "flat_plaster", "tile_modern", "tile_white", "vet_clinic",
-                    ["ext_main_gate", "sg_main"], "photo_video_verified", "GZ")
-    add_campus_room("ckm_hotel", "CKM", "CKM — Pracownia Służby Pięter i Hotelarstwa", "oficyna_ckm", "bldg_061", 0,
+                    ["ext_main_gate", "sg_main"], "nieustalone", "PFU powiatu; brak rzutu", "GZ")
+    add_campus_room("ckm_hotel", "CKM", "CKM — Centrum Kształcenia Młodzieży (przybliżenie)", "oficyna_ckm", "bldg_061", 0,
                     0, 0, 0.3, 17.5, 11.0, 3.5, "flat_plaster", "parquet_oak", "hotel_checker", "classroom_hotel",
-                    ["ext_main_gate", "gz_wet"], "timetable_mapped", "CKM")
-    add_campus_room("kz_stajnia", "KZ", "Stajnia Szkolna (Sklepienia Krzyżowe na Filarach)", "stajnia", "bldg_055", 0,
+                    ["ext_main_gate", "gz_wet"], "nieustalone", "TikTok cz. 2 (48 s); brak rzutu", "CKM")
+    add_campus_room("kz_stajnia", "KZ", "Stajnia Szkolna (dz. 82/39 — przybliżenie wnętrza)", "stajnia", "bldg_055", 0,
                     -12.0, 2.5, 0.78, 47.0, 14.0, 5.2, "cross_vault", "cobble_granite", "plaster_whitewash", "horse_stables",
-                    ["ext_main_gate", "ext_riding_arena"], "photo_video_verified", "KZ")
-    add_campus_room("internat_stolowka", "INT-STOL", "Stołówka Szkolna w Internacie", "internat", "bldg_010", 0,
+                    ["ext_main_gate", "ext_riding_arena"], "prawdopodobne", "karta zespołu s. 11-12; Echo24; brak rzutu", "KZ")
+    add_campus_room("internat_stolowka", "INT-STOL", "Stołówka Szkolna w Internacie (przybliżenie)", "internat", "bldg_010", 0,
                     0, -14.0, 0.3, 11.5, 20.0, 3.4, "flat_plaster", "stolowka_tiles", "plaster_cream", "cafeteria",
-                    ["ext_courtyard", "internat_pokoje", "internat_swietlica"], "photo_video_verified")
-    add_campus_room("internat_pokoje", "INT-POK", "Internat — Korytarz i Pokoje Wychowanków", "internat", "bldg_010", 0,
+                    ["ext_courtyard", "internat_pokoje", "internat_swietlica"], "nieustalone", "zdjecia/internat/; brak rzutu")
+    add_campus_room("internat_pokoje", "INT-POK", "Internat — Pokoje Wychowanków (przybliżenie)", "internat", "bldg_010", 0,
                     0, 10.0, 0.3, 11.5, 36.0, 3.2, "flat_plaster", "tile_modern", "plaster_cream", "dormitory",
-                    ["internat_stolowka", "internat_swietlica"], "photo_video_verified")
-    add_campus_room("internat_swietlica", "INT-SW", "Świetlica Poddasza Internatu (Więźba)", "internat", "bldg_010", 2,
+                    ["internat_stolowka", "internat_swietlica"], "nieustalone", "zdjecia/internat/; brak rzutu")
+    add_campus_room("internat_swietlica", "INT-SW", "Świetlica Poddasza Internatu (przybliżenie)", "internat", "bldg_010", 2,
                     0, 0, 6.8, 11.0, 26.0, 3.5, "attic_truss", "parquet_oak", "plaster_cream", "lounge_attic",
-                    ["internat_stolowka", "internat_pokoje"], "photo_video_verified")
+                    ["internat_stolowka", "internat_pokoje"], "nieustalone", "zdjecia/internat/; brak rzutu")
 
-    # Outdoor landmarks connected to all 8 palace entrances!
+    # Outdoor landmarks connected to the 6 REAL active palace entrances (E4 & E5 are windows today!)
     courtyard_palace_links = [
         palace_id_by_code[(0, "PORTAL")],     # E2
         palace_id_by_code[(0, "SCHODY-G")],   # E3
-        palace_id_by_code[(0, "WC-0A")],      # E4
-        palace_id_by_code[(0, "WC-0B")],      # E5
         palace_id_by_code[(0, "KOR-W0")],     # E6
         palace_id_by_code[(0, "SCHODY-E")],   # E7
         palace_id_by_code[(0, "WIATR-W")],    # E8
@@ -393,7 +481,7 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
     outdoor = [
         ("ext_main_gate", "BRAMA", "Brama Główna PZS Nr 1 (ul. Główna 2)", [48.0, 22.0, 0.0],
          ["ext_courtyard", "sg_main", "gz_wet", "ckm_hotel", "kz_stajnia", "ext_riding_arena"]),
-        ("ext_courtyard", "DZIEDZ", "Dziedziniec Pałacowy (Kostka Granitowa 2025/2026)", uv_to_world(tr, 28.0, 33.0, 0.0),
+        ("ext_courtyard", "DZIEDZ", "Dziedziniec Pałacowy (Kostka Granitowa)", uv_to_world(tr, 28.0, 33.0, 0.0),
          ["ext_main_gate", *courtyard_palace_links, "willa_hall", "internat_stolowka", "sg_main", "ext_boisko"]),
         ("ext_park_parterre", "PARK", "Zabytkowy Park Pałacowy i Parter Bukszpanowy", uv_to_world(tr, 25.0, -16.0, 0.0),
          [palace_id_by_code[(0, "OGROD-0")], "ext_boisko", "ext_zss"]),  # E1
@@ -401,15 +489,16 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
          ["ext_courtyard", "ext_park_parterre", "ext_zss"]),
         ("ext_riding_arena", "UJEZDZ", "Plac do Nauki Jazdy Konnej i Ujeżdżalnia", [70.0, 105.0, -0.1],
          ["ext_main_gate", "kz_stajnia"]),
-        ("ext_zss", "ZSS-2026", "Nowy Zespół Szkół Specjalnych (ul. Ogrodowa, stan 2025/2026)", [-125.0, -35.0, 0.6],
+        ("ext_zss", "ZSS-2026", "Nowy Zespół Szkół Specjalnych (ul. Ogrodowa, 2025/2026)", [-125.0, -35.0, 0.6],
          ["ext_boisko", "ext_park_parterre"]),
     ]
     for oid, code, name, pos, conn in outdoor:
         rooms.append({
-            "id": oid, "code": code, "name": name, "building": "exterior", "floor": 0,
+            "id": oid, "code": code, "display_code": code, "name": name, "building": "exterior", "floor": 0,
             "size_m": [20.0, 20.0, 20.0], "world_spawn": pos, "ceiling_type": "open_sky",
             "floor_material": "cobble_granite", "wall_style": "exterior", "furniture_preset": "outdoor",
-            "subjects": [], "connected_to": conn, "verification": "lidar_verified",
+            "subjects": [], "connected_to": conn, "confidence": "potwierdzone",
+            "source": "pomiary/ (LiDAR + Ortofotomapa 2025)", "verification": "potwierdzone",
         })
 
     # Symmetric adjacency + BFS + 26 timetable rooms check
@@ -432,25 +521,30 @@ def build_rooms_graph(tr: dict, buildings: list[dict], timetable: dict) -> dict:
 
     if len(visited) != len(rooms):
         raise RuntimeError(f"Unreachable rooms: {set(by_id) - visited}")
-    missing_tt = sorted(set(timetable.keys()) - {r["code"] for r in rooms})
+    mapped_codes = {r["code"] for r in rooms} | {r["display_code"] for r in rooms}
+    missing_tt = sorted(set(timetable.keys()) - mapped_codes)
     if missing_tt:
         raise RuntimeError(f"Missing timetable codes: {missing_tt}")
 
     graph = {
-        "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (V4 Corrected Plans)",
+        "project": "PZS Nr 1 w Krzyżowicach — 1:1 Rooms & Navigation Graph (V5 Golden Source)",
         "palace_transform": tr,
         "stats": {
             "total_nodes": len(rooms),
             "timetable_rooms_covered": len(timetable),
             "palace_rooms": sum(1 for r in rooms if r["building"] == "palac"),
+            "palace_attic_rooms": sum(1 for r in rooms if r["building"] == "palac" and r["floor"] == 2),
             "campus_interior_rooms": sum(1 for r in rooms if r["building"] not in ("palac", "exterior")),
             "outdoor_landmarks": sum(1 for r in rooms if r["building"] == "exterior"),
             "bfs_reachable_from_gate": len(visited),
         },
         "rooms": rooms,
     }
-    (DOCS_DIR / "rooms_graph.json").write_text(json.dumps(graph, indent=2, ensure_ascii=False), encoding="utf-8")
-    print(f"  [OK] Built V4 corrected rooms_graph.json: {graph['stats']}")
+    text = json.dumps(graph, indent=2, ensure_ascii=False)
+    (DOCS_DIR / "rooms_graph.json").write_text(text, encoding="utf-8")
+    APP_DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (APP_DATA_DIR / "rooms_graph.json").write_text(text, encoding="utf-8")
+    print(f"  [OK] Built V5 Golden-Source rooms_graph.json: {graph['stats']}")
 
     render_blueprint_overlays(rooms)
     return graph
@@ -481,18 +575,19 @@ def render_blueprint_overlays(rooms: list[dict]):
                 draw.polygon(pts, outline=(235, 35, 35), width=3)
             su, sv = r["spawn_uv"]
             cx, cy = uv_px(su, sv)
-            lbl = f"{r['code']}"
+            lbl = f"{r['display_code']}"
             draw.rectangle([cx - len(lbl) * 4 - 4, cy - 9, cx + len(lbl) * 4 + 4, cy + 9], fill=(20, 20, 26))
             draw.text((cx - len(lbl) * 3 - 2, cy - 6), lbl, fill=(255, 225, 90))
         im.save(out_img, quality=90)
-        print(f"  [OVERLAY] Saved 1:200 V4 verification overlay -> {out_img.name}")
+        print(f"  [OVERLAY] Saved 1:200 V5 verification overlay -> {out_img.name}")
 
 
 def main():
-    buildings = json.loads((PROC_DIR / "campus_buildings_measured.json").read_text(encoding="utf-8"))
-    timetable = json.loads((PROC_DIR / "timetable_rooms.json").read_text(encoding="utf-8"))
-    tr = compute_palace_transform(buildings)
-    build_rooms_graph(tr, buildings, timetable)
+    spec = load_levels_spec()
+    buildings = json.loads((POMIARY_DIR / "campus_buildings_measured.json").read_text(encoding="utf-8"))
+    timetable = json.loads(TIMETABLE_PATH.read_text(encoding="utf-8"))
+    tr = compute_palace_transform(buildings, spec)
+    build_rooms_graph(tr, buildings, timetable, spec)
 
 
 if __name__ == "__main__":

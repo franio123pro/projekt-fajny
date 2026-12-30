@@ -18,6 +18,7 @@ export interface PalaceTransform {
 export interface RoomNode {
   id: string;
   code: string;
+  display_code?: string;
   name: string;
   building: string;
   bldg_uid?: string;
@@ -34,6 +35,8 @@ export interface RoomNode {
   furniture_preset: string;
   subjects: string[];
   connected_to: string[];
+  confidence?: string;
+  source?: string;
   verification: string;
 }
 
@@ -52,6 +55,7 @@ export interface DoorMeta {
   width_m: number;
   height_m: number;
   double: boolean;
+  swing?: number;
 }
 
 export type TimePreset = "morning" | "noon" | "golden" | "night";

@@ -61,6 +61,7 @@ async function bootstrap() {
 
   const audio = new AmbientAudio();
   const controller = new FirstPersonController(camera, renderer.domElement);
+  controller.setDoorCollisionCheck((feetPos, radius) => doors.isBlockedByClosedDoor(feetPos, radius));
 
   // Load Modular Blender 5.3 GLB Scenes
   const loader = new GLTFLoader();
