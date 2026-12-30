@@ -23,7 +23,7 @@ Model powstaje w całości ze skryptów. Ręczna zmiana w `szkola.blend` zginie 
 | `rejestr-wiernosci.csv` | dla każdego pomieszczenia: źródło, pewność układu i pochodzenie wykończenia |
 | `skrypty/kalibracja_rzutu.py` | dopasowanie surowych skanów z 1983 r. i porównanie z nimi ścian modelu |
 | `skrypty/kontrola_zdjecia.py` | położenie aparatu na zdjęciu dziedzińca z 2019 r. i porównanie z nim okien modelu |
-| `kontrola/` | model nałożony na surowe skany (`skan_*.jpg`), różnica dachu względem LiDAR, zdjęcie dziedzińca obok widoku modelu z tego samego miejsca (`porownanie_dziedziniec.jpg`), willa obok klatek filmu z 2023 r. (`porownanie_willa.jpg`) |
+| `kontrola/` | model nałożony na surowe skany (`skan_*.jpg`), różnica dachu względem LiDAR, zdjęcie dziedzińca obok widoku modelu z tego samego miejsca (`porownanie_dziedziniec.jpg`), willa obok klatek filmu z 2023 r. (`porownanie_willa.jpg`) i obok fotografii z 2000 r. (`porownanie_willa_elewacja.jpg`) |
 
 ## Budowa od nowa
 
@@ -95,6 +95,8 @@ Płynność zmierzono na Intel UHD Graphics 620, rysując po 40 klatek pod rząd
 - Układ parteru i I piętra pochodzi z rzutów 1:100 z listopada 2000 r. Późniejsze przebudowy są znane tylko z filmu z 2023 r. Na jego podstawie dodano drzwi do sali W12, toalety na miejscu dawnego przejścia i tabliczki sal.
 - Rzut parteru jest o około 2,3% węższy od podanego na nim wymiaru 21,44 m, więc odczytane z niego odległości wzdłuż budynku powiększono o tyle.
 - Wysokości pięter i dach wynikają z LiDAR, zdjęć i opisu z 2006 r. Nie ma pomiaru wysokości w środku.
+- Wysokości okien, arkad, gzymsów i boniowania od frontu odczytano z fotografii 1, 8, 10, 11 i 12 z karty, skalowanych rzutem i LiDAR. Odczyty z różnych zdjęć różnią się między sobą zwykle do 0,15 m. Okna pozostałych elewacji mają te same wysokości na podstawie założenia.
+- Kartusze, rzeźbione filarki i owale balkonu mają właściwe miejsce i wielkość, ale ornament jest uproszczony.
 - Na II piętrze odtworzony jest tylko podest klatki. Reszty nie ma na żadnym rzucie, więc drzwi z podestu są zamknięte.
 - Większość sal jest pusta, bo nie ma ich zdjęć. Poza sienią, holem, korytarzem i podestem lampy są założeniem. Bez nich sale byłyby ciemne, bo okna zasłaniają drzewa.
 - Nie ma piwnicy ani zadaszonego zejścia do niej, widocznego na zdjęciu z 2000 r. Nie wiadomo, czy zejście jeszcze istnieje.

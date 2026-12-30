@@ -180,25 +180,53 @@ def okno_w(S,o):
     if s==0: loft(S,mi,o,lambda a:g,w,(0,0),rampl(o,1),wi,dz,mat_dol='biale_tw')
     else: loft(S,mi,o,rampl(o,0),wi,dz,lambda a:g,w,(0,0),mat_dol='biale_tw')
     S.koliduje=False; S.kaw='wext'; X=(1,0,0) if o['ax']==0 else (0,1,0); kol=1 if w<.62 else 2; pz=[z0+r,z1-r]
-    if o.get('poprzeczka') or z1-z0>2: pz=[z0+r,z0+(z1-z0)*.68,z1-r]
-    cw=(w-2*r)/kol; L=[sbox(-w/2+r+i*cw+(.055 if kol>1 or 1 else 0),pz[j]+.055,-w/2+r+(i+1)*cw-.055,pz[j+1]-.055) for i in range(kol) for j in range(len(pz)-1)]; U=unary_union(L).intersection(ob.buffer(-r-.05,join_style=2)); mr='drewno_ciemne' if o['id']=='W0-O7' else 'rama_biala'
+    if o.get('poprzeczka'): pz=[z0+r,z0+(z1-z0)*.68,z1-r]
+    cw=(w-2*r)/kol; L=[sbox(-w/2+r+i*cw+(.055 if kol>1 or 1 else 0),pz[j]+.055,-w/2+r+(i+1)*cw-.055,pz[j+1]-.055) for i in range(kol) for j in range(len(pz)-1)]; U=unary_union(L).intersection(ob.buffer(-r-.05,join_style=2)); mr='rama_biala'
     wykroj(S,mr,o,ob.difference(ob.buffer(-r,join_style=2)),g,.09); wykroj(S,mr,o,ob.buffer(-r+.004,join_style=2).difference(U),g,.055); S.arkusz('szklo_okno',U,pt(o,o['a'],g,0),X,(0,0,1),detal=True); S.kolbox(pt(o,o['a']-w/2,g-.05,z0),pt(o,o['a']+w/2,g+.05,z1))
     if not balk: S.kaw=KAW[inn]; di=strona_g(o,1-s,o['a']); q=1 if s==0 else -1; S.box('biale_tw',pt(o,o['a']-wi/2-.04,di-q*.12,z0-.04),pt(o,o['a']+wi/2+.04,di+q*.05,z0+.003))
     S.kaw='wext'
     if o['str'][s][1]!='ext': return
     with lic(S,o):   # opaska: płaska rama, ciemniejszy profil na obwodzie, podokiennik (il. 12)
         if o['id'].startswith('W0-O8'): return
-        op=ob.buffer(.15,join_style=2).intersection(sbox(-9,z0-.02,9,99)); lico(S,P_,op.difference(ob),-.03,.05); lico(S,P_,op.difference(op.buffer(-.045,join_style=2)),-.055,.06)
-        if not balk: S.box(P_,(-w/2-.2,-.12,z0-.1),(w/2+.2,.02,z0-.02)); S.box('blacha',(-w/2-.03,-.13,z0-.02),(w/2+.03,.1,z0+.004))
+        op=ob.buffer(.15,join_style=2) if not balk else ob.buffer(.15,join_style=2).intersection(sbox(-9,z0,9,99)); lico(S,P_,op.difference(ob),-.03,.05); lico(S,P_,op.difference(op.buffer(-.045,join_style=2)),-.055,.06)
+        if not balk: S.box('blacha',(-w/2+.005,-.075,z0-.012),(w/2-.005,.1,z0+.006))
+        if not balk and z0>F1: S.wyciag(P_,Polygon([(-.075,z1+.02),(.075,z1+.02),(.1,z1+.25),(-.1,z1+.25)]),(0,-.13,0),(1,0,0),(0,0,1),.14)   # zwornik sięgający gzymsu (il. 1)
 # ------------------------------------------------ elewacje
 def szczyt_o():
-    """prawa połowa sylwety szczytu: (odległość od osi, z); zdjęcia 1 i 11 z karty, LiDAR"""
-    w=lambda x0,z0,x1,z1,k,n=8:[(x0+(x1-x0)*t,z0+(z1-z0)*t**k) for t in np.linspace(0,1,n)]
-    return [(3.25,8.08)]+w(2.75,8.08,2.02,9.32,2.0)+[(2.1,9.42),(1.95,9.5)]+w(1.85,9.5,1.62,10.28,1.3)[1:]+[(1.78,10.32),(1.78,10.42)]+w(1.42,10.42,1.08,11.18,1.8)+[(1.18,11.22),(1.18,11.3),(.96,11.32),(.94,11.5)]+[(.9*math.cos(t),11.55+.78*math.sin(t)) for t in np.linspace(.1,PI/2,9)]
+    """prawa połowa sylwety szczytu: (odległość od osi, z). Wysokości: trafienia LiDAR w koronę ściany; kształt: fotografia 11 z karty"""
+    return SPLYW+[(1.5,10.22),(1.5,10.42),(1.44,10.44),(1.27,10.55),(1.1,10.68),(.98,10.84),(.93,11.0)]+SKLON
+SPLYW=[(2.62,8.14),(2.4,8.3),(2.2,8.55),(2.06,8.85),(1.96,9.2),(1.88,9.6),(1.81,9.88),(1.72,10.07),(1.6,10.18)]
+SKLON=[(.98,11.02),(.98,11.44),(.86,11.5),(.76,11.63),(.7,11.8),(.63,11.98),(.51,12.15),(.35,12.27),(.18,12.34),(0,12.36)]
 GX=10.13
+OC=[(9.27,8.35),(10.98,8.35),(GX,9.55)]   # okulusy szczytu: wysokości z fotografii 1 i 10 oraz kadru z filmu
 GG=.68   # grubość ściany szczytu: LiDAR trafia w jej koronę od lica (-0,75) do ok. -0,07
+def obramienie_w(S):
+    """portfenetr: opaska, belkowanie na konsolkach, przerwany naczółek odcinkowy i kartusz (il. 10; skala z szerokości otworu)"""
+    m='kartusz_wil'
+    for sg in(-1,1):
+        b=lambda x0,x1,g,z0,z1: S.box(P_,(GX+sg*x0,YR-g,z0),(GX+sg*x1,YR,z1),pomin='n')
+        b(.79,1.0,.05,F1,6.42); b(1.0,1.1,.11,F1,6.42); b(.72,1.04,.2,6.52,6.72); b(.62,1.12,.27,6.72,6.79); b(.6,1.16,.32,6.79,6.88)
+        for x in(.8,.96): S.elips(P_,(GX+sg*x,YR-.2,6.63),(.055,.035,.075),7,5)
+        Q=[(sg*x,z) for x,z in [(1.3,6.88),(1.3,7.0),(1.08,7.0)]+[(1.32*math.cos(t),6.14+1.32*math.sin(t)) for t in np.linspace(math.acos(1.0/1.32),math.acos(.4/1.32),9)]+[(1.12*math.cos(t),6.14+1.12*math.sin(t)) for t in np.linspace(math.acos(.36/1.12),math.acos(.82/1.12),7)]]
+        lico(S,P_,affinity.translate(Polygon(Q).buffer(0),GX,0),YR-.26,.26); q=[(GX+x,YR-.27,z) for x,z in Q[2:12]]; S.rura('blacha',[(GX+sg*1.31,YR-.27,7.0)]+q,.022,6)
+    S.box(P_,(GX-1.1,YR-.05,6.27),(GX+1.1,YR,6.42),pomin='n'); S.box(P_,(GX-1.12,YR-.12,6.42),(GX+1.12,YR,6.52),pomin='n')
+    lico(S,P_,Polygon([(GX+x,z) for x,z in [(-.8,6.52),(.8,6.52),(.8,6.95),(.4,7.2),(-.4,7.2),(-.8,6.95)]]),YR-.03,.03)
+    # kartusz: gładka wypukła tarcza w rollwerku, muszla u góry, woluty po bokach, akant u dołu
+    pl=[(0,7.52),(.2,7.5),(.3,7.38),(.46,7.36),(.52,7.2),(.42,7.02),(.38,6.84),(.4,6.74),(.26,6.6),(.12,6.5),(0,6.46)]
+    lico(S,m,Polygon([(GX+x,z) for x,z in pl]+[(GX-x,z) for x,z in pl[::-1][1:-1]]),YR-.3,.3); y=YR-.3
+    n=20; tar=lambda k,dy:[(GX+k*(.27-.07*max(0,-math.sin(t)))*math.cos(t),y-dy,7.08+k*.34*math.sin(t)) for t in np.arange(n)*2*PI/n]
+    S.siec(P_,[tar(k,.02+.1*math.sqrt(max(0,1-k*k))) for k in(1,.93,.8,.6,.35,.02)],zamk_j=True,odwr=True); S.rura(m,tar(1.06,.02)+tar(1.06,.02)[:1],.035,7,False)
+    for i in range(7):   # muszla
+        t=PI*(.1+.8*i/6); S.elips(m,(GX+.13*math.cos(t),y-.03,7.55+.13*math.sin(t)),(.055,.07,.11 if 1<i<5 else .075),7,5)
+    S.elips(m,(GX,y-.05,7.5),(.17,.09,.08),10,6)
+    for sg in(-1,1):
+        w=lambda x,z,r0,r1,a0,ob,g,k=1: S.rura(m,[(a,y-.03,b) for a,b in spir(GX+sg*x,z,r0,r1,a0,ob,20,k=sg*k)],np.linspace(g,g*.55,20),6)
+        w(.47,7.3,.13,.03,-PI/2,1.4,.045); w(.64,7.42,.1,.025,PI,-1.3,.035); w(.5,6.62,.09,.02,PI,1.3,.035)
+        S.rura(m,[(GX+sg*x,y-.03,z) for x,z in((.38,7.16),(.36,7.0),(.33,6.86),(.36,6.72),(.42,6.62))],(.03,.05,.055,.05,.03),7)
+        for li,g in(([(0,6.33),(.1,6.4),(.17,6.5),(.27,6.55),(.38,6.52)],.05),([(0,6.45),(.08,6.56),(.17,6.66),(.28,6.7),(.38,6.67)],.055),([(0,6.58),(.08,6.7),(.16,6.78),(.26,6.8)],.05)): S.rura(m,[(GX+sg*x,y+.05,z) for x,z in li],[g,g*1.3,g*1.15,g*.9,g*.5][:len(li)],7)   # liście akantu
+    lico(S,m,Polygon([(GX-.3,6.6),(GX-.12,6.38),(GX,6.29),(GX+.12,6.38),(GX+.3,6.6)]),YR-.2,.2)
 def elewacje(S):
-    S.kaw='ext'; S.koliduje=True; ark=[(8.852,1.903),(11.549,1.903)]; zc=3.30
+    S.kaw='ext'; S.koliduje=True; ark=[(8.852,1.903),(11.549,1.903)]; zc=3.24
     A_=[affinity.translate(Polygon(luk(w,-.5,zc,w/2-.001,16)),c,0) for c,w in ark]
     for a,b in ZEWN[0][2]:
         L=np.linalg.norm(b-a); d=(b-a)/L; m=(a+b)/2; aps=m[1]>12.8; top=8.04 if aps else 6.9; full=sbox(0,-.5,L,top)
@@ -215,71 +243,86 @@ def elewacje(S):
         for o in OTW:
             if o['str'][0][1]=='portyk': tyl=tyl.difference(Polygon(obrys_otw(o,o['w'])))
         S.arkusz(T,tyl,(0,0,0),(1,0,0),(0,0,1)); S.box('granit',(c-w/2,YR,-.3),(c+w/2,0,F0),pomin='dnwe')
-        R_=[(c+(w/2+.13)*math.cos(t),2.35+(w/2+.13)*math.sin(t)) for t in np.linspace(0,PI,15)]
-        for j,t in enumerate(np.linspace(.12,PI-.12,9)):   # boniowany łuk z klińców
-            q=lambda r,t:(c+r*math.cos(t),zc-w/2+r*math.sin(t)); a0,a1=t-.155,t+.155; k=.42 if j==4 else .34; lico(S,P_,Polygon([q(w/2+.0,a0),q(w/2+k,a0),q(w/2+k,(a0+a1)/2),q(w/2+k,a1),q(w/2,a1),q(w/2,(a0+a1)/2)]),YR-(.07 if j==4 else .045),.06)
-    z=.04; h=(F0-z)/3
+    z=.04; h=(F0-z)/2
     for i,(y0,y1) in enumerate(((-1.6,-1.2),(-1.2,YR))): S.box('granit',(7.08,y0,-.3),(13.25,y1 if i else YR,z+(i+1)*h),pomin='d')
-    S.koliduje=False
+    S.koliduje=False; S.box('blacha',(8.96-.86,-.09,1.255),(8.96+.86,.03,1.28)); S.wyciag(T,Polygon([(-.09,3.02),(.09,3.02),(.12,3.2),(-.12,3.2)]),(8.852,-.1,0),(1,0,0),(0,0,1),.1)   # parapet i zwornik w niszy okiennej (il. 8)
+    S.box('zelazo',(18.62,-.056,.13),(19.45,-.04,.73)); [S.box('zelazo',(18.62,-.09,z),(19.45,-.05,z+.03)) for z in np.arange(.16,.7,.09)]   # żaluzja okienka piwnicy (il. 12)
     for a,b in((7.08,7.73),(9.91,10.51),(12.62,13.25)):   # murki schodów z wolutowymi konsolami (il. 8, 9)
         S.koliduje=True; S.box('piaskowiec',(a,-1.62,-.3),(b,YR,.66),pomin='d'); S.koliduje=False; S.box('piaskowiec',(a-.05,-1.68,.66),(b+.05,YR,.75)); c=(a+b)/2
-        P=Polygon([(0,.75),(.62,.75),(.6,.92),(.42,.95),(.25,1.05),(.16,1.3),(.14,1.62),(0,1.62)]); S.wyciag('piaskowiec',affinity.scale(P,-1,1,origin=(0,0)),(c+.17,YR,0),(0,1,0),(0,0,1),.34,tyl=True); S.box('piaskowiec',(c-.2,YR-.2,1.62),(c+.2,YR,1.72)); S.rura('piaskowiec',[(c-.18,YR-.52,.86),(c+.18,YR-.52,.86)],.1,10)
-    with naw(S,8.852,-.12,F0,'S'):   # ławka w niszy (il. 8)
+        if a==9.91: continue   # na środkowym murku konsoli nie ma (il. 8)
+        P=Polygon([(0,.75),(.62,.75),(.6,.86),(.42,.88),(.27,.95),(.18,1.08),(.14,1.25),(0,1.25)]); S.wyciag('piaskowiec',affinity.scale(P,-1,1,origin=(0,0)),(c+.17,YR,0),(0,1,0),(0,0,1),.34,tyl=True); S.box('piaskowiec',(c-.2,YR-.18,1.25),(c+.2,YR,1.31)); S.rura('piaskowiec',[(c-.18,YR-.52,.84),(c+.18,YR-.52,.84)],.085,10)
+    with naw(S,8.852,-.12,F0,'S'):   # kamienna ławka w niszy (il. 8)
         for x in(-.62,.62): S.box('piaskowiec',(x-.08,-.32,0),(x+.08,0,.4))
-        S.box('drewno_dab',(-.85,-.36,.4),(.85,.02,.46)); S.kolbox((-.85,-.36,0),(.85,0,.46))
-    S.rura('zelazo',[(11.549,YR+.3,zc),(11.549,YR+.3,zc-.35)],.012,5); S.tocz('zelazo',[(.02,.42),(.1,.36),(.12,.34),(.09,.05),(.05,0),(0,-.02)],(11.549,YR+.3,zc-.78),6); S.elips('lampa_d',(11.549,YR+.3,zc-.58),(.07,.07,.12),8,5)
-    # boniowanie parteru ryzalitu i kratka podziałów w tynku (ciemne rowki)
-    r='rowek'
-    wyl=unary_union([q.buffer(.4) for q in A_]+[sbox(GX-1.15,F1,GX+1.15,6.9),sbox(XR0,4.3,XR0+.5,6.3),sbox(XR1-.5,4.3,XR1,6.3),sbox(0,3.58,20,3.85)]); zs=np.r_[np.arange(.89,3.5,.38),np.arange(3.95,6.3,.38)]
-    for i,z in enumerate(zs):
-        for g in [LineString([(XR0,z),(XR1,z)])]+[LineString([(x,z),(x,z+.38)]) for x in np.arange(XR0+(.35 if i%2 else .9),XR1,1.12)]:
-            g=g.difference(wyl)
-            for q in(g.geoms if hasattr(g,'geoms') else [g]):
-                if q.length>.05: c=list(q.coords); S.box(r,(min(c[0][0],c[-1][0])-.006,YR-.002,min(c[0][1],c[-1][1])-.006),(max(c[0][0],c[-1][0])+.006,YR+.01,max(c[0][1],c[-1][1])+.006),pomin='nwedg')
-    def rowki(k,x,y,L,okna,z0=.95,z1=3.5):
-        with naw(S,x,y,0,k):
-            for z in(1.6,2.35,3.12):
-                g=LineString([(0,z),(L,z)]).difference(unary_union([sbox(c-w/2-.2,0,c+w/2+.2,2.95) for c,w in okna]+[Point(0,0).buffer(.01)]))
-                for s in(g.geoms if hasattr(g,'geoms') else [g]):
-                    if s.length>.05: c=list(s.coords); S.box(r,(c[0][0],-.002,z-.007),(c[-1][0],.01,z+.007),pomin='nwedg')
-            for x_ in np.arange(1.3,L-.3,1.62):
-                if all(abs(x_-c)>w/2+.2 for c,w in okna): S.box(r,(x_-.007,-.002,z0),(x_+.007,.01,z1),pomin='nwedg')
-    ok=lambda ax,st,f=0:[(o['a'],o['w']) for o in OTW if o['f']==f and o['kind']=='window' and o['ax']==ax and o['str'][st][1]=='ext']
-    rowki('S',0,0,XR0,[q for q in ok(0,0) if q[0]<XR0]); rowki('S',XR1,0,21.44-XR1,[(a-XR1,w) for a,w in ok(0,0) if a>XR1]); rowki('N',21.44,12.77,21.44-AX1,[(21.44-a,w) for a,w in ok(0,1) if a>AX1]); rowki('N',AX0,12.77,AX0,[(AX0-a,w) for a,w in ok(0,1) if a<AX0]); rowki('W',0,12.77,12.77,[(12.77-a,w) for a,w in ok(1,0)]); rowki('E',21.44,0,12.77,ok(1,1))
+        S.box('piaskowiec',(-.85,-.36,.4),(.85,.02,.46)); S.kolbox((-.85,-.36,0),(.85,0,.46))
+    S.rura('zelazo',[(11.549,YR+.3,zc),(11.549,YR+.3,zc-.06)],.012,5); S.tocz('zelazo',[(.02,.42),(.1,.36),(.12,.34),(.09,.05),(.05,0),(0,-.02)],(11.549,YR+.3,zc-.46),6); S.elips('lampa_d',(11.549,YR+.3,zc-.27),(.07,.07,.12),8,5)
+    # boniowanie ryzalitu: ryte spoiny, wysokości i układ z fotografii 8, 10 i 12 oraz kadru z filmu (7,6 s)
+    r='rowek'; ryte=lambda G,y: S.arkusz(r,unary_union(G).buffer(.0065,cap_style=2),(0,y-.004,0),(1,0,0),(0,0,1),detal=True); H_=(3.28,2.9,2.5,2.13,1.75,1.36,.98,.77); G=[]; ms=(ark[0][0]+ark[1][0])/2
+    for c,w in ark:
+        R=w/2; zs=zc-R
+        for sg in(-1,1):
+            sr=(c<ms)==(sg>0); kr=ms if sr else(XR0 if sg<0 else XR1)
+            for a_ in(12,25.5,39,52.5,66,80):
+                co,si=math.cos(math.radians(a_)),math.sin(math.radians(a_)); p=(c+sg*R*co,zs+R*si); do=lambda z:(p[0]+sg*(z-p[1])*co/si,z)
+                q=[p,do(3.6)] if a_>50 else [p,do(3.28),(kr,3.28)] if a_==39 else ([p,(kr,2.9)] if sr else [p,(p[0]+sg*.4,2.9),(kr,2.9)]) if a_==25.5 else [p,(kr,2.55 if sr else p[1])]
+                G.append(LineString(q)); S.rura(r,[(c+sg*(R-.001)*co,y,zs+(R-.001)*si) for y in(YR,-.002)],.006,4,False)
+            for z in H_[3:-1]: S.rura(r,[(c+sg*(R-.001),y,z) for y in(YR,-.002)],.006,4,False)
+    for x0,x1 in((XR0,ark[0][0]-ark[0][1]/2),(ark[0][0]+ark[0][1]/2,ark[1][0]-ark[1][1]/2),(ark[1][0]+ark[1][1]/2,XR1)):
+        G+=[LineString([(x0,z),(x1,z)]) for z in H_[3:-1]]+[LineString([((x0+x1)/2,H_[i]),((x0+x1)/2,H_[i+1])]) for i in(0,2,4,6)]
+    ryte(G,YR); G=[]; Pp=szczyt_o(); SY=Polygon([(XR0,3.85),(XR0,8.08)]+[(GX-x,z) for x,z in Pp]+[(GX+x,z) for x,z in Pp[::-1]]+[(XR1,8.08),(XR1,3.85)]).buffer(0)
+    pole=SY.buffer(-.18).difference(unary_union([sbox(GX-1.13,3.8,GX+1.13,6.6),sbox(0,6.47,20,6.96),Polygon([(GX-1.35,6.9),(GX+1.35,6.9),(GX+.62,7.55),(GX+.25,7.85),(GX-.25,7.85),(GX-.62,7.55)]),sbox(GX-1.9,10.2,GX+1.9,10.44),elipsa(GX,11.46,.36,.52)]+[elipsa(GX+q*1.32,9.98,.26,.26) for q in(-1,1)]+[elipsa(GX,20,.1,.1)]+[sbox(x-.02,4.4,x+.46,6.5) for x in(XR0,XR1-.44)]+[elipsa(x,z,.42,.34) for x,z in OC]))
+    for i,z in enumerate(np.arange(4.0,11.3,.427)):
+        G+=[LineString([(XR0,z),(XR1,z)])]+[LineString([(x,z),(x,z+.427)]) for x in np.arange(XR0+(.34 if i%2 else .68),XR1,.68)]
+    ryte([g.intersection(pole) for g in G],YR)
+    def rowki(k,x,y,L,okna,z0=.77,z1=3.6):
+        """podziały tynku parteru według il. 12: pasy pod i nad oknami, a między nimi płycina ze ściętą górą"""
+        O_=sorted((c,w/2+.15) for c,w,_ in okna); G=[LineString([(0,z),(L,z)]) for z in(1.3,2.7)]; m=[]
+        for c,h in O_: G+=[LineString([(c+q*h,z0),(c+q*h,z1)]) for q in(-1,1)]
+        for (a,_),(b,_) in zip(O_,O_[1:]): m.append(((a+b)/2,b-a>2.4))
+        if O_: m+=[(q,True) for q in(O_[0][0]-1.5,O_[-1][0]+1.5) if .3<q<L-.3]
+        else: m=[(q,True) for q in np.arange(.9,L-.4,1.64)]
+        for q,p in m:
+            G.append(LineString([(q,z0),(q,2.7 if p else z1)]))
+            if p: G+=[LineString([(q+s*.41,z0),(q+s*.41,z1)]) for s in(-1,1)]+[LineString([(q-.41,3.19),(q-.23,3.39),(q+.23,3.39),(q+.41,3.19)])]
+        pole=sbox(.02,z0,L-.02,z1).difference(unary_union([Point(-9,0).buffer(.01)]+[sbox(c-w/2-.15,z[0]-.15,c+w/2+.15,z[1]+.15) for c,w,z in okna]))
+        with naw(S,x,y,0,k): ryte([g.intersection(pole) for g in G],0)
+    ok=lambda ax,st,f=0:[(o['a'],o['w'],o['z']) for o in OTW if o['f']==f and o['kind']=='window' and o['ax']==ax and o['str'][st][1]=='ext']
+    rowki('S',0,0,XR0,[q for q in ok(0,0) if q[0]<XR0]); prz=lambda O,f: [(f(a),w,z) for a,w,z in O]; rowki('S',XR1,0,21.44-XR1,prz([q for q in ok(0,0) if q[0]>XR1],lambda a:a-XR1)); rowki('N',21.44,12.77,21.44-AX1,prz([q for q in ok(0,1) if q[0]>AX1],lambda a:21.44-a)); rowki('N',AX0,12.77,AX0,prz([q for q in ok(0,1) if q[0]<AX0],lambda a:AX0-a)); rowki('W',0,12.77,12.77,prz(ok(1,0),lambda a:12.77-a)); rowki('E',21.44,0,12.77,ok(1,1))
     # cokół, gzyms międzypiętrowy, fryz pod okapem; bez apsydy, na której gzymsu międzypiętrowego nie ma (il. 16)
     obw=[(AX0,12.77),(0,12.77),(0,0),(XR0,0),(XR0,YR),(XR1,YR),(XR1,0),(21.44,0),(21.44,12.77),(AX1,12.77)]
-    S.profil(P_,[(0,3.6),(.05,3.62),(.07,3.7),(.13,3.75),(.13,3.79),(0,3.83)],obw,-1); S.profil(P_,[(0,6.3),(.04,6.32),(.05,6.42),(.12,6.52),(.2,6.56),(.2,6.62)],obw[:5],-1); S.profil(P_,[(0,6.3),(.04,6.32),(.05,6.42),(.12,6.52),(.2,6.56),(.2,6.62)],obw[5:],-1)
-    prz=[1e-3]; ck=[(0,-.4),(.05,-.4),(.05,.84),(.02,.89),(0,.89)]
+    S.profil(P_,[(0,3.6),(.05,3.62),(.07,3.7),(.13,3.75),(.13,3.79),(0,3.83)],obw,-1); S.profil(P_,[(0,6.4),(.04,6.42),(.05,6.48),(.12,6.54),(.2,6.57),(.2,6.62)],obw[:5],-1); S.profil(P_,[(0,6.4),(.04,6.42),(.05,6.48),(.12,6.54),(.2,6.57),(.2,6.62)],obw[5:],-1)
+    prz=[1e-3]; ck=[(0,-.4),(.05,-.4),(.05,.72),(.02,.76),(0,.76)]
     for sc in([(AX0,12.77),(0,12.77),(0,0),(XR0,0),(XR0,YR),(7.05,YR)],[(AX1,YR),(XR1,YR),(XR1,0),(21.44,0),(21.44,12.77),(AX1,12.77)]): S.profil('cokol_wil',ck,sc,-1)
     ap=[tuple(p) for p in APS]; i=[j for j,p in enumerate(ap) if abs(p[0]-EX)<1.15]; S.profil('cokol_wil',ck,ap[:i[0]+1],-1); S.profil('cokol_wil',ck,ap[i[-1]:],-1)
     S.profil(P_,[(0,6.62),(.06,6.66),(.1,6.8),(.2,6.9),(.2,6.97),(0,7.05)],[(AX1,12.9)]+ap[1:-1]+[(AX0,12.9)],-1); S.profil(P_,[(0,7.93),(.12,7.98),(.14,8.06),(0,8.08)],[(AX1,12.2)]+ap+[(AX0,12.2)],-1)
     # lizeny narożne z płycinami na piętrze (il. 1, 12-16)
     def lizena(k,x,y):
         with naw(S,x,y,0,k):
-            for i in range(5): z=4.38+i*.375; S.box(P_,(0,-.05,z),(.42,.0,z+.335),pomin='n'); S.box(P_,(.09,-.085,z+.09),(.33,-.05,z+.245),pomin='n')
+            for i in range(5): z=4.42+i*.416; S.box(P_,(0,-.05,z),(.42,.0,z+.375),pomin='n'); S.box(P_,(.09,-.085,z+.1),(.33,-.05,z+.275),pomin='n')
     for a in((('S',0.05,0),('S',20.97,0),('S',XR0+.05,YR),('S',XR1-.47,YR),('N',21.39,12.77),('N',.47,12.77),('N',AX0-.05,12.77),('N',AX1+.5,12.77),('W',0,.47),('W',0,12.72),('E',21.44,.05),('E',21.44,12.3))): lizena(*a)
     # balkon (rzut piętra: wygięta płyta; il. 10: pełna balustrada z owalnymi prześwitami na konsolach)
-    f=lambda x:-1.55-.225*(1+math.cos(PI*np.clip((x-10.2)/1.35,-1,1))); X=np.linspace(8.13,12.3,25); O_=[(8.13,YR)]+[(x,f(x)) for x in X]+[(12.3,YR)]; S.koliduje=True; S.wyciag('kamien_wil',Polygon(O_),(0,0,F1),(1,0,0),(0,1,0),.17,tyl=True); S.profil('kamien_wil',[(0,3.44),(.1,3.5),(.1,3.58),(0,3.6)],O_[1:-1],-1); Xb=np.linspace(8.21,12.22,10); B_=[(8.21,YR),(8.21,-1.46)]+[(x,f(x)+.1) for x in Xb[1:-1]]+[(12.22,-1.46),(12.22,YR)]
+    f=lambda x:-1.55-.225*(1+math.cos(PI*np.clip((x-10.2)/1.35,-1,1))); X=np.linspace(8.13,12.3,25); O_=[(8.13,YR)]+[(x,f(x)) for x in X]+[(12.3,YR)]; S.koliduje=True; S.wyciag('kamien_wil',Polygon(O_),(0,0,F1),(1,0,0),(0,1,0),.17,tyl=True); S.profil('kamien_wil',[(0,3.44),(.1,3.5),(.1,3.58),(0,3.6)],O_[1:-1],-1); Xb=np.linspace(8.68,11.75,9); B_=[(8.21,YR),(8.21,-1.46)]+[(x,f(x)+.1) for x in Xb]+[(12.22,-1.46),(12.22,YR)]   # osiem owali między filarkami (il. 10)
     for i,(a,b) in enumerate(zip(B_,B_[1:])):
-        a,b=np.array(a),np.array(b); L=np.linalg.norm(b-a); d=(b-a)/L; pl=sbox(0,F1,L,F1+.8); pl=pl if i in(0,len(B_)-2) else pl.difference(elipsa(L/2,F1+.43,.115,.2)); S.wyciag('kamien_wil',pl,(a[0],a[1],0),(d[0],d[1],0),(0,0,1),.11,tyl=True)
+        a,b=np.array(a),np.array(b); L=np.linalg.norm(b-a); d=(b-a)/L; pl=sbox(0,F1,L,F1+.8); pel=i in(0,1,len(B_)-3,len(B_)-2); pl=pl if pel else pl.difference(elipsa(L/2,F1+.45,.115,.27)); S.wyciag('kamien_wil',pl,(a[0],a[1],0),(d[0],d[1],0),(0,0,1),.11,tyl=True)
+        if not pel: S.rura('kamien_wil',[(*(a+d*(L/2+.145*math.cos(t))+np.array([d[1],-d[0]])*.008),F1+.45+.3*math.sin(t)) for t in np.linspace(0,2*PI,21)],.026,6,False)
     S.koliduje=False; S.profil('kamien_wil',[(-.15,F1+.8),(.05,F1+.8),(.07,F1+.86),(.05,F1+.93),(-.15,F1+.93),(-.15,F1+.8)],B_,-1); S.profil('kamien_wil',[(-.12,F1),(.04,F1),(.04,F1+.1),(0,F1+.13)],B_,-1)
-    for a in(B_[1],B_[-2]): S.box('kamien_wil',(a[0]-.12,a[1]-.06,F1),(a[0]+.12,a[1]+.17,F1+.98))
-    for x in(8.75,11.65): P=Polygon([(0,3.45),(.78,3.45),(.76,3.25),(.5,3.12),(.28,2.95),(.2,2.7),(0,2.6)]); S.wyciag('kamien_wil',affinity.scale(P,-1,1,origin=(0,0)),(x+.15,YR,0),(0,1,0),(0,0,1),.3,tyl=True); S.rura('kamien_wil',[(x-.17,YR-.66,3.32),(x+.17,YR-.66,3.32)],.1,9)
-    # nadokiennik portfenetru: przerwany naczółek z kartuszem
-    for sg in(-1,1):
-        S.box(P_,(GX+sg*.98-.13,YR-.12,F1),(GX+sg*.98+.13,YR,6.2),pomin='n'); S.rura('piaskowiec',[(GX+sg*1.25,YR-.1,6.42)]+[(GX+sg*(1.2-.72*t),YR-.14,6.5+.42*math.sin(t*PI/2)) for t in np.linspace(0,1,8)]+[(GX+sg*.42,YR-.16,6.85)],.075,7); S.box('piaskowiec',(GX+sg*.8-.4,YR-.2,6.25),(GX+sg*.8+.42,YR,6.42),pomin='n')
-    kartusz(S,'kartusz_wil',(GX,7.0),.42,.5,YR-.06,False)
+    for x0 in(8.15,11.8):
+        S.box('kamien_wil',(x0,-1.53,F1),(x0+.48,-1.29,F1+.8)); S.box('kamien_wil',(x0-.03,-1.56,F1),(x0+.51,-1.27,F1+.12)); S.box('kamien_wil',(x0+.12,-1.555,F1+.22),(x0+.36,-1.53,F1+.7),pomin='n'); S.elips('kamien_wil',(x0+.24,-1.56,F1+.52),(.08,.035,.12),8,5)
+    for x in(8.86,11.56):   # krótkie konsole nad zwornikami arkad: ślimak u góry, zwężenie do łuku (il. 8, 10)
+        P=Polygon([(0,3.6),(.52,3.6),(.52,3.56),(.38,3.45),(.22,3.38),(.12,3.31),(.08,zc),(0,zc)]); S.wyciag('kamien_wil',affinity.scale(P,-1,1,origin=(0,0)),(x+.15,YR,0),(0,1,0),(0,0,1),.3,tyl=True); S.rura('kamien_wil',[(x-.17,YR-.47,3.515),(x+.17,YR-.47,3.515)],.085,10); S.rura('kamien_wil',[(x-.16,YR-.12,3.27),(x+.16,YR-.12,3.27)],.035,8)
+    obramienie_w(S)
     # attyka i szczyt wolutowy
-    Pp=szczyt_o(); sy=Polygon([(XR0,6.9)]+[(XR0,8.08)]+[(GX-x,z) for x,z in Pp]+[(GX+x,z) for x,z in Pp[::-1]]+[(XR1,8.08),(XR1,6.9)]).buffer(0); oc=[(9.27,8.1),(10.98,8.1),(GX,9.29)]
+    Pp=szczyt_o(); sy=Polygon([(XR0,6.9)]+[(XR0,8.08)]+[(GX-x,z) for x,z in Pp]+[(GX+x,z) for x,z in Pp[::-1]]+[(XR1,8.08),(XR1,6.9)]).buffer(0); oc=OC
     lico(S,T,sy.difference(unary_union([elipsa(x,z,.33,.25) for x,z in oc])),YR,GG,True); [oko(S,P_,x,z,.33,.25,YR+.14) for x,z in oc]; [S.rura(P_,[(x+.37*math.cos(t),YR-.02,z+.29*math.sin(t)) for t in np.linspace(0,2*PI,25)],.05,6,False) for x,z in oc]
-    for sg in(-1,1):
-        q=[(GX+sg*x,z) for x,z in Pp]; S.rura(P_,[(x,YR-.03,z) for x,z in q[1:9]],.075,7); S.rura(P_,[(x,YR-.03,z) for x,z in q[10:18]],.07,7); S.rura(P_,[(x,YR-.03,z) for x,z in q[20:28]],.07,7); S.rura(P_,[(x,YR-.04,z) for x,z in q[31:]],.075,7)
-        for x,z,r0 in((2.62,8.33,.24),(1.95,9.6,.17),(1.38,10.62,.19),(1.0,11.45,.13)): S.rura(P_,[(a,YR-.05,b) for a,b in spir(GX+sg*x,z,r0,.04,.4,1.5,k=sg)],.045,6)
-        obelisk(S,P_,(GX+sg*3.02,YR+.18,8.2),1.45)
-    S.profil(P_,[(0,7.95),(.08,7.99),(.12,8.08),(.12,8.16),(-.4,8.16)],[(XR0,YR+GG),(XR0,YR),(GX-2.75,YR)],-1); S.profil(P_,[(0,7.95),(.08,7.99),(.12,8.08),(.12,8.16),(-.4,8.16)],[(GX+2.75,YR),(XR1,YR),(XR1,YR+GG)],-1)
-    for x,z in((1.85,10.32),(1.22,11.22)): S.box(P_,(GX-x,YR-.1,z),(GX+x,YR+GG+.03,z+.09))
-    S.profil(P_,[(0,6.62),(.07,6.65),(.1,6.72),(.16,6.78),(.16,6.84),(0,6.9)],[(XR0,YR+.3),(XR0,YR),(GX-1.35,YR)],-1); S.profil(P_,[(0,6.62),(.07,6.65),(.1,6.72),(.16,6.78),(.16,6.84),(0,6.9)],[(GX+1.35,YR),(XR1,YR),(XR1,YR+.3)],-1)
-    kartusz(S,P_,(GX,10.95),.24,.3,YR-.02,False); wazon(S,P_,(GX,YR+.17,12.3),.72)
+    for sg in(-1,1):   # listwa spływu zakończona u góry ślimakiem zwiniętym ku osi (il. 11)
+        q=[(GX+sg*(x-.07),z-.03) for x,z in SPLYW]+[(GX+sg*1.45,10.13)]; sl=spir(GX+sg*1.32,9.97,.17,.07,PI/2,.95,22,k=sg); S.rura(P_,[(x,YR-.02,z) for x,z in q+sl[1:]],[.085]*(len(q))+list(np.linspace(.08,.05,len(sl)-1)),7); S.rura('blacha',[(GX+sg*x,YR-.03,z+.012) for x,z in SPLYW],.022,5)
+        S.tocz(P_,[(.25,0),(.25,.08),(.2,.1),(.085,1.64),(0,1.72)],(GX+sg*2.87,YR+.2,8.16),4,PI/4,2*PI+PI/4)
+    S.profil(P_,[(0,7.95),(.08,7.99),(.12,8.08),(.12,8.16),(-.4,8.16)],[(XR0,YR+GG),(XR0,YR),(GX-2.6,YR)],-1); S.profil(P_,[(0,7.95),(.08,7.99),(.12,8.08),(.12,8.16),(-.4,8.16)],[(GX+2.6,YR),(XR1,YR),(XR1,YR+GG)],-1)
+    S.box(P_,(GX-1.56,YR-.07,10.2),(GX+1.56,YR+GG,10.3)); S.box(P_,(GX-1.62,YR-.13,10.3),(GX+1.62,YR+GG+.03,10.4)); S.box('blacha',(GX-1.64,YR-.15,10.4),(GX+1.64,YR+GG+.04,10.42))
+    lico(S,P_,LineString([(GX-x,z-.05) for x,z in SKLON]+[(GX+x,z-.05) for x,z in SKLON[::-1][1:]]).buffer(.065,cap_style=2,join_style=2),YR-.12,GG+.15,True)
+    S.profil(P_,[(0,6.52),(.05,6.54),(.05,6.68),(.1,6.72),(.17,6.82),(.17,6.88),(0,6.94)],[(XR0,YR+.3),(XR0,YR),(GX-1.1,YR)],-1); S.profil(P_,[(0,6.52),(.05,6.54),(.05,6.68),(.1,6.72),(.17,6.82),(.17,6.88),(0,6.94)],[(GX+1.1,YR),(XR1,YR),(XR1,YR+.3)],-1)
+    S.rura(P_,[(GX+.17*math.cos(t),YR-.02,11.46+.29*math.sin(t)) for t in np.linspace(0,2*PI,25)],.045,7,False)   # owalny kartusz i waza (il. 11)
+    for x,z,a,b in((0,11.8,.07,.06),(-.25,11.42,.06,.06),(.25,11.42,.06,.06),(-.2,11.52,.04,.09),(.2,11.52,.04,.09),(0,11.13,.08,.05)): S.elips(P_,(GX+x,YR-.03,z),(a,.05,b),8,5)
+    S.tocz('kamien_wil',[(.12,0),(.13,.06),(.18,.14),(.2,.28),(.17,.41),(.21,.47),(.22,.54),(.19,.58),(.14,.55),(0,.5)],(GX,YR+.2,12.36),14)
     # portal tylny (il. 16): półkolumny jońskie, belkowanie, naczółek odcinkowy
     with naw(S,EX,EY+ER,0,'N'):
         m='piaskowiec'

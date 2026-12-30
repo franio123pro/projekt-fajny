@@ -41,6 +41,9 @@ Porównanie źródeł dało kilka ustaleń:
 | Sala z tabliczką „Sala Lustrzana” ma numer W11, a „Pracownia gastronomiczna” jest po drugiej stronie korytarza | film z 2023 r., 21–24 s | numer potwierdzony, przypisanie do pokoju na rzucie prawdopodobne |
 | Do sali z balkonem (W12) prowadzą drzwi, których nie ma na rzucie z 2000 r. | film z 2023 r., 18–19 s | potwierdzone |
 | Szczyt od frontu ma w koronie grubość do około 0,7 m | LiDAR | prawdopodobne |
+| Okna parteru od frontu mają dwie wysokości: na południe od ryzalitu górna krawędź jest o około 0,17 m wyżej niż na północ od niego | fotografie 1, 8 i 12 z karty | prawdopodobne |
+| Do wejścia prowadzą dwa stopnie, a konsole z wolutą stoją tylko na skrajnych murkach | fotografia 8 i opis w karcie | potwierdzone dla 2000 r. |
+| Szczyt ma jeden gzyms na wysokości około 10,4 m, pod nim ślimaki zwinięte ku osi, a nad nim uskok i łuk do około 12,4 m | fotografia 11 i LiDAR | potwierdzone |
 | Pawilon ma 5,23 × 5,87 m. Warstwa tekstowa karty podaje błędnie 5,37 m. | rysunek na karcie | potwierdzone |
 | Pawilon nie ma już dachu, a jego mury kończą się na 3,3–4,0 m | LiDAR z 2019 r. | potwierdzone dla 2019 r. |
 
