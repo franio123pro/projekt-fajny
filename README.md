@@ -66,7 +66,7 @@ Na gałęzi `main` **celowo nie ma kodu aplikacji, modeli 3D (`.blend`/`.glb`) a
 
 ## Audyt, przycięcie i optymalizacja plików źródłowych
 
-Podczas scalania dokumentacji z gałęzi `codex`, `claude` i `gemini` usunięto duplikaty, wycięto strony niezwiązane ze szkołą w Krzyżowicach oraz zoptymalizowano ciężkie skany PDF/wideo bez utraty czytelności planów i warstwy tekstowej OCR (wszystkie pliki w repozytorium mieszczą się obecnie poniżej 40 MB):
+[Wyniki audytu historii gałęzi](dokumentacja/audyt.md) obejmują odzyskane rysunki instalacji elektrycznej pałacu, skany NID i notatki o rekonstrukcji.
 
 | Plik źródłowy | Przed | Po | Co zrobiono |
 |---|---:|---:|---|
@@ -74,9 +74,9 @@ Podczas scalania dokumentacji z gałęzi `codex`, `claude` i `gemini` usunięto 
 | [dokumentacja/nid/zespol-161508.pdf](dokumentacja/nid/zespol-161508.pdf) | 91,85 MB (32 str.) | **17,46 MB (32 str.)** | Cały plik dotyczy Krzyżowic; zachowano 100% stron, OCR i pełną rozdzielczość planu s. 23, zoptymalizowano skany stron tekstowych (szarość) |
 | [dokumentacja/nid/willa-161514.pdf](dokumentacja/nid/willa-161514.pdf) | 40,95 MB (16 str.) | **8,52 MB (16 str.)** | Zachowano 100% stron, OCR i pełną rozdzielczość rzutów (s. 11–12), zoptymalizowano skany tekstu |
 | [dokumentacja/nid/pawilon-161526.pdf](dokumentacja/nid/pawilon-161526.pdf) | 38,48 MB (10 str.) | **5,42 MB (10 str.)** | Zachowano 100% stron, OCR i pełną rozdzielczość planów parku (s. 7–8), zoptymalizowano tekst |
-| [dokumentacja/nid/palac-161512/](dokumentacja/nid/palac-161512/) (48 str.) | 149,33 MB (3 kopie) | **31,31 MB (1 kopia)** | Usunięto podwójne duplikaty (`karta-palacu/pages/` i 12 plików w `rzuty/`); rzuty/elewacje/sufity (s. 19–30) w pełnej rozdzielczości do 4241×3514 px |
+| [dokumentacja/nid/palac-161512/](dokumentacja/nid/palac-161512/) (48 str.) | 31,31 MiB po scaleniu | **130,99 MiB** | Przywrócono wszystkie 48 skanów z `17719d2` bez ponownej kompresji. |
 | `przekroj.pdf` → [opis-projektu-2006-willa-i-palac.pdf](dokumentacja/poddasze-2018/opis-projektu-2006-willa-i-palac.pdf) | 1,68 MB (44 str.) | **1,11 MB (28 str.)** | Zachowano cały opis techniczny willi (s. 3–12) i pałacu (s. 13–28); usunięto 16 stron skanów uprawnień i adresów prywatnych projektantów (s. 29–44) |
-| `rysunki.pdf` → [rysunki-poddasze.pdf](dokumentacja/poddasze-2018/rysunki-poddasze.pdf) | 0,50 MB (13 str.) | **0,25 MB (8 str.)** | Zachowano rzuty i instalacje poddasza (s. 1–8); usunięto 5 stron kart katalogowych producenta Lindab/Sonodec (s. 9–13) |
+| `rysunki.pdf` → [rysunki-poddasze.pdf](dokumentacja/poddasze-2018/rysunki-poddasze.pdf) | 0,50 MB (13 str.) | **0,37 MiB (11 str.)** | Zachowano s. 1–8 i 11–13. Pominięto tylko karty katalogowe na s. 9–10. |
 | `rzut-pietra-czesc.pdf` | 0,09 MB (1 str.) | *usunięto* | Identyczny skan jak [rzut-pietra.pdf](dokumentacja/poddasze-2018/rzut-pietra.pdf) |
 | `filmy/oryginaly/*.mp4` (6 największych plików > 15 MB) | 242,93 MB (15 plików) | **200,81 MB (15 plików)** | Rekompresja H.264 CRF 24 (m.in. `yt_L2sUCDzRdoY.mp4` z 54,04 MB → 36,40 MB), brak plików przekraczających próg 50 MB GitHuba |
 

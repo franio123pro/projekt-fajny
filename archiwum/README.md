@@ -7,6 +7,7 @@ Katalog zachowuje oryginalne dokumenty projektowe, plany zmian, zasady pracy age
 ## Zawartość według gałęzi
 
 ### `codex/` (kopia dawnego `main`, commit `ef73174`)
+- [codex/zrodla.md](codex/zrodla.md) — źródła i porównania rzutów, otworów, schodów oraz numeracji sal
 - [codex/README.md](codex/README.md) — opis projektu spaceru 3D (`projekt3/`)
 - [codex/AGENTS.md](codex/AGENTS.md) — zasady odwzorowania 1:1 i pracy na gałęzi `codex`
 - [codex/PLAN_ZMIAN_MODELU.md](codex/PLAN_ZMIAN_MODELU.md) — plan korekty modelu względem rzutów 1983/1954 i współczesnej szkoły

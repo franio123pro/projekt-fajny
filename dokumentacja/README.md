@@ -13,6 +13,8 @@ Dodatkowe opracowania tekstowe w tym katalogu:
 
 ---
 
+[Audyt kompletności i numeracja przywróconych stron](audyt.md)
+
 ## 1. Karty ewidencyjne NID i wyciąg katalogu PP PKZ (`nid/`)
 
 Karty z 2000 r. (autorka: Iwona Rybka-Ceglecka) dla zespołu wpisanego do rejestru zabytków pod nr `499/W`. Duże pliki PDF zostały zoptymalizowane z pełnym zachowaniem stron, warstwy OCR i pełnej rozdzielczości na arkuszach rzutów/planów.
@@ -26,7 +28,7 @@ Karty z 2000 r. (autorka: Iwona Rybka-Ceglecka) dla zespołu wpisanego do rejest
 | [nid/katalog-pp-pkz-krzyzowice.pdf](nid/katalog-pp-pkz-krzyzowice.pdf) | 3 str., 0,20 MB *(wyciąg z 481 str. / 6,49 MB: str. 1–2 i 147 — tylko Krzyżowice)* | [NID katalog PP PKZ](https://nid.pl/wp-content/uploads/2021/07/04_PP-PKZ-Wroclaw-Pracownia-Projektowa.pdf) |
 
 ### Najważniejsze strony karty pałacu (`nid/palac-161512/`)
-*(Jedna kanoniczna kopia bez duplikatów; strony 19–30 w pełnej rozdzielczości do 4241×3514 px.)*
+*(Jedna kanoniczna kopia bez duplikatów; wszystkie 48 stron w pełnej rozdzielczości z archiwum gałęzi `claude`.)*
 
 | Strona | Zawartość |
 |---|---|
@@ -56,7 +58,7 @@ Załączniki przetargu `ZP/3/2018` ([archiwum szkoły](https://archiwum.pzs-krzy
 | Plik lokalny | Strony | Zawartość |
 |---|---:|---|
 | [opis-projektu-2006-willa-i-palac.pdf](poddasze-2018/opis-projektu-2006-willa-i-palac.pdf) | 28 str. | **Przycięte z `przekroj.pdf` (44 str.):** str. 1–2 spis, str. 3–12 opis techniczny **willi pałacowej**, str. 13–28 opis techniczny **pałacu** (wymiary, kubatura, tabela wszystkich 20 pomieszczeń poddasza, wentylacja, elektryka). Usunięto str. 29–44 (skany uprawnień i adresów prywatnych projektantów). |
-| [rysunki-poddasze.pdf](poddasze-2018/rysunki-poddasze.pdf) | 8 str. | **Przycięte z `rysunki.pdf` (13 str.):** rysunki całego poddasza, tabela funkcji, węzły sanitarne i wentylacja. Usunięto str. 9–13 (katalogi producenta Lindab/Sonodec). |
+| [rysunki-poddasze.pdf](poddasze-2018/rysunki-poddasze.pdf) | 11 str. | Rzuty i instalacje poddasza (s. 1–8), [oświetlenie pałacu](poddasze-2018/rysunki-poddasze.pdf#page=9) i [schemat zasilania](poddasze-2018/rysunki-poddasze.pdf#page=10) (s. 10–11). Pominięto karty katalogowe na s. 9–10 oryginału. |
 | [rzut-poddasza.pdf](poddasze-2018/rzut-poddasza.pdf) | 1 str. | Rzut adaptowanego prawego poddasza (sale proj. 14 i 18, korytarz 15, pom. 16–17, schody 20: 19 × 16,84 cm; skan obrócony o 180°). |
 | [rzut-pietra.pdf](poddasze-2018/rzut-pietra.pdf) | 1 str. | Rzut I piętra prawego skrzydła z numerami klas **1.21, 1.22, 1.22A**, rzędną `+3,34 m` i schodami (`18 × 18,6 cm`). *(Usunięto identyczny duplikat `rzut-pietra-czesc.pdf`.)* |
 | [wiezba2018.pdf](poddasze-2018/wiezba2018.pdf) | 1 str. | Rzut więźby dachowej i otworów w połaciach prawego skrzydła. |
