@@ -1,4 +1,42 @@
-const eave=2*F;
+const eave=palaceY('eave'),ridge=palaceY('ridge');
+// Horizontal projection beyond the wall axis is estimated. USTALENIA §3
+// fixes the break, lower pitch and ridges. Solve the upper pitch per span.
+function roofProfile(span,peak,projection){
+ const run=span/2+projection, bend=run-1.80;
+ const rise=peak-eave, lower=Math.tan(34*PI/180), knee=1.80*lower;
+ const upper=(rise-knee)/bend;
+ return {run,bend,knee,rise,
+  height:d=>peak-upper*Math.min(d,bend)-lower*Math.max(0,d-bend),
+  offset:y=>(peak-y)/upper // dormer sills lie on the upper slope
+ };
+}
+function palaceRoof(x,z,length,profile,across,openings=[],eyes=[]){
+ const {run,bend,knee,rise,height}=profile;
+ for(const s of [-1,1]){
+  const face=new T.Shape();
+  face.moveTo(-run,0);face.lineTo(-bend,knee);face.lineTo(0,rise);
+  face.lineTo(bend,knee);face.lineTo(run,0);face.closePath();
+  if(s>0)cutOvals(face,eyes);
+  shape(new T.ExtrudeGeometry(face,{depth:.07,bevelEnabled:false}),
+    across?x:x+s*length/2,eave,across?z+s*length/2:z,1,1,1,white,'wall',0,across?0:PI/2);
+  for(const [a,b] of [[0,bend],[bend,run]]){
+   const u=x+s*a,v=x+s*b;
+   if(across){
+    const cuts=openings.filter(o=>o.side===s&&o.x1<Math.max(u,v)&&o.x2>Math.min(u,v))
+     .map(o=>({...o,x1:Math.max(o.x1,Math.min(u,v)),x2:Math.min(o.x2,Math.max(u,v))}));
+    pitchedPanels(Math.min(u,v),Math.max(u,v),z-length/2-.37,z+length/2+.37,
+     t=>height(abs(t-x)),cuts,.18,slate,'roof');
+   }else{
+    const h=height(a)-height(b);
+    box(x,(height(a)+height(b))/2,z+s*(a+b)/2,length+.74,.18,Math.hypot(b-a,h),
+     slate,'roof',s*Math.atan2(h,b-a));
+   }
+  }
+ }
+ box(x,eave+rise,z,across?.22:length+.8,.22,across?length+.8:.22,slate,'roof');
+}
+// OGROD-0 / E1. Width from the corrected plan, axis follows the existing tile passage.
+const gardenDoor={x:-3.61,z:-5.35,width:1.50};
 // Coordinates estimated in centimetres from the two 1983 drawings. The same outlines
 // bound the slabs, curved masonry, collision checks and both plan views.
 const metres=points=>points.map(([x,z])=>[x/100,z/100]);
@@ -27,7 +65,7 @@ function corner(edge,inner){
  const xs=polygon.map(p=>p[0]),zs=polygon.map(p=>p[1]);
  cornerSolids.push({polygon,minX:Math.min(...xs)-.205,maxX:Math.max(...xs)+.205,
   minZ:Math.min(...zs)-.205,maxZ:Math.max(...zs)+.205});
- prism(polygon,0,eave,plaster,'wall');
+ prism(polygon,0,2*F,plaster,'wall');
  // Follow the outside edge only. A second full prism would flicker on the plaster.
  for(let i=1;i<edge.length;i++){
   const [x,z]=edge[i-1],[u,v]=edge[i];
@@ -79,10 +117,10 @@ function projections(){
    wall(1,s*2.41,6.45,8.27,b,[],plaster,F,.46,s*2.64)
   }
   wall(0,-7.36,.11,2.49,b,windows([.63,1.89],.94),plaster,F,.48,-7.60);
-  wall(0,10.025,-1.2,1.2,b,windows([0],1.96,b?.02:1.55,b?2.45:2.28),plaster,F,.49,10.27);
-  wall(1,9.92,18.73,20.57,b,[[19.65,1.57,b?'win':'door']],plaster,F,.68,9.58)
+  wall(0,10.025,-1.2,1.2,b,windows([0],1.96,b?.02:1.55,b?2.45:F-1.57),plaster,F,.49,10.27);
+  wall(1,9.92,18.73,20.57,b,b?windows([19.65],1.15,.83,1.46):[[19.65,1.57,'door']],plaster,F,.68,9.58)
  }
- prism(insetSlab(stairOutline,0,6.45),7.44,.18,0x6a918e,'wall');
+ prism(insetSlab(stairOutline,0,6.45),2*F-.18,.18,0x6a918e,'wall');
  for(const y of [.23,F,eave]){
   box(bayX,y,-7.37,3.32,.19,.59,sill,'stone');
   for(const s of [-1,1])box(bayX+s*1.93,y,-5.86,.59,.19,1.05,sill,'stone')
@@ -116,8 +154,8 @@ function towerStorey(level, dimensions){
  masonry(west,inner,door-width/2,door+width/2,top,F);
  floor(west,east,north,south,level,white,'stone');
  if(!level){
-  vault((inner+outer)/2,(back+front)/2,outer-inner,front-back,2.38,.94,cream,1);
-  box((inner+outer)/2,3.04,(back+front)/2,.28,.14,.28,ivory,'glow');
+  vault((inner+outer)/2,(back+front)/2,outer-inner,front-back,2.18,.85,cream,1);
+  box((inner+outer)/2,2.82,(back+front)/2,.28,.14,.28,ivory,'glow');
   zone('Sklepiona sala wieży','Pałac　/　Parter',west,east,back,front);
   return;
  }
@@ -160,11 +198,11 @@ function westGlazing(){
  }
 }
 function rightRoof(){
- const x=attic.centre,span=10.17,rise=5.65,run=span/2+.36;
- const roofY=u=>eave+rise*(1-abs(u-x)/run);
+ const x=attic.centre,profile=roofProfile(10.17,palaceY('westRidge'),1.25);
+ const roofY=u=>profile.height(abs(u-x));
  const {width,height,sill,hoodWidth}=atticGlazing;
  const sillY=attic.level+sill;
- const glassOffset=run-(sillY-eave-.055)*run/rise;
+ const glassOffset=profile.offset(sillY-.055);
  const rearOffset=2.57;
  const openings=[];
  for(const {side,z} of atticWindows){
@@ -199,25 +237,26 @@ function rightRoof(){
    box((front+insideTop)/2,sillY+height/2,z+sign*(width/2+.033),abs(front-insideTop),
        height+.10,.041,ivory,'wall');
  }
- roof(x,15.4,span,27.2,eave,rise,true,slate,openings,westEyes);
+ palaceRoof(x,15.4,27.2,profile,true,openings,westEyes);
  westGlazing();
 }
 function palaceShell(){
  projections();
  // NID 1983, p. 20. Wall axes offset 0.14 m from dimensioned faces.
  for(let b of [0,F]){
- wall(0,6.45,-19,-2.62,b,[...windows([-17.25,-14.5,-9.6,-6.8]),b?[-4.32,1.5,'win']:[-4.32,2.02,'gate']]);
- wall(0,6.45,2.62,11.48,b,[...windows([4.3,7.1,9.55])]);
- wall(0,-5.35,-29.84,-.88,b,[...windows(b?[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9,-6.1]:[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9]),...(b?windows([-3.61]):[[-3.61,1.98,'win',.12,2.77]])]);
- wall(0,-5.35,3.48,11,b,windows([5.85,9]));
- wall(1,-29.84,-5.35,29.3,b,windows(b?[-2.2,2,5.1,8.7,12.7,16,19.12,23.56,26.4]:[2,5.1,8.7,12.7,16,19.12,23.56,26.4]));
- wall(1,-19,6.4,29.3,b,[...windows([9,14.55,25.9]),b?[eastHall.entry,1.35,'win']:[eastHall.entry,1.6]]);
- wall(0,29.3,-29.84,-19,b,windows([-27,-23]));
+ const facadeWindows=axes=>b?windows(axes,1.28,.88,1.54):windows(axes);
+ wall(0,6.45,-19,-2.62,b,[...facadeWindows([-17.25,-14.5,-9.6,-6.8]),b?[-4.32,1.5,'win',.88,1.54]:[-4.32,2.02,'gate']]);
+ wall(0,6.45,2.62,11.48,b,facadeWindows([4.3,7.1,9.55]));
+ wall(0,-5.35,-29.84,-.88,b,[...facadeWindows(b?[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9,-6.1]:[-27.8,-23.9,-19.95,-17.5,-14,-12.23,-9]),...(b?facadeWindows([-3.61]):[[gardenDoor.x,gardenDoor.width,'door']])]);
+ wall(0,-5.35,3.48,11,b,facadeWindows([5.85,9]));
+ wall(1,-29.84,-5.35,29.3,b,facadeWindows(b?[-2.2,2,5.1,8.7,12.7,16,19.12,23.56,26.4]:[2,5.1,8.7,12.7,16,19.12,23.56,26.4]));
+ wall(1,-19,6.4,29.3,b,[...facadeWindows([9,14.55,25.9]),b?[eastHall.entry,1.35,'win',.88,1.54]:[eastHall.entry,1.6]]);
+ wall(0,29.3,-29.84,-19,b,facadeWindows([-27,-23]));
  // First-floor window axes estimated from the adaptation plan. On the
  // landing a single window lights the turning stair.
- wall(1,21.65,1.8,29,b,b?[...windows([4,8.3]),[14.74,1.07,'win',.98,1.43],
-  [19.65,1.08,'win',.91,1.55],[24.58,.98,'win',1.11,1.32]]:windows([4,8.3,12,16,20,24,27]));
- wall(0,1.8,11,21.65,b,windows([14.6,18.8]));
+ wall(1,21.65,1.8,29,b,b?[...windows([4],1.07,.98,1.43),[8.3,.91,'win',1.11,1.32],[14.74,1.07,'win',.98,1.43],
+  [19.65,1.08,'win',1.11,1.35],[24.58,.98,'win',1.11,1.32]]:windows([4,8.3,12,16,20,24,27]));
+ wall(0,1.8,11,21.65,b,b?windows([14.6,18.8],1.07,.98,1.43):windows([14.6,18.8]));
  wall(1,11.48,6.4,17.35,b,b?[[8.7,1,'win',.98,1.37],[13.93,1.07,'win',.98,1.37]]:
   [...windows([13.4,16.4]),[9.5,1.55]]);
  wall(1,11.48,21.95,29,b,b?windows([25.06],1,1.03,1.36):windows([23.2,26.6]));
@@ -225,42 +264,50 @@ function palaceShell(){
  const tower=b?towerFirst:towerGround;
  wall(1,11,-5.34,1.85,b,[[tower.door,tower.width]]);
  for(let s of [-1,1])for(let i=0;i<8;i++){
-  for(let z of [6.67,8.15])box(s*2.58,b+.25+i*.49,z,.27,.3,.28,i%2?white:burg,'wall')
+  for(let z of [6.67,8.15])box(s*2.58,b+.22+i*F/8,z,.27,.3,.28,i%2?white:burg,'wall')
  }
  }
- for(let z of [1.55,2.93,3.84,6.33])box(0,z,9.99,1.96,.09,.08,brass);
- for(let x of [-.97,-.32,.32,.97])box(x,3.94,9.96,.09,4.84,.12,walnut,'wood');
+ for(let z of [1.55,2.93,F,5.81])box(0,z,9.99,1.96,.09,.08,brass);
+ for(let x of [-.97,-.32,.32,.97])box(x,3.68,9.96,.09,4.32,.12,walnut,'wood');
  for(let x of [-.65,0,.65]){
-  chain(t=>[x+.29*cos(t*PI),5.66+.6*sin(t*PI),9.91],15,.045,0x098897);
-  for(let s of [-1,1])box(x+s*.27,3.73,9.91,.026,4.13,.032,0xf3b932)
+  chain(t=>[x+.29*cos(t*PI),5.15+.6*sin(t*PI),9.91],15,.045,0x098897);
+  for(let s of [-1,1])box(x+s*.27,3.48,9.91,.026,3.68,.032,0xf3b932)
  }
  for(let y of [.23,F,eave]){
  let c=y==.23?0xc1ac91:0xbdb7aa;
  for(let [x,z,w,d] of [[-24.42,29.3,11.28,.42],[16.565,29,10.57,.41],[-10.8,6.45,16.35,.49],[7.05,6.45,8.86,.49],[-29.84,12,.48,34.9],[-19,18,.48,22.8],[11.48,17.75,.48,22.58],[21.65,15.4,.48,27.46],[-15.36,-5.35,28.96,.48],[7.24,-5.35,7.52,.48]]){
  if(y<F&&z==6.45&&x<0)continue;
+ if(y<F&&z===gardenDoor.z&&x<0){
+  // Return the plinth at the jambs instead of bridging the garden exit.
+  for(const [a,b] of [[x-w/2,gardenDoor.x-gardenDoor.width/2],[gardenDoor.x+gardenDoor.width/2,x+w/2]])
+   box((a+b)/2,y,z,b-a,.19,d,c,'stone');
+  continue
+ }
  if(y<F&&d>21&&(x==11.48||x==-19))continue;
  box(x,y,z,w,.19,d,c,'stone');
  if(y>1)box(x,y-.145,z,w+.055,.087,d+.055,sill,'stone')
  }}
- roof(-9.18,.55,41.32,11.8,eave,6.05);roof(-24.42,11.975,10.84,34.65,eave,5.8,true);rightRoof();
+ palaceRoof(-9.18,.55,41.32,roofProfile(11.8,ridge,1.10),false);
+ palaceRoof(-24.42,11.975,34.65,roofProfile(10.84,ridge,1.10),true);
+ rightRoof();
  // Garden bay, NID p. 27. The octagonal cap meets the main roof.
- onion(bayX,-6.02,eave,2.39,5.04);
+ onion(bayX,-6.02,2*F,2.39,5.04);
  for(let x of [.63,1.89])for(let b of [0,F])
   chain(t=>[x+.53*cos(PI*t),b+2.91+.32*sin(PI*t),-7.65],18,.1,ivory,'stone');
  gable(-24.42,29.46,eave,5.56);gable(attic.centre,29.16,eave,5.23,westEyes);
  for(let x of [-14.45,-7.62,5.52]){
- box(x,8.9,5.27,2.8,2.45,2.4,plaster,'wall');
+ box(x,8.30,5.27,2.8,3.65,2.4,plaster,'wall');
  gable(x,6.35,9.65,1.57);box(x,8.91,6.5,1.74,1.84,.13,walnut,'wood');
  for(let s of [-1,1])box(x+s*.406,8.91,6.58,.695,1.65,.06,blue,'glass');
  box(x,9.85,6.6,2.65,.165,.31,sill,'stone');box(x,8.02,6.58,2,.16,.34,sill,'stone')
  }
  for(let [x,z] of [[-23.9,6],[-24.42,20],[-13,1],[-3,1],[6,1],[16.565,16]]){
- box(x,13.65,z,1.05,2,.8,0xb48c74,'brick');box(x,14.6,z,1.2,.17,.98,0x855445,'brick');
+ box(x,13.05,z,1.05,3.2,.8,0xb48c74,'brick');box(x,14.6,z,1.2,.17,.98,0x855445,'brick');
  for(let j of [-.35,0,.35])rod(x+j,14.8,z,.27,.39,burg,'brick')
  }
- onion(0,7.45,eave,3.27,5.8);
- box(0,7.57,10.26,2.65,.26,.34,sill,'stone');
- crown(0,6.4,10.43,2.45);
+ onion(0,7.45,2*F,3.27,5.8);
+ box(0,2*F-.08,10.26,2.65,.26,.34,sill,'stone');
+ crown(0,2*F-1.10,10.43,2.45);
  
  // Rusticated portal with fluted columns, shell motif and balcony
  for(let x of [-5.59,-3.05]){
@@ -281,32 +328,58 @@ function palaceShell(){
  // Tower on the garden elevation
  towerStorey(0,towerGround);
  towerStorey(F,towerFirst);
- solid(13.45,(26.4+2*F)/2,-3.06,5.13,26.4-2*F,5.21,0xc7b598,'stone');
- for(let s of [-1,1])for(let j of [-1,1])for(let i=0;i<30;i++)box(13.45+s*2.44,.41+i*.87,-3.06+2.47*j,.42,.64,.41,0x9e886e,'brick');
- box(13.45,28.55,-3.06,5.68,5.1,5.68,0xb86a51,'brick');
- for(let i=-3;i<=3;i++)for(let s of [-1,1]){
- let x=13.45+i*.81,z=-3.06+i*.81;
- for(let [X,Z] of [[x,-3.06+s*2.65],[13.45+s*2.65,z]]){
- box(X,26.2,Z,.41,.82,.41,0x94513a,'brick');box(X,31.4,Z,.51,.51,.51,0xa05d40,'brick');
+ towerCrown();
+}
+// LiDAR sets the upper levels. Estimate the corbels, recessed brick panels,
+// clock and metal rods from zdjecia/wikimedia/SM Krzyżowice pałac 2019.jpg.
+function towerCrown(){
+ const x=13.45,z=-3.06,platform=palaceY('platform'),top=palaceY('merlons');
+ const base=platform-5.78,clock=base-3.63;
+ const brick=0xb86a51,dark=0x854737;
+ solid(x,(base+2*F)/2,z,5.13,base-2*F,5.21,0xc7b598,'stone');
+ box(x,(platform+base)/2,z,5.68,platform-base,5.68,brick,'brick');
+ box(x,platform-.07,z,5.82,.14,5.82,0x64504a,'stone');
+ box(x,base-.59,z,5.40,.17,5.40,sill,'stone');
+ for(const sign of [-1,1]){
+  for(const side of [0,1]){
+   const face=(u,y,r,w,h,d,c,k='brick')=>side?
+    box(x+sign*r,y,z+u,d,h,w,c,k):box(x+u,y,z+sign*r,w,h,d,c,k);
+   // Seven supports per face, with arched recesses beneath the brick storey.
+   for(let j=-3;j<=3;j++){
+    const u=j*.82;
+    face(u,base-.23,2.67,.33,.62,.34,dark);
+    face(u,base-.48,2.63,.24,.24,.24,brick);
+    face(u,base+1.52,2.85,.41,2.63,.045,dark);
+    face(u,base+1.52,2.88,.27,2.46,.025,0x99533f);
+    if(j%2===0)face(u,base+3.78,2.86,.13,.22,.06,ink);
+    if(j===3)continue;
+    chain(t=>{
+     const a=u+.41+.32*cos(PI*t),y=base-.32+.32*sin(PI*t);
+     return side?[x+sign*2.83,y,z+a]:[x+a,y,z+sign*2.83]
+    },9,.12,dark,'brick');
+   }
+   for(let j=-2;j<=2;j++){
+    const h=top-platform;
+    face(j*.9,platform+(h-.13)/2,2.62,.50,h-.13,.46,brick);
+    face(j*.9,top-.065,2.62,.61,.13,.56,sill,'stone');
+   }
+  }
+  for(const other of [-1,1]){
+   const u=x+sign*2.62,v=z+other*2.62;
+   box(u,(platform+top-.13)/2,v,.50,top-platform-.13,.50,brick,'brick');
+   box(u,top-.065,v,.61,.13,.61,sill,'stone');
+   if(other===1)rod(u,(top+palaceY('tip'))/2,v,.037,palaceY('tip')-top,ink);
+  }
  }
- if(i%2==0)box(x,27.68,-.2,.32,1.61,.1,0x603829,'brick')
+ const front=z+2.615;
+ for(const [u,y] of [[0,clock+1.94],[-.89,clock-2.06],[.89,clock-2.06]]){
+  box(x+u,y,front,.36,1.31,.10,ink);
+  ball(x+u,y+.64,front,.36,.48,.10,ink);
  }
- for(let [x,w,y] of [[12.6,.45,19.4],[14.3,.45,19.4],[13.45,.34,24.5]])box(x,y,-.432,w,1.45,.12,ink)
- for(let s of [-1,1]){
- for(let i=-3;i<=3;i++){
-  const u=i*.74;
-  for(let side of [true,false])chain(t=>{
-   const a=u+.36*cos(PI*t),h=25.77+.39*sin(PI*t);
-   return side?[13.45+a,h,-3.06+s*2.68]:[13.45+s*2.68,h,-3.06+a]
-  },9,.135,sill,'stone')
- }
- }
- {
- let z=-3.06+2.666;
- ball(13.45,21.95,z,1.91,1.91,.11,ink);ball(13.45,21.95,z+.06,1.69,1.69,.105,white);
- for(let j=0;j<12;j++)box(13.45+.73*sin(j*PI/6),21.95+.73*cos(j*PI/6),z+.13,.047,.14,.035,ink,'plain',0,0,-j*PI/6);
- for(let a of [-1.1,.98])beam([13.45,21.95,z+.16],[13.45+.58*sin(a),21.95+.58*cos(a),z+.16],.076,ink)
- }
+ ball(x,clock,front,1.62,1.62,.11,ink);
+ ball(x,clock,front+.06,1.46,1.46,.105,white);
+ for(let j=0;j<12;j++)box(x+.62*sin(j*PI/6),clock+.62*cos(j*PI/6),front+.13,.045,.13,.035,ink,'plain',0,0,-j*PI/6);
+ for(const a of [-1.1,.98])beam([x,clock,front+.16],[x+.51*sin(a),clock+.51*cos(a),front+.16],.065,ink);
 }
 const mainRun=3.6,mainRadius=1.32,mainSpan=2*mainRun+PI*mainRadius;
 function staircase(){
@@ -327,7 +400,7 @@ function staircase(){
  for(let j=0;j<4;j++)box(0,h+j*.045,z,.42+.074*sin(j),.068,.15,white,'marble',.37)
  }
 
- for(let x of [-2.53,2.53])solid(x,F+1.78,4.77,.173,3.82,3.68,white,'wall')
+ for(let x of [-2.53,2.53])solid(x,F+F/2,4.77,.173,F,3.68,white,'wall')
  wall(0,3,-2.62,2.62,F,[[1.31,2.33,'gate']]);
  wall(0,3,.12,2.62,0);
  wall(1,2.55,3,6.45,0);

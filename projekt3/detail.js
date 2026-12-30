@@ -1,4 +1,11 @@
-const F=3.85, villaFloor=3.85;
+// USTALENIA §3. The walking engine uses the palace ground floor as zero.
+// The unmeasured threshold is still flush with the surrounding terrain.
+const palaceLevels={
+ ground:.35, first:3.69, westCeiling:6.57, eave:6.45,
+ ridge:12.85, westRidge:12.15, platform:27.73, merlons:28.70, tip:29.62
+};
+const palaceY=level=>palaceLevels[level]-palaceLevels.ground;
+const F=palaceY('first'), villaFloor=3.85, dormFloor=3.85;
 function tileSet(kind){
  let N=16,L=128;
  return drawTex(N*L,(g,W)=>{
@@ -185,29 +192,20 @@ function cutOvals(panel,windows){
   panel.holes.push(hole);
  }
 }
-function roof(x,z,w,d,y,H,across=false,col=slate,openings=[],endWindows=[]){
- let a=(across?w:d)/2+.36,r=Math.atan2(H,a),l=Math.hypot(H,a);
- for(let s of [-1,1]){
- if(across&&openings.length){
-  const edge=x+s*a;
-  pitchedPanels(Math.min(x,edge),Math.max(x,edge),z-(d+.74)/2,z+(d+.74)/2,
-   u=>y+H*(1-abs(u-x)/a),openings.filter(o=>o.side===s),.18,col,'roof');
- }else if(across)box(x+s*a*.5,y+H/2,z,l,.18,d+.74,col,'roof',0,0,-r*s)
- else box(x,y+H/2,z+s*a*.5,w+.74,.18,l,col,'roof',s*r)
+// Straight pitched roofs on the other campus buildings.
+function roof(x,z,w,d,y,H,across=false,col=slate){
+ const a=(across?w:d)/2+.36,r=Math.atan2(H,a),l=Math.hypot(H,a);
+ for(const s of [-1,1]){
+  if(across)box(x+s*a*.5,y+H/2,z,l,.18,d+.74,col,'roof',0,0,-r*s);
+  else box(x,y+H/2,z+s*a*.5,w+.74,.18,l,col,'roof',s*r);
+  const g=new T.BufferGeometry,pts=[[-a,0],[a,0],[0,H]];
+  const pos=pts.flatMap(([u,v])=>across?[x+u,y+v,z+s*d/2]:[x+s*w/2,y+v,z+u]);
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
+  const mesh=new T.Mesh(g,new T.MeshLambertMaterial({color:white,side:T.DoubleSide}));
+  mesh.castShadow=mesh.receiveShadow=true;sc.add(mesh);
  }
  box(x,y+H,z,across?.22:w+.8,.22,across?d+.8:.22,col,'roof');
- for(let s of [-1,1]){
- if(across&&s===1&&endWindows.length){
-  const face=new T.Shape();
-  face.moveTo(-a,0);face.lineTo(a,0);face.lineTo(0,H);face.closePath();
-  cutOvals(face,endWindows);
-  shape(new T.ExtrudeGeometry(face,{depth:.07,bevelEnabled:false}),x,y,z+d/2,1,1,1,white,'wall');
-  continue
- }
- let g=new T.BufferGeometry,pts=[[-a,0],[a,0],[0,H]];
- let pos=pts.flatMap(([u,v])=>across?[x+u,y+v,z+s*d/2]:[x+s*w/2,y+v,z+u]);g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.computeVertexNormals();
- let m=new T.Mesh(g,new T.MeshLambertMaterial({color:white,side:T.DoubleSide}));m.castShadow=m.receiveShadow=true;sc.add(m)
- }}
+}
 function onion(x,z,y,r,h){
  const path=[[1,0],[1.04,.04],[.81,.16],[.65,.32],[.56,.52],[.7,.54],[.7,.59],[.59,.66],[.38,.8],[.16,.85],[.09,1]];
  let geo=new T.LatheGeometry(path.map(([a,b])=>new T.Vector2(a*r,b*h)),8);shape(geo,x,y,z,1,1,1,0x897d72,'roof',0,PI/8);

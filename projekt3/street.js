@@ -212,8 +212,8 @@ function frontage(){
 // Courtyard entrances. Hinged leaves open as the visitor approaches.
 const entries=[];
 function doors(){
- for(let [u,b,v,w,kind] of [[-19,0,eastHall.entry,1.6,0],[9.92,0,19.65,1.57,1],[11.33,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
- let group=new T.Group();group.position.set(u,b,v);sc.add(group);
+ for(let [u,b,v,w,kind,rotation=0] of [[gardenDoor.x,0,gardenDoor.z,gardenDoor.width,1,PI/2],[-19,0,eastHall.entry,1.6,0],[9.92,0,19.65,1.57,1],[11.33,0,9.5,1.54,1],[-6.3,0,3.64,1.7,2],[-11.25,0,3.44,1.46,2],[-11.25,0,-2.9,1.46,2],[-2.03,0,-2.15,1.46,0]]){
+ let group=new T.Group();group.position.set(u,b,v);group.rotation.y=rotation;sc.add(group);
  let wings=[];
  for(let s of [-1,1]){
  let root=new T.Group();root.position.set(0,0,s*w/2);group.add(root);wings.push(root);

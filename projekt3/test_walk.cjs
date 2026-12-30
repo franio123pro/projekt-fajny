@@ -10,7 +10,10 @@ function byId(key){
  if(!elements.has(key))elements.set(key,{...element});
  return elements.get(key)
 }
-const env={model:{},THREE,assert,console,document:{body:element,createElement:()=>element,getElementById:byId},
+const groundPlan=require('../plany/palace_ground_corrected.json');
+const firstPlan=require('../plany/palace_first_corrected.json');
+const measured=require('../pomiary/campus_buildings_measured.json').find(b=>b.uid==='bldg_065');
+const env={model:{},groundPlan,firstPlan,measured,THREE,assert,console,document:{body:element,createElement:()=>element,getElementById:byId},
  maps:Object.fromEntries(fs.readdirSync(__dirname+"/materialy").map(f=>[f.split(".")[0],""])),onresize:null,onkeydown:null,onkeyup:null,onblur:null,onmousemove:null,innerWidth:800,innerHeight:600,devicePixelRatio:1};
 THREE.TextureLoader=class{load(){return {image:true}}};
 env.setTimeout=noop;
@@ -24,16 +27,73 @@ if(process.argv.includes('--cpu')){
 }
 const code=['software','engine','effects','detail','palace','rooms','estate','park','ornament','inside','street','notes'].map(read).join('\n');
 vm.runInNewContext(code+(process.argv.includes('--cpu')?'\n':'\nshape=finish=()=>{};\n')+read('tour').split('function menu(')[0]+'\n'+read('layout')+ `
+// USTALENIA §3 supersedes levels_z in the two plans. Use an independent
+// metre reference here, including the provisional 35 cm threshold datum.
+function checkLevel(y,expected,feature){
+ assert(abs(y+.35-expected)<.001,feature+' at '+(y+.35)+' instead of '+expected);
+}
+checkLevel(F,3.69,'first floor');
+checkLevel(attic.level,6.89,'attic');
+assert.equal(rightLower.runs.reduce((a,b)=>a+b),18);
+const e1=groundPlan.openings.find(o=>o.label.startsWith('E1 '));
+assert.equal(gardenDoor.width,e1.width_m);
+assert(palaceDoors.some(d=>d.level===0&&!d.side&&d.pos===gardenDoor.z&&
+ d.center===gardenDoor.x&&d.w===e1.width_m));
+for(const [code,name,type] of [['21','Sala 22A','lang'],['22','Sala 22','lang'],['22a','Sala 21','pc'],['20','Sala przy łączniku','school']]){
+ const room=westRooms[code],polygon=firstPlan.rooms.find(r=>r.code===code);
+ assert.equal(room.name,name);
+ assert.equal(room.type,type);
+ // Coarse registration at the shared main stair axis. The point inside the
+ // source polygon should be inside the corresponding model room.
+ const [u,v]=polygon.spawn_uv,[left,right,start,end]=room.bounds;
+ assert(left<20.54-u&&20.54-u<right&&start<v-6.50&&v-6.50<end,name);
+ jump(room.stop);
+ assert.equal(id('where').textContent,name);
+ showView(2);
+ assert(id('scheme').innerHTML.includes('data-jump="'+room.stop+'"'));
+ assert(notes.some(n=>n[0]===name));
+}
 if(renderer.software){
- for(const i of [0,2]){
+ for(const i of [0,2,gardenStop]){
   jump(i);
   cam.position.set(x,y+1.67,z);cam.rotation.set(pitch,yaw,0,'YXZ');
   draw();
-  const middle=4*Math.floor(innerHeight/2)*innerWidth;
-  const row=pixels.slice(middle,middle+4*innerWidth);
-  assert(new Set(row.filter((_,i)=>i%4===0)).size>8,'empty scene '+i)
+  const colors=new Set();
+  for(let row=canvas.height>>2;row<canvas.height*.75;row+=10){
+   for(let col=0;col<canvas.width;col+=2){
+    const j=4*(row*canvas.width+col);
+    colors.add((pixels[j]<<16)|(pixels[j+1]<<8)|pixels[j+2]);
+   }
+  }
+  assert(colors.size>8,'empty scene '+i)
  }
  sc.updateMatrixWorld(true);
+ // Measure actual mesh surfaces, including anything accidentally left above
+ // the new roofline. Ridge caps sit 11 cm above the centre of the roof.
+ function cast(from,direction,far=40){
+  return new T.Raycaster(V(...from),V(...direction),0,far).intersectObjects(sc.children,true)[0];
+ }
+ function highest(u,v){return cast([u,34,v],[0,-1,0]).point.y}
+ checkLevel(highest(13.45,-3.06),27.73,'tower platform');
+ checkLevel(highest(13.45,-.44),28.70,'tower battlement');
+ checkLevel(highest(16.07,-.44),measured.h_max_m,'tower tip');
+ for(const [u,v,h] of [[-10,.55,12.85],[-24.42,14,12.85],[16.565,23,12.15]])
+  checkLevel(highest(u,v)-.11,h,'roof ridge');
+ checkLevel(cast([16,F+1,13],[0,1,0]).point.y,6.57,'west ceiling');
+ checkLevel(cast([17.59,F+1,25],[0,1,0]).point.y,3.69+2.67,'room 21 beam');
+ for(const [a,b] of [[attic.near,attic.northWall],[attic.southWall,attic.far]]){
+  for(const column of [-1,0,1])for(const row of [-1,0,1]){
+   const u=attic.centre+column*1.48,v=(a+b)/2+row*(b-a)*.30;
+   assert.equal(cast([u,attic.level+1.5,v],[0,1,0]).object.userData.surface,'glow','attic luminaire');
+  }
+ }
+ const lowerPitch=Math.atan((highest(-11,6.25)-highest(-11,7.25)))*180/PI;
+ assert(abs(lowerPitch-34)<.01,'lower roof pitch');
+ // E1 is clear even at ankle level. Test the moving leaves and plinth,
+ // which are not part of the box-based collision model.
+ jump(3);x=gardenDoor.x;z=gardenDoor.z;swingSides(1);sc.updateMatrixWorld(true);
+ for(const h of [.11,1.3,1.82])for(const offset of [-.35,0,.35])
+  assert(!cast([x+offset,h,z+1.1],[0,0,-1],2.2),'E1 obstructed at '+h);
  // Rotated foliage cards at the end of each wing must clear both rooms.
  const matrix=new T.Matrix4(),bounds=new T.Box3();
  const rooms=[new T.Box3(V(11.48,0,22.27),V(21.65,10,29)),
@@ -117,6 +177,7 @@ for(const {level,side,pos,center} of palaceDoors){
 console.log(palaceDoors.length+' openings crossed both ways');
 roundTrip(towerGroundStop,[[14.0,towerGround.door],[10.13,towerGround.door],[10.13,-1.34],[7.05,-1.34]],0);
 roundTrip(towerFirstStop,[[14.10,towerFirst.door],[9.85,towerFirst.door],[9.85,-1.8],[7.12,-1.8]],F);
+roundTrip(gardenStop,[[gardenDoor.x,-3.8],[-3.77,2],[-4.32,3.64],[-4.32,10]],0);
 roundTrip(24,[[-20.31,21.85],[-20.31,20.76],[-17,20.76]],0);
 roundTrip(0,[[-4.32,25],[-4.32,3.64],[-11.78,3.44]],0);
 roundTrip(1,[[-3.77,2],[-3.77,-2.15],[-.97,-2.15]],0);
@@ -183,12 +244,17 @@ if(renderer.software){
   ...leftTurn.filter((_,i)=>[1,6,11,16,21].includes(i)),
   ...Array.from({length:9},(_,i)=>[-23.35+(i+.5)*2.21/9,18.14])
  ];
+ const lowerWestSamples=[
+  ...Array.from({length:8},(_,i)=>[16.49,18.72+(i+.5)*2.30/8]),
+  ...rightTurn.filter((_,i)=>[3,11,19].includes(i)),
+  ...Array.from({length:7},(_,i)=>[15.91-(i+.5)*2.07/7,21.60])
+ ];
  const stairSamples=[
   ...Array.from({length:6},(_,i)=>[20.76,19.96-(i+.5)*1.6/6]),
   ...upperTurn.filter((_,i)=>[1,6,11,16,21].includes(i)),
   ...Array.from({length:8},(_,i)=>[20.11-(i+.5)*1.90/8,17.71])
  ];
- for(const [samples,base,rise,wing] of [[leftSamples,0,F/19,'east'],[stairSamples,F,.1684,'west attic']]){
+ for(const [samples,base,rise,wing] of [[leftSamples,0,F/19,'east'],[lowerWestSamples,0,3.34/18,'west'],[stairSamples,F,.1684,'west attic']]){
  let minimum=Infinity;
  for(const [i,[a,b]] of samples.entries()){
   const top=base+(i+1)*rise;
@@ -281,7 +347,8 @@ if(process.argv.includes('--overlay')){
  const layers=[[20,'parter',2121,1757,1261,697,29.7,0,-.55],[22,'pietro',2034,1758,1169,710,29.1,F,.87]];
  let html='<meta charset="utf-8"><title>Kontrola obrysu pałacu</title><style>body{font:18px system-ui;margin:auto;max-width:1120px}svg{width:100%;display:block;max-height:85vh}button,label{font:inherit;padding:.45em;margin:.2em;cursor:pointer}button[aria-pressed=true]{background:#134a42;color:white}section{border-top:1px solid #ccc;padding-bottom:1em}</style><h1>Porównanie z inwentaryzacją 1983</h1><p>Turkus oznacza osie prostych ścian i zewnętrzne lica występów, pomarańcz oznacza okna, a fiolet modelowane przejścia. Punkt odniesienia to środek ryzalitu klatki głównej na linii fasady. Północ jest na dole.</p>';
  for(const [page,name,w,h,x,y,scale,b,angle] of layers){
-  const jpg='dokumentacja/rzuty/'+page+'-'+name+'-1983.jpg';
+  const jpg='dokumentacja/nid/palac-161512/strona-'+page+'.jpg';
+  assert(fs.existsSync(__dirname+'/../'+jpg),jpg);
   const views={
    'Cały rzut':[0,0,w,h],
    'Wykusz':[page===20?1180:1100,page===20?250:265,220,145],

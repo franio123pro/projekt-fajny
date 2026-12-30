@@ -1,4 +1,10 @@
-# Szkoła w Krzyżowicach — Golden Source Dokumentacji (1:1)
+# Szkoła w Krzyżowicach — spacer 3D (`codex`)
+
+[Przegląd modelu, źródła i plan dalszych prac](projekt3/PRZEGLAD_MODELU.md)
+
+Uruchom `python build_pages.py` i otwórz `Krzyzowice-3.html`. Kliknij widok i poruszaj się klawiszami **WASD**. **M** otwiera listę miejsc, **L** plan, **I** opis źródeł, **V** widok z lotu. Trasę przez pałac możesz zacząć w punkcie „Wejście ogrodowe E1”.
+
+## Wspólna dokumentacja projektu
 
 Główna gałąź (`main`) pełni rolę **wspólnego, zweryfikowanego źródła prawdy (Golden Source)** dla projektu cyfrowego bliźniaka 1:1 **Powiatowego Zespołu Szkół nr 1 w Krzyżowicach** (ul. Główna 2, 55-040 Krzyżowice, gm. Kobierzyce, pow. wrocławski, nr rej. zabytków `499/W`).
 

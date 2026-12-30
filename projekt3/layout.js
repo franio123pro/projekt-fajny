@@ -101,7 +101,8 @@ function showView(which){
  region(13.68,11.97,19.12,17.36,'Przedmioty|zawodowe');
  region(19.12,11.97,21.65,17.36,'WC');
  region(11.48,23.41,21.65,29,'Zajęcia praktyczne');
- label(-5.96,8.5,'↑ Wejście',5.56,'cap',.71);
+ label(-5.96,8.5,'↑ Wejście E2',5.56,'cap',.71);
+ region(gardenDoor.x-1.95,-7.48,gardenDoor.x+1.95,-5.58,'Ogród E1 ↓',gardenStop);
  }else{
  region(-29.84,-5.35,-19,-.45,'Pracownia krajobrazu',52);
  region(-19,-5.35,-11.25,-.45,'Laboratorium',50);
@@ -117,10 +118,8 @@ function showView(which){
  region(-29.84,17.29,eastHall.partition,eastWC.pos,'WC',eastWCStop);
  region(-29.84,22.3,-23.29,29.3,'Matematyka',35);
  region(-23.29,22.3,-19,29.3,'Gabinet|pielęgniarki',36);
- region(13.68,1.8,21.65,6.51,'Pracownia|językowa',48);
- region(rightFirst.corridor,6.51,21.65,rightFirst.cross,'Sala 1.22A',49);
- region(rightFirst.corridor,rightFirst.cross,21.65,rightFirst.north,'Sala 1.22',8);
- region(11.48,rightFirst.south,21.65,29,'Sala 1.21',rightFirstSouthStop);
+ for(const {bounds:[a,c,z1,z2],name,type,use,stop} of Object.values(westRooms))
+  region(a,z1,c,z2,type==='school'?'Sala przy|łączniku':name+'|'+use,stop);
  region(11.48,6.51,rightFirst.corridor,rightFirst.north,'Korytarz',firstCorridorStop);
 
  }
@@ -192,7 +191,7 @@ function showView(which){
  }
  id('planNote').textContent='Sale i przejścia • '+approximate+'. '+[
  'PZS wskazuje gabinet nr 1 na parterze lewego skrzydła. Konkretne drzwi są niepewne. Film pokazuje drogę do Laguny przez przedsionek. Do biblioteki brakuje ciągłego ujęcia. Powiat wymienia salę 18 z zapleczem na parterze. Plan lekcji z 2026 r. wymienia też salę 23 przy przepisach ruchu drogowego. Przypisanie numerów do drzwi pozostaje niepewne.',
- 'Powiat wymienia korytarz przy salach 12–14 w budynku głównym i wejście na wieżę przez salę 16. Przypisanie numerów do drzwi wymaga sprawdzenia. Oznaczenia 1.21, 1.22 i 1.22A pochodzą z rzutu prawego skrzydła.',
+ 'Powiat wymienia korytarz przy salach 12–14 w budynku głównym i wejście na wieżę przez salę 16. Przypisanie numerów do drzwi wymaga sprawdzenia. W prawym skrzydle sala 21 to pracownia informatyczna, a 22 i 22A służą do nauki angielskiego. Układ stanowisk jest przykładowy.',
  'Układ według projektu prawego poddasza z przetargu ZP/3/2018. Numery pochodzą z rysunku. Szkoła w odpowiedzi do przetargu określiła pomieszczenia 16 i 17 jako gospodarcze. Stan powykonawczy wymaga potwierdzenia.'
  ][which-1]
 }

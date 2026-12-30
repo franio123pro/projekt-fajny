@@ -3,30 +3,30 @@ function ornaments(){
  // Hall and tile corridor
  for(let s of [-1,1]){
  let a=s<0?-5.18:-2.03;
- for(let j=0;j<3;j++)strip(1,a-s*.22,-2.18,3.5+j*.05,6.1,.048,.078,j==0?brass:white);
+ for(let j=0;j<3;j++)strip(1,a-s*.22,-2.18,F-.42+j*.05,6.1,.048,.078,j==0?brass:white);
  for(let z of [-4.18,-.34]){let x=a-s*.245;strip(1,x,z,1.19,.52,.049,.26,walnut,'oak');ball(x-s*.026,1.04,z,.2,.3,.16,brass)}
  }
  // Tiled fireplace cornice and stone apron
- for(let y of [.09,1.29,1.41,3.14])box(-17.88,y,.74,1.86,.11,.44,ivory,'marble',0,.785)
+ for(let y of [.09,1.29,1.41,2.94])box(-17.88,y,.74,1.86,.11,.44,ivory,'marble',0,.785)
  for(let s of [-1,1])box(-17.89+s*.46,.74,.71-s*.46,.13,1.19,.16,white,'stone',0,.785)
  for(let i=0;i<8;i++)rod(-18.05+i*.1,.225,.97-i*.1,.02,.44,ink)
  // Plaster rosettes at the coves
  for(let x of [-17.96,-12.24])for(let z of [.63,5.39]){
  for(let j=0;j<10;j++){let t=j*PI/5;
- ball(x+cos(t)*.18,3.445,z+.18*sin(t),.27,.1,.082,ivory,'wall',0,-t)}
- ring(x,3.45,z,.34,.026,cream,true)
+ ball(x+cos(t)*.18,F-.405,z+.18*sin(t),.27,.1,.082,ivory,'wall',0,-t)}
+ ring(x,F-.40,z,.34,.026,cream,true)
  }
  // Carved lion, curled mane and horn at the turn
  const pale=0xfff8e7;
  sculptLion();
-  for(let j=0;j<5;j++)chain(t=>[(2.4-j*.155)*cos(t*PI),7.394,6.68+(2.31-j*.155)*sin(t*PI)],30,.063,j==1?brass:ivory);
+  for(let j=0;j<5;j++)chain(t=>[(2.4-j*.155)*cos(t*PI),2*F-.306,6.68+(2.31-j*.155)*sin(t*PI)],30,.063,j==1?brass:ivory);
  for(let i=0;i<11;i++){let t=i*PI/10;
- beam([0,7.39,6.68],[2.25*cos(t),7.39,6.68+2.25*sin(t)],.041,ivory)}
+ beam([0,2*F-.31,6.68],[2.25*cos(t),2*F-.31,6.68+2.25*sin(t)],.041,ivory)}
  // Panelling around the stair glazing
  for(let i=0;i<3;i++){
  let x=(i-1)*.65;
  for(let s of [-1,1]){
- for(let j=0;j<5;j++)ball(x+s*(.09+.038*j),6.17-.076*j,9.89,.072,.135,.021,0x176c72,'plain',0,0,s*.61)
+ for(let j=0;j<5;j++)ball(x+s*(.09+.038*j),5.66-.076*j,9.89,.072,.135,.021,0x176c72,'plain',0,0,s*.61)
  }
  }
  // Villa scroll gable
@@ -48,7 +48,7 @@ function ornaments(){
  let n=(x<0?0:15)+(2-j)*5+i;
  let k='portrait'+n;
  if(!tex[k])continue;
- mat(k,tex[k]);shape(quad,x+(i-2)*.49,F+1.46+j*.689,-5.015,.395,.544,1,0xf6dcc6,k)
+ mat(k,tex[k]);shape(quad,x+(i-2)*.49,F+1.36+j*.66,-5.015,.395,.544,1,0xf6dcc6,k)
  }
  // Dining room furnishings and ceiling beams
  for(let z of [73,77.2,81.4]){
@@ -113,21 +113,15 @@ function parkDetails(){
  hit(99+30*cos(a)*cos(.55)-44*sin(a)*sin(.55),302+30*cos(a)*sin(.55)+44*sin(a)*cos(.55),6,7)
  }
  // West wing doorway and faceted roof
- for(let y of [2.78,6.52])chain(t=>[9.5,y+.59*sin(PI*t),19.65+.98*cos(PI*t)],18,.17,sill,'stone');
- for(let y of [3.83,7.72])box(9.88,y,19.65,.85,.17,2.86,ivory,'stone');
- onion(10.98,19.65,7.78,2.17,4.35);
+ for(let y of [2.78,F+2.67])chain(t=>[9.5,y+.59*sin(PI*t),19.65+.98*cos(PI*t)],18,.17,sill,'stone');
+ for(let y of [F,2*F])box(9.88,y,19.65,.85,.17,2.86,ivory,'stone');
+ onion(10.98,19.65,2*F+.06,2.17,4.35);
  // clipped evergreen beds along side elevations
  for(let u of [-31.17,22.88]){
  for(let j=0;j<6;j++){
  let z=1.62+j*4.68;
  box(u,.29,z,.99,.67,4.52,0x586637,'grass')
  }}
- // Additional brickwork on the tower
- for(let j=-3;j<=3;j++)for(let s of [-1,1]){
- let a=13.45+s*2.85,z=-3.06+j*.81;
- if(j%2==0)box(a,27.68,z,.06,1.51,.27,0x734333,'brick')
- box(13.45+j*.815,31.31,-3.06+s*2.76,.42,.29,.27,0x825c48,'brick')
- }
 }
 
 // Stylised plaster outlines from the ceiling drawings, NID pp. 23, 25, 29–30.
@@ -141,19 +135,19 @@ function ceilingReliefs(){
   }
  }
  // Reading room, former office and bay.
- frame(-24.42,-2.9,3.51,2.44,.85,4,.17);
- frame(1.34,-2.12,3.54,2.22,2.05,4,.12);
- frame(bayX,-6.23,3.51,1.12,.73,4,.055);
+ frame(-24.42,-2.9,F-.34,2.44,.85,4,.17);
+ frame(1.34,-2.12,F-.31,2.22,2.05,4,.12);
+ frame(bayX,-6.23,F-.34,1.12,.73,4,.055);
  // The salon has paired scrolls framing the central ornament.
  for(let s of [-1,1]){
-  frame(1.2+s*2.52,-2.16,7.44,2.36,1.83,4,.054);
+  frame(1.2+s*2.52,-2.16,2*F-.26,2.36,1.83,4,.054);
   for(let side of [-1,1])for(let q of [-1,1]){
    const x=1.2+s*2.52+q*1.83,z=-2.16+side*1.45;
-   chain(t=>[x+q*.5*(1-t)*cos(t*TAU),7.405,z+side*.4*(1-t)*sin(t*TAU)],25,.052,ivory);
-   for(let j=0;j<5;j++)ball(x+q*.22*cos(j*.58),7.39,z+side*.21*sin(j*.58),.21,.08,.092,cream,'wall',0,-q*side*j*.58)
+   chain(t=>[x+q*.5*(1-t)*cos(t*TAU),2*F-.295,z+side*.4*(1-t)*sin(t*TAU)],25,.052,ivory);
+   for(let j=0;j<5;j++)ball(x+q*.22*cos(j*.58),2*F-.31,z+side*.21*sin(j*.58),.21,.08,.092,cream,'wall',0,-q*side*j*.58)
   }
  }
- frame(bayX,-6.23,7.36,1.12,.73,4,.1);
- frame(-15.13,3,F+3.51,1.12,.54,4,.09);
- frame(-26.565,25.8,F+3.51,2.05,2.24,8,.13)
+ frame(bayX,-6.23,2*F-.34,1.12,.73,4,.1);
+ frame(-15.13,3,2*F-.34,1.12,.54,4,.09);
+ frame(-26.565,25.8,2*F-.34,2.05,2.24,8,.13)
 }

@@ -34,17 +34,22 @@ function bookcase(x,b,z,w){
 function classroom(x1,x2,z1,z2,b,title,type='school',building='Pałac'){
  const X=(x1+x2)/2,Z=(z1+z2)/2,W=x2-x1,D=z2-z1;
  zone(title,building+'　/　'+(b==attic.level?'II piętro':b?'I piętro':'Parter'),x1,x2,z1,z2,b);
+ const clearHeight=building==='Willa'?villaFloor-.3:
+  b===F&&x1>=11.48?palaceY('westCeiling')-F:F-.32;
  if(b===attic.level){
- for(let q of [-1,1])for(let s of [-1,1]){
- let a=X+s*1.14,z=Z+q*D*.263;
- light(a,b-.745,z);box(a,b+2.722,z,1.43,.026,.325,slate);
- for(let i=0;i<11;i++)box(a-.628+i*.125,b+2.69,z,.1,.036,.275,white,'glow')
+ // Lighting design, rysunki-poddasze.pdf p. 9. Three rows of three
+ // longitudinal fittings in each classroom. Spacing is approximate.
+ for(const row of [-1,0,1])for(const column of [-1,0,1]){
+  const a=X+column*1.48,z=Z+row*D*.30,mount=b+attic.high-.13;
+  box(a,mount,z,.32,.10,1.27,white);
+  box(a,mount-.055,z,.28,.026,1.23,slate);
+  for(let i=-5;i<=5;i++)box(a,mount-.078,z+i*.11,.25,.033,.09,white,'glow')
  }
- }else for(let s of [-1,1])light(X+s*W*.24,b,Z,b===F&&x1>=11.48?attic.level-.30-b:3.55)
+ }else for(let s of [-1,1])light(X+s*W*.24,b,Z,clearHeight-.05)
  let green=type=='lab'||type=='bio'||type=='log';
  let boardX=X+(title==='Matematyka'?1.36:0);
  let width=building.includes('skrzydło')?Math.max(3.05,Math.min(3.54,W-4.9)):W-.43;
- const backingHeight=b===attic.level?2.16:b===F&&x1>=11.48?2.90:3.54;
+ const backingHeight=b===attic.level?2.16:clearHeight-.05;
  box(boardX,b+backingHeight/2+.05,z1+.176,width,backingHeight,.038,green?0xb5c279:type=='lang'?0xf8d099:white,'wall');
  box(boardX,b+1.83,z1+.25,2.95,1.52,.11,walnut,'wood');
  box(boardX,b+1.84,z1+.32,2.83,1.39,.05,green?white:0x27443d);
@@ -92,36 +97,36 @@ function palaceRooms(){
  zone('Sala historyczna','Pałac　/　I piętro',-5.18,7.6,-7.6,1,F);
  for(let x of [-5.01,-2.2]){
  for(let [a,b] of [[-5.26,-3.04],[-1.42,.84]]){
- panels(1,x,a,b,0,1.32);strip(1,x,(a+b)/2,2.47,b-a,2.26,.051,white,'tile2');
- for(let j of [a+.028,b-.028])strip(1,x,j,2.49,.045,2.27,.085,brass)
+ panels(1,x,a,b,0,1.32);strip(1,x,(a+b)/2,2.17,b-a,1.66,.051,white,'tile2');
+ for(let j of [a+.028,b-.028])strip(1,x,j,2.17,.045,1.66,.085,brass)
  }
- strip(1,x,-2.22,3.24,1.7,.72,.07,white,'tile2')
+ strip(1,x,-2.22,2.84,1.7,.26,.07,white,'tile2')
  }
  passage();
   // Blue faience surrounds and shaped plaster mouldings
  for(let [s,p,a,b] of [[0,-.27,-18.82,-16.11],[0,-.27,-14.5,-11.44],[1,-18.83,-.27,2.68],[1,-18.83,4.21,6.3],[1,-11.43,-.27,2.66],[1,-11.43,4.24,6.3]]){
  let u=(a+b)/2;
- for(let v of [a+.142,b-.142])strip(s,p,v,1.88,.28,3.56,.055,white,'tile1');
- for(let v of [.38,3.47])strip(s,p,u,v,b-a,.28,.06,white,'tile0');
+ for(let v of [a+.142,b-.142])strip(s,p,v,1.56,.28,2.92,.055,white,'tile1');
+ for(let v of [.38,F-.53])strip(s,p,u,v,b-a,.28,.06,white,'tile0');
  for(let j of [0,.072]){
- let c=(b-a)/2-.51-j,h=1.15-j;
+ let c=(b-a)/2-.51-j,h=1.03-j;
  let pts=[[-c+.28,h],[c-.28,h],[c,h-.28],[c,-h+.28],[c-.28,-h],[-c+.28,-h],[-c,-h+.28],[-c,h-.28],[-c+.28,h]];
- for(let i=1;i<pts.length;i++)beam(...pts.slice(i-1,i+1).map(([v,y])=>s?[p,y+1.94,u+v]:[u+v,y+1.94,p]),.05,j?0xbfb8ab:white)
+ for(let i=1;i<pts.length;i++)beam(...pts.slice(i-1,i+1).map(([v,y])=>s?[p,y+1.62,u+v]:[u+v,y+1.62,p]),.05,j?0xbfb8ab:white)
  }}
- for(let y of [.39,3.43])box(-15.13,y,6.272,7.45,.28,.072,white,'tile0');
- for(let x of [-18.6,-16.02,-13.02,-11.62])box(x,1.92,6.26,.28,3.3,.071,white,'tile1');
- box(-18.13,1.54,.45,1.79,3.12,.53,white,'tile0',0,PI/4);box(-17.95,.59,.63,1.12,1.16,.19,ink,'plain',0,PI/4);
- ceiling(-15.1,3,7.5,6.56,3.57);chandelier(-13.1,3.65,3);plant(-18.13,0,5.54);
+ for(let y of [.39,F-.53])box(-15.13,y,6.272,7.45,.28,.072,white,'tile0');
+ for(let x of [-18.6,-16.02,-13.02,-11.62])box(x,1.61,6.26,.28,2.75,.071,white,'tile1');
+ box(-18.13,1.46,.45,1.79,2.92,.53,white,'tile0',0,PI/4);box(-17.95,.59,.63,1.12,1.16,.19,ink,'plain',0,PI/4);
+ ceiling(-15.1,3,7.5,6.56,F-.28);chandelier(-13.1,F-.35,3);plant(-18.13,0,5.54);
  laguna();
-  for(let x of [-1.83,4.63])for(let [a,b] of [[-5.14,-3.66],[-1.25,.84]])panels(1,x,a,b,0,3.58);
- panels(0,.82,-1.85,4.64,0,3.5);
- ceiling(1.4,-2.11,6.32,5.99,3.71);table(1.56,0,-2.33,3,1.15);chair(1.5,0,-1.52);screen(1.43,1.03,-2.39);
+  for(let x of [-1.83,4.63])for(let [a,b] of [[-5.14,-3.66],[-1.25,.84]])panels(1,x,a,b,0,F-.30);
+ panels(0,.82,-1.85,4.64,0,F-.35);
+ ceiling(1.4,-2.11,6.32,5.99,F-.24);table(1.56,0,-2.33,3,1.15);chair(1.5,0,-1.52);screen(1.43,1.03,-2.39);
  offices();
   // Former salon
- ceiling(1.26,-2.16,12.4,6.05,7.59);chandelier(-2.87,7.42,-2.1);chandelier(5.35,7.42,-2.1);
- for(let x of [-1.73,3.83])box(x,7.33,-2.18,.24,.36,6.17,walnut,'wood')
+ ceiling(1.26,-2.16,12.4,6.05,2*F-.11);chandelier(-2.87,2*F-.28,-2.1);chandelier(5.35,2*F-.28,-2.1);
+ for(let x of [-1.73,3.83])box(x,2*F-.37,-2.18,.24,.36,6.17,walnut,'wood')
  for(let x of [-3.46,5.75])for(let i=0;i<5;i++)for(let j=0;j<3;j++){
- let X=x+(i-2)*.49,Y=F+1.46+j*.689;
+ let X=x+(i-2)*.49,Y=F+1.36+j*.66;
  box(X,Y,-5.09,.442,.592,.063,walnut,'wood');box(X,Y,-5.048,.385,.534,.03,pick([0x682f25,0x895543,0x57352b]));
  }
  for(let x of [-3.36,-.45,2.64,5.76])for(let z of [-3.89,-2.41,-.96]){

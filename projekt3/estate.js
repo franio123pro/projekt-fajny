@@ -153,9 +153,9 @@ function gym(){
 }
 function internat(){
  let x=44,z=99;
- wall(1,37.23,68.5,129.5,0,[[98.99,1.74],...windows(Array.from({length:16},(_,i)=>70.8+3.48*i+(i>=8?3.92:0)),1.71)],white);
- wall(1,50.75,68.5,129.5,0,windows(Array.from({length:17},(_,i)=>70.8+3.5*i),1.8),white);
- for(let a of [68.5,86,96.8,101.2,111.5,120.4,129.5])wall(0,a,37.23,50.75,0,a==68.5||a==129.5?[]:[[44,1.89]]);
+ wall(1,37.23,68.5,129.5,0,[[98.99,1.74],...windows(Array.from({length:16},(_,i)=>70.8+3.48*i+(i>=8?3.92:0)),1.71)],white,dormFloor);
+ wall(1,50.75,68.5,129.5,0,windows(Array.from({length:17},(_,i)=>70.8+3.5*i),1.8),white,dormFloor);
+ for(let a of [68.5,86,96.8,101.2,111.5,120.4,129.5])wall(0,a,37.23,50.75,0,a==68.5||a==129.5?[]:[[44,1.89]],plaster,dormFloor);
  floor(37.19,50.82,68.5,129.5,0,white,'marble');floor(37.19,50.82,68.5,86,.006,0xffe1b4,'checker');
  zone('Stołówka','Internat',37.2,50.8,68.5,86);zone('Świetlica','Internat',37.2,50.8,86,96.8);zone('Hol internatu','Internat',37.2,50.8,96.8,101.2);
  for(let z of [73,77.2,81.4]){
@@ -175,7 +175,7 @@ function internat(){
  for(let a of [101.2,111.5,120.4]){
  let end=a==101.2?111.5:a==111.5?120.4:129.5;
  for(let side of [-1,1]){
- wall(1,44+side*1.37,a,end,0,[[a+2.31]]);
+ wall(1,44+side*1.37,a,end,0,[[a+2.31]],plaster,dormFloor);
  let u=44+side*4;
  zone('Pokój internatu','Przykładowe wyposażenie',u-2.54,u+2.54,a,end);
  for(let j of [-1,1]){let v=u+j*1.49;solid(v,.28,end-1.51,1.27,.54,2.43,walnut,'board');box(v,.6,end-1.51,1.21,.17,2.37,0x964a48);box(v,.76,end-2.27,.91,.16,.56,white)}
