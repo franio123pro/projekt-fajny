@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoomNode, RoomsGraph, blenderToThree, threeToBlender } from "../types";
 
-type MapLayer = "orto" | "bp0" | "bp1" | "bp2";
+type MapLayer = "orto" | "bp0" | "bp1" | "bp2" | "bp_willa";
 
 export class HudManager {
   private graph: RoomsGraph;
@@ -286,6 +286,14 @@ export class HudManager {
       // Orto 260m covers [-130, 130]m centered on (0,0)
       return [((x + 130) / 260) * W, ((130 - y) / 260) * H];
     }
+    if (this.activeLayer === "bp_willa") {
+      // Center on Willa Pałacowa rooms average centroid (approx 21.44 x 12.77 m)
+      const wRooms = this.graph.rooms.filter((r) => r.building === "willa");
+      const cx = wRooms.length > 0 ? wRooms.reduce((s, r) => s + r.world_spawn[0], 0) / wRooms.length : 12.0;
+      const cy = wRooms.length > 0 ? wRooms.reduce((s, r) => s + r.world_spawn[1], 0) / wRooms.length : 45.0;
+      const span = 28.0;
+      return [((x - (cx - span * 0.5)) / span) * W, (((cy + span * 0.5) - y) / span) * H];
+    }
     const tr = this.graph.palace_transform;
     const [ox, oy] = tr.origin_world;
     const [vxX, vxY] = tr.vx;
@@ -353,11 +361,32 @@ export class HudManager {
       }
     }
 
+    // For bp_willa, draw clean NID s. 11-12 architectural vector diagram (21.44 x 12.77 m + rear apse)
+    if (this.activeLayer === "bp_willa") {
+      bctx.strokeStyle = "#e5a83c";
+      bctx.fillStyle = "rgba(229, 168, 60, 0.16)";
+      bctx.lineWidth = 2.5;
+      bctx.fillRect(W * 0.14, H * 0.24, W * 0.72, H * 0.46);
+      bctx.strokeRect(W * 0.14, H * 0.24, W * 0.72, H * 0.46);
+      // Central corridor & rear semicircular staircase apse
+      bctx.strokeStyle = "rgba(255,255,255,0.45)";
+      bctx.lineWidth = 1.5;
+      bctx.strokeRect(W * 0.44, H * 0.24, W * 0.12, H * 0.46);
+      bctx.beginPath();
+      bctx.arc(W * 0.50, H * 0.24, W * 0.08, Math.PI, 0);
+      bctx.fill();
+      bctx.stroke();
+      bctx.font = "bold 13px Segoe UI, sans-serif";
+      bctx.fillStyle = "#e5a83c";
+      bctx.fillText("Willa Pałacowa (NID s. 11–12 • 21,44 × 12,77 m • Klatka w ryzalicie)", 22, 32);
+    }
+
     this.pinHitboxes = [];
     for (const r of this.graph.rooms) {
       if (this.activeLayer === "bp0" && !(r.building === "palac" && r.floor === 0)) continue;
       if (this.activeLayer === "bp1" && !(r.building === "palac" && r.floor === 1)) continue;
       if (this.activeLayer === "bp2" && !(r.building === "palac" && r.floor === 2)) continue;
+      if (this.activeLayer === "bp_willa" && r.building !== "willa") continue;
       const [px, py] = this.toMinimapCanvas(r.world_spawn[0], r.world_spawn[1], W, H);
       if (px < 0 || px > W || py < 0 || py > H) continue;
       this.pinHitboxes.push({ x: px, y: py, room: r });

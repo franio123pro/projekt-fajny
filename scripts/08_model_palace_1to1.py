@@ -1636,18 +1636,20 @@ def build_first_floor_slabs(plans: dict[int, dict]):
     kl_s1_hole = [[33.32, 2.45], [34.97, 2.45], [34.97, 4.68], [33.32, 4.68]]
     # Attic stairwell cutout in F1 ceiling above ZAP-W1 -> PODD-20 (rzut-pietra.pdf / rzut-poddasza.pdf)
     attic_stair_hole = [[0.78, 23.30], [4.54, 23.30], [4.54, 27.10], [0.78, 27.10]]
+    # Tower interior stairwell cutout (WIEZA-0 -> WIEZA-1 -> Viewing Deck)
+    tower_stair_hole = [[5.18, 0.88], [9.06, 0.88], [9.06, 4.86], [5.18, 4.86]]
 
     slab_f1_bm = extrude_poly_2d_local(
         palace_f1_outline,
-        [schody_g1_poly, schody_e1_hole, schody_w1_hole, kl_s1_hole],
+        [schody_g1_poly, schody_e1_hole, schody_w1_hole, kl_s1_hole, tower_stair_hole],
         z_ceil_0,
         z_f1,
     )
-    # Ceiling slab spans z_ceil_1 (6.57) .. z_floor_2 (6.89), leaving SCHODY-G1 & West Attic stairwell open!
+    # Ceiling slab spans z_ceil_1 (6.57) .. z_floor_2 (6.89), leaving SCHODY-G1, West Attic & Tower open!
     z_f2 = float(levels.get("z_floor_2", {"value": z_eave})["value"])
     ceil_f1_bm = extrude_poly_2d_local(
         palace_f1_outline,
-        [schody_g1_poly, attic_stair_hole],
+        [schody_g1_poly, attic_stair_hole, tower_stair_hole],
         z_ceil_1,
         z_f2,
     )
@@ -1712,13 +1714,22 @@ def export_palace_collider(pf: PalaceFrame, plans: dict[int, dict], ext_faces: l
     add_box_uv(bm, pf, 0.86, 16.41, z_f2, 9.68, 16.55, z_f2 + 2.66, 0)
     add_box_uv(bm, pf, 0.86, 34.36, z_f2, 9.68, 34.50, z_f2 + 2.66, 0)
 
-    def add_ramp(p00, p10, p11, p01):
-        """Smooth sloped quad ramp for buttery stair walking."""
-        vs = [bm.verts.new(pf.pt(*p)) for p in (p00, p10, p11, p01)]
-        try:
-            bm.faces.new(vs)
-        except ValueError:
-            pass
+    def add_ramp(p00, p10, p11, p01, thick=0.08):
+        """Solid watertight sloped slab ramp (always upward-facing top normal for buttery stair walking)."""
+        top = [bm.verts.new(pf.pt(*p)) for p in (p00, p10, p11, p01)]
+        bot = [bm.verts.new(pf.pt(p[0], p[1], p[2] - thick)) for p in (p00, p10, p11, p01)]
+        for verts in (
+            top,
+            list(reversed(bot)),
+            [bot[0], bot[1], top[1], top[0]],
+            [bot[1], bot[2], top[2], top[1]],
+            [bot[2], bot[3], top[3], top[2]],
+            [bot[3], bot[0], top[0], top[3]],
+        ):
+            try:
+                bm.faces.new(verts)
+            except ValueError:
+                pass
 
     # Smooth ramps for SCHODY-G (lower, 180-deg curved apse, upper)
     cu, cv, r_in, r_out = 20.54, 13.10, 0.18, 1.65
@@ -1750,12 +1761,51 @@ def export_palace_collider(pf: PalaceFrame, plans: dict[int, dict], ext_faces: l
 
     add_ramp((33.42, 4.60, z_g), (34.88, 4.60, z_g), (34.88, 2.45, z_f1), (33.42, 2.45, z_f1))
 
-    # Attic turning stairs smooth ramps (ZAP-W1 z_f1 -> PODD-20 z_f2)
-    z_a1 = z_f1 + (z_f2 - z_f1) * (7.0 / 19.0)
-    z_a2 = z_f1 + (z_f2 - z_f1) * (11.0 / 19.0)
-    add_ramp((0.88, 26.75, z_f1), (2.18, 26.75, z_f1), (2.18, 24.85, z_a1), (0.88, 24.85, z_a1))
-    add_box_uv(bm, pf, 0.88, 23.45, z_a1 - 0.15, 2.18, 24.85, 0.5 * (z_a1 + z_a2), 0)
-    add_ramp((2.18, 23.45, z_a2), (2.18, 24.75, z_a2), (4.54, 24.75, z_f2), (4.54, 23.45, z_f2))
+    # Attic turning stairs smooth ramps (ZAP-W1 z_f1 -> PODD-20 z_f2) with continuous mid-landing
+    z_amid = 0.5 * (z_f1 + z_f2)
+    add_ramp((0.88, 26.75, z_f1), (2.18, 26.75, z_f1), (2.18, 24.85, z_amid), (0.88, 24.85, z_amid))
+    add_box_uv(bm, pf, 0.88, 23.45, z_amid - 0.15, 2.18, 24.85, z_amid, 0)
+    add_ramp((2.18, 23.45, z_amid), (2.18, 24.75, z_amid), (4.54, 24.75, z_f2), (4.54, 23.45, z_f2))
+
+    # Smooth ramps for Tower Interior Perimeter Staircase (WIEZA-0 z_g -> Viewing Deck z_deck=26.90)
+    z_deck = 26.90
+    u_in0, u_in1 = 5.85, 8.95
+    v_in0, v_in1 = 1.48, 4.48
+    w_st = 0.85
+    n_flights = 28
+    dz_flight = (z_deck - z_g) / n_flights
+    t_corners = [
+        (u_in0, v_in0, u_in0 + w_st, v_in0 + w_st),
+        (u_in1 - w_st, v_in0, u_in1, v_in0 + w_st),
+        (u_in1 - w_st, v_in1 - w_st, u_in1, v_in1),
+        (u_in0, v_in1 - w_st, u_in0 + w_st, v_in1),
+    ]
+    for f_idx in range(n_flights):
+        za = z_g + f_idx * dz_flight
+        zb = za + dz_flight
+        side = f_idx % 4
+        if f_idx > 0:
+            cu0, cv0, cu1, cv1 = t_corners[side]
+            add_box_uv(bm, pf, cu0, cv0, za - 0.12, cu1, cv1, za, 0)
+        if side == 0:
+            add_ramp((u_in0 + w_st, v_in0, za), (u_in0 + w_st, v_in0 + w_st, za),
+                     (u_in1 - w_st, v_in0 + w_st, zb), (u_in1 - w_st, v_in0, zb))
+        elif side == 1:
+            add_ramp((u_in1 - w_st, v_in0 + w_st, za), (u_in1, v_in0 + w_st, za),
+                     (u_in1, v_in1 - w_st, zb), (u_in1 - w_st, v_in1 - w_st, zb))
+        elif side == 2:
+            add_ramp((u_in1 - w_st, v_in1 - w_st, za), (u_in1 - w_st, v_in1, za),
+                     (u_in0 + w_st, v_in1, zb), (u_in0 + w_st, v_in1 - w_st, zb))
+        else:
+            add_ramp((u_in0, v_in1 - w_st, za), (u_in0 + w_st, v_in1 - w_st, za),
+                     (u_in0 + w_st, v_in0 + w_st, zb), (u_in0, v_in0 + w_st, zb))
+    # Tower shaft outer enclosure & viewing deck collider (leaving SW stairwell opening clear)
+    add_box_uv(bm, pf, 4.55, 0.25, z_f2, 9.70, 0.88, 28.70, 0)
+    add_box_uv(bm, pf, 4.55, 4.86, z_f2, 9.70, 5.50, 28.70, 0)
+    add_box_uv(bm, pf, 4.55, 0.88, z_f2, 5.18, 4.86, 28.70, 0)
+    add_box_uv(bm, pf, 9.06, 0.88, z_f2, 9.70, 4.86, 28.70, 0)
+    add_box_uv(bm, pf, 6.25, 0.50, z_deck - 0.25, 9.50, 5.20, z_deck, 0)
+    add_box_uv(bm, pf, 4.75, 2.40, z_deck - 0.25, 6.25, 5.20, z_deck, 0)
 
     # Smooth exterior approach ramps at all 6 active palace entrances
     for o in plans[0]["openings"]:
@@ -1767,7 +1817,7 @@ def export_palace_collider(pf: PalaceFrame, plans: dict[int, dict], ext_faces: l
             sgn = -1.0 if vc < 5.0 else 1.0
             add_ramp((uc - w, vc, z_g), (uc + w, vc, z_g), (uc + w, vc + sgn * 1.45, -0.15), (uc - w, vc + sgn * 1.45, -0.15))
         else:
-            sgn = -1.0 if uc > 30.0 else 1.0
+            sgn = -1.0 if (uc > 30.0 or 15.0 < uc < 25.0) else 1.0
             add_ramp((uc, vc - w, z_g), (uc, vc + w, z_g), (uc + sgn * 1.45, vc + w, -0.15), (uc + sgn * 1.45, vc - w, -0.15))
 
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
@@ -1789,6 +1839,131 @@ def export_palace_collider(pf: PalaceFrame, plans: dict[int, dict], ext_faces: l
     print(f"  [COLLIDER] Exported palace_collider.glb ({len(mesh.polygons):,} faces, {(MODELS_OUT / 'palace_collider.glb').stat().st_size / 1e6:.2f} MB)")
 
 
+def split_and_bake_interior_floors(int_obj, pf: PalaceFrame, plans: dict[int, dict]):
+    """Split Palace_Interiors_1to1 into per-floor chunks (F0, F1, F2), generate UV1 lightmap UVs,
+    bake Cycles Ambient Occlusion lightmaps (WebP), and export Draco+WebP per-floor GLBs."""
+    lv = plans[0]["levels_z"]
+    z_f1 = float(lv["z_floor_1"]["value"])
+    z_f2 = float(lv["z_floor_2"]["value"])
+
+    src_mesh = int_obj.data
+    src_mats = list(src_mesh.materials)
+
+    # Configure Cycles CPU fast AO baker with OpenImageDenoise
+    int_obj.hide_render = True
+    int_obj.hide_viewport = True
+    scene = bpy.context.scene
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 16
+    scene.cycles.use_denoising = True
+    scene.cycles.denoiser = "OPENIMAGEDENOISE"
+    scene.cycles.max_bounces = 2
+    scene.world = bpy.data.worlds.new("AO_Bake_World")
+    if hasattr(scene.world, "light_settings"):
+        scene.world.light_settings.distance = 2.4
+
+    floor_defs = [
+        ("f0", "Palace_Interiors_F0", -100.0, z_f1 - 0.08, 1024),
+        ("f1", "Palace_Interiors_F1", z_f1 - 0.08, z_f2 - 0.08, 1024),
+        ("f2", "Palace_Interiors_F2", z_f2 - 0.08, 100.0, 512),
+    ]
+
+    for tag, obj_name, z_lo, z_hi, tex_res in floor_defs:
+        bm_src = bmesh.new()
+        bm_src.from_mesh(src_mesh)
+        bm_src.faces.ensure_lookup_table()
+        to_del = [f for f in bm_src.faces if not (z_lo <= (f.calc_center_median().z - pf.oz) < z_hi)]
+        if to_del:
+            bmesh.ops.delete(bm_src, geom=to_del, context="FACES")
+        # Clean loose verts
+        loose = [v for v in bm_src.verts if not v.link_faces]
+        if loose:
+            bmesh.ops.delete(bm_src, geom=loose, context="VERTS")
+
+        f_mesh = bpy.data.meshes.new(obj_name)
+        bm_src.to_mesh(f_mesh)
+        bm_src.free()
+        for m in src_mats:
+            f_mesh.materials.append(m)
+
+        f_obj = bpy.data.objects.new(obj_name, f_mesh)
+        bpy.context.scene.collection.objects.link(f_obj)
+
+        # Create UV1 (UVMap_Lightmap) and pack non-overlapping islands
+        uv1 = f_mesh.uv_layers.new(name="UVMap_Lightmap")
+        f_mesh.uv_layers.active = uv1
+        bpy.ops.object.select_all(action="DESELECT")
+        bpy.context.view_layer.objects.active = f_obj
+        f_obj.select_set(True)
+        bpy.ops.object.mode_set(mode="EDIT")
+        bpy.ops.mesh.select_all(action="SELECT")
+        bpy.ops.uv.lightmap_pack(
+            PREF_CONTEXT="ALL_FACES",
+            PREF_PACK_IN_ONE=True,
+            PREF_NEW_UVLAYER=False,
+            PREF_BOX_DIV=12,
+            PREF_MARGIN_DIV=0.15,
+        )
+        bpy.ops.object.mode_set(mode="OBJECT")
+
+        # Bake Cycles AO into tex_res x tex_res image using temporary bake material
+        img_name = f"lightmap_{tag}"
+        img = bpy.data.images.new(img_name, width=tex_res, height=tex_res, alpha=False)
+        bake_mat = bpy.data.materials.new(f"__bake_ao_{tag}")
+        bake_mat.use_nodes = True
+        nt = bake_mat.node_tree
+        tex_node = nt.nodes.new("ShaderNodeTexImage")
+        tex_node.image = img
+        nt.nodes.active = tex_node
+
+        orig_mats = list(f_mesh.materials)
+        orig_mat_indices = [p.material_index for p in f_mesh.polygons]
+        f_mesh.materials.clear()
+        f_mesh.materials.append(bake_mat)
+
+        bpy.ops.object.bake(type="AO", pass_filter=set(), margin=4, use_clear=True)
+
+        # Save baked AO map as WebP for Three.js aoMap (UV1)
+        out_img = MODELS_OUT / f"lightmap_{tag}.webp"
+        img.file_format = "WEBP"
+        img.filepath_raw = str(out_img)
+        img.save()
+        # Restore original PBR materials AND per-polygon material indices; UV0 active, UV1 kept as TEXCOORD_1
+        f_mesh.materials.clear()
+        for m in orig_mats:
+            f_mesh.materials.append(m)
+        f_mesh.polygons.foreach_set("material_index", orig_mat_indices)
+        f_mesh.update()
+        if len(f_mesh.uv_layers) > 0:
+            f_mesh.uv_layers[0].active_render = True
+
+        # Export selected floor chunk GLB with both UV0 & UV1 + Draco + WebP
+        bpy.ops.object.select_all(action="DESELECT")
+        f_obj.select_set(True)
+        bpy.context.view_layer.objects.active = f_obj
+        glb_path = MODELS_OUT / f"palace_interiors_{tag}.glb"
+        bpy.ops.export_scene.gltf(
+            filepath=str(glb_path),
+            export_format="GLB",
+            use_selection=True,
+            export_texcoords=True,
+            export_normals=True,
+            export_materials="EXPORT",
+            export_image_format="WEBP",
+            export_image_quality=85,
+            export_draco_mesh_compression_enable=True,
+            export_draco_mesh_compression_level=6,
+            export_yup=True,
+        )
+        print(f"  [FLOOR+AO] Exported {glb_path.name} ({len(f_mesh.polygons):,} faces, {glb_path.stat().st_size / 1e6:.2f} MB) + {out_img.name} ({out_img.stat().st_size / 1e3:.0f} KB)")
+
+        bpy.data.objects.remove(f_obj, do_unlink=True)
+        bpy.data.meshes.remove(f_mesh)
+        bpy.data.materials.remove(bake_mat)
+        bpy.data.images.remove(img)
+
+
 def main():
     spec = load_levels_spec()
     graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
@@ -1799,7 +1974,7 @@ def main():
     ext_faces, int_faces = build_masonry_and_openings(pf, plans)
     slab_f1_bm, ceil_f1_bm = build_first_floor_slabs(plans)
 
-    # Dedicated clean collision proxy with smooth stair ramps
+    # Dedicated clean collision proxy with smooth stair ramps (including Tower!)
     export_palace_collider(pf, plans, ext_faces, int_faces, slab_f1_bm, ceil_f1_bm)
 
     # Exterior Scene
@@ -1810,18 +1985,23 @@ def main():
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "02_palace_exterior.blend"))
     export_glb(MODELS_OUT / "palace_exterior.glb")
 
-    # Interior Scene
+    # Interior Scene (save master .blend, then split per-floor + bake Cycles AO lightmaps!)
     clear_scene()
     mats = create_material_palette()
     col_int = new_collection("Palace_Interiors")
-    _, doors_meta = build_palace_interiors(pf, plans, graph, int_faces, slab_f1_bm, ceil_f1_bm, mats, col_int)
+    int_obj, doors_meta = build_palace_interiors(pf, plans, graph, int_faces, slab_f1_bm, ceil_f1_bm, mats, col_int)
     slab_f1_bm.free()
     ceil_f1_bm.free()
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "03_palace_interiors.blend"))
-    export_glb(MODELS_OUT / "palace_interiors.glb")
+    split_and_bake_interior_floors(int_obj, pf, plans)
+
+    # Remove obsolete monolithic palace_interiors.glb if present
+    old_int = MODELS_OUT / "palace_interiors.glb"
+    if old_int.exists():
+        old_int.unlink()
 
     (MODELS_OUT / "palace_doors.json").write_text(json.dumps(doors_meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    print("[DONE] Phase 4A V4 Palace 1:1 exterior & interiors complete!")
+    print("[DONE] Phase 4A V4 Palace 1:1 exterior, chunked interiors & Cycles AO lightmaps complete!")
 
 
 if __name__ == "__main__":

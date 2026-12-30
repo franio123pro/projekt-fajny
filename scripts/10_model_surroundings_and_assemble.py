@@ -451,6 +451,7 @@ def build_lidar_park_trees(graph, mats, col):
     all_mats = []
     v_offset = 0
     kept = 0
+    tree_instances = []
 
     def append_part(tmpl, sx, sy, sz, tx, ty, tz, mat_idx, jitter=0.0):
         nonlocal v_offset
@@ -477,6 +478,12 @@ def build_lidar_park_trees(graph, mats, col):
             continue
         kept += 1
         is_conifer = (idx % 5 == 0)
+        rot_inst = float(rng.uniform(0.0, 2.0 * math.pi))
+        kind_id = 2 if is_conifer else (0 if (idx % 3 != 0) else 1)
+        tree_instances.append({
+            "x": round(x, 2), "y": round(y, 2), "z": round(zg, 2),
+            "h": round(h, 2), "r": round(r, 2), "t": kind_id, "rot": round(rot_inst, 3),
+        })
         trunk_h = h * (0.30 if is_conifer else 0.42)
         trunk_r = min(0.42, max(0.14, r * 0.072))
         append_part(t_trunk, trunk_r, trunk_r, trunk_h, x, y, zg + trunk_h * 0.5 - 0.25, 0)
@@ -488,7 +495,7 @@ def build_lidar_park_trees(graph, mats, col):
         else:
             # Multi-layered 9-lobe natural deciduous canopy (varied park greens + organic crown asymmetry)
             canopy_mat = 1 if (idx % 3 != 0) else 3
-            rot = rng.uniform(0.0, 2.0 * math.pi)
+            rot = rot_inst
             cr, sr = math.cos(rot), math.sin(rot)
             lobes = [
                 (0.00,  0.00, 0.82, 0.62, 0.52),
@@ -505,6 +512,12 @@ def build_lidar_park_trees(graph, mats, col):
                 rx_l = ox_l * cr - oy_l * sr
                 ry_l = ox_l * sr + oy_l * cr
                 append_part(t_lobe, r * rf, r * rf, r * szf, x + rx_l * r, y + ry_l * r, zg + h * zf, canopy_mat, jitter=0.14)
+
+    # Export GPU-instanced tree manifest for Three.js alpha-card InstancedMesh renderer!
+    (MODELS_OUT / "park_tree_instances.json").write_text(
+        json.dumps(tree_instances, separators=(",", ":")), encoding="utf-8"
+    )
+    print(f"  [TREES] Exported park_tree_instances.json ({len(tree_instances)} LiDAR tree instances)")
 
     verts_np = np.vstack(all_verts)
     mesh = bpy.data.meshes.new("Park_Trees_LiDAR_Organic")

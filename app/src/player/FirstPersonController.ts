@@ -31,13 +31,17 @@ export class FirstPersonController {
   // Reusable scratch objects (zero per-frame GC allocations)
   private readonly _down = new THREE.Vector3(0, -1, 0);
   private readonly _rayOrigin = new THREE.Vector3();
-  private readonly _rayDir = new THREE.Vector3();
   private readonly _forward = new THREE.Vector3();
   private readonly _right = new THREE.Vector3();
   private readonly _move = new THREE.Vector3();
   private readonly _move3 = new THREE.Vector3();
   private readonly _lookDir = new THREE.Vector3();
   private readonly _euler = new THREE.Euler(0, 0, 0, "YXZ");
+  private readonly _capBox = new THREE.Box3();
+  private readonly _triClosest = new THREE.Vector3();
+  private readonly _triNormal = new THREE.Vector3();
+  private readonly _capSample = new THREE.Vector3();
+  private readonly _pushVec = new THREE.Vector3();
 
   constructor(camera: THREE.PerspectiveCamera, domElement: HTMLElement) {
     this.camera = camera;
@@ -175,38 +179,101 @@ export class FirstPersonController {
     return null;
   }
 
-  private canMoveHorizontal(from: THREE.Vector3, dx: number, dz: number): boolean {
-    const dist = Math.hypot(dx, dz);
-    if (dist < 1e-5) return true;
-    // 1. Check dynamic closed-door collider at candidate target position
-    if (this.doorBlockedFn) {
-      this._testPos.set(from.x + dx, from.y, from.z + dz);
-      if (this.doorBlockedFn(this._testPos, this.playerRadius)) {
-        return false;
-      }
-    }
-    if (!this.colliderMesh) return true;
-    const dirX = dx / dist;
-    const dirZ = dz / dist;
-    this._rayDir.set(dirX, 0, dirZ);
-    // Perpendicular shoulder offsets prevent diagonal corner clipping through jambs & thin walls
-    const perpX = -dirZ;
-    const perpZ = dirX;
-    const latOff = this.playerRadius * 0.78;
-    for (const hOff of [0.48, 1.32]) {
-      for (const side of [0, -latOff, latOff]) {
-        this._rayOrigin.set(from.x + perpX * side, from.y + hOff, from.z + perpZ * side);
-        this.raycaster.set(this._rayOrigin, this._rayDir);
-        this.raycaster.near = 0.01;
-        this.raycaster.far = dist + this.playerRadius;
-        (this.raycaster as THREE.Raycaster & { firstHitOnly?: boolean }).firstHitOnly = true;
-        const hits = this.raycaster.intersectObject(this.colliderMesh, false);
-        if (hits.length > 0) {
+  /**
+   * True Capsule-vs-BVH shapecast horizontal wall depenetration.
+   * Starts the capsule bottom at `feetPos.y + maxStepHeight + radius` so stairs and low thresholds
+   * are smoothly climbed by the vertical floor probe, while walls, door jambs, and columns slide cleanly!
+   */
+  private resolveCapsuleHorizontal(pos: THREE.Vector3): void {
+    if (!this.bvh) return;
+    const r = this.playerRadius;
+    const yBot = pos.y + this.maxStepHeight + 0.16;
+    const yTop = pos.y + this.currentEyeHeight - 0.08;
+    const yMid = 0.5 * (yBot + yTop);
+
+    for (let iter = 0; iter < 3; iter++) {
+      this._capBox.min.set(pos.x - r - 0.02, yBot - r, pos.z - r - 0.02);
+      this._capBox.max.set(pos.x + r + 0.02, yTop + r, pos.z + r + 0.02);
+
+      let maxPen = 0;
+      this._pushVec.set(0, 0, 0);
+
+      this.bvh.shapecast({
+        intersectsBounds: (box) => box.intersectsBox(this._capBox),
+        intersectsTriangle: (tri) => {
+          tri.getNormal(this._triNormal);
+          // Ignore floors, ceilings & walkable ramps (handled by vertical floor probe)
+          if (Math.abs(this._triNormal.y) > 0.62) return false;
+
+          // Sample 3 vertical points along the capsule axis (knee, waist, head)
+          for (const sy of [yBot, yMid, yTop]) {
+            this._capSample.set(pos.x, sy, pos.z);
+            tri.closestPointToPoint(this._capSample, this._triClosest);
+            const dx = this._capSample.x - this._triClosest.x;
+            const dz = this._capSample.z - this._triClosest.z;
+            const dy = this._capSample.y - this._triClosest.y;
+            const dSq = dx * dx + dy * dy + dz * dz;
+            if (dSq < r * r && dSq > 1e-10) {
+              const d = Math.sqrt(dSq);
+              const pen = r - d;
+              if (pen > maxPen) {
+                maxPen = pen;
+                const hLen = Math.hypot(dx, dz);
+                if (hLen > 1e-5) {
+                  this._pushVec.set((dx / hLen) * (pen + 0.002), 0, (dz / hLen) * (pen + 0.002));
+                }
+              }
+            }
+          }
           return false;
-        }
+        },
+      });
+
+      if (maxPen > 1e-4) {
+        pos.x += this._pushVec.x;
+        pos.z += this._pushVec.z;
+      } else {
+        break;
       }
     }
-    return true;
+  }
+
+  /**
+   * Programmatic single-step walk helper (shared by automated Playwright walkability QA & Guided Tours).
+   */
+  public stepHorizontal(stepX: number, stepZ: number): boolean {
+    const startX = this.feetPos.x;
+    const startZ = this.feetPos.z;
+    const prevX = startX;
+    const prevZ = startZ;
+
+    // Check dynamic closed-door blocker before moving
+    if (this.doorBlockedFn) {
+      this._testPos.set(startX + stepX, this.feetPos.y, startZ + stepZ);
+      if (this.doorBlockedFn(this._testPos, this.playerRadius)) {
+        // Allow sliding along whichever axis is unblocked by the door
+        const tryX = !this.doorBlockedFn(this._testPos.set(startX + stepX, this.feetPos.y, startZ), this.playerRadius);
+        const tryZ = !this.doorBlockedFn(this._testPos.set(startX, this.feetPos.y, startZ + stepZ), this.playerRadius);
+        if (tryX) this.feetPos.x += stepX;
+        if (tryZ) this.feetPos.z += stepZ;
+      } else {
+        this.feetPos.x += stepX;
+        this.feetPos.z += stepZ;
+      }
+    } else {
+      this.feetPos.x += stepX;
+      this.feetPos.z += stepZ;
+    }
+
+    // Resolve capsule-vs-BVH wall depenetration (smooth sliding along any wall angle!)
+    this.resolveCapsuleHorizontal(this.feetPos);
+
+    // Ensure depenetration never pushed us into a closed door
+    if (this.doorBlockedFn && this.doorBlockedFn(this.feetPos, this.playerRadius)) {
+      this.feetPos.x = prevX;
+      this.feetPos.z = prevZ;
+    }
+    return Math.hypot(this.feetPos.x - prevX, this.feetPos.z - prevZ) > 1e-5;
   }
 
   public update(dt: number) {
@@ -252,18 +319,19 @@ export class FirstPersonController {
     const stepX = move.x * speed * clampedDt;
     const stepZ = move.z * speed * clampedDt;
 
-    // Sliding wall collision (test X and Z independently for smooth wall sliding!)
-    let movedX = 0;
-    let movedZ = 0;
-    if (Math.abs(stepX) > 1e-6 && this.canMoveHorizontal(this.feetPos, stepX, 0)) {
-      this.feetPos.x += stepX;
-      movedX = stepX;
+    // Swept Capsule-vs-BVH smooth wall sliding (sub-stepped for fast sprinting!)
+    const prevX = this.feetPos.x;
+    const prevZ = this.feetPos.z;
+    const totalDist = Math.hypot(stepX, stepZ);
+    if (totalDist > 1e-6) {
+      const subSteps = Math.max(1, Math.ceil(totalDist / (this.playerRadius * 0.45)));
+      const sx = stepX / subSteps;
+      const sz = stepZ / subSteps;
+      for (let s = 0; s < subSteps; s++) {
+        this.stepHorizontal(sx, sz);
+      }
     }
-    if (Math.abs(stepZ) > 1e-6 && this.canMoveHorizontal(this.feetPos, 0, stepZ)) {
-      this.feetPos.z += stepZ;
-      movedZ = stepZ;
-    }
-    this.horizontalSpeed = Math.hypot(movedX, movedZ) / Math.max(1e-4, clampedDt);
+    this.horizontalSpeed = Math.hypot(this.feetPos.x - prevX, this.feetPos.z - prevZ) / Math.max(1e-4, clampedDt);
 
     // Jump
     if (this.grounded && this.keys.has("Space")) {

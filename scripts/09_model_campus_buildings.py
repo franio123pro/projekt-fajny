@@ -546,7 +546,48 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
         add_pitched_roof(bm, fu, -ul, -uw, ul, uw, ue, ur, 7, 0, 0.40)
 
     # =========================================================================
-    # 6. REMAINING HISTORIC & FARM CAMPUS BUILDINGS (Spichlerz, Garaże, Pawilon, Kaplica)
+    # 5C. PAWILON PARKOWY (bldg_071, ok. 1857 — 1:1 from dokumentacja/nid/pawilon-161526.pdf!)
+    #     5.23 x 5.37 m (31 m2, 124 m3), h=3.70 m, shallow gable roof with projecting eaves,
+    #     red-brick corner pilasters, Neo-Gothic pointed-arch gable window & wooden gable boarding!
+    # =========================================================================
+    if "bldg_071" in b_map:
+        bp = b_map["bldg_071"]
+        fp = LocalBoxFrame(bp)
+        pl, pw = 5.23 * 0.5, 5.37 * 0.5  # Exact NID 161526 plan: 5.23 x 5.37 m
+        pe, pr = 3.70, 4.95              # Wall height h=3.70 m, shallow gable ridge 4.95 m
+        # Stone/earthen floor slab + wooden interior ceiling
+        add_box(bm, fp, -pl, -pw, -0.45, pl, pw, 0.18, 14, 1.8)
+        add_box(bm, fp, -pl + 0.36, -pw + 0.36, pe - 0.18, pl - 0.36, pw - 0.36, pe, 15, 1.8)
+        # Walkable doorway on side wall (1:120 plan page 1) + 3 solid plastered masonry walls
+        add_wall_with_door(bm, fp, "u", -pw, 0.42, -pl, pl, -0.45, pe, 0.0, 1.00, 2.20, 1, 0.18)
+        reg_door("door_pawilon_parkowy", "Pawilon Parkowy (ok. 1857, NID 161526)", fp, -0.50, -pw, 0.18, 0.0, 1.00, 2.20, False)
+        add_box(bm, fp, -pl, pw - 0.42, -0.45, pl, pw, pe, 1, 2.4)
+        add_box(bm, fp, -pl, -pw, -0.45, -pl + 0.42, pw, pe, 1, 2.4)
+        add_box(bm, fp, pl - 0.42, -pw, -0.45, pl, pw, pe, 1, 2.4)
+        # Exposed red-brick corner pilasters & brick plinth/cornice trim (matches photo 1 of NID 161526)
+        for sx in (-1.0, 1.0):
+            for sy in (-1.0, 1.0):
+                px0 = sx * pl - (0.48 if sx > 0 else 0.04)
+                px1 = sx * pl + (0.04 if sx > 0 else 0.48)
+                py0 = sy * pw - (0.48 if sy > 0 else 0.04)
+                py1 = sy * pw + (0.04 if sy > 0 else 0.48)
+                add_box(bm, fp, px0, py0, -0.35, px1, py1, pe + 0.04, 6, 1.4)
+        # Iconic Neo-Gothic pointed-arch window (okno ostrołukowe) on East (+u) facade with brick surround
+        wx = pl + 0.04
+        add_box(bm, fp, wx - 0.10, -0.78, 0.72, wx + 0.06, -0.62, 2.15, 6, 1.2)
+        add_box(bm, fp, wx - 0.10, 0.62, 0.72, wx + 0.06, 0.78, 2.15, 6, 1.2)
+        add_box(bm, fp, wx - 0.10, -0.82, 0.58, wx + 0.08, 0.82, 0.74, 5, 1.2)
+        # Stepped pointed-arch brick hood & recessed dark-wood Gothic mullion + glass
+        for k, (hw_a, za, zb) in enumerate([(0.72, 2.15, 2.42), (0.56, 2.42, 2.68), (0.36, 2.68, 2.90), (0.16, 2.90, 3.06)]):
+            add_box(bm, fp, wx - 0.08, -hw_a, za, wx + 0.06, -hw_a + 0.16, zb, 6, 1.2)
+            add_box(bm, fp, wx - 0.08, hw_a - 0.16, za, wx + 0.06, hw_a, zb, 6, 1.2)
+        add_box(bm, fp, wx - 0.12, -0.58, 0.76, wx - 0.04, 0.58, 2.70, 10, 1.5)
+        add_box(bm, fp, wx - 0.10, -0.03, 0.76, wx - 0.02, 0.03, 2.82, 31, 1.0)
+        # Shallow gable roof with wide projecting eaves (0.55 m) & vertical wooden gable boarding (mat 15)
+        add_pitched_roof(bm, fp, -pl, -pw, pl, pw, pe, pr, 7, 15, 0.55)
+
+    # =========================================================================
+    # 6. REMAINING HISTORIC & FARM CAMPUS BUILDINGS (Spichlerz, Garaże, Kaplica)
     # =========================================================================
     secondary = [
         ("bldg_012", 28, 8, True),  # Spichlerz (tall 16.6m historic granary with real weathered ochre plaster & stepped gable!)
@@ -554,7 +595,6 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
         ("bldg_137", 6, 7, False),  # Park maszynowy / garaże
         ("bldg_138", 6, 7, False),  # Park maszynowy / garaże
         ("bldg_139", 6, 7, False),  # Park maszynowy / garaże
-        ("bldg_071", 1, 8, False),  # Pawilon parkowy / dom ogrodnika (NID 161526)
         ("bldg_027", 6, 7, False),  # Kaplica grobowa w parku!
         ("bldg_031", 0, 7, False),
         ("bldg_006", 0, 7, False),
@@ -594,6 +634,95 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
     return obj, doors
 
 
+def export_campus_collider(campus_obj, buildings: list[dict], doors: list[dict]):
+    """Export lightweight `campus_collider.glb` (campus structural mesh + smooth curved ramps over
+    Willa's winder stairs F0->F1->F2 + smooth threshold ramps at every campus building entrance)."""
+    b_map = {b["uid"]: b for b in buildings}
+    bm = bmesh.new()
+    bm.from_mesh(campus_obj.data)
+
+    def add_quad_ramp(fr: LocalBoxFrame, p00, p10, p11, p01, thick=0.08):
+        top = [bm.verts.new(fr.pt(*p)) for p in (p00, p10, p11, p01)]
+        bot = [bm.verts.new(fr.pt(p[0], p[1], p[2] - thick)) for p in (p00, p10, p11, p01)]
+        for verts in (
+            top,
+            list(reversed(bot)),
+            [bot[0], bot[1], top[1], top[0]],
+            [bot[1], bot[2], top[2], top[1]],
+            [bot[2], bot[3], top[3], top[2]],
+            [bot[3], bot[0], top[0], top[3]],
+        ):
+            try:
+                bm.faces.new(verts)
+            except ValueError:
+                pass
+
+    # Smooth curved walk ramps over Willa's semicircular apse stairs (F0->F1 & F1->F2)
+    bw = b_map["bldg_067"]
+    fw = LocalBoxFrame(bw)
+    hw = 12.77 * 0.5
+    for zb, zt in [(0.30, 3.55), (3.55, 6.80)]:
+        segs = 14
+        r_in, r_out = 0.65, 2.20
+        for i in range(segs):
+            a0 = math.pi * i / segs
+            a1 = math.pi * (i + 1) / segs
+            za = zb + (zt - zb) * (i / segs)
+            zb_s = zb + (zt - zb) * ((i + 1) / segs)
+            add_quad_ramp(
+                fw,
+                (r_in * math.cos(a0), hw + r_in * math.sin(a0), za),
+                (r_out * math.cos(a0), hw + r_out * math.sin(a0), za),
+                (r_out * math.cos(a1), hw + r_out * math.sin(a1), zb_s),
+                (r_in * math.cos(a1), hw + r_in * math.sin(a1), zb_s),
+            )
+
+    # Smooth entry threshold ramps at every campus building door
+    for d in doors:
+        hx, hy, hz = d["hinge_world"]
+        yaw = d["yaw_rad"]
+        w = d["width_m"]
+        # Door runs along (cos(yaw), sin(yaw)) from hinge; outward normal is perpendicular
+        dx, dy = math.cos(yaw), math.sin(yaw)
+        nx, ny = -dy, dx
+        for sgn in (-1.0, 1.0):
+            p00 = Vector((hx - dx * 0.25, hy - dy * 0.25, hz))
+            p10 = Vector((hx + dx * (w + 0.25), hy + dy * (w + 0.25), hz))
+            p11 = Vector((p10.x + nx * sgn * 1.25, p10.y + ny * sgn * 1.25, hz - 0.45))
+            p01 = Vector((p00.x + nx * sgn * 1.25, p00.y + ny * sgn * 1.25, hz - 0.45))
+            vs = [bm.verts.new(p) for p in (p00, p10, p11, p01)]
+            try:
+                bm.faces.new(vs)
+            except ValueError:
+                pass
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    c_mesh = bpy.data.meshes.new("Campus_Collider")
+    bm.to_mesh(c_mesh)
+    bm.free()
+    c_obj = bpy.data.objects.new("Campus_Collider", c_mesh)
+    bpy.context.scene.collection.objects.link(c_obj)
+    bpy.ops.object.select_all(action="DESELECT")
+    c_obj.select_set(True)
+    bpy.context.view_layer.objects.active = c_obj
+
+    c_glb = MODELS_OUT / "campus_collider.glb"
+    bpy.ops.export_scene.gltf(
+        filepath=str(c_glb),
+        export_format="GLB",
+        use_selection=True,
+        export_texcoords=False,
+        export_normals=False,
+        export_materials="NONE",
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
+        export_yup=True,
+    )
+    print(f"  [COLLIDER] Exported {c_glb.name} ({len(c_mesh.polygons):,} faces, {c_glb.stat().st_size / 1e6:.2f} MB)")
+    bpy.data.objects.remove(c_obj, do_unlink=True)
+    bpy.data.meshes.remove(c_mesh)
+
+
 def main():
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.context.scene.unit_settings.system = "METRIC"
@@ -604,7 +733,7 @@ def main():
     col = bpy.data.collections.new("Campus_Buildings")
     bpy.context.scene.collection.children.link(col)
 
-    _, doors = build_all_campus_buildings(buildings, mats, col)
+    campus_obj, doors = build_all_campus_buildings(buildings, mats, col)
     bpy.ops.wm.save_as_mainfile(filepath=str(ROOT / "blender" / "04_campus_buildings.blend"))
 
     glb_path = MODELS_OUT / "campus_buildings.glb"
@@ -620,6 +749,7 @@ def main():
         export_draco_mesh_compression_level=6,
         export_yup=True,
     )
+    export_campus_collider(campus_obj, buildings, doors)
     (MODELS_OUT / "campus_doors.json").write_text(json.dumps(doors, indent=2, ensure_ascii=False), encoding="utf-8")
     print(f"  [GLB] Exported {glb_path.name} ({glb_path.stat().st_size / 1e6:.2f} MB)")
     print("[DONE] Phase 4B campus buildings complete!")

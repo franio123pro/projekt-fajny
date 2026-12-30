@@ -102,5 +102,18 @@
     "width_m": 3.6,
     "height_m": 3.4,
     "double": true
+  },
+  {
+    "id": "door_pawilon_parkowy",
+    "label": "Pawilon Parkowy (ok. 1857, NID 161526)",
+    "hinge_world": [
+      -13.835,
+      -77.202,
+      0.171
+    ],
+    "yaw_rad": 1.4378,
+    "width_m": 1.0,
+    "height_m": 2.2,
+    "double": false
   }
 ]

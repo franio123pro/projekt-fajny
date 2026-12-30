@@ -583,29 +583,53 @@ def _build_delft_room(bm, pf, z_g: float, z_ceil: float, mat_idx: dict, helpers:
     add_box(bm, pf, bu0 - 0.02, bv0, hv_top, bu1 + 0.02, bv0 + 0.42, hv_top + 0.07, m_oak_d, 2.2)
     add_bev(bm, pf, bu0 - 0.07, bv0, hv_top + 0.07, bu1 + 0.07, bv0 + 0.47, hv_top + 0.14, inset=0.02, mat_idx=m_oak_d, uv_tile=2.2)
 
-    # 6. POLISHED SALON TABLE (smooth lengthwise oak grain, zero corrugated look!) & 6 UPHOLSTERED CHAIRS
-    tu0, tu1 = 29.45, 31.25
-    tv0, tv1 = 9.15, 10.05
-    tz_top = z_g + 0.77
-    add_box(bm, pf, tu0 + 0.05, tv0 + 0.05, tz_top - 0.105, tu1 - 0.05, tv1 - 0.05, tz_top - 0.038, m_oak_d, 2.4)
-    add_bev(bm, pf, tu0, tv0, tz_top - 0.040, tu1, tv1, tz_top, inset=0.016, mat_idx=m_wood_tbl, uv_tile=2.4)
-    for lu in (tu0 + 0.12, tu1 - 0.12):
-        for lv in (tv0 + 0.11, tv1 - 0.11):
-            _add_turned_leg(bm, pf, helpers, lu, lv, z_g, tz_top - 0.04, 0.040, m_oak_d)
-        add_box(bm, pf, lu - 0.024, tv0 + 0.12, z_g + 0.16, lu + 0.024, tv1 - 0.12, z_g + 0.205, m_oak_d, 2.2)
-    add_box(bm, pf, tu0 + 0.12, 0.5 * (tv0 + tv1) - 0.026, z_g + 0.16,
-            tu1 - 0.12, 0.5 * (tv0 + tv1) + 0.026, z_g + 0.205, m_oak_d, 2.2)
-    tc_u, tc_v = 0.5 * (tu0 + tu1), 0.5 * (tv0 + tv1)
-    add_cyl(bm, pf, tc_u, tc_v, 0.072, 0.105, tz_top + 0.002, tz_top + 0.13, m_delft_full, 14)
-    add_cyl(bm, pf, tc_u, tc_v, 0.105, 0.052, tz_top + 0.13, tz_top + 0.25, m_delft_full, 14)
-    add_cyl(bm, pf, tc_u, tc_v, 0.052, 0.076, tz_top + 0.25, tz_top + 0.31, m_delft_full, 14)
+    # 6. CONTEMPORARY "BŁĘKITNA LAGUNA" LOUNGE SETUP (TikTok cz. 1, 18-20s):
+    #    Two light-wood square tables + 6 contemporary navy-blue upholstered armchairs around them
+    m_light_top = _m(mat_idx, "wood_desk", "oak_honey")
 
-    _add_salon_chair(bm, pf, helpers, 29.95, tv0 - 0.16, z_g, "N", m_oak_d, m_blue, armchair=False)
-    _add_salon_chair(bm, pf, helpers, 30.75, tv0 - 0.16, z_g, "N", m_oak_d, m_blue, armchair=False)
-    _add_salon_chair(bm, pf, helpers, 29.95, tv1 + 0.16, z_g, "S", m_oak_d, m_blue, armchair=False)
-    _add_salon_chair(bm, pf, helpers, 30.75, tv1 + 0.16, z_g, "S", m_oak_d, m_blue, armchair=False)
-    _add_salon_chair(bm, pf, helpers, tu0 - 0.20, tc_v, z_g, "E", m_oak_d, m_blue, armchair=False)
-    _add_salon_chair(bm, pf, helpers, tu1 + 0.20, tc_v, z_g, "W", m_oak_d, m_blue, armchair=False)
+    def _add_lounge_armchair(cu: float, cv: float, facing: str):
+        """Contemporary navy-blue upholstered lounge armchair (Błękitna Laguna)."""
+        rot_map = {"N": (1.0, 0.0, 0.0, 1.0), "S": (-1.0, 0.0, 0.0, -1.0),
+                   "E": (0.0, 1.0, -1.0, 0.0), "W": (0.0, -1.0, 1.0, 0.0)}
+        c00, c01, c10, c11 = rot_map[facing]
+
+        def lbox(lx0, ly0, lz0, lx1, ly1, lz1, mat_i):
+            pts = [
+                (cu + lx0 * c00 + ly0 * c01, cv + lx0 * c10 + ly0 * c11),
+                (cu + lx1 * c00 + ly0 * c01, cv + lx1 * c10 + ly0 * c11),
+                (cu + lx1 * c00 + ly1 * c01, cv + lx1 * c10 + ly1 * c11),
+                (cu + lx0 * c00 + ly1 * c01, cv + lx0 * c10 + ly1 * c11),
+            ]
+            u_a, u_b = min(p[0] for p in pts), max(p[0] for p in pts)
+            v_a, v_b = min(p[1] for p in pts), max(p[1] for p in pts)
+            add_box(bm, pf, u_a, v_a, lz0, u_b, v_b, lz1, mat_i, 1.4)
+
+        # 4 slim dark legs
+        for sx in (-0.23, 0.23):
+            for sy in (-0.23, 0.23):
+                lbox(sx - 0.018, sy - 0.018, z_g, sx + 0.018, sy + 0.018, z_g + 0.36, m_iron)
+        # Plush navy-blue seat cushion, curved back & padded side armrests
+        lbox(-0.28, -0.27, z_g + 0.36, 0.28, 0.27, z_g + 0.47, m_blue)
+        lbox(-0.29, -0.28, z_g + 0.46, 0.29, -0.18, z_g + 0.84, m_blue)
+        lbox(-0.30, -0.26, z_g + 0.46, -0.22, 0.22, z_g + 0.65, m_blue)
+        lbox(0.22, -0.26, z_g + 0.46, 0.30, 0.22, z_g + 0.65, m_blue)
+
+    tz_top = z_g + 0.74
+    for tc_u in (29.55, 31.15):
+        tc_v = 9.55
+        # Light laminated/birch square café table + slender dark pedestal base
+        add_bev(bm, pf, tc_u - 0.46, tc_v - 0.46, tz_top - 0.032, tc_u + 0.46, tc_v + 0.46, tz_top,
+                inset=0.012, mat_idx=m_light_top, uv_tile=1.4)
+        add_cyl(bm, pf, tc_u, tc_v, 0.038, 0.038, z_g + 0.03, tz_top - 0.03, m_iron, 10)
+        add_cyl(bm, pf, tc_u, tc_v, 0.26, 0.22, z_g, z_g + 0.035, m_iron, 14)
+        # Small Delft blue ceramic vase centerpiece
+        add_cyl(bm, pf, tc_u, tc_v, 0.045, 0.068, tz_top + 0.002, tz_top + 0.14, m_delft_full, 12)
+        add_cyl(bm, pf, tc_u, tc_v, 0.068, 0.036, tz_top + 0.14, tz_top + 0.21, m_delft_full, 12)
+
+        _add_lounge_armchair(tc_u, tc_v - 0.72, "N")
+        _add_lounge_armchair(tc_u, tc_v + 0.72, "S")
+    _add_lounge_armchair(28.75, 9.55, "E")
+    _add_lounge_armchair(31.95, 9.55, "W")
 
 
 # =============================================================================

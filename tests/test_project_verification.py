@@ -134,7 +134,9 @@ def test_blender_files_glbs_doors_and_vite_dist():
     models_dir = ROOT / "app/public/models"
     for glb in [
         "palace_exterior.glb",
-        "palace_interiors.glb",
+        "palace_interiors_f0.glb",
+        "palace_interiors_f1.glb",
+        "palace_interiors_f2.glb",
         "campus_buildings.glb",
         "terrain_surroundings.glb",
         "park_trees.glb",
@@ -143,6 +145,13 @@ def test_blender_files_glbs_doors_and_vite_dist():
         assert p.exists() and p.stat().st_size > 100_000, f"Missing/tiny GLB: {glb}"
         magic = p.read_bytes()[:4]
         assert magic == b"glTF", f"Invalid GLB magic header in {glb}: {magic!r}"
+
+    # Verify Cycles-baked AO lightmaps (UV1) & GPU-instanced park tree manifest
+    for lm in ["lightmap_f0.webp", "lightmap_f1.webp", "lightmap_f2.webp"]:
+        p = models_dir / lm
+        assert p.exists() and p.stat().st_size > 20_000, f"Missing/tiny Cycles AO lightmap: {lm}"
+    tree_inst = json.loads((models_dir / "park_tree_instances.json").read_text(encoding="utf-8"))
+    assert len(tree_inst) >= 450, f"Too few instanced park trees: {len(tree_inst)}"
 
     p_doors = json.loads((models_dir / "palace_doors.json").read_text(encoding="utf-8"))
     c_doors = json.loads((models_dir / "campus_doors.json").read_text(encoding="utf-8"))
@@ -156,9 +165,10 @@ def test_blender_files_glbs_doors_and_vite_dist():
 
 def test_palace_collider_and_draco_glbs_compact():
     models_dir = ROOT / "app/public/models"
-    collider = models_dir / "palace_collider.glb"
-    assert collider.exists() and collider.stat().st_size > 10_000, "Missing palace_collider.glb"
-    assert collider.read_bytes()[:4] == b"glTF"
+    for col_name in ("palace_collider.glb", "campus_collider.glb"):
+        collider = models_dir / col_name
+        assert collider.exists() and collider.stat().st_size > 10_000, f"Missing {col_name}"
+        assert collider.read_bytes()[:4] == b"glTF"
 
     wasm = ROOT / "app/public/draco/draco_decoder.wasm"
     assert wasm.exists() and wasm.stat().st_size > 100_000, "Missing offline Draco WASM decoder"
@@ -166,6 +176,15 @@ def test_palace_collider_and_draco_glbs_compact():
     # Draco + WebP compression must significantly shrink total GLB bundle vs old 54.2 MB baseline
     total_mb = sum(p.stat().st_size for p in models_dir.glob("*.glb")) / 1e6
     assert total_mb < 35.0, f"GLB bundle still too large after Draco+WebP: {total_mb:.2f} MB"
+
+
+def test_lidar_to_mesh_roof_rmse_report():
+    rep_path = ROOT / "docs/lidar_rmse_report.json"
+    assert rep_path.exists(), "Missing docs/lidar_rmse_report.json (run scripts/verify_lidar_rmse.py)"
+    rep = json.loads(rep_path.read_text(encoding="utf-8"))
+    assert rep["n_roof_points_matched"] >= 2000
+    assert abs(rep["mean_signed_bias_m"]) < 0.30, f"Roof vertical bias too high: {rep}"
+    assert rep["median_abs_err_m"] < 0.50, f"Roof median abs error too high: {rep}"
 
 
 def test_sale_csv_parity_with_rooms_graph():

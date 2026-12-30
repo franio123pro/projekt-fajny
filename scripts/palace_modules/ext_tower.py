@@ -496,22 +496,26 @@ def _add_battlements_and_deck(bm, pf, tu0, tu1, tv0, tv1, z_parapet, z_top,
             add_beveled_box_uv(bm, pf, u_a - 0.03, ga - 0.01, z_parapet,
                                u_b + 0.03, gb + 0.01, z_parapet + 0.075, inset=0.02, mat_idx=mat_sand, uv_tile=1.5)
 
-    # 3. Belvedere roof deck + perimeter zinc flashing + small roof access hatch
+    # 3. Belvedere roof deck (with walkable stair-hatch opening in SW corner!) + perimeter zinc flashing
     z_deck = z_parapet - 0.55
-    add_box_uv(bm, pf, bu0 + mt - 0.05, bv0 + mt - 0.05, z_deck - 0.25,
-               bu1 - mt + 0.05, bv1 - mt + 0.05, z_deck, mat_deck, 1.8)
+    du0, du1 = bu0 + mt - 0.05, bu1 - mt + 0.05
+    dv0, dv1 = bv0 + mt - 0.05, bv1 - mt + 0.05
+    # Leave SW stairwell exit opening: u in [5.18, 6.20], v in [0.88, 2.35] so player walks straight onto deck
+    hu_cut = 6.25
+    hv_cut = 2.40
+    add_box_uv(bm, pf, hu_cut, dv0, z_deck - 0.25, du1, dv1, z_deck, mat_deck, 1.8)
+    add_box_uv(bm, pf, du0, hv_cut, z_deck - 0.25, hu_cut, dv1, z_deck, mat_deck, 1.8)
+    # Protective wrought-iron guardrail around the open stairwell exit on the viewing deck
+    add_box_uv(bm, pf, hu_cut - 0.04, dv0 + 0.05, z_deck, hu_cut + 0.04, hv_cut + 0.04, z_deck + 0.98, mat_iron, 1.0)
+    add_box_uv(bm, pf, du0 + 0.05, hv_cut - 0.04, z_deck, hu_cut + 0.04, hv_cut + 0.04, z_deck + 0.98, mat_iron, 1.0)
     # Zinc flashing curb along parapet interior base
     add_box_uv(bm, pf, bu0 + mt - 0.02, bv0 + mt - 0.02, z_deck, bu1 - mt + 0.02, bv0 + mt + 0.08, z_deck + 0.14, mat_zinc, 1.2)
     add_box_uv(bm, pf, bu0 + mt - 0.02, bv1 - mt - 0.08, z_deck, bu1 - mt + 0.02, bv1 - mt + 0.02, z_deck + 0.14, mat_zinc, 1.2)
     add_box_uv(bm, pf, bu0 + mt - 0.02, bv0 + mt + 0.08, z_deck, bu0 + mt + 0.08, bv1 - mt - 0.08, z_deck + 0.14, mat_zinc, 1.2)
     add_box_uv(bm, pf, bu1 - mt - 0.08, bv0 + mt + 0.08, z_deck, bu1 - mt + 0.02, bv1 - mt - 0.08, z_deck + 0.14, mat_zinc, 1.2)
 
-    # Small recessed belvedere roof hatch (offset toward SW corner of deck)
     um = 0.5 * (tu0 + tu1)
     vm = 0.5 * (tv0 + tv1)
-    add_box_uv(bm, pf, um - 1.35, vm - 1.35, z_deck, um - 0.35, vm - 0.35, z_deck + 0.42, mat_brick, 1.6)
-    add_beveled_box_uv(bm, pf, um - 1.42, vm - 1.42, z_deck + 0.42, um - 0.28, vm - 0.28, z_deck + 0.56,
-                       inset=0.08, mat_idx=mat_copper, uv_tile=1.5)
 
     # 4. Central flagpole / lightning rod mast capped at LiDAR peak (29.62 m per USTALENIA.md §3)
     add_beveled_box_uv(bm, pf, um - 0.26, vm - 0.26, z_deck, um + 0.26, vm + 0.26, z_deck + 0.32,
@@ -789,3 +793,57 @@ def build_segment(bm, pf, plans, mat_idx, helpers):
         bm, pf, tu0, tu1, tv0, tv1, z_crown_top, z_battlement_top,
         m_brick, m_sand, m_deck, m_zinc, m_copper, m_iron, helpers,
     )
+
+    # 10. WALKABLE INTERIOR TOWER PERIMETER STAIRCASE (WIEZA-0 z=0.35 -> WIEZA-1 -> Viewing Deck z=26.90)
+    #     Fits strictly inside F0 thick masonry clear interior (u=5.85..8.95, v=1.48..4.48).
+    z_start = float(levels["z_floor_0"]["value"])  # 0.35
+    z_deck = z_crown_top - 0.55                    # 26.90
+    u_in0, u_in1 = 5.85, 8.95
+    v_in0, v_in1 = 1.48, 4.48
+    w_st = 0.85                                    # flight & corner landing width
+    n_flights = 28                                             # 7 full turns, ~0.948 m rise per 2.15 m run
+    dz_flight = (z_deck - z_start) / n_flights
+    n_steps = 5
+
+    # 4 corner landing boxes (indexed 0..3 CCW: SW, SE, NE, NW)
+    corners = [
+        (u_in0, v_in0, u_in0 + w_st, v_in0 + w_st),  # 0: SW
+        (u_in1 - w_st, v_in0, u_in1, v_in0 + w_st),  # 1: SE
+        (u_in1 - w_st, v_in1 - w_st, u_in1, v_in1),  # 2: NE
+        (u_in0, v_in1 - w_st, u_in0 + w_st, v_in1),  # 3: NW
+    ]
+    for f_idx in range(n_flights):
+        z0 = z_start + f_idx * dz_flight
+        z1 = z0 + dz_flight
+        side = f_idx % 4
+        # Corner landing at start of flight (skip f_idx=0 where ground floor already sits)
+        if f_idx > 0:
+            cu0, cv0, cu1, cv1 = corners[side]
+            add_box_uv(bm, pf, cu0, cv0, z0 - 0.10, cu1, cv1, z0, m_door, 1.4)
+
+        # Stepped wooden treads along the active wall
+        for si in range(n_steps):
+            t0 = si / n_steps
+            t1 = (si + 1) / n_steps
+            zs = z0 + (z1 - z0) * t1
+            if side == 0:  # South wall: SW -> SE (+u)
+                ua = (u_in0 + w_st) + t0 * ((u_in1 - w_st) - (u_in0 + w_st))
+                ub = (u_in0 + w_st) + t1 * ((u_in1 - w_st) - (u_in0 + w_st)) + 0.02
+                add_box_uv(bm, pf, ua, v_in0, zs - 0.07, ub, v_in0 + w_st, zs, m_door, 1.2)
+            elif side == 1:  # East wall: SE -> NE (+v)
+                va = (v_in0 + w_st) + t0 * ((v_in1 - w_st) - (v_in0 + w_st))
+                vb = (v_in0 + w_st) + t1 * ((v_in1 - w_st) - (v_in0 + w_st)) + 0.02
+                add_box_uv(bm, pf, u_in1 - w_st, va, zs - 0.07, u_in1, vb, zs, m_door, 1.2)
+            elif side == 2:  # North wall: NE -> NW (-u)
+                ub = (u_in1 - w_st) - t0 * ((u_in1 - w_st) - (u_in0 + w_st)) + 0.02
+                ua = (u_in1 - w_st) - t1 * ((u_in1 - w_st) - (u_in0 + w_st))
+                add_box_uv(bm, pf, ua, v_in1 - w_st, zs - 0.07, ub, v_in1, zs, m_door, 1.2)
+            else:  # West wall: NW -> SW (-v)
+                vb = (v_in1 - w_st) - t0 * ((v_in1 - w_st) - (v_in0 + w_st)) + 0.02
+                va = (v_in1 - w_st) - t1 * ((v_in1 - w_st) - (v_in0 + w_st))
+                add_box_uv(bm, pf, u_in0, va, zs - 0.07, u_in0 + w_st, vb, zs, m_door, 1.2)
+
+    # 4 continuous vertical wrought-iron newel posts framing the central open stairwell shaft
+    for nu in (u_in0 + w_st, u_in1 - w_st):
+        for nv in (v_in0 + w_st, v_in1 - w_st):
+            add_box_uv(bm, pf, nu - 0.04, nv - 0.04, z_start, nu + 0.04, nv + 0.04, z_deck + 0.95, m_iron, 1.0)

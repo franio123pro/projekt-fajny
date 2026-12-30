@@ -335,6 +335,20 @@ export class InteractiveDoors {
     return d.meta;
   }
 
+  public openAll() {
+    for (let i = 0; i < this.doors.length; i++) {
+      const d = this.doors[i];
+      d.isOpen = true;
+      d.openProgress = 1;
+      this.writeDoorMatrices(d);
+    }
+    if (this.bodyMesh && this.stileMesh && this.handleMesh) {
+      this.bodyMesh.instanceMatrix.needsUpdate = true;
+      this.stileMesh.instanceMatrix.needsUpdate = true;
+      this.handleMesh.instanceMatrix.needsUpdate = true;
+    }
+  }
+
   public update(dt: number) {
     const speed = 3.2;
     let anyMoved = false;
