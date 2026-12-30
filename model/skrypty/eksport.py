@@ -44,7 +44,7 @@ def naprawV(sV,G,naz):
     for k,ns in gr.items():
         if k=='teren': out.update({n:sV[n].astype('f8') for n in ns}); continue
         Pz=np.concatenate([G[n+'/P'] for n in ns]); N=np.concatenate([G[n+'/N'] for n in ns]); S=np.concatenate([sV[n] for n in ns]).astype('f8'); S=np.nan_to_num(S); j=S.mean(1)
-        K=min(20,len(Pz)); d,i=cKDTree(np.c_[Pz,N*.35]).query(np.c_[Pz,N*.35],k=K,distance_upper_bound=.6,workers=3); i=np.minimum(i,len(Pz)-1); ok=np.isfinite(d); J=np.where(ok,j[i],np.inf); c=ok.sum(1); q=np.take_along_axis(np.sort(J,1),np.clip((c*.65).astype(int),0,np.maximum(c-1,0))[:,None],1)[:,0]; q[c==0]=0; J=np.where(ok,J,0)
+        K=min(20,len(Pz)); d,i=cKDTree(np.c_[Pz,N*.35]).query(np.c_[Pz,N*.35],k=K,distance_upper_bound=.6,workers=3); i=np.minimum(i,len(Pz)-1); ok=np.isfinite(d)&((np.einsum('ij,ikj->ik',N,N[i])>.5) if k.startswith('D~') else True); J=np.where(ok,j[i],np.inf); c=ok.sum(1); q=np.take_along_axis(np.sort(J,1),np.clip((c*.65).astype(int),0,np.maximum(c-1,0))[:,None],1)[:,0]; q[c==0]=0; J=np.where(ok,J,0)
         w=np.where(ok,np.exp(-(d/.22)**2),0)*(J>=q[:,None]*.45)*(J<=np.maximum(q[:,None]*2.5,.02)); w=np.nan_to_num(w); W=w.sum(1); R_=np.where((W>0)[:,None],np.einsum('ij,ijc->ic',w,S[i])/np.maximum(W,1e-9)[:,None],S); a=0
         # wąskie rowki i fazy, w których wszystkie próbki trafiły w sąsiednią bryłę: dolna granica z okolicy bez względu na normalną
         l=R_.mean(1); d,i=cKDTree(Pz).query(Pz,k=min(40,len(Pz)),distance_upper_bound=.3,workers=3); ok=np.isfinite(d); i=np.minimum(i,len(Pz)-1); J=np.sort(np.where(ok,l[i],-1),1); g_=np.take_along_axis(J,np.full((len(J),1),int(J.shape[1]*.8)),1)[:,0]; dol=np.maximum(g_,0)*.5; z=l<dol; R_[z]=R_[z]*(dol[z]/np.maximum(l[z],1e-3))[:,None] if z.any() else R_[z]; z2=z&(l<2e-3); R_[z2]=dol[z2][:,None]
@@ -75,7 +75,7 @@ def run():
         g.siatka(n,G[n+'/P'],N,G[n+'/U'],I,sw=np.c_[koduj(s,mxV),np.full(len(N),255,'u1')])
     g.zapisz(P+'/palac.glb')
     # drzewa
-    from okolica import wariant,SALE,OTW,POM,opis,czy_zewn,WYK; from buduj import zlacz
+    from okolica import DZ,wariant,SALE,OTW,POM,opis,czy_zewn,WYK; from buduj import zlacz
     h=Glb()
     for nm,ty,sd,bl in(('lisc_a','lisc',1,True),('lisc_b','lisc',2,True),('lisc_d','lisc',3,False),('swierk','swierk',4,True),('swierk_d','swierk',5,False)):
         S=wariant(ty,sd,bl)
@@ -83,9 +83,9 @@ def run():
     h.zapisz(P+'/drzewa.glb'); np.load(B+'/kol.npy')[:,[0,2,1]].__mul__(np.array([1,1,-1],'f4')).astype('f4').tofile(P+'/kolizje.bin')
     import materialy; opis(); sale=[]
     alias={'SCHODY-G':'SCHODY-G'}
-    dod={'WC-0A':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'WC-0B':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'22-P':('Korytarz prawego skrzydła','rzut-pietra.pdf 2006','potwierdzone')}
+    dod={'KOR-0W':('Hall przy toaletach (tabela 2006: hall 16,66 m²)','opis-projektu-2006 s. 14, rzut 1983','prawdopodobne'),'21-P':('Korytarz prawego skrzydła, odcinek wzdłuż sal 22A i 20 (tabela 2006: korytarz 27,8 m²)','opis-projektu-2006 s. 14, rzut-pietra.pdf','prawdopodobne'),'WC-0A':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'WC-0B':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'22-P':('Korytarz prawego skrzydła','rzut-pietra.pdf 2006','potwierdzone')}
     for k,s in SALE.items():
-        q=dod.get(k) or POM.get(k) or ('Pomieszczenie bez opisu','plany/','nieustalone'); sale.append(dict(id=k,f=s['f'],p=[[round(float(c),3) for c in x] for x in s['p']],z0=s['z0'],z1=s['z1'],nazwa=q[0],zrodlo=q[1],pewnosc=q[2],foto=k in FOTO))
+        q=dod.get(k) or POM.get(k) or ('Pomieszczenie bez opisu','plany/','nieustalone'); sale.append(dict(id=k,f=s['f'],p=[[round(float(c),3) for c in x] for x in s['p']],z0=round(s['z0']+DZ,3),z1=round(s['z1']+DZ,3),nazwa=q[0],zrodlo=q[1],pewnosc=q[2],foto=k in FOTO))
     import csv
     with open(R+'/model/rejestr-wiernosci.csv','w',encoding='utf8',newline='') as o:
         w=csv.writer(o); w.writerow(['kod','kondygnacja','nazwa','uklad_pewnosc','zrodlo','wykonczenie_i_wyposazenie']); [w.writerow([s['id'],s['f'],s['nazwa'],s['pewnosc'],s['zrodlo'],'według zdjęć lub filmu' if s['foto'] else 'założenie']) for s in sale]

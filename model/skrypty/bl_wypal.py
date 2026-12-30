@@ -1,9 +1,19 @@
 """Wypalanie światła rozproszonego (niebo, odbicia słońca, lampy) w Cycles. Bezpośrednie słońce liczy przeglądarka z mapy cieni.
-blender -b -P bl_wypal.py -- p0,p1,p2,ext,bud,V probki"""
+blender -b -P bl_wypal.py -- p0,p1,p2,ext,bud,V probki [watki] [cpu]   (domyślnie karta graficzna: OptiX, potem CUDA/HIP/oneAPI; bez niej procesor)"""
 import bpy,sys,json,math,os,time,numpy as np
 from mathutils import Vector
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..')); B=R+'/model/build'; a=sys.argv[sys.argv.index('--')+1:]; CEL=a[0].split(','); NS=int(a[1])
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; G=np.load(B+'/geo.npz'); M=json.load(open(B+'/meta.json')); mats={}
+def urzadzenie():
+    if 'cpu' in a: return 'CPU'
+    p=bpy.context.preferences.addons['cycles'].preferences
+    for t in('OPTIX','CUDA','HIP','ONEAPI','METAL'):
+        try: p.compute_device_type=t; p.refresh_devices()
+        except Exception: continue
+        d=[q for q in p.devices if q.type==t]
+        for q in p.devices: q.use=q.type==t
+        if d: print('WYPALANIE NA',t,[q.name for q in d],flush=True); return 'GPU'
+    print('WYPALANIE NA PROCESORZE',flush=True); return 'CPU'
 def mat(n):
     if n in mats: return mats[n]
     m=bpy.data.materials.new(n); m.use_nodes=True; N,L=m.node_tree.nodes,m.node_tree.links; N.clear(); o=N.new('ShaderNodeOutputMaterial'); d=N.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(*M['kolory'].get(n,(.5,)*3),1); f=M['flagi'].get(n,''); s=d
@@ -22,7 +32,8 @@ LO={g:obiekt('L_'+g,[n for n in M['L'] if n.endswith('|'+g)],True)[0] for g in M
 # odbiornik światła dla wierzchołków: te same punkty cofnięte od krawędzi w głąb trójkątów i 4 mm nad powierzchnię, niewidoczny dla promieni
 VT=bpy.data.objects.new('VT',VO.data.copy()); sc.collection.objects.link(VT); me=VT.data; nv=len(me.vertices); P=np.empty(nv*3,'f4'); me.vertices.foreach_get('co',P); P=P.reshape(-1,3); I=np.empty(len(me.loops),np.int32); me.loops.foreach_get('vertex_index',I); T=I.reshape(-1,3); c=P[T].mean(1); s=np.zeros((nv,3)); w=np.zeros(nv)
 for k in range(3): np.add.at(s,T[:,k],c); np.add.at(w,T[:,k],1)
-d=s/np.maximum(w,1)[:,None]-P; L_=np.linalg.norm(d,axis=1,keepdims=True); P2=P+d/np.maximum(L_,1e-6)*np.minimum(.06,L_*.45)+np.concatenate([G[n+'/N'] for n in M['V']])*.004; me.vertices.foreach_set('co',P2.astype('f4').ravel()); me.update()
+gl_=np.concatenate([np.full((len(G[n+'/P']),1),.22 if '|D~' in n else .06) for n in M['V']])   # próbka światła cofnięta od narożnika; przy skrzydłach drzwi dalej, bo ościeżnica zasłania brzeg
+d=s/np.maximum(w,1)[:,None]-P; L_=np.linalg.norm(d,axis=1,keepdims=True); P2=P+d/np.maximum(L_,1e-6)*np.minimum(gl_,L_*.45)+np.concatenate([G[n+'/N'] for n in M['V']])*.004; me.vertices.foreach_set('co',P2.astype('f4').ravel()); me.update()
 for f in('visible_camera','visible_diffuse','visible_glossy','visible_transmission','visible_shadow','visible_volume_scatter'): setattr(VT,f,False)
 # drzewa jako półprzezroczyste bryły
 e=bpy.data.materials.new('korona'); e.use_nodes=True; N,L=e.node_tree.nodes,e.node_tree.links; N.clear(); o_=N.new('ShaderNodeOutputMaterial'); d=N.new('ShaderNodeBsdfDiffuse'); d.inputs[0].default_value=(.035,.06,.015,1); t=N.new('ShaderNodeBsdfTransparent'); x=N.new('ShaderNodeMixShader'); x.inputs[0].default_value=.5; L.new(t.outputs[0],x.inputs[1]); L.new(d.outputs[0],x.inputs[2]); L.new(x.outputs[0],o_.inputs[0])
@@ -38,7 +49,7 @@ LA=[]
 for k,q in enumerate(M['swiatla']): l=bpy.data.lights.new('l%d'%k,'POINT'); l.energy=q['moc']; l.color=q['kol']; l.shadow_soft_size=q['r']; o=bpy.data.objects.new('l%d'%k,l); o.location=q['p']; sc.collection.objects.link(o); LA.append(o)
 for k,q in enumerate(M['okna']):
     l=bpy.data.lights.new('o%d'%k,'AREA'); l.shape='RECTANGLE'; l.size=q['w']; l.size_y=q['z'][1]-q['z'][0]; l.cycles.is_portal=True; o=bpy.data.objects.new('o%d'%k,l); zz=sum(q['z'])/2; o.location=(q['a'],q['d'],zz) if q['ax']==0 else (q['d'],q['a'],zz); kier=Vector((0,q['do'],0) if q['ax']==0 else (q['do'],0,0)); o.rotation_euler=kier.to_track_quat('-Z','Z').to_euler(); sc.collection.objects.link(o)
-sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=NS;  cy.max_bounces=5; cy.diffuse_bounces=5; cy.transparent_max_bounces=24; cy.use_adaptive_sampling=False; cy.sample_clamp_indirect=6; sc.render.threads_mode='FIXED'; sc.render.threads=int(a[2]) if len(a)>2 else 7; bk=sc.render.bake; bk.margin=4; bk.use_clear=True
+sc.render.engine='CYCLES'; cy=sc.cycles; cy.device=urzadzenie(); cy.samples=NS;  cy.max_bounces=5; cy.diffuse_bounces=5; cy.transparent_max_bounces=24; cy.use_adaptive_sampling=False; cy.sample_clamp_indirect=6; sc.render.threads_mode='FIXED'; sc.render.threads=int(a[2]) if len(a)>2 and a[2].isdigit() else 7; bk=sc.render.bake; bk.margin=4; bk.use_clear=True
 if 'blend' in CEL: 
     bpy.ops.wm.save_as_mainfile(filepath=R+'/model/szkola.blend',compress=True); CEL.remove('blend')
 def wypal(o,filtr):

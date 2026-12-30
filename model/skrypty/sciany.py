@@ -4,8 +4,9 @@ from shapely.geometry import Polygon, Point, LineString, box as sbox
 from shapely.ops import unary_union
 from siatka import *
 ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..'))
-D=json.load(open(ROOT+'/model/dane/palac.json',encoding='utf8')); Z=D['poziomy']; ZP=[Z['parter'],Z['pietro'],Z['poddasze']]; ZS=[Z['sufit0'],Z['sufit1'],Z['sufit2']]
-AP=(20.6,13.1,1.95)
+D=json.load(open(ROOT+'/model/dane/palac.json',encoding='utf8')); Z=D['poziomy']; DZ=D['posadowienie'];   # rzędne w danych i skryptach murów są „projektowe” (parter 0,35); w terenie wszystko poza dachem leży o DZ wyżej (DZ jest ujemne)
+ZP=[Z['parter'],Z['pietro'],Z['poddasze']]; ZS=[Z['sufit0'],Z['sufit1'],Z['sufit2']]
+AP=tuple(D['osie']['wiezyczka']); OR=D['osie']['ryzalit']; OP=D['osie']['portyk']   # oś i promień apsydy schodów; oś ryzalitu (v); oś portyku (u)
 def wiel(r):
     if not isinstance(r[0],(list,str)): u0,v0,u1,v1=r; return [(u0,v0),(u1,v0),(u1,v1),(u0,v1)]
     o=[]
@@ -18,9 +19,10 @@ SALE={}
 for f in range(3):
     for k,r in D[f'sale{f}'].items(): SALE[k]=dict(f=f,p=ccw(wiel(r)),z0=ZP[f],z1=ZS[f],kod=k)
 SALE['SCHODY-G'].update(z1=7.0)
-OBRYS=ccw(wiel(D['obrys'])); PORTYK=ccw([(23.1,12.1),(26.35,12.1),(26.35,13.25),(23.1,13.25)]); w=D['wieza']; WIEZA=ccw([(w[0],w[1]),(w[2],w[1]),(w[2],w[3]),(w[0],w[3])])
+for k in('LACZ-1A','LACZ-1B'): SALE[k]['z1']=6.15   # dach łącznika przy wieży leży na 6,0-6,2 m (LiDAR), więc strop musi być niżej niż w sąsiednich salach
+OBRYS=ccw(wiel(D['obrys'])); PORTYK=ccw([(OP-1.4,12.1),(OP+1.4,12.1),(OP+1.4,13.3),(OP-1.4,13.3)]); w=D['wieza']; WIEZA=ccw([(w[0],w[1]),(w[2],w[1]),(w[2],w[3]),(w[0],w[3])])
 def ukryta(a,b):  # krawędzie na styku wieży z korpusem
-    m=((a[0]+b[0])/2,(a[1]+b[1])/2); return (abs(a[0]-9.75)<.01 and abs(b[0]-9.75)<.01) or (abs(m[1]-5.5)<.01 and m[0]>7.3 and m[0]<9.8 and abs(a[1]-b[1])<.01)
+    m=((a[0]+b[0])/2,(a[1]+b[1])/2); return (abs(a[0]-9.75)<.01 and abs(b[0]-9.75)<.01) or (abs(m[1]-5.5)<.01 and m[0]>7.8 and m[0]<9.8 and abs(a[1]-b[1])<.01)
 def krawedzie(P): return [(np.array(P[i]),np.array(P[(i+1)%len(P)])) for i in range(len(P))]
 STRONY=[(k,s['f'],krawedzie(s['p']),1) for k,s in SALE.items()]+[('SCHODY-G',1,krawedzie(SALE['SCHODY-G']['p']),1)]
 ZEWN=[('ext',None,[e for e in krawedzie(OBRYS) if not ukryta(*e)],-1),('portyk',0,[e for e in krawedzie(PORTYK) if e[0][1]+e[1][1]>24.3],-1),('wieza',None,[e for e in krawedzie(WIEZA) if not(abs(e[0][0]-9.75)<.01 and abs(e[1][0]-9.75)<.01)],-1)]
@@ -29,13 +31,16 @@ def wczytaj_otwory():
     for f,n in ((0,'ground'),(1,'first')):
         for o in json.load(open(f'{ROOT}/plany/palace_{n}_corrected.json',encoding='utf8'))['openings']:
             if o['id'] in D['pomin_otwory']: continue
-            b=o['box_uv']; i=0 if o['axis']=='u' else 1; kind=o['kind']; z=dict(window=[(1.05,2.65),(4.42,6.0)][f]).get(kind,(ZP[f],ZP[f]+2.1))
+            b=o['box_uv']; i=0 if o['axis']=='u' else 1; kind=o['kind']; z=dict(window=[(1.35,2.65),(4.40,6.03)][f]).get(kind,(ZP[f],ZP[f]+2.1))
             e=dict(id=o['id'],f=f,os=o['axis'],c=list(o['center_uv']),w=o['width_m'],wew=min(b[2+i]-b[i],o['width_m']+.5),kind=kind,z=list(z),luk=0,zr='rzut 1983')
             c=D['zmien_otwory'].get(o['id'],{}); e.update({k:v for k,v in c.items()}); 
             if 'w' in c: e['wew']=c['w']+(.3 if kind=='window' else 0)
             O.append(e)
     for i,k,os_,c,w_,z,zr in D['dodaj_otwory']:
         f=int(i[1]); O.append(dict(id=i,f=f,os=os_,c=c,w=w_,wew=w_+(.3 if k=='window' else 0),kind=k,z=z or [ZP[f],ZP[f]+2.0],luk=0,zr=zr))
+    for o in O:
+        q=D['osie_otworow'].get(o['id'])
+        if q: o['c']=q if o['os']=='u' else q[::-1]   # [wzdłuż ściany, w głąb]
     return O
 # styl skrzydeł: (materiał, typ, liczba skrzydeł, wysokość, łuk)
 STYL={'F0-001':('krata',2,2.55,0),'F0-002':('krata',2,2.75,.32),'F0-003':('krata',1,2.35,.3),'F0-006':('krata',2,2.45,.3),'F0-007':('kaseton',2,2.6,0),'F0-008':('krata',2,2.7,0),
@@ -47,8 +52,7 @@ OTW=wczytaj_otwory()
 for o in OTW:
     if o['kind']!='window':
         st=STYL.get(o['id'],('biale' if o['f']<2 else 'ciemne_gl',2 if o['w']>1.25 else 1,2.05,0)); o['styl']=st; o['z']=[ZP[o['f']],ZP[o['f']]+st[2]]; o['luk']=st[3]; o['wew']=o['w']
-        if o['id']=='F1-001': o['z'][0]-=.64   # ostatnie stopnie głównej klatki leżą w grubości ściany
-        if o['id']=='F0-010': o['wew']=1.75
+        if o['id']=='F0-010': o['wew']=1.65
 def przeciecia(E,ax,a,sg):
     """głębokości przecięć prostej (współrzędna wzdłuż ściany = a) z krawędziami; sg: strona, w którą leży wnętrze"""
     r=[]
@@ -72,9 +76,10 @@ def przypisz(o):
         if best is None: raise SystemExit(f"otwór {o['id']}: brak ściany po stronie {sg}")
         o['str'].append(best)
     return o
-for o in OTW: przypisz(o)
+for o in OTW:
+    przypisz(o)
 def strona_g(o,s,a):
-    d0,nm,E=o['str'][s]; r=[d for d,_ in przeciecia(E,o['ax'],a,0)]; return min(r,key=lambda d:abs(d-d0)) if r else d0
+    d0,nm,E=o['str'][s]; r=[d for d,_ in przeciecia(E,o['ax'],a,0)]; r=[d for d in r if abs(d-d0)<.8]; return min(r,key=lambda d:abs(d-d0)) if r else d0   # dalej niż 0,8 m jest już inna ściana
 def obrys_otw(o,szer,dz=0,pod=None):
     P=luk(szer,o['z'][0] if pod is None else pod,o['z'][1]+dz,o['luk'],10); return [(o['a']+x,z) for x,z in P]
 def czy_zewn(nm): return nm in('ext','portyk','wieza')

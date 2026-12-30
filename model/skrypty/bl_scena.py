@@ -24,7 +24,7 @@ for k,ns in gr.items():
     g='D_' if k.startswith('D~') else k[:2]
     if g not in kol: kol[g]=bpy.data.collections.new(OPIS.get(g,k)); sc.collection.children.link(kol[g])
     P,I,U,mi=[],[],[],[]; off=0; me=bpy.data.meshes.new(k)
-    for j,n in enumerate(ns): p,i=G[n+'/P'],G[n+'/I']; P.append(p); I.append(i+off); U.append(G[n+'/U']); off+=len(p); mi.append(np.full(len(i)//3,j)); me.materials.append(mat(n.split('|')[2]))
+    for j,n in enumerate(ns): p,i=G[n+'/P'],G[n+'/I']; i=i.reshape(-1,3); i=i[(i[:,0]!=i[:,1])&(i[:,1]!=i[:,2])&(i[:,0]!=i[:,2])].ravel(); P.append(p); I.append(i+off); U.append(G[n+'/U']); off+=len(p); mi.append(np.full(len(i)//3,j)); me.materials.append(mat(n.split('|')[2]))
     P,I,U=np.concatenate(P),np.concatenate(I).astype(np.int32),np.concatenate(U); me.vertices.add(len(P)); me.vertices.foreach_set('co',P.ravel()); me.loops.add(len(I)); me.loops.foreach_set('vertex_index',I); me.polygons.add(len(I)//3); me.polygons.foreach_set('loop_start',np.arange(0,len(I),3)); me.polygons.foreach_set('material_index',np.concatenate(mi).astype(np.int32)); me.update(calc_edges=True); me.polygons.foreach_set('use_smooth',np.ones(len(I)//3,bool)); me.normals_split_custom_set_from_vertices(np.concatenate([G[n+'/N'] for n in ns]))
     me.uv_layers.new(name='UV'); me.uv_layers[0].uv.foreach_set('vector',U[I].astype('f4').ravel())
     o=bpy.data.objects.new(k,me); o['zrodlo']=ZR.get(g,''); o['pewnosc']=PW.get(g,''); kol[g].objects.link(o)

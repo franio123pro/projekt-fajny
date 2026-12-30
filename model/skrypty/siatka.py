@@ -38,7 +38,9 @@ class Siatka:
         if poly.is_empty: return
         for g in (poly.geoms if hasattr(poly,'geoms') else [poly]):
             if g.geom_type!='Polygon' or g.area<1e-5: continue
-            tr=[np.asarray(t.exterior.coords)[:3] for t in shapely.constrained_delaunay_triangles(g).geoms]
+            try: T=shapely.constrained_delaunay_triangles(g)
+            except shapely.errors.GEOSException: T=shapely.constrained_delaunay_triangles(shapely.set_precision(g,1e-5))   # wierzchołki odległe o ułamek mikrometra
+            tr=[np.asarray(t.exterior.coords)[:3] for t in T.geoms if t.geom_type=='Polygon']
             if not tr: continue
             q=np.concatenate(tr); q=q.reshape(-1,3,2); ar=(q[:,1,0]-q[:,0,0])*(q[:,2,1]-q[:,0,1])-(q[:,1,1]-q[:,0,1])*(q[:,2,0]-q[:,0,0]); q[ar<0]=q[ar<0][:,::-1]; q=q.reshape(-1,2)
             P=s.t(O+q[:,:1]*X+q[:,1:]*Y); n=cr(P[1]-P[0],P[2]-P[0]); U=uv(q) if uv else s.uvp(P,n,mat,None if wzdl is None else s.M[:3,:3]@np.asarray(wzdl,float),obr)

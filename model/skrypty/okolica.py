@@ -1,5 +1,6 @@
 """Najbliższa okolica: teren z NMT, mapa nawierzchni z ortofotomapy, budynki kampusu z pomiarów, drzewa z LiDAR, dziedziniec."""
 from wnetrza import *
+naw=naw_   # bez przeliczania obrysów sal
 import cv2
 O_W=np.array([-27.647,-8.994]); A_W=math.radians(-10.074); C_,S_=math.cos(A_W),math.sin(A_W)
 def loc(p): d=np.asarray(p,float)-O_W; return np.stack([d[...,0]*C_+d[...,1]*S_,-d[...,0]*S_+d[...,1]*C_],-1)
@@ -58,7 +59,7 @@ def dziedziniec(S):
     S.kaw='dziedz'; j='bruk_jasny'; z=.012; c=(27.5,23.5)
     def pier(r0,r1): S.arkusz(j,Point(c).buffer(r1,quad_segs=20).difference(Point(c).buffer(r0,quad_segs=20)),(0,0,z),(1,0,0),(0,1,0),detal=True)
     pier(3.0,3.22); pier(7.2,7.45)
-    D=Polygon([(11.8,13.6),(39.0,13.6),(39.0,29.6),(17,31.6),(12.2,31)]).difference(Point(20.6,13).buffer(4.6)); 
+    D=Polygon([(11.8,13.6),(39.0,13.6),(39.0,29.6),(17,31.6),(12.2,31)]).difference(Point(AP[0],13).buffer(4.6)); 
     P=[LineString([(c[0]+3.2*math.cos(t),c[1]+3.2*math.sin(t)),(c[0]+30*math.cos(t),c[1]+30*math.sin(t))]).buffer(.11,cap_style=2).intersection(D) for t in np.arange(8)*PI/4+.39]
     for q in P: S.arkusz(j,q,(0,0,z),(1,0,0),(0,1,0),detal=True)
     R=np.random.default_rng(2)   # pas płyt kamiennych i opaska żwirowa przy ścianach
@@ -77,7 +78,7 @@ def dziedziniec(S):
             krzak(S,(0,0,h),(r*1.25,r*1.25,.62) if t=='krzew' else (.3,.3,.55),i+3,90)
     for x,y in((26.75,13.75),(12.35,24.0),(11.3,13.4)):
         with naw(S,x,y,0,0): S.tocz('drewno_ciemne',[(.17,.02),(.19,.62),(.16,.62),(.15,.3),(0,.3)],(0,0,0),14); S.kolbox((-.17,-.17,0),(.17,.17,.62))
-    for x,y,kk in((12.9,25.72,'E'),(11.5,14.48,'E'),(39.5,25.87,'W')):
+    for x,y,kk in((13.15,26.05,'E'),(11.5,14.36,'E'),(39.5,25.91,'W')):
         with naw(S,x,y,0,kk): S.box('wycieraczka',(-.75,-.35,.0),(.75,.35,.03),pomin='d')
     rower(S)
     with naw(S,29.5,31.2,0,PI*.05): lawka_park(S)

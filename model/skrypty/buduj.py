@@ -6,14 +6,15 @@ import numpy as np
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..')); B=R+'/model/build'; P=R+'/spacer/public/dane'
 MOD=('mury','dachy','wnetrza','okolica')
 def czesc(c):
-    import materialy; from okolica import Siatka,mury,stolarka,schody,dachy,wnetrza,okolica,nawierzchnie,WYK
-    S=Siatka()
-    if c=='mury': mury(S,WYK); stolarka(S,WYK); schody(S)
+    import materialy; from okolica import Siatka,mury,stolarka,schody,slupy,dachy,wnetrza,okolica,nawierzchnie,WYK
+    S=Siatka(); from sciany import DZ,Tr
+    if c in('mury','wnetrza'): S.push(Tr(0,0,DZ))   # rzędne projektowe -> terenowe
+    if c=='mury': mury(S,WYK); stolarka(S,WYK); schody(S); slupy(S,WYK)
     if c=='dachy': dachy(S)
     if c=='wnetrza': wnetrza(S)
     if c=='okolica': okolica(S); os.makedirs(P,exist_ok=True); nawierzchnie(P)
     pickle.dump(dict(L=S.L,V=S.V,kol=S.kol,drzwi=S.drzwi,swiatla=S.swiatla),open(f'{B}/{c}.pkl','wb')); return c
-GR=dict(p0=('p0',1024,None),p1=('p1',1024,None),p2=('p2',512,None),ext=('ext',1024,None),ext2=('ext',1024,None),dach=('ext',1024,None),bud=('bud',512,None))
+GR=dict(p0=('p0',2048,None),p1=('p1',2048,None),p2=('p2',1024,None),ext=('ext',2048,None),ext2=('ext',2048,None),dach=('ext',2048,None),bud=('bud',1024,None))
 def grupa(k): return GR[k if k in GR else k[:2]]
 def zlacz(P,U,N=None,kat=38):
     """łączy wierzchołki, wygładza normalne do zadanego kąta"""
@@ -50,11 +51,11 @@ def geo():
     with Pool(4) as p: print(p.map(czesc,MOD),round(time.time()-t),'s')
     skladaj()
 def dodatki():
-    import materialy; from okolica import OTW,czy_zewn,rama_glab,drzewa; import cv2
+    import materialy; from okolica import OTW,czy_zewn,rama_glab,drzewa,DZ; import cv2
     ok=[]
     for o in OTW:
         e=[czy_zewn(q[1]) for q in o['str']]
-        if any(e) and (o['kind']=='window' or o['id'] in('F0-001','F0-006','F0-008')): s=0 if e[0] else 1; g=rama_glab(o)+(-.08 if s==0 else .08); ok.append(dict(ax=o['ax'],a=o['a'],d=g,z=o['z'],w=o['w'],do=1 if s==0 else -1))
+        if any(e) and (o['kind']=='window' or o['id'] in('F0-001','F0-006','F0-008')): s=0 if e[0] else 1; g=rama_glab(o)+(-.08 if s==0 else .08); ok.append(dict(ax=o['ax'],a=o['a'],d=g,z=[float(q)+DZ for q in o['z']],w=o['w'],do=1 if s==0 else -1))
     K={}
     for n,m in materialy.M.items():
         c=np.array(m[1],float)
@@ -77,7 +78,6 @@ def skladaj():
             out[nm+'/P'],out[nm+'/N'],out[nm+'/U'],out[nm+'/M'],out[nm+'/I']=p[i].astype('f4'),n[i].astype('f4'),u[i].astype('f4'),l[i].astype('f4'),inv.ravel().astype('u4')
     for (k,m),v in V.items():
         p=np.concatenate([a[0] for a in v]); u=np.concatenate([a[1] for a in v]); N=None
-        if k=='dach' and m.startswith('miedz'): w=(p[:,1]>23)&(p[:,1]<28.4)&(p[:,0]<9.06)&(p[:,0]>7)&(p[:,2]<9); p[w,0]=9.06   # hełm wykuszu nie wchodzi w pokoje poddasza
         if m in('liscie','igly'): T=p.reshape(-1,6,3); c=T.mean(1); N=None
         p,n,u,i=zlacz(p,u,N); 
         if k.startswith('D|'): k=k.replace('|','~')

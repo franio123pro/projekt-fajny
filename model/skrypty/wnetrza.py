@@ -31,9 +31,19 @@ def opis(csv_path=ROOT+'/sale.csv'):
     return POM
 # ================= narzędzia
 def rm(k): return Polygon(SALE[k]['p']).bounds
+# Współrzędne wyposażenia w wnetrza() zapisano w obrysach sal z meble_ref; mp() przenosi punkt do aktualnego obrysu tej samej sali,
+# więc korekta ścian w palac.json przesuwa też meble, lampy i belki. Sam mebel zachowuje wymiary.
+REF=D['meble_ref']; AKT=[None]
+def mp(x,y,k=None):
+    k=k or AKT[0]
+    if k not in REF: return x,y
+    a,b=REF[k],rm(k); return b[0]+(x-a[0])*(b[2]-b[0])/(a[2]-a[0]),b[1]+(y-a[1])*(b[3]-b[1])/(a[3]-a[1])
+naw_=naw
+def naw(S,x,y,z,a,k=None): x,y=mp(x,y,k); return naw_(S,x,y,z,a)
+def SB(S,m,a,b,**q): (x0,y0),(x1,y1)=mp(*a[:2]),mp(*b[:2]); S.box(m,(x0,y0,a[2]),(x1,y1,b[2]),**q)
 def nas(S,k,s,t,dz=0):
-    b=rm(k); z=SALE[k]['z0']+dz; return {'N':naw(S,t,b[3],z,'S'),'S':naw(S,t,b[1],z,'N'),'E':naw(S,b[2],t,z,'W'),'W':naw(S,b[0],t,z,'E')}[s]
-def stoi(S,k,x,y,a=0): return naw(S,x,y,SALE[k]['z0'],a)
+    b=rm(k); z=SALE[k]['z0']+dz; x,y=mp(t,t,k); return {'N':naw_(S,x,b[3],z,'S'),'S':naw_(S,x,b[1],z,'N'),'E':naw_(S,b[2],y,z,'W'),'W':naw_(S,b[0],y,z,'E')}[s]
+def stoi(S,k,x,y,a=0): return naw(S,x,y,SALE[k]['z0'],a,k)
 def swiatlo(S,x,y,z,moc,kol=(1,.93,.82),r=.12): p=S.t([(x,y,z)])[0]; S.swiatla.append(dict(p=[float(v) for v in p],moc=moc,kol=kol,r=r))
 def sciany_(k):
     s=SALE[k]
@@ -66,7 +76,7 @@ def gzyms(S,k,mat='stiuk',h=.14,w=.14,z=None,p=None):
 def pierscien(S,P,z,m='stiuk',r=.035): S.rura(m,[(x,y,z) for x,y in P]+[(P[0][0],P[0][1],z)],r,6,False)
 def czterolisc(cx,cy,a,b,n=64,k=.22,plat=4): return [(cx+a*(1+k*abs(math.cos(plat*t/2))-k)*math.cos(t),cy+b*(1+k*abs(math.cos(plat*t/2))-k)*math.sin(t)) for t in np.arange(n)*2*PI/n]
 def sztukateria(S,k,cx,cy,a,b,styl=0):
-    z=SALE[k]['z1']; pierscien(S,czterolisc(cx,cy,a,b),z); pierscien(S,czterolisc(cx,cy,a*.9,b*.9),z,r=.02)
+    cx,cy=mp(cx,cy,k); z=SALE[k]['z1']; pierscien(S,czterolisc(cx,cy,a,b),z); pierscien(S,czterolisc(cx,cy,a*.9,b*.9),z,r=.02)
     if styl:
         rg=np.random.default_rng(3); 
         for i in range(8): 
@@ -148,21 +158,25 @@ def na_parapecie(S,id_,typy=('trawa','bluszcz','sansew'),sd=0,m='biale_tw'):
     o=next(q for q in OTW if q['id']==id_); s=1 if czy_zewn(o['str'][0][1]) else 0; d=(o['str'][s][0]*.65+rama_glab(o)*.35)
     for i,t in enumerate(typy): x=o['a']+(i-(len(typy)-1)/2)*.36; p=pt(o,x,d,o['z'][0]+.005); kwiat(S,*p,t,.26,m,.065,.11,sd+i)
 def swietlowka(S,k,x,y,a=0,L=1.25,moc=26):
-    with naw(S,x,y,SALE[k]['z1'],a):
+    with naw(S,x,y,SALE[k]['z1'],a,k):
         S.box('biale_tw',(-L/2,-.15,-.075),(L/2,.15,-.001),pomin='gd'); S.box('chrom',(-L/2+.02,-.13,-.02),(L/2-.02,.13,-.015),pomin='gsnwe'); S.poly('lampa',[(-L/2+.04,.09,-.05),(L/2-.04,.09,-.05),(L/2-.04,.05,-.05),(-L/2+.04,.05,-.05)]); S.poly('lampa',[(-L/2+.04,-.05,-.05),(L/2-.04,-.05,-.05),(L/2-.04,-.09,-.05),(-L/2+.04,-.09,-.05)])
         for i in range(13): xx=-L/2+.04+i*(L-.08)/12; S.box('chrom',(xx-.004,-.13,-.074),(xx+.004,.13,-.045))
         for yy in(-.13,0,.13): S.box('chrom',(-L/2+.02,yy-.004,-.074),(L/2-.02,yy+.004,-.045))
         swiatlo(S,0,0,-.16,moc,(1,.95,.88),.25)
 def zyrandol(S,k,x,y,n=6,r=.33,z=.75,m='mosiadz',moc=22):
-    with naw(S,x,y,SALE[k]['z1'],0):
+    with naw(S,x,y,SALE[k]['z1'],0,k):
         S.tocz(m,[(0,-.06),(.06,-.04),(.07,0)],(0,0,0),12); S.rura(m,[(0,0,-.02),(0,0,-z+.35)],.007,5); S.tocz(m,[(0,-z-.05),(.03,-z-.02),(.075,-z+.05),(.03,-z+.12),(.02,-z+.2),(.045,-z+.26),(.015,-z+.32),(0,-z+.36)],(0,0,0),12)
         for i in range(n):
             t=2*PI*i/n; c,q=math.cos(t),math.sin(t); S.rura(m,[(.04*c,.04*q,-z+.1),(r*.4*c,r*.4*q,-z-.03),(r*.8*c,r*.8*q,-z-.01),(r*c,r*q,-z+.09)],.009,5); S.tocz(m,[(.012,-z+.08),(.045,-z+.1),(.045,-z+.105),(.013,-z+.11)],(r*c,r*q,0),8); S.tocz('biale_tw',[(.012,-z+.11),(.012,-z+.19)],(r*c,r*q,0),6); S.elips('lampa',(r*c,r*q,-z+.225),(.017,.017,.038),6,5)
         swiatlo(S,0,0,-z+.32,moc,(1,.85,.62),.16)
 def kula(S,k,x,y,z=0,moc=18,r=.15,m='biale_tw'):
-    with naw(S,x,y,SALE[k]['z1'],0):
+    with naw(S,x,y,SALE[k]['z1'],0,k): kula_g(S,z,moc,r,m)
+def kula_g(S,z=0,moc=18,r=.15,m='biale_tw'):
+    if 1:
         if z>.1: S.rura('mosiadz',[(0,0,0),(0,0,-z)],.008,5)
         S.tocz(m,[(r*.7,-z-.03),(r*.75,-z)],(0,0,0),12); S.elips('lampa',(0,0,-z-.03-r*.45),(r,r,r*.6),14,7); swiatlo(S,0,0,-z-r*1.2-.06,moc,(1,.92,.8),.12)
+def kula_(S,k,x,y,z1,z,moc,r):
+    with naw_(S,x,y,z1,0): kula_g(S,z,moc,r)
 def grzejnik(S,w=1.0,h=.6,z=.12):
     m='biale_tw'; S.box(m,(-w/2,-.11,z),(w/2,-.05,z+h)); n=int(w/.05)
     for i in range(n): x=-w/2+(i+.5)*w/n; S.box(m,(x-.012,-.118,z+.03),(x+.012,-.11,z+h-.03),pomin='ndg')
@@ -174,7 +188,7 @@ def grzejniki(S,ks):
         s=1 if czy_zewn(o['str'][0][1]) else 0; k=o['str'][s][1]
         if k not in ks: continue
         S.kaw=KAW[k]; d=o['str'][s][0]; x,y=(o['a'],d) if o['ax']==0 else (d,o['a']); kk=('N' if s==1 else 'S') if o['ax']==0 else ('E' if s==1 else 'W')
-        with naw(S,x,y,ZP[o['f']],kk): grzejnik(S,min(1.2,max(.6,o['w'])),.45,.1)
+        with naw_(S,x,y,ZP[o['f']],kk): grzejnik(S,min(1.2,max(.6,o['w'])),.45,.1)
 def obraz(S,w,h,z,tex='papier',ram='drewno_ciemne',r=.03): S.box(ram,(-w/2-r,-.025,z-r),(w/2+r,0,z+h+r),pomin='n'); S.arkusz(tex,sbox(-w/2,z,w/2,z+h),(0,-.027,0),FX,FZ,detal=True)
 def plakat(S,w,h,z,sd=1):
     """tablica ze zdjęciami (treść nieodtworzona)"""
@@ -229,7 +243,7 @@ def fliz_pas(S,x,z0,z1,w=.27): h=z1-z0; S.poly('flizy_pas',[(x-w/2,-.006,z0),(x+
 def fliz_poz(S,x0,x1,z,h=.135): L=x1-x0; S.poly('flizy_pas',[(x0,-.006,z),(x1,-.006,z),(x1,-.006,z+h),(x0,-.006,z+h)],uv=[(0,0),(0,L/(h*8)),(.5,L/(h*8)),(.5,0)])
 # ================= pomieszczenia
 def wnetrza(S):
-    def K(k): S.kaw=KAW[k]; return SALE[k]['z0']
+    def K(k): S.kaw=KAW[k]; AKT[0]=k; return SALE[k]['z0']
     # --- listwy i gzymsy ogólne
     for k,s in SALE.items():
         if k in('PORTAL','SCHODY-G','WC-0A','WC-0B','HALL-0','OGROD-0','GAB-DYR','GAB-W0','SCHODY-E','SCHODY-W','PODD-14','PODD-18'): 
@@ -238,8 +252,8 @@ def wnetrza(S):
         if s['f']==1 and k in('HALL-1','18','15','17','16','24','22','21','22a','PN','INF','23','25','20','SCHODY-W1','SCHODY-E1','HIST'): gzyms(S,k,'stiuk',.1,.09)
     # --- hol główny
     k='HALL-0'; z=K(k); boazeria(S,k,[(.12,.95),(1.0,2.35),(2.42,2.95)],'boazeria_hol',.78); bordiura(S,k)
-    for u in np.linspace(21.75,26.65,5): S.box('boazeria_hol',(u-.09,6.13,3.39-.2),(u+.09,11.07,3.40),pomin='g')
-    for v in(6.2,11.0): S.box('boazeria_hol',(20.95,v-.08,3.17),(27.45,v+.08,3.4),pomin='g')
+    for u in np.linspace(21.75,26.65,5): SB(S,'boazeria_hol',(u-.09,6.13,3.39-.2),(u+.09,11.07,3.40),pomin='g')
+    for v in(6.2,11.0): SB(S,'boazeria_hol',(20.95,v-.08,3.17),(27.45,v+.08,3.4),pomin='g')
     for u in(22.95,25.4):
         for v in(7.6,9.7): swietlowka(S,k,u,v,PI/2,1.2,30)
     with nas(S,k,'S',26.6): automat(S)
@@ -265,8 +279,8 @@ def wnetrza(S):
             for i in range(n): x0,x1=a+i*g+.34,a+(i+1)*g-.34; (rama_dekor(S,x0,z+1.0,x1,z+2.5) if x1-x0>.3 else None); (rama_dekor(S,x0,z+.35,x1,z+.85,sc=.05) if x1-x0>.3 else None)
         S.M=o
     c=b
-    with naw(S,c[0]+.55,c[1]+.55,z,PI*.75): # kominek narożny z lustrem (il. 56-57)
-        S.box('biale_tw',(-.75,-.0,0),(.75,.5,3.02),pomin='d'); S.box('biale_tw',(-.62,-.24,0),(-.4,0,1.0)); S.box('biale_tw',(.4,-.24,0),(.62,0,1.0)); S.box('biale_tw',(-.62,-.24,.8),(.62,0,1.0)); S.box('biale_tw',(-.72,-.32,1.0),(.72,0,1.07)); S.box('czarne_tw',(-.4,-.02,0),(.4,0,.8)); S.box('biale_tw',(-.42,-.06,1.25),(.42,0,2.35)); S.arkusz('lustro',sbox(-.34,1.33,.34,2.27),(0,-.062,0),FX,FZ,detal=True); fliz_poz(S,-.7,.7,2.5); S.kolbox((-.75,-.3,0),(.75,.4,2.5))
+    with naw_(S,c[0]+.55,c[1]+.55,z,PI*.75): # kominek narożny z lustrem (il. 56-57)
+        S.box('biale_tw',(-.75,-.0,0),(.75,.5,3.02),pomin='d'); S.box('biale_tw',(-.62,-.24,0),(-.4,0,1.0)); S.box('biale_tw',(.4,-.24,0),(.62,0,1.0)); S.box('biale_tw',(-.62,-.24,.8),(.62,0,1.0)); S.box('biale_tw',(-.72,-.32,1.0),(.72,0,1.07)); S.box('czarne_tw',(-.4,-.02,0),(.4,0,.8)); S.box('biale_tw',(-.42,-.06,1.25),(.42,0,2.35)); S.arkusz('lustro',sbox(-.34,1.33,.34,2.27),(0,-.062,0),FX,FZ,detal=True); fliz_poz(S,-.7,.7,2.5); S.kolbox((-.62,-.24,0),(.62,.15,2.5))
     for u,v in((29.3,7.6),(31.5,7.6),(29.3,9.6),(31.5,9.6)): sztukateria(S,k,u,v,.72,.6); zyrandol(S,k,u,v,6,.3,.72,'mosiadz_st',17)
     for u,v,a in((29.4,9.75,0),(31.5,9.75,0),(31.5,7.5,0),(29.9,7.75,0)):
         with stoi(S,k,u,v,a):
@@ -284,8 +298,8 @@ def wnetrza(S):
     with nas(S,k,'N',21.9): regal(S,1.2,2.1,.35,'drewno_dab',6)
     # --- gabinet dyrektora
     k='GAB-W0'; z=K(k); boazeria(S,k,[(.12,.75),(.8,2.33)],'boazeria_hol',.62)
-    for u in np.linspace(11.1,15.9,7): S.box('biale_tw',(u-.07,1.2,3.25),(u+.07,5.85,3.4),pomin='g')
-    for v in(1.27,5.78): S.box('biale_tw',(10.4,v-.07,3.22),(16.55,v+.07,3.4),pomin='g')
+    for u in np.linspace(11.1,15.9,7): SB(S,'biale_tw',(u-.07,1.2,3.25),(u+.07,5.85,3.4),pomin='g')
+    for v in(1.27,5.78): SB(S,'biale_tw',(10.4,v-.07,3.22),(16.55,v+.07,3.4),pomin='g')
     for u in(12.2,14.8): zyrandol(S,k,u,3.5,5,.24,.62,'mosiadz',24)
     with stoi(S,k,12.4,4.85): sofa(S)
     with stoi(S,k,12.4,3.8): stolik(S)
@@ -300,29 +314,29 @@ def wnetrza(S):
             if i<2: S.box('biale_tw',(b[0],y+.93,z+.12),(b[0]+1.35,y+.96,z+2.05)); S.kolbox((b[0],y+.92,z),(b[0]+1.35,y+.97,z+2))
             else: continue
             S.box('biale_tw',(b[0]+1.33,y+.65,z+.12),(b[0]+1.36,y+.95,z+2.05))
-            with naw(S,b[0],y+.45,z,'E'): S.tocz('ceramika',[(.1,0),(.11,.2),(.17,.36),(.19,.4),(.15,.41),(.1,.3),(0,.25)],(0,-.42,0),14); S.box('ceramika',(-.18,-.17,.4),(.18,0,.78)); S.kolbox((-.2,-.62,0),(.2,0,.7))
-        with nas(S,k,'E',b[1]+1.2):
+            with naw_(S,b[0],y+.45,z,'E'): S.tocz('ceramika',[(.1,0),(.11,.2),(.17,.36),(.19,.4),(.15,.41),(.1,.3),(0,.25)],(0,-.42,0),14); S.box('ceramika',(-.18,-.17,.4),(.18,0,.78)); S.kolbox((-.2,-.62,0),(.2,0,.7))
+        with naw_(S,b[2],b[1]+1.2,z,'W'):
             for x in(-.4,.4): S.box('ceramika',(x-.24,-.42,.78),(x+.24,0,.86)); S.tocz('ceramika',[(.0,.787),(.17,.862)],(x,-.22,0),14); S.rura('chrom',[(x,-.05,.86),(x,-.05,1.0),(x,-.17,1.0),(x,-.17,.96)],.012,6); S.arkusz('lustro',sbox(x-.25,1.2,x+.25,1.9),(0,-.012,0),FX,FZ,detal=True)
             S.kolbox((-.65,-.42,0),(.65,0,.86))
-        kula(S,k,(b[0]+b[2])/2,(b[1]+b[3])/2,0,20)
+        q=REF[k]; kula(S,k,(q[0]+q[2])/2,(q[1]+q[3])/2,0,20)
     # --- główna klatka: tynk marmurowy, fryz i turkusowe sklepienie (il. 73-76)
     k='SCHODY-G'; z=K(k); S.kaw='p1M1'; cx,cy,r=AP; n=20; P=[(cx+(r-.02)*math.cos(t),cy+(r-.02)*math.sin(t)) for t in np.linspace(0,PI,n+1)]
-    G=[[(cx+(x-cx)*c,12.12+(y-12.12)*c if 0 else cy+(y-cy)*c,6.42+.52*math.sin(q)) for x,y in P] for q,c in((0,1),(.4,.93),(.9,.75),(1.57,.42))]; S.siec('turkus',G,odwr=True); S.siec('turkus',[[(cx+(x-cx)*.42,cy+(y-cy)*.42,6.94) for x,y in P],[(cx+(x-cx)*.42,12.1,6.94) for x,y in P]],odwr=False)
-    for sg in(-1,1): S.siec('turkus',[[(cx+sg*(r-.02)*c,12.1,6.42+.52*math.sin(q)),(cx+sg*(r-.02)*c,cy,6.42+.52*math.sin(q))] for q,c in((0,1),(.4,.93),(.9,.75),(1.57,.42))],odwr=sg>0)
-    for c,h,m,rr in((.985,6.42,'zlote',.035),(.45,6.93,'zlote',.03),(.37,6.93,'zlote',.02)): S.rura(m,[(cx+(r-.02)*c,12.12,h)]+[(cx+(x-cx)*c,cy+(y-cy)*c,h) for x,y in P]+[(cx-(r-.02)*c,12.12,h)],rr,6)
+    G=[[(cx+(x-cx)*c,cy+(y-cy)*c,6.42+.52*math.sin(q)) for x,y in P] for q,c in((0,1),(.4,.93),(.9,.75),(1.57,.42))]; S.siec('turkus',G,odwr=True); S.siec('turkus',[[(cx+(x-cx)*.42,cy+(y-cy)*.42,6.94) for x,y in P],[(cx+(x-cx)*.42,12.05,6.94) for x,y in P]],odwr=False)
+    for sg in(-1,1): S.siec('turkus',[[(cx+sg*(r-.02)*c,12.05,6.42+.52*math.sin(q)),(cx+sg*(r-.02)*c,cy,6.42+.52*math.sin(q))] for q,c in((0,1),(.4,.93),(.9,.75),(1.57,.42))],odwr=sg>0)
+    for c,h,m,rr in((.985,6.42,'zlote',.035),(.45,6.93,'zlote',.03),(.37,6.93,'zlote',.02)): S.rura(m,[(cx+(r-.02)*c,12.07,h)]+[(cx+(x-cx)*c,cy+(y-cy)*c,h) for x,y in P]+[(cx-(r-.02)*c,12.07,h)],rr,6)
     for i in range(1,10): t=i*PI/10; S.rura('turkus_j',[(cx+(r-.05)*c*math.cos(t),cy+(r-.05)*c*math.sin(t),6.41+.52*math.sin(q)) for q,c in((0,1),(.4,.93),(.9,.75),(1.5,.47))],.025,5)
     S.kaw='p0M1'; na_=next(o for o in OTW if o['id']=='F1-045')
-    for x,t,h in((-.6,'sansew',.5),(0,'bluszcz',.2),(.6,'sansew',.65)): kwiat(S,20.65+x,15.2,2.76,t,h,'biale_tw' if x<.5 else 'ceramika_br',.09,.14,int(x*10)+9)
-    with naw(S,18.66,12.5,5.4,'E'): S.rura('zelazo',[(0,0,.2),(0,-.1,.25),(0,-.12,.1)],.012,5); S.elips('lampa',(0,-.12,.02),(.05,.05,.09),8,6); swiatlo(S,0,-.25,0,9,(1,.85,.62),.06)
-    with naw(S,22.54,12.5,2.4,'W'): S.rura('zelazo',[(0,0,.2),(0,-.1,.25),(0,-.12,.1)],.012,5); S.elips('lampa',(0,-.12,.02),(.05,.05,.09),8,6); swiatlo(S,0,-.25,0,6,(1,.85,.62),.06)
+    for x,t,h in((-.6,'sansew',.5),(0,'bluszcz',.2),(.6,'sansew',.65)): kwiat(S,cx+x,15.1,na_['z'][0]+.01,t,h,'biale_tw' if x<.5 else 'ceramika_br',.09,.14,int(x*10)+9)
+    with naw_(S,cx-r+.01,12.5,5.9,'E'): S.rura('zelazo',[(0,0,.2),(0,-.1,.25),(0,-.12,.1)],.012,5); S.elips('lampa',(0,-.12,.02),(.05,.05,.09),8,6); swiatlo(S,0,-.25,0,9,(1,.85,.62),.06)
+    with naw_(S,cx+r-.01,12.5,2.4,'W'): S.rura('zelazo',[(0,0,.2),(0,-.1,.25),(0,-.12,.1)],.012,5); S.elips('lampa',(0,-.12,.02),(.05,.05,.09),8,6); swiatlo(S,0,-.25,0,6,(1,.85,.62),.06)
     # witrażowe obrzeże okna klatki
-    o=na_; g=rama_glab(o)-.075
+    o=na_; g=rama_glab(o)-.155
     for c in(-.62,0,.62):
         for zz,h in((2.8,.86),(3.7,.86),(4.62,.5),(5.2,.62)):
             w=.24; m='witraz' if zz<5 else 'turkus_w'
-            for a,b_ in(((-w,0),(-w+.045,h)),((w-.045,0),(w,h))): S.box(m,(20.65+c+a[0],g,zz+a[1]),(20.65+c+b_[0],g+.012,zz+b_[1]))
+            for a,b_ in(((-w,0),(-w+.045,h)),((w-.045,0),(w,h))): S.box(m,(o['a']+c+a[0],g,zz+a[1]),(o['a']+c+b_[0],g+.012,zz+b_[1]))
     # --- sala ze sztandarem
-    k='SAL-E0'; z=K(k); b=rm(k); bordiura(S,k); gzyms(S,k,'stiuk',.16,.16); sztukateria(S,k,36.9,9.0,1.7,1.1); S.box('stiuk',(33.4,7.0,3.17),(40.55,7.3,3.4),pomin='g'); 
+    k='SAL-E0'; z=K(k); b=rm(k); bordiura(S,k); gzyms(S,k,'stiuk',.16,.16); sztukateria(S,k,36.9,9.0,1.7,1.1); SB(S,'stiuk',(33.4,7.0,3.17),(40.55,7.3,3.4),pomin='g'); 
     for u,v in((35.2,9.0),(38.7,9.0),(37,6.1)): kula(S,k,u,v,.0,30)
     with nas(S,k,'S',36.4):
         S.box('czerwony_br',(-.95,-.06,.85),(.95,0,2.6)); S.box('czerwony_br',(-1.02,-.12,2.55),(1.02,0,2.68)); S.box('czerwony_br',(-1.0,-.12,.8),(1.0,0,.9)); S.arkusz('sztandar_g',sbox(-.58,1.15,.58,2.32),(0,-.066,0),FX,FZ,detal=True,uv=lambda q:np.stack([(q[:,0]+.58)/1.16,(q[:,1]-1.15)/1.17],1)); S.rura('mosiadz',[(-.7,-.08,2.36),(.72,-.08,2.36)],.014,6)
@@ -338,8 +352,8 @@ def wnetrza(S):
     # --- biblioteka
     k='BIBL'; z=K(k); b=rm(k); gzyms(S,k,'stiuk',.13,.13); 
     for u in(43.6,46.0,48.5): sztukateria(S,k,u,2.95,.85,.7) if u==46.0 else zyrandol(S,k,u,2.95,5,.17,.42,'mosiadz',26)
-    for u in np.arange(42.2,46.6,1.05):
-        with nas(S,k,'N',u+.2): regal(S,1.0,2.05)
+    for u in(42.1,43.12,45.45,46.5):   # między nimi drzwi do sali kominkowej (F0-018)
+        with nas(S,k,'N',u): regal(S,1.0,2.05)
     for v in(1.7,2.75): 
         with naw(S,45.0,v,z,'W'): regal(S,1.0,2.0,.3)
         with naw(S,45.02,v,z,'E'): regal(S,1.0,2.0,.3)
@@ -349,10 +363,10 @@ def wnetrza(S):
     with stoi(S,k,43.2,2.2):
         stol(S,1.1,.8,.74,'zoltobrazowe','chrom')
         for x,y,a in((0,.6,0),(0,-.6,PI),(.8,0,-PI/2)): o=S.push(Tr(x,y)@Rz(a)); krzeslo(S,'zielone_tw','chrom'); S.M=o
-    for i,u in enumerate((42.5,43.6,44.7)): kwiat(S,u,4.75,z+2.06,'bluszcz',.7,'ceramika_br',.09,.14,i)
+    for i,u in enumerate((42.5,43.6,44.7)): kwiat(S,*mp(u,4.75),z+2.06,'bluszcz',.7,'ceramika_br',.09,.14,i)
     with nas(S,k,'W',2.0): obraz(S,.4,.3,1.6); obraz(S,.35,.45,1.05)
     # --- sala z kominkiem (il. 88-90)
-    k='KOMINK'; z=K(k); gzyms(S,k,'stiuk',.14,.14); S.box('biel',(46.2,5.65,3.12),(46.5,16.1,3.4),pomin='gsn'); S.box('czerwony_br',(46.19,5.65,3.12),(46.2,16.1,3.35),pomin='e'); S.box('tynk_kolumna',(46.1,10.7,z),(46.6,11.2,3.4),pomin='dg'); S.box('marmur_szary',(46.04,10.64,z),(46.66,11.26,z+.55)); S.box('czerwony_br',(46.07,10.67,z+.55),(46.63,11.23,z+.62)); S.kolbox((46.1,10.7,z),(46.6,11.2,3.4))
+    k='KOMINK'; z=K(k); gzyms(S,k,'stiuk',.14,.14); SB(S,'biel',(46.2,5.65,3.12),(46.5,16.1,3.4),pomin='gsn'); SB(S,'czerwony_br',(46.19,5.65,3.12),(46.2,16.1,3.35),pomin='e'); SB(S,'tynk_kolumna',(46.1,10.7,z),(46.6,11.2,3.4),pomin='dg'); SB(S,'marmur_szary',(46.04,10.64,z),(46.66,11.26,z+.55)); SB(S,'czerwony_br',(46.07,10.67,z+.55),(46.63,11.23,z+.62)); S.kolbox((*mp(46.1,10.7),z),(*mp(46.6,11.2),3.4))
     with nas(S,k,'S',46.35): kominek(S,'marmur_szary',1.7,1.3)
     with nas(S,k,'S',46.35):
         for x in(-1.02,-.62,.42,.82): S.box('czerwony_br',(x,-.02,(0 if abs(x)>.9 or x>.8 else 1.32)),(x+.2,0,2.55),pomin='n')
@@ -364,10 +378,10 @@ def wnetrza(S):
     k='WIEZA-0'; K(k); b=rm(k); sklepienie(S,k,*b); kula(S,k,6.9,2.85,.05,16,.1)
     k='PORTAL'; K(k); kula(S,k,24.7,12.3,.0,6,.1); 
     # --- przyziemie prawego skrzydła
-    for k,B in(('7',[(4.85,8.55,9.75,13.1)]),('SKLEP-W',[(.75,8.55,5.0,12.65),(.75,12.65,5.0,16.75)]),('SKLEP-W2',[rm('SKLEP-W2')])):
+    for k,B in(('7',[rm('7')]),('SKLEP-W',[(.69,8.49,5.12,12.7),(.69,12.7,5.12,16.81)]),('SKLEP-W2',[rm('SKLEP-W2')])):
         K(k)
-        for b in B: sklepienie(S,k,*b); kula(S,k,(b[0]+b[2])/2,(b[1]+b[3])/2,.02,26,.13)
-    k='SKLEP-W'; K(k); S.wyciag('biel',Polygon([(4.3,8.55),(5.0,8.55),(5.0,13.2),(4.3,12.1)]).buffer(.02),(0,0,3.42),(1,0,0),(0,1,0),.02)
+        for b in B: sklepienie(S,k,*b); AKT[0]=None; q=((b[0]+b[2])/2,(b[1]+b[3])/2,SALE[k]['z1']); kula_(S,k,*q,.02,26,.13)
+    k='SKLEP-W'; K(k); S.wyciag('biel',Polygon([(4.46,8.49),(5.12,8.49),(5.12,13.22),(4.46,12.18)]).buffer(.02),(0,0,3.42),(1,0,0),(0,1,0),.02)
     for k,L in(('KOR-W0',[(7.8,14.5)]),('MAG-W0',[(8.1,16.25)]),('P-W1',[(7.2,19),(7.2,21)]),('P-W2',[(2.6,24.3)]),('P-W3',[(2.6,26.9)]),('8',[(3.3,31.5),(6.8,31.5)]),('WIATR-W',[(10.4,25.7)]),('13',[(48.4,18.2)]),('13A',[(48.4,20.6)]),('12',[(43.4,19.4)]),('P-E1',[(48.8,23.8)]),('P-E2',[(48.6,26.2)]),('14',[(43,30),(43,32.4)]),('SEKR',[(37,2.8),(39.2,2.8)]),('5',[(28.5,3.3),(31.2,3.3)]),
               ('LACZ-1A',[(8.45,5.85)]),('LACZ-1B',[(8.5,6.9)]),('KOR-1A',[(11.4,7.1)]),('KOR-1B',[(11.4,8.9)]),('KOR-1C',[(11.5,10.75)]),('KOMIN-1',[(41.6,8.5)]),('INF-Z',[(41.8,14.2)]),('PN-Z',[(43,33.2)]),('P-E4',[(48.8,24.8)]),('WIEZA-1',[(7.0,2.6)])):
         K(k)
@@ -375,14 +389,15 @@ def wnetrza(S):
     k='14'; K(k); sklepienie(S,k,*rm(k),zebra=True); k='5'; K(k); gzyms(S,k); sztukateria(S,k,29.9,3.3,1.6,1.1); k='SEKR'; K(k); gzyms(S,k); sztukateria(S,k,38,2.8,1.4,1.0)
     # --- klatka prawego skrzydła
     k='SCHODY-W'; z=K(k); swietlowka(S,k,7.9,25.3,PI/2,1.2,30); 
-    with naw(S,6.28,26.3,z,'E'): lawa(S,1.3)
+    with naw_(S,6.13,26.4,z,'E'): lawa(S,1.3)
     with nas(S,k,'S',6.9): S.box('chrom',(-.45,-.32,0),(.45,0,.75)); S.kolbox((-.45,-.32,0),(.45,0,.75)); znak(S,.2,2.2); S.box('biale_tw',(.6,-.06,1.35),(.85,0,1.5))
     k='WIATR-W'; K(k)
     k='SCHODY-W1'; z=K(k); swietlowka(S,k,8.3,25.0,PI/2,1.2,30); swietlowka(S,k,6.6,24.2,0,1.2,22)
     with nas(S,k,'S',7.2): lawa(S,1.3,'drewno_jasne','niebieskie_tw'); znak(S,-.7,2.1)
     with nas(S,k,'S',9.4): kosze(S)
     with stoi(S,k,9.6,27.7): S.tocz('blacha',[(.17,0),(.24,.62),(.25,.62),(.2,.58),(0,.56)],(0,0,0),20); roslina(S,'fikus',1.0,.5,8); S.kolbox((-.2,-.2,0),(.2,.2,.7))
-    k='ZAP-W1'; K(k); swietlowka(S,k,3.2,26.8,0,1.2,26); k='22-P'; K(k); swietlowka(S,k,8.8,19.0,PI/2,1.2,22); swietlowka(S,k,8.8,21.6,PI/2,1.2,22); k='21-P'; K(k); kula(S,k,9.0,14.4,0,22)
+    k='ZAP-W1'; K(k); swietlowka(S,k,3.2,26.8,0,1.2,26); k='22-P'; K(k); swietlowka(S,k,8.8,19.0,PI/2,1.2,22); swietlowka(S,k,8.8,21.6,PI/2,1.2,22); k='21-P'; K(k); AKT[0]=None
+    for v in(10.0,13.2,16.0): kula_(S,k,9.02,v,SALE[k]['z1'],0,22,.15)
     # --- lewe skrzydło
     k='SCHODY-E'; z=K(k); kula(S,k,43.2,25.6,0,34)
     with nas(S,k,'N',43.2): lawa(S,1.4); znak(S,0,2.3)
@@ -400,8 +415,8 @@ def wnetrza(S):
     k='HALL-1'; z=K(k)
     for u in(15.4,18.8):
         for v in(7.8,9.8): swietlowka(S,k,u,v,0,1.2,24)
-    S.box('biel',(16.95,6.2,6.35),(17.25,11.4,6.58),pomin='gsn')
-    for u in(14.6,16.4): 
+    SB(S,'biel',(16.95,6.2,6.35),(17.25,11.4,6.58),pomin='gsn')
+    for u in(16.65,19.4): 
         with nas(S,k,'S',u): lawa(S,1.5)
     with nas(S,k,'W',10.6): plakat(S,1.0,.8,1.35,3)
     with nas(S,k,'N',17.1): plakat(S,1.4,.9,1.35,4); lawa(S,1.5)
@@ -409,19 +424,19 @@ def wnetrza(S):
     k='18'; z=K(k)
     for u in(22.6,25.4,28.2,31.0):
         for v in(7.8,9.8): swietlowka(S,k,u,v,0,1.2,22)
-    S.box('biel',(26.6,6.15,6.35),(26.9,11.4,6.58),pomin='gsn')
+    SB(S,'biel',(26.6,6.15,6.35),(26.9,11.4,6.58),pomin='gsn')
     for u in(27.4,): 
         with nas(S,k,'N',u): plakat(S,1.5,.9,1.35,6); lawa(S,1.5)
     na_parapecie(S,'F1-041',('trawa','sansew','trawa'),8)
     # --- dawny salon: belki, portrety, pseudokominek (il. 80-81, zdjęcia sali historycznej)
     k='HIST'; z=K(k); b=rm(k); 
-    for v in(2.6,4.2): S.box('drewno_ciemne',(13.4,v-.09,6.38),(26.05,v+.09,6.58),pomin='gwe')
-    for u in(16.4,19.8,23.2): S.box('drewno_ciemne',(u-.1,1.15,6.36),(u+.1,5.65,6.58),pomin='gsn')
+    for v in(2.6,4.2): SB(S,'drewno_ciemne',(13.4,v-.09,6.38),(26.05,v+.09,6.58),pomin='gwe')
+    for u in(16.4,19.8,23.2): SB(S,'drewno_ciemne',(u-.1,1.15,6.36),(u+.1,5.65,6.58),pomin='gsn')
     for u,v in((14.9,3.4),(18.1,3.4),(21.5,3.4),(24.6,3.4)): sztukateria(S,k,u,v,1.2,.55); zyrandol(S,k,u,v,5,.24,.42,'mosiadz',30)
     for i,u in enumerate((14.4,15.6,18.4,19.4,21.7,22.8)): 
         with nas(S,k,'N',u): obraz(S,.5,.7,1.45,'papier','czarne_tw',.02)
     with nas(S,k,'E',4.2): tablica(S,1.7,1.1,1.0,'tablica')
-    with nas(S,k,'W',3.4):
+    with nas(S,k,'W',4.25):
         G=[[(x*w,-.38*math.cos(x*PI/2*.98)*q,zz) for x in np.linspace(-1,1,13)] for zz,w,q in((0,.6,.75),(.12,.62,.8),(.18,.5,.65),(.55,.62,.95),(.85,.75,1.1),(.9,.82,1.2),(.98,.82,1.2))]; S.siec('marmur_br',G); S.siec('marmur_br',[[(x*.82,-.456*math.cos(x*PI/2*.98),.98) for x in np.linspace(-1,1,13)],[(x*.82,0,.98) for x in np.linspace(-1,1,13)]]); S.kolbox((-.7,-.4,0),(.7,0,.95)); [kwiat(S,x,-.18,.98,'trawa',.4,'ceramika_br',.08,.13,i) for i,x in enumerate((-.4,0,.4))]
     klasa(S,k,16.5,2.2,23.0,4.3,4,2,PI/2+PI); 
     with stoi(S,k,24.7,2.6,-PI/2+PI): stol(S,1.3,.65); 
@@ -429,27 +444,27 @@ def wnetrza(S):
     for k,L in(('15',[(28,3.3),(31.1,3.3)]),('17',[(36.9,2.9),(39.2,2.9)]),('16',[(11.5,3.5)]),('24',[(35,7),(35,9.8),(38.8,7),(38.8,9.8)]),('20',[(2.8,10.3),(6.8,10.3)]),('21',[(2.3,14.8),(5,14.8)]),('22',[(2.5,18.6),(5.8,18.6),(2.5,21.4),(5.8,21.4)]),('22a',[(3,30),(7.4,30),(3,32.8),(7.4,32.8)]),('INF',[(44.6,8),(48.6,8),(44.6,11),(48.6,11),(44.6,14),(48.6,14)]),('23',[(43.6,2.9),(48.3,2.9)]),('25',[(48.8,18),(48.8,20.4)]),('PN',[(43.5,30),(48,30),(48,32.6)])):
         K(k)
         for u,v in L: swietlowka(S,k,u,v,0 if k not in('25',) else PI/2,1.25,26)
-    k='15'; K(k); gzyms(S,k); klasa(S,k,28.6,2.0,31.8,4.4,3,2,-PI/2); 
+    k='15'; K(k); gzyms(S,k); klasa(S,k,28.6,2.0,31.8,4.0,3,2,-PI/2); 
     with nas(S,k,'W',4.2): tablica(S,1.9)
     with stoi(S,k,27.4,3.3,PI/2): stol(S,1.3,.65)
     with nas(S,k,'N',31.9): szafa(S,.9)
     k='17'; K(k); klasa(S,k,37.3,1.9,39.6,3.8,2,2,-PI/2)
     with nas(S,k,'W',3.7): tablica(S,1.6)
-    with stoi(S,k,36.2,2.9,PI/2): stol(S,1.5,.7,.85,'biale_tw','szare_tw')
+    with stoi(S,k,36.3,2.9,PI/2): stol(S,1.5,.7,.85,'biale_tw','szare_tw')
     k='21'; K(k); klasa(S,k,2.6,13.7,5.6,15.8,3,2,-PI/2); 
     with nas(S,k,'W',13.6): tablica(S,1.1)
     k='22'; K(k); klasa(S,k,2.2,18.4,5.6,21.6,3,3,-PI/2) 
     with nas(S,k,'W',18.9): tablica(S,1.9)
     k='22a'; K(k); 
-    for i in range(4):
-        with naw(S,2.0+i*2.05,28.95,ZP[1],'N'): stan_komp(S,'ob')
+    for u in(1.4,2.75,6.0,7.2):   # między ścianą, trzonem kominowym i drzwiami
+        with naw_(S,u,29.05,ZP[1],'N'): stan_komp(S,'ob')
     for i in range(4):
         with naw(S,1.7+i*2.2,31.6,ZP[1],0): stan_komp(S,'ob')
     with nas(S,k,'E',32.9): tablica(S,1.6,1.1,.95,'biale_tw')
     k='24'; K(k); gzyms(S,k); sztukateria(S,k,37,8.4,1.6,1.1); klasa(S,k,35.6,6.6,38.9,10.2,3,3,-PI/2)
     with nas(S,k,'W',9.6): tablica(S,2.2)
     with nas(S,k,'S',38.6): szafa(S); 
-    k='25'; K(k); klasa(S,k,48.0,18.2,49.7,20.6,2,2,0)
+    k='25'; K(k); klasa(S,k,48.2,18.2,49.75,20.6,2,2,0)
     k='PN'; K(k)
     with stoi(S,k,44.4,29.0): piec(S,True)
     with stoi(S,k,46.1,28.75): piec(S,False)

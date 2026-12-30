@@ -4,7 +4,7 @@ G=np.load(ROOT+'/model/build/geo.npz'); T=np.concatenate([G[n][G[n[:-1]+'I'].res
 N=np.cross(T[:,1]-T[:,0],T[:,2]-T[:,0]); T=T[N[:,2]>1e-7]; a,b=T.min(1),T.max(1); zle=[]
 for o in OTW:
     if o['kind']=='window': continue
-    d0,d1=o['str'][0][0],o['str'][1][0]; z=ZP[o['f']]
+    d0,d1=o['str'][0][0],o['str'][1][0]; z=ZP[o['f']]+DZ
     for t in np.linspace(-.12,1.12,14):
         for w in(-.38,0,.37):
             d=d0+(d1-d0)*t; q=(o['a']+w*o['w'],d) if o['ax']==0 else (d,o['a']+w*o['w']); m=np.nonzero((a[:,0]<=q[0])&(b[:,0]>=q[0])&(a[:,1]<=q[1])&(b[:,1]>=q[1])&(a[:,2]<z+.1)&(b[:,2]>z-.75))[0]; ok=False
