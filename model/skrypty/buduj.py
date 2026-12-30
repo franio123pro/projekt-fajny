@@ -1,20 +1,21 @@
 """Buduje całość z danych: geometrię, atlasy map światła, kolizje i dane spaceru.
-  python buduj.py geo   -> model/build/*.npz (4 procesy)
+  python buduj.py geo   -> model/build/*.npz (5 procesów)
   python buduj.py glb   -> spacer/public/dane/ (po wypaleniu światła uwzględnia je automatycznie)"""
 import sys,os,time,json,pickle; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 import numpy as np
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..')); B=R+'/model/build'; P=R+'/spacer/public/dane'
-MOD=('mury','dachy','wnetrza','okolica')
+MOD=('mury','dachy','wnetrza','okolica','willa')
 def czesc(c):
     import materialy; from okolica import Siatka,mury,stolarka,schody,slupy,dachy,wnetrza,okolica,nawierzchnie,WYK
-    S=Siatka(); from sciany import DZ,Tr
+    S=Siatka(); from sciany import DZ,Tr; dod={}
     if c in('mury','wnetrza'): S.push(Tr(0,0,DZ))   # rzędne projektowe -> terenowe
     if c=='mury': mury(S,WYK); stolarka(S,WYK); schody(S); slupy(S,WYK)
     if c=='dachy': dachy(S)
     if c=='wnetrza': wnetrza(S)
     if c=='okolica': okolica(S); os.makedirs(P,exist_ok=True); nawierzchnie(P)
-    pickle.dump(dict(L=S.L,V=S.V,kol=S.kol,drzwi=S.drzwi,swiatla=S.swiatla),open(f'{B}/{c}.pkl','wb')); return c
-GR=dict(p0=('p0',2048,None),p1=('p1',2048,None),p2=('p2',1024,None),ext=('ext',2048,None),ext2=('ext',2048,None),dach=('ext',2048,None),bud=('bud',1024,None))
+    if c=='willa': import willa; willa.willa_(S); dod=willa.dane_w()   # podmienia tablice sal, więc musi mieć własny proces
+    pickle.dump(dict(L=S.L,V=S.V,kol=S.kol,drzwi=S.drzwi,swiatla=S.swiatla,**dod),open(f'{B}/{c}.pkl','wb')); return c
+GR=dict(p0=('p0',2048,None),p1=('p1',2048,None),p2=('p2',1024,None),ext=('ext',2048,None),ext2=('ext',2048,None),dach=('ext',2048,None),bud=('bud',1024,None),w0=('willa',2048,None),w1=('willa',2048,None),w2=('willa',2048,None),wext=('wext',1024,None),pawilon=('wext',1024,None))
 def grupa(k): return GR[k if k in GR else k[:2]]
 def zlacz(P,U,N=None,kat=38):
     """łączy wierzchołki, wygładza normalne do zadanego kąta"""
@@ -48,7 +49,7 @@ def pakuj(ark,rozm):
 def geo():
     from multiprocessing import Pool
     os.makedirs(B,exist_ok=True); t=time.time()
-    with Pool(4) as p: print(p.map(czesc,MOD),round(time.time()-t),'s')
+    with Pool(5,maxtasksperchild=1) as p: print(p.map(czesc,MOD,chunksize=1),round(time.time()-t),'s')
     skladaj()
 def dodatki():
     import materialy; from okolica import OTW,czy_zewn,rama_glab,drzewa,DZ; import cv2
@@ -82,7 +83,7 @@ def skladaj():
         p,n,u,i=zlacz(p,u,N); 
         if k.startswith('D|'): k=k.replace('|','~')
         nm=f'V|{k}|{m}'; meta['V'].append(nm); out[nm+'/P'],out[nm+'/N'],out[nm+'/U'],out[nm+'/I']=p,n,u,i
-    np.savez(B+'/geo.npz',**out); kol=np.concatenate([a for d in D for a in d['kol']]).astype('f4'); np.save(B+'/kol.npy',kol); meta['drzwi']=sum((d['drzwi'] for d in D),[]); meta['swiatla']=sum((d['swiatla'] for d in D),[]); meta.update(dodatki()); json.dump(meta,open(B+'/meta.json','w')); w=sum(len(v) for k,v in out.items() if k.endswith('/P')); tr=sum(len(v) for k,v in out.items() if k.endswith('/I'))//3
+    np.savez(B+'/geo.npz',**out); kol=np.concatenate([a for d in D for a in d['kol']]).astype('f4'); np.save(B+'/kol.npy',kol); meta['drzwi']=sum((d['drzwi'] for d in D),[]); meta['swiatla']=sum((d['swiatla'] for d in D),[]); meta.update(dodatki()); [meta.setdefault(k,[]).extend(d.get(q,[])) for d in D for k,q in(('okna','okna'),('sale_w','sale'),('otwory_w','otwory'))]; json.dump(meta,open(B+'/meta.json','w')); w=sum(len(v) for k,v in out.items() if k.endswith('/P')); tr=sum(len(v) for k,v in out.items() if k.endswith('/I'))//3
     print('wierzchołków',w,'trójkątów',tr,'siatek',len(meta['L'])+len(meta['V']),'kolizja',len(kol)//3,'lamp',len(meta['swiatla']),round(time.time()-t),'s')
 if __name__=='__main__':
     c=sys.argv[1]

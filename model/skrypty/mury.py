@@ -140,6 +140,7 @@ def skrzydlo(S,o,typ,poly,d,zaw,kier,nr):
     x0,z0,x1,z1=poly.bounds; S.kaw=f"D|{o['id']}|{nr}"; f=o['f']; gr=.05
     mat={'stylowe':'drewno_dab','biale':'biale_tw','plyta':'drewno_jasne','krata':'zelazo','kaseton':'drewno_ciemne','szklane_ciemne':'drewno_ciemne','szklane_jasne':'drewno_jasne','ciemne_gl':'drewno_ciemne'}[typ]
     if o['id'] in('F0-023','F0-019','F0-024') : mat='boazeria_hol'
+    mat=o.get('mat',mat)
     W_=x1-x0; H=z1-z0; n=np.cross((1,0,0) if o['ax']==0 else (0,1,0),(0,0,1))
     def pl(m,q,dd,g): wykroj(S,m,o,q,d+dd*(-1 if o['ax']==0 else 1),g)
     wzd=(0,0,1)
@@ -178,6 +179,7 @@ def drzwi(S,o,WYK):
     # ościeżnica
     S.kaw=kawalek(o); fr=ob.difference(ob.buffer(-r,join_style=2).union(sbox(-w/2+r,z0-.1,w/2-r,z0+.3))); cm={'stylowe':'drewno_dab','biale':'biale_tw','plyta':'drewno_jasne','krata':'zelazo','kaseton':'drewno_ciemne','szklane_ciemne':'drewno_ciemne','szklane_jasne':'drewno_jasne','ciemne_gl':'drewno_ciemne'}[typ]
     if o['id'] in('F0-023','F0-019','F0-024'): cm='boazeria_hol'
+    cm=o.get('opaska',o.get('mat',cm))
     wykroj(S,cm,o,fr,g,.12); X=(1,0,0) if o['ax']==0 else (0,1,0)
     if o['id']=='F1-001': # szeroko otwarte skrzydła jak w filmie 26-28 s
         return

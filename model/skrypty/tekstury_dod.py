@@ -36,4 +36,19 @@ def sztandar():
         D.line([(256+s*14,320),(256+s*52,372)],fill=(200,170,90),width=9)
     D.ellipse((218,190,294,345),fill=w); D.ellipse((236,140,284,196),fill=w); D.polygon([(236,160),(214,172),(238,176)],fill=(200,170,90)); D.polygon([(236,142),(240,118),(250,132),(260,114),(270,132),(281,118),(284,142)],fill=(206,172,84)); [D.line([(256,330),(256+q*16,398)],fill=w,width=13) for q in(-2,-1,0,1,2)]
     a=np.array(im).astype('f4'); u=np.linspace(0,1,n); a*=(1+.10*np.sin(u*21)+.06*np.sin(u*47+1))[None,:,None]; Image.fromarray(np.clip(a+np.random.default_rng(1).normal(0,4,a.shape),0,255).astype('u1')).save(OUT+'/sztandar_c.jpg',quality=88)
-if __name__=='__main__': liscie(); igly(); sztandar()
+def gres_wil():
+    """posadzka sieni willi: beż z szachownicą miodowych ośmioboków (film 11-12 s)"""
+    n=1020; c=n//6; R=np.random.default_rng(6); a=np.full((n,n,3),(196,180,150),'f4'); m=np.zeros((n,n),'u1')
+    for i in range(6):
+        for j in range(6):
+            a[j*c:(j+1)*c,i*c:(i+1)*c]*=R.uniform(.97,1.03)
+            if (i+j)%2==0: t=np.arange(8)*math.pi/4+math.pi/8; cv2.fillPoly(m,[np.round(np.stack([(i+.5)*c+c*.45*np.cos(t),(j+.5)*c+c*.45*np.sin(t)],1)*16).astype(np.int32)],255,cv2.LINE_AA,4)
+    m=cv2.GaussianBlur(m,(0,0),3).astype('f4')[...,None]/255; a=a*(1-m*.75)+np.array([186,140,82],'f4')*m*.75
+    for k in range(6): a[max(k*c-1,0):k*c+2]*=.8; a[:,max(k*c-1,0):k*c+2]*=.8
+    a*=1+cv2.GaussianBlur(R.normal(0,1,(n,n)).astype('f4'),(0,0),9,borderType=cv2.BORDER_REFLECT)[...,None]*.5; a+=R.normal(0,2.5,(n,n,1)); Image.fromarray(np.clip(a,0,255).astype('u1')).save(OUT+'/gres_wil_c.jpg',quality=90)
+    # mapa _n: normalna (x,y) i chropowatość w kanale niebieskim, jak w tekstury.py
+    h=np.ones((n,n),'f4')
+    for k in range(6): h[max(k*c-2,0):k*c+3]=0; h[:,max(k*c-2,0):k*c+3]=0
+    f=h.copy(); h=cv2.GaussianBlur(np.tile(h,(3,3)),(0,0),1.5)[n:2*n,n:2*n]; gx=(np.roll(h,-1,1)-np.roll(h,1,1))*.5; gy=(np.roll(h,-1,0)-np.roll(h,1,0))*.5; s=1/np.sqrt(gx*gx+gy*gy+1); r=.9-.3*f+R.normal(0,.015,(n,n))
+    Image.fromarray(np.clip(np.stack([(-gx*s*.5+.5)*255,(gy*s*.5+.5)*255,r*255],2),0,255).astype('u1')).save(OUT+'/gres_wil_n.jpg',quality=93)
+if __name__=='__main__': liscie(); igly(); sztandar(); gres_wil()

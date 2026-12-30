@@ -1,6 +1,6 @@
 # Przegląd modelu i technologii
 
-30 grudnia 2026 r. Przegląd porównuje model z gałęzi `claude` ze scaloną dokumentacją: surowymi skanami z 1983 r., projektem z 2006 r., chmurą LiDAR, zdjęciami i filmami.
+30 grudnia 2026 r., uzupełniony tego samego dnia o willę i pawilon parkowy. Przegląd porównuje model z gałęzi `claude` ze scaloną dokumentacją: surowymi skanami z 1983 r., projektem z 2006 r., chmurą LiDAR, zdjęciami i filmami.
 
 ## Wniosek
 
@@ -26,6 +26,24 @@ Dalszą zgodność ogranicza dziś brak pomiarów wnętrz. Najwięcej da jedna w
 | Drzwi na poddaszu były czarne, a przy skosach zostawały szpary | Przegląd widoków po wypaleniu światła | Poprawiono naprawę światła na skrzydłach drzwi i styki skosów z sufitem |
 | Części dachu i elewacji wchodziły do sal, a meble stały w drzwiach | Nowy test `test_przenikanie.py` | Usunięto między innymi rynnę w dawnym salonie, latarnię wewnątrz wieżyczki, pas tynku długości 43 m i regał zasłaniający drzwi biblioteki. Wole oka na poddaszu dostały pełne ościeża zamiast szpar na zewnątrz. |
 
+## Willa i pawilon parkowy
+
+To jedyne poza pałacem budynki, które mają rzuty. Oba zbudowano tym samym generatorem i można do nich wejść.
+
+Willa ma 36 pomieszczeń na parterze, I piętrze i podeście II piętra, kręconą klatkę schodową z toczonymi tralkami, sufity ze sztukaterią i elewacje ze wszystkich stron. Pawilon stoi bez dachu, tak jak pokazuje go LiDAR z 2019 r.
+
+Porównanie źródeł dało kilka ustaleń:
+
+| Ustalenie | Dowód | Pewność |
+|---|---|---|
+| Rzut parteru willi jest o około 2,3% za wąski względem własnego wymiaru 21,44 m | obrys zmierzony na rysunku | potwierdzone |
+| Hełm nad klatką schodową ma oś około 0,18 m bliżej południowego końca, niż wychodziło z rzutu. Jest współśrodkowy ze schodami. | LiDAR | potwierdzone |
+| Sala z tabliczką „Sala Lustrzana” ma numer W11, a „Pracownia gastronomiczna” jest po drugiej stronie korytarza | film z 2023 r., 21–24 s | numer potwierdzony, przypisanie do pokoju na rzucie prawdopodobne |
+| Do sali z balkonem (W12) prowadzą drzwi, których nie ma na rzucie z 2000 r. | film z 2023 r., 18–19 s | potwierdzone |
+| Szczyt od frontu ma w koronie grubość do około 0,7 m | LiDAR | prawdopodobne |
+| Pawilon ma 5,23 × 5,87 m. Warstwa tekstowa karty podaje błędnie 5,37 m. | rysunek na karcie | potwierdzone |
+| Pawilon nie ma już dachu, a jego mury kończą się na 3,3–4,0 m | LiDAR z 2019 r. | potwierdzone dla 2019 r. |
+
 ## Wyniki
 
 | Kontrola | Przed | Po | Ocena |
@@ -36,8 +54,11 @@ Dalszą zgodność ogranicza dziś brak pomiarów wnętrz. Najwięcej da jedna w
 | Punkty dachu do 0,20 m | 67,1% | 78,8% | cel 0,20 m niespełniony w całości; zostają głównie lukarny, hełmy, kominy i krawędzie |
 | Punkty dachu do 0,50 m | 86,2% | 90,9% | |
 | Narożniki okien względem zdjęcia z 2019 r.: mediana / 90% / największa różnica | 0,36 / 0,52 / 0,85 m* | 0,09 / 0,26 / 0,40 m | największe różnice są przy bramie `F0-008` i w prawym skrzydle |
+| Dach willi względem LiDAR: mediana / punkty do 0,20 m | nie mierzono | 0,06 m / 87% | cel 0,20 m niespełniony w całości |
+| Mury pawilonu względem LiDAR: mediana | nie było | 0,11 m | |
 | Teren: mediana | 0,022 m | 0,022 m | bez zmian |
-| Dojście do pomieszczeń i powrót | 74 z 74 | 74 z 74 | spełnione |
+| Dojście do pomieszczeń pałacu i powrót | 74 z 74 | 74 z 74 | spełnione |
+| Dojście do pomieszczeń willi i pawilonu | nie było | 37 z 37 | spełnione |
 | Rozdzielczość map światła wnętrz i elewacji | 12–17 px/m | 27–36 px/m | |
 
 \* Wartość „przed” policzono na modelu z poprawionym rzutem, ale jeszcze z parterem na 0,35 m.
@@ -81,9 +102,11 @@ Gaussian splatting może pokazać te trzy miejsca niemal jak na filmie. Nie nada
 
 Skrypt `kontrola_zdjecia.py` wyznacza położenie aparatu z narożników okien i podaje błędy modelu w metrach. Działa już dla zdjęcia dziedzińca z 2019 r. i to on ujawnił błąd wysokości. Tak samo trzeba opracować elewację ogrodową, zewnętrzne ściany skrzydeł i wieżę. Tam wysokości okien parteru są na razie przeniesione z dziedzińca. Wynik dla dziedzińca pokazuje [porownanie_dziedziniec.jpg](kontrola/porownanie_dziedziniec.jpg): bryła i okna się zgadzają, ale tynk w modelu jest ciemniejszy i bardziej szary niż na zdjęciu, a rzeźbiony detal kamienny jest uproszczony.
 
-### 4. Wnętrze willi
+### 4. Rzuty pozostałych budynków
 
-Willa ma pełne rzuty inwentaryzacyjne w [dokumentacja/rzuty](../dokumentacja/rzuty/README.md), a w modelu jest tylko bryłą z zewnątrz. To największy brak, który można uzupełnić bez wizyty. Ten sam generator może zbudować jej wnętrze.
+Internat ze stołówką, sala gimnastyczna, stajnia, kryta ujeżdżalnia, spichlerz i CKM nie mają w dokumentacji rzutów. Najwięcej dadzą zdjęcia planów ewakuacyjnych. Jako następną proponuję salę gimnastyczną. Ma opis, znaną powierzchnię 280 m², zdjęcia i filmy wnętrza, więc nawet bez rzutu dałoby się ją odtworzyć jako wyraźnie oznaczone przybliżenie.
+
+W samej willi brakuje zdjęć sal, rzutu II piętra i piwnicy oraz pomiaru wysokości choć jednego pokoju.
 
 ### 5. Wydajność i grafika
 
@@ -102,6 +125,9 @@ Tych plików nie zmieniono na gałęzi `claude`, bo ich wspólna wersja należy 
 | `USTALENIA.md`, rozdział 3 | Kalenica główna 12,85 m | 12,97 m z dopasowania połaci do LiDAR | prawdopodobne |
 | `USTALENIA.md`, rozdział 3 | brak wysokości łącznika przy wieży | dach na 6,0–6,2 m, strop I piętra niżej niż w skrzydłach | dach potwierdzony, strop prawdopodobny |
 | `sale.csv`, `21-P` | 7,92 m², korytarz przy sali 22A | 27,8 m², korytarz wzdłuż sal 22A i 20 | prawdopodobne |
+| `USTALENIA.md`, rozdział 6 | Willa: rzuty i film z wnętrza | dopisać: W11 to Sala Lustrzana, po drugiej stronie korytarza jest pracownia gastronomiczna, W12 to sala z balkonem; odległości na rzucie parteru wymagają powiększenia wzdłuż budynku o 2,3% | prawdopodobne |
+| `USTALENIA.md`, rozdział 6 | Pawilon parkowy bez identyfikatora i stanu | `bldg_027`, 5,23 × 5,87 m, w 2019 r. bez dachu | potwierdzone |
+| `sale.csv` | brak pomieszczeń willi | przenieść 36 wierszy `W0-*`, `W1*` i `W2-HOL` z `model/rejestr-wiernosci.csv` | prawdopodobne |
 | `plany/README.md` lub opis plików | `*_corrected.json` jako podstawa układu | ostrzeżenie, że przy wieżyczce i ryzalicie są wygięte | potwierdzone |
 
 Do wyjaśnienia zostaje przypisanie gabinetu i sekretariatu. Artykuł powiatu umieszcza sekretariat w dawnym gabinecie właściciela z dębową boazerią, a dyrekcję w dawnej sypialni. `sale.csv` podaje odwrotnie: boazerię przypisuje gabinetowi dyrektora. W modelu zostawiono wersję z `sale.csv`.

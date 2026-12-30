@@ -12,7 +12,7 @@ def z_ter(u,v):
     z=NMT[b,a]*(1-p)*(1-q)+NMT[b,a+1]*p*(1-q)+NMT[b+1,a]*(1-p)*q+NMT[b+1,a+1]*p*q; d=shapely.distance(shapely.points(u,v),STREFA); w=np.clip((d-1.5)/9,0,1); w=w*w*(3-2*w); return z*w-.0
 def teren(S):
     """siatka zagęszczona przy pałacu"""
-    def os_(a,b): return np.unique(np.round(np.r_[np.arange(-235,-60,8),np.arange(-60,-14,2.5),np.arange(-14,56,1.0),np.arange(56,110,2.5),np.arange(110,236,8)],2))
+    def os_(a,b): return np.unique(np.round(np.r_[np.arange(-235,-60,8),np.arange(-60,-14,2.5),np.arange(-14,72,1.0),np.arange(72,110,2.5),np.arange(110,236,8)],2))
     U=V=os_(0,0); X,Y=np.meshgrid(U,V,indexing='ij'); Zt=z_ter(X,Y); lim=loc(np.array([[-255,-255],[255,-255],[255,255],[-255,255]])); G=np.stack([X,Y,Zt],-1); S.kaw='teren'; S.koliduje=True
     ins=shapely.contains(Polygon(lim),shapely.points(X,Y)); nx,ny=len(U),len(V)
     W=PAL.buffer(-.35); 
@@ -22,6 +22,13 @@ def teren(S):
         if -2<U[i]<53 and -3<V[j]<37 and W.contains(q): continue
         P+=[G[i,j],G[i+1,j],G[i+1,j+1],G[i,j],G[i+1,j+1],G[i,j+1]]
     P=np.array(P); S._add(S.V,'teren',(P,P[:,:2])); S.kol.append(P); S.koliduje=False
+def uklady():
+    """układy lokalne willi i pawilonu względem pałacu: macierz, obrót, wymiary"""
+    d=json.load(open(ROOT+'/model/dane/willa.json',encoding='utf8')); w,p=d['polozenie'],d['pawilon']; e=lambda k:np.array([math.cos(math.radians(k)),math.sin(math.radians(k))]); a=e(w['kat']); b=e(w['kat']+90)
+    o=loc(np.array(w['srodek'])-a*w['srodek_lokalny'][0]-b*w['srodek_lokalny'][1]); kw=math.radians(w['kat'])-A_W; a,b=e(p['kat']),e(p['kat']+90); c=loc(np.array(p['srodek'])+a*p['przesuniecie'][0]+b*p['przesuniecie'][1]); kp=math.radians(p['kat'])-A_W; W,H=p['wymiary']
+    M=Tr(c[0],c[1])@Rz(kp); z=np.mean([float(z_ter(*(M@np.array([x,y,0,1.]))[:2])) for x in(-W/2-.5,W/2+.5) for y in(-H/2-.5,H/2+.5)]); return (Tr(o[0],o[1])@Rz(kw),kw,(21.44,12.77),0.),(M,kp,(W,H),z)
+UKL_W,UKL_P=uklady()
+def zw(x,y): p=UKL_W[0]@np.array([x,y,0,1.]); return float(p[0]),float(p[1])   # układ willi -> pałac
 ROZ=128.; SRO=(24.,18.)   # mapa nawierzchni: środek i połowa boku
 def nawierzchnie(out):
     n=2048; k=n/(2*ROZ); px=lambda P:np.round(np.stack([(np.asarray(P,float)[:,0]-SRO[0]+ROZ)*k,(np.asarray(P,float)[:,1]-SRO[1]+ROZ)*k],-1)*16).astype(np.int32)
@@ -32,6 +39,7 @@ def nawierzchnie(out):
     for r in J['roads']: P=loc(r['pts']); dr('asfalt' if r.get('surface')=='asphalt' or r['highway'] in('tertiary','residential') else 'ziemia',P,6.6 if r['highway']=='tertiary' else 4)
     pl('bruk',[(10,11.8),(41,11.8),(41,30),(17,32.5),(13,37),(11.5,42),(8.5,42),(10,34)]); pl('bruk',[(60,47),(66,38),(75,33),(85,36),(86,62),(78,60),(66,60)])
     pl('ziemia',[(41,29),(17,32.5),(13,37),(15,39),(24,36),(36,35.5),(39,39),(43,47),(52,55),(60,54),(62,47),(54,49),(47,43),(43,36),(41,34)])
+    dr('asfalt',[zw(-.5,-1.75),zw(22,-1.75)],1.5); dr('asfalt',[zw(11.38,-1.6),zw(11.38,-9.8)],1.75)   # gładka betonowa ścieżka do wejścia (film 7-9 s); wzdłuż elewacji nawierzchnia nieustalona
     dr('ziemia',[(-14,43),(0,42.5),(8,43.5),(12,42)],4); dr('ziemia',[(8,44),(10,50),(7,60),(2,71)],4); pl('ziemia',[(-12,71),(1,71),(-1,82),(0,118),(-9,136),(-12,136)]); pl('ziemia',[(-36,70),(-28,70),(-27,136),(-36,136)])
     dr('ziemia',[(-36.3,-44),(-36.3,40),(-46,41)],2.6); dr('ziemia',[(-46,-2),(-24,-2)],2.6); dr('ziemia',[(-90,-52),(12,-51)],4); dr('ziemia',[(60,64),(62,120)],5); pl('ziemia',[(94,54),(125,40),(135,62),(100,62)]); pl('ziemia',[(96,80),(130,80),(128,96),(97,94)])
     dr('bruk',[(81.5,60),(82.5,120)],2.0); dr('ziemia',[(19,-14),(25,-14),(25,-28),(19,-28),(19,-14)],1.1); dr('ziemia',[(24.8,-1),(24,-14)],2.0); dr('ziemia',[(4,-3),(24.8,-3),(50,-3.4),(56,2),(56,36)],1.4)
@@ -99,9 +107,9 @@ def rower(S):
         f='zelazo'
         for a,b in(((-.52,.34),(-.08,.33)),((-.52,.34),(-.2,.78)),((-.08,.33),(-.22,.86)),((-.2,.78),(.36,.82)),((-.08,.33),(.38,.72)),((.34,.92),(.52,.34))): S.rura(f,[(a[0],0,a[1]),(b[0],0,b[1])],.018,6)
         S.elips(c,(-.23,0,.9),(.14,.07,.035),8,5); S.rura(c,[(.34,-.28,.98),(.33,-.1,.96),(.34,.1,.96),(.33,.28,.98)],.014,6); S.tocz('chrom',[(.085,-.01),(.085,.01)],(-.08,.33,0),14,os='y') if 0 else None; S.kolbox((-.8,-.15,0),(.8,.15,.9))
-def krzak(S,c,r,sd=1,n=140,m='liscie',sz=.26):
+def krzak(S,c,r,sd=1,n=140,m='liscie',sz=.26,dol=False):
     """krzew/żywopłot z kart liści, normalne na zewnątrz ustawia eksport"""
-    R=np.random.default_rng(sd); q=R.normal(size=(n,3)); q/=np.linalg.norm(q,axis=1,keepdims=True); q[:,2]=np.abs(q[:,2])*1.0-.1; S.elips('zarosla',(c[0],c[1],c[2]+r[2]*.45),(r[0]*.78,r[1]*.78,r[2]*.5),10,6); karty(S,m,np.array(c)+[0,0,r[2]*.45]+q*[r[0]*.86,r[1]*.86,r[2]*.6],q,sz,R)
+    R=np.random.default_rng(sd); q=R.normal(size=(n,3)); q/=np.linalg.norm(q,axis=1,keepdims=True); q[:,2]=q[:,2] if dol else np.abs(q[:,2])*1.0-.1; S.elips('zarosla',(c[0],c[1],c[2]+r[2]*.45),(r[0]*.78,r[1]*.78,r[2]*.5),10,6); karty(S,m,np.array(c)+[0,0,r[2]*.45]+q*[r[0]*.86,r[1]*.86,r[2]*.6],q,sz,R)
 def karty(S,m,P,N,sz,R):
     """karty liści: kwadraty zwrócone ogólnie na zewnątrz"""
     n=len(P); N=N+R.normal(0,.45,(n,3)); N/=np.linalg.norm(N,axis=1,keepdims=True); a=cr(N,R.normal(size=(n,3))); a/=np.linalg.norm(a,axis=1,keepdims=True); b=cr(N,a); s=(np.broadcast_to(sz,n)*R.uniform(.7,1.25,n))[:,None]; i=R.integers(0,4,n); ox,oy=(i%2)*.5,(i//2)*.5
@@ -116,14 +124,14 @@ def zywoplot(S,P,h,w,sd=0,ges=16):
             Q[gd[0],1]=-w/2; Q[gd[0],2]=t[gd[0]]; N[gd[0],1]=-1; Q[gd[1],1]=w/2; Q[gd[1],2]=t[gd[1]]-h; N[gd[1],1]=1; Q[gd[2],1]=t[gd[2]]-2*h-w/2; Q[gd[2],2]=h; N[gd[2],2]=1; karty(S,'liscie',Q,N,.13,R); S.M=o
 def budynki(S):
     B={b['uid'][5:]:b for b in json.load(open(ROOT+'/pomiary/campus_buildings_measured.json',encoding='utf8'))}
-    ST={'067':('tynk_zolty','lupek','h',2),'010':('tynk_zolty','lupek','g',2),'066':('tynk_zolty','eternit','g',2),'023':('tynk_zolty','dachowka','g',2),'061':('tynk_szary','eternit','g',2),'055':('cegla','eternit','g',1),'104':('tynk_zolty','blacha_gr','p',2),'057':('tynk_szary','eternit','g',2),'012':('tynk_zolty','dachowka','h',3),
+    ST={'010':('tynk_zolty','lupek','g',2),'066':('tynk_zolty','eternit','g',2),'023':('tynk_zolty','dachowka','g',2),'061':('tynk_szary','eternit','g',2),'055':('cegla','eternit','g',1),'104':('tynk_zolty','blacha_gr','p',2),'057':('tynk_szary','eternit','g',2),'012':('tynk_zolty','dachowka','h',3),
         '137':('cegla','szklo_z2','g',0),'138':('cegla','szklo_z2','g',0),'139':('tynk_szary','blacha_gr','p',0)}
     for i,b in B.items():
-        if b.get('is_palace') or b['dist_from_palace_m']>215: continue
+        if b.get('is_palace') or b['dist_from_palace_m']>215 or i in('067','027'): continue   # willa i pawilon mają własny moduł willa.py
         q=loc(b['centroid']); 
         if abs(q[0])>232 or abs(q[1])>232: continue
         L,W=b['length_m'],b['width_m']; a=math.radians(b['angle_deg'])-A_W; h,r=b['h_eave_m'],b['h_ridge_m']; z=float(z_ter(*q)); s,d,typ,kon=ST.get(i,('tynk_szary' if int(i)%2 else 'tynk_zolty','dachowka' if int(i)%3 else 'eternit','g' if r-h>1.3 else 'p',2 if h>5 else 1)); S.kaw='bud'
-        with naw(S,q[0],q[1],z,a if i!='067' else PI/2): dom(S,L,W,h,r,s,d,typ,kon,i)
+        with naw(S,q[0],q[1],z,a): dom(S,L,W,h,r,s,d,typ,kon,i)
 def dom(S,L,W,h,r,s,d,typ,kon,uid):
     x,y=L/2,W/2; S.koliduje=True; S.box(s,(-x,-y,-1.2),(x,y,h),pomin='dg',detal=False); S.koliduje=False; e=.45
     if typ=='p': S.box(d,(-x-.15,-y-.15,h),(x+.15,y+.15,h+.25),pomin='d'); S.poly(d,[(-x-.15,-y-.15,h),(-x-.15,y+.15,h),(x+.15,y+.15,h),(x+.15,-y-.15,h)])
@@ -139,40 +147,30 @@ def dom(S,L,W,h,r,s,d,typ,kon,uid):
     if kon==0: return
     fl=[1.0+ (h/kon)*i for i in range(kon)]; wh=min(1.55,h/kon-1.5)
     if wh<.5: return
-    blisko=uid in('067','010','066','023','055','104','061')
+    blisko=uid in('010','066','023','055','104','061')
     for kk,Xs,yy,ln in((0,1,-y,L),(PI,1,-y,L),(PI/2,0,-x,W),(-PI/2,0,-x,W)):
         with naw(S,0,0,0,kk):
             n=max(1,int(ln/ (3.1 if blisko else 3.6))); 
             for zz in fl:
                 for i in range(n):
                     c=-ln/2+ln*(i+.5)/n
-                    if uid=='067' and kk==0 and abs(c)<3.4: continue
                     w=1.05
                     if blisko: okienko_z(S,c,zz,w,wh,yy)
                     else: S.box('szyba_ciemna',(c-w/2,yy-.015,zz),(c+w/2,yy,zz+wh),pomin='n'); S.box('biale_tw',(c-.03,yy-.03,zz),(c+.03,yy-.01,zz+wh),pomin='n')
-            if blisko and kon==2: S.box('piaskowiec',(-ln/2-.05,yy-.1,h/2+.1),(ln/2+.05,yy,h/2+.28),pomin='n'); S.box('cokol' if uid!='067' else 'piaskowiec',(-ln/2-.05,yy-.05,-.8),(ln/2+.05,yy,.55),pomin='n')
+            if blisko and kon==2: S.box('piaskowiec',(-ln/2-.05,yy-.1,h/2+.1),(ln/2+.05,yy,h/2+.28),pomin='n'); S.box('cokol',(-ln/2-.05,yy-.05,-.8),(ln/2+.05,yy,.55),pomin='n')
     if uid=='010':
         for i in range(9):
             for sg in(-1,1):
                 with naw(S,-x+5+i*6.8,sg*(y-1.6),0,0 if sg<0 else PI): zz=h+1.0; S.box('blacha_gr',(-1.0,0,zz-.6),(1.0,3.6,zz+1.35),pomin='dg'); okienko(S,0,zz+.1,1.1,1.1,-.02,0,'szyba_ciemna',2,1); [S.poly('lupek',[(0,-.2,zz+2.4),(0,4.4,zz+2.4),(q*1.3,4.4,zz+1.25),(q*1.3,-.2,zz+1.25)][::-q]) for q in(-1,1)]; S.poly('lupek',[(-1.15,-.02,zz+1.35),(1.15,-.02,zz+1.35),(0,-.02,zz+2.35)])
-    if uid=='067': willa(S,x,y,h,r)
     if uid=='055':
         with naw(S,0,-y,0,0): S.box('drewno_ciemne',(-1.6,-.06,-.2),(1.6,0,3.0))
 def okienko_z(S,c,z,w,h,y): S.box('biale_tw',(c-w/2,y-.0,z),(c+w/2,y+.01,z+h),pomin='nsdg'); S.box('szyba_ciemna',(c-w/2+.07,y-.02,z+.07),(c+w/2-.07,y-.012,z+h-.07),pomin='nwedg'); S.box('biale_tw',(c-w/2,y-.03,z),(c-w/2+.07,y,z+h),pomin='n'); S.box('biale_tw',(c+w/2-.07,y-.03,z),(c+w/2,y,z+h),pomin='n'); S.box('biale_tw',(c-.05,y-.035,z),(c+.05,y,z+h),pomin='n'); [S.box('biale_tw',(c-w/2,y-.03,q),(c+w/2,y,q+.07),pomin='n') for q in(z,z+h*.66,z+h-.07)]; S.box('piaskowiec',(c-w/2-.12,y-.1,z-.12),(c+w/2+.12,y,z),pomin='n'); [S.box('piaskowiec',(c+q*(w/2+.09)-.08,y-.05,z),(c+q*(w/2+.09)+.08,y,z+h+.1),pomin='n') for q in(-1,1)]; S.box('piaskowiec',(c-w/2-.17,y-.07,z+h),(c+w/2+.17,y,z+h+.16),pomin='n')
-def willa(S,x,y,h,r):
-    """front (il. z karty willi): ryzalit z wolutowym szczytem, loggia arkadowa, balkon"""
-    with naw(S,0,-y,0,0):
-        s='tynk_zolty'; p='piaskowiec'; P=[(3.1,h),(3.0,h+.9),(2.5,h+1.5),(1.9,h+1.9),(1.6,h+2.8),(1.3,h+3.6),(1.0,h+3.75),(.95,h+4.4),(.6,h+4.9),(0,h+5.05)]
-        F=Polygon([(-3.1,-1),(3.1,-1)]+P+[(-a,b) for a,b in P[::-1][1:]]); ar=[affinity.translate(Polygon(luk(1.7,.2,3.1,.8,12)),c,0) for c in(-1.15,1.15)]; dz=sbox(-.6,4.35,.6,6.5); oc=[Point(0,h+1.9).buffer(.33),Point(-.9,h+.9).buffer(.33),Point(.9,h+.9).buffer(.33)]
-        lico(S,s,F.difference(unary_union(ar+[dz]+oc)),-.9,.5,True); S.box(s,(-3.1,-.45,-1),(-3.05,0,h),pomin='sn'); S.box(s,(3.05,-.45,-1),(3.1,0,h),pomin='sn'); S.box('tynk_szary',(-3,-.02,-.2),(3,0,3.6),pomin='n'); S.box('drewno_ciemne',(-.6,-.05,.2),(.6,0,2.4)); S.box('granit',(-2.6,-2.0,-.8),(2.6,-.0,.15))
-        okienko(S,0,4.35,1.2,2.15,-.75); [okienko(S,q.centroid.x,q.centroid.y-.33,.66,.66,-.8,0,'szyba_ciemna',1,1) for q in oc]
-        for a in ar: S.rura(p,[(X,-.93,Z_) for X,Z_ in a.exterior.coords[2:-1]],.08,6)
-        for sg in(-1,1): S.rura(p,[(sg*a,-.85,b) for a,b in P],.12,6); obelisk(S,p,(sg*2.95,-.6,h+1.0),1.5); wazon(S,p,(sg*0,-.6,h+5.05),.8)
-        S.box(p,(-1.7,-1.9,3.95),(1.7,-.9,4.15)); tralki(S,p,(-1.6,-1.8,4.15),(1.6,-1.8,4.15),.9); [tralki(S,p,(q*1.6,-1.7,4.15),(q*1.6,-1.0,4.15),.9,sl=False) for q in(-1,1)]; S.koliduje=True; S.box('granit',(-1.6,-2.4,-.8),(1.6,-2.0,.0)); S.koliduje=False
 def okolica(S):
     teren(S); dziedziniec(S); budynki(S); S.kaw='bud'
-    # żywopłoty (orto): ścieżka zachodnia, okolice willi, parter bukszpanowy
-    for i,(P,h,w) in enumerate((([(-38.3,-38),(-38.3,-4)],1.1,.7),([(-38.3,0),(-38.3,38)],1.1,.7),([(-34.4,-38),(-34.4,-4)],1.1,.7),([(-34.4,0),(-34.4,38)],1.1,.7),([(2.6,47),(2.6,56)],.9,.6),([(2.6,59),(2.6,69)],.9,.6),([(9,59),(3,59)],.9,.6),([(10.2,40.2),(1,40.4)],1.0,.7),([(41.5,36.5),(47,43.5)],1.1,.8),([(-29,69),(-18,69.5)],1.0,.7))): zywoplot(S,P,h,w,i)
+    # żywopłoty (orto): ścieżka zachodnia i parter bukszpanowy; przed willą położenie z LiDAR 2019, potwierdzone filmem
+    for i,(P,h,w) in enumerate((([(-38.3,-38),(-38.3,-4)],1.1,.7),([(-38.3,0),(-38.3,38)],1.1,.7),([(-34.4,-38),(-34.4,-4)],1.1,.7),([(-34.4,0),(-34.4,38)],1.1,.7),([(10.2,40.2),(1,40.4)],1.0,.7),([(41.5,36.5),(47,43.5)],1.1,.8),([(-29,69),(-18,69.5)],1.0,.7))): zywoplot(S,P,h,w,i)
+    for i,P in enumerate((((.2,-3),(10.2,-3)),((12.55,-3),(21.4,-3)),((10.2,-3.3),(10.2,-9.7)),((12.55,-3.3),(12.55,-9.7)))): zywoplot(S,[zw(*p) for p in P],.9,.6,i+20,75)
+    for i,p in enumerate(((1,-5.7),(7.55,-8))): u,v=zw(*p); z=float(z_ter(u,v)); krzak(S,(u,v,z-.4),(1.3,1.2,2.1),i+30,800,sz=.17,dol=True); S.kolbox((u-.9,v-.9,z),(u+.9,v+.9,z+1.9))
     for cy in(-18,-24.5):
         zywoplot(S,[(20.2+1.6*math.cos(t)+1.6,cy+2.4*math.sin(t)) for t in np.linspace(0,2*PI,13)],.4,.35,3,26); zywoplot(S,[(21.8+.8*(1-t)*math.cos(t*7),cy+1.3*(1-t)*math.sin(t*7)) for t in np.linspace(0,.8,9)],.35,.3,4,26)
     # wiata przystanku i ogrodzenie wzdłuż Głównej

@@ -6,7 +6,7 @@ import shapely
 # rozmiar powtórzenia tekstury [m]; brak = 1
 SKALA=dict(tynk_bialy=2.5,tynk_wewn=2.5,tynk_zolty=2.5,tynk_szary=2.5,piaskowiec=1.6,piaskowiec_ciosy=2.0,cokol=2.2,granit=1.2,lupek=2.2,cegla=2.0,kamien_wieza=3.2,
  drewno_ciemne=1.0,drewno_dab=1.0,drewno_jasne=1.2,deski=1.4,boaz_strop=1.3,parkiet=1.9,szachownica=.6,lastriko=1.0,plytki_marmur=1.9,marmur=1.4,marmur_szary=1.2,linoleum=2.5,plytki_wc=1.0,
- dachowka=1.8,eternit=2.4,kora=1.2,tkanina=.6,ksiazki=1.6,flizy_sciana=.91)
+ dachowka=1.8,eternit=2.4,kora=1.2,tkanina=.6,ksiazki=1.6,flizy_sciana=.91,gres_wil=1.2,ziemia=2.0)
 BAZA={}   # nazwa materiału -> tekstura (warianty kolorystyczne), wypełnia materialy.py
 def cr(a,b):
     a,b=np.asarray(a,float),np.asarray(b,float)

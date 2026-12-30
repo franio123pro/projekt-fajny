@@ -13,8 +13,11 @@ const sc = new THREE.Scene(), kam = new THREE.PerspectiveCamera(68, 1, .06, 900)
 const st = (t, p) => { $('#stan').textContent = t; if (p != null) $('#post div').style.width = p * 100 + '%' }
 // słońce: ten sam kierunek co przy wypalaniu (azymut 235°, wysokość 48°)
 const az = (235 - 10.074) * Math.PI / 180, el = 48 * Math.PI / 180, SD = new THREE.Vector3(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el))
-const sl = new THREE.DirectionalLight(new THREE.Color(1, .93, .82), 5.2); sl.position.copy(SD).multiplyScalar(150).add(new THREE.Vector3(27, 0, -18)); sl.target.position.set(27, 0, -18); sl.castShadow = true
+const sl = new THREE.DirectionalLight(new THREE.Color(1, .93, .82), 5.2); sl.castShadow = true
 const sh = sl.shadow; sh.mapSize.set(4096, 4096); Object.assign(sh.camera, { left: -58, right: 58, top: 50, bottom: -50, near: 20, far: 290 }); sh.bias = -.0004; sh.normalBias = .025; sc.add(sl, sl.target)
+/** cień obejmuje okolicę budynku, przy którym stoi widz: pałac, willa albo pawilon */
+let obszar = null; const PAL = { c: [27, 18] }
+function cien(u, v) { let n = PAL, m = Math.hypot(u - 27, v - 18) - 12 - (obszar === PAL ? 4 : 0); for (const o of Object.values(dane?.obszary || {})) { const l = Math.hypot(u - o.c[0], v - o.c[1]) - (obszar === o ? 4 : 0); if (l < m) { m = l; n = o } } if (n === obszar) return; obszar = n; sl.target.position.set(n.c[0], 0, -n.c[1]); sl.position.copy(SD).multiplyScalar(150).add(sl.target.position); sl.updateMatrixWorld(); sl.target.updateMatrixWorld(); r.shadowMap.needsUpdate = true }
 THREE.DefaultLoadingManager.onLoad = () => { r.shadowMap.needsUpdate = true }
 let nakl, dane, plan, gracz, drzwi = [], kawalki = {}, jakosc = +(q.get('j') ?? localStorage.j ?? 1), pewn = false
 async function pobierz(u, od, ile) { const o = await fetch(u); if (!o.ok) throw Error(u + ' ' + o.status); const n = +o.headers.get('content-length') || 0; if (!n || !o.body) return o.arrayBuffer(); const c = o.body.getReader(), b = []; let s = 0; for (;;) { const { done, value } = await c.read(); if (done) break; b.push(value); s += value.length; st('Wczytywanie modelu…', od + ile * Math.min(1, s / n)) } return new Blob(b).arrayBuffer() }
@@ -34,7 +37,7 @@ async function start() {
     if (k.startsWith('D~')) { (dr[k] ??= []).push([o.geometry, m]); continue }
     (gr[k] ??= []).push([o.geometry, m, a, ty])
   }
-  for (const k in gr) { const G = kawalki[k] = new THREE.Group(); G.name = k; for (const [cala, m, a, ty] of gr[k]) for (const geo of k === 'teren' ? [cala] : podziel(cala, 16)) { const me = new THREE.Mesh(geo, material(m, ty === 'L' ? a : null)), f = dane.mat[m]?.f; me.castShadow = !['szklo', 'witraz'].includes(f) && k !== 'teren'; me.receiveShadow = true; if (f === 'szklo') me.renderOrder = 2; me.matrixAutoUpdate = false; me.name = m; G.add(me); if (ty !== 'L' && /^p\d/.test(k)) drobne.push([me, geo.boundingSphere ?? (geo.computeBoundingSphere(), geo.boundingSphere), +k[1]]) } sc.add(G) }
+  for (const k in gr) { const G = kawalki[k] = new THREE.Group(); G.name = k; for (const [cala, m, a, ty] of gr[k]) for (const geo of k === 'teren' ? [cala] : podziel(cala, 16)) { const me = new THREE.Mesh(geo, material(m, ty === 'L' ? a : null)), f = dane.mat[m]?.f; me.castShadow = !['szklo', 'witraz'].includes(f) && k !== 'teren'; me.receiveShadow = true; if (f === 'szklo') me.renderOrder = 2; me.matrixAutoUpdate = false; me.name = m; G.add(me); if (ty !== 'L' && /^[pw]\d/.test(k)) drobne.push([me, geo.boundingSphere ?? (geo.computeBoundingSphere(), geo.boundingSphere), +k[1]]) } sc.add(G) }
   for (const d of dane.drzwi) { const k = d.n.replaceAll('|', '~'), p = new THREE.Vector3(d.piwot[0], d.piwot[2], -d.piwot[1]), G = new THREE.Group(); G.position.copy(p); for (const [geo, m] of dr[k] || []) { geo.translate(-p.x, -p.y, -p.z); const me = new THREE.Mesh(geo, material(m, null)); me.castShadow = dane.mat[m]?.f !== 'szklo'; me.receiveShadow = true; me.userData.drzwi = d; G.add(me) } d.g = G; d.kat = 0; d.cel = 0; d.p = p; sc.add(G); drzwi.push(d) }
   // podgląd pewności: posadzki w kolorach z rejestru
   nakl = new THREE.Group(); nakl.visible = false; for (const s of dane.sale) { const g = new THREE.ShapeGeometry(new THREE.Shape(s.p.map(p => new THREE.Vector2(...p)))); g.rotateX(-Math.PI / 2); const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: KOL[s.pewnosc] || KOL.nieustalone, transparent: true, opacity: .62, toneMapped: false, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); m.position.y = s.z0 + .012; m.renderOrder = 1; nakl.add(m) } sc.add(nakl)
@@ -69,10 +72,10 @@ function szczegoly(w, f, wsz = false) {
 }
 let t0 = performance.now(), licz = 0, tk = t0; const kl = []
 function klatka(dt) {
-  gracz.krok(dt); const s = gdzie(); let c = EKS.zewn; if (s) c = EKS.wn * ({ 'HALL-0': 1.35, 'GAB-DYR': 1.35, 'GAB-W0': 1.35, 'SCHODY-G': 1.7 }[s.id] || 1); eks += (c - eks) * (1 - Math.exp(-dt * 2.5)); r.toneMappingExposure = eks
+  gracz.krok(dt); const s = gdzie(); let c = EKS.zewn; cien(gracz.poz.x, -gracz.poz.z); if (s && !s.niebo) c = EKS.wn * ({ 'HALL-0': 1.35, 'GAB-DYR': 1.35, 'GAB-W0': 1.35, 'SCHODY-G': 1.7 }[s.id] || 1); eks += (c - eks) * (1 - Math.exp(-dt * 2.5)); r.toneMappingExposure = eks
   let ruch = false; for (const d of drzwi) if (Math.abs(d.kat - d.cel) > .002) { d.kat += (d.cel - d.kat) * (1 - Math.exp(-dt * 6)); if (Math.abs(d.kat - d.cel) <= .002) { d.kat = d.cel; ruch = true } d.g.rotation.y = d.kat } if (ruch) r.shadowMap.needsUpdate = true
   // widoczność: wnętrza pięter tylko, gdy mogą być widoczne
-  const w = !!s, f = s?.f; for (const k in kawalki) { const G = kawalki[k]; if (/^p\d/.test(k)) { const pf = +k[1]; G.visible = w ? Math.abs(pf - f) <= 1 : gracz.lot || pf < 2 || gracz.poz.y < 3; } }
+  const w = !!s && !s.niebo, f = s?.f, pal = w && !s.b; for (const k in kawalki) { const G = kawalki[k]; if (/^p\d/.test(k)) { const pf = +k[1]; G.visible = pal ? Math.abs(pf - f) <= 1 : gracz.lot || pf < 2 || gracz.poz.y < 3; } }
   szczegoly(w, f); U.t.value += dt; r.render(sc, kam)
 }
 function petla(t) {
@@ -97,7 +100,7 @@ start().catch(e => { console.error(e); st('Nie udało się wczytać modelu: ' + 
 // zrzut kontrolny: SZK.foto(nazwa, [u, v, z oka, azymut °, pochylenie °, fov], szer, wys)
 export async function foto(n, [u, v, z, a, p = 0, fov = 68], W = 960, H = 640) {
   const S = window.SZK; r.setPixelRatio(1); r.setSize(W, H, false); kam.aspect = W / H; kam.fov = fov; kam.updateProjectionMatrix(); kam.position.set(u, z, -v); kam.rotation.set(p * Math.PI / 180, a * Math.PI / 180, 0); kam.updateMatrixWorld()
-  const s = plan.sala(u, v, z - 1.3); for (const k in kawalki) if (/^p\d/.test(k)) kawalki[k].visible = true; szczegoly(!!s, s?.f, true); r.toneMappingExposure = s ? EKS.wn * (s.id === 'SCHODY-G' ? 1.7 : 1) : EKS.zewn; r.render(sc, kam); const d = r.domElement.toDataURL('image/jpeg', .9); return (await fetch('/zrzut?n=' + n + '.jpg', { method: 'POST', body: d })).text()
+  cien(u, v); const s = [plan.sala(u, v, z - 1.3)].filter(s => s && !s.niebo)[0]; for (const k in kawalki) if (/^p\d/.test(k)) kawalki[k].visible = true; szczegoly(!!s, s?.f, true); r.toneMappingExposure = s ? EKS.wn * (s.id === 'SCHODY-G' ? 1.7 : 1) : EKS.zewn; r.render(sc, kam); const d = r.domElement.toDataURL('image/jpeg', .9); return (await fetch('/zrzut?n=' + n + '.jpg', { method: 'POST', body: d })).text()
 }
 window.SZKfoto = foto
 // widok z najdalszego narożnika każdego pomieszczenia

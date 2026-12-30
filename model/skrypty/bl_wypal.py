@@ -1,5 +1,5 @@
 """Wypalanie światła rozproszonego (niebo, odbicia słońca, lampy) w Cycles. Bezpośrednie słońce liczy przeglądarka z mapy cieni.
-blender -b -P bl_wypal.py -- p0,p1,p2,ext,bud,V probki [watki] [cpu]   (domyślnie karta graficzna: OptiX, potem CUDA/HIP/oneAPI; bez niej procesor)"""
+blender -b -P bl_wypal.py -- p0,p1,p2,ext,bud,willa,wext,V probki [watki] [cpu]   (domyślnie karta graficzna: OptiX, potem CUDA/HIP/oneAPI; bez niej procesor)"""
 import bpy,sys,json,math,os,time,numpy as np
 from mathutils import Vector
 R=os.path.abspath(os.path.join(os.path.dirname(__file__),'..','..')); B=R+'/model/build'; a=sys.argv[sys.argv.index('--')+1:]; CEL=a[0].split(','); NS=int(a[1])
@@ -48,6 +48,8 @@ az=math.radians(235-10.074); el=math.radians(48); so.rotation_euler=Vector((math
 LA=[]
 for k,q in enumerate(M['swiatla']): l=bpy.data.lights.new('l%d'%k,'POINT'); l.energy=q['moc']; l.color=q['kol']; l.shadow_soft_size=q['r']; o=bpy.data.objects.new('l%d'%k,l); o.location=q['p']; sc.collection.objects.link(o); LA.append(o)
 for k,q in enumerate(M['okna']):
+    if 'n' in q:   # okno budynku obróconego względem pałacu
+        l=bpy.data.lights.new('o%d'%k,'AREA'); l.shape='RECTANGLE'; l.size=q['w']; l.size_y=q['h']; l.cycles.is_portal=True; o=bpy.data.objects.new('o%d'%k,l); o.location=q['p']; o.rotation_euler=Vector(q['n']).to_track_quat('-Z','Y').to_euler(); sc.collection.objects.link(o); continue
     l=bpy.data.lights.new('o%d'%k,'AREA'); l.shape='RECTANGLE'; l.size=q['w']; l.size_y=q['z'][1]-q['z'][0]; l.cycles.is_portal=True; o=bpy.data.objects.new('o%d'%k,l); zz=sum(q['z'])/2; o.location=(q['a'],q['d'],zz) if q['ax']==0 else (q['d'],q['a'],zz); kier=Vector((0,q['do'],0) if q['ax']==0 else (q['do'],0,0)); o.rotation_euler=kier.to_track_quat('-Z','Z').to_euler(); sc.collection.objects.link(o)
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device=urzadzenie(); cy.samples=NS;  cy.max_bounces=5; cy.diffuse_bounces=5; cy.transparent_max_bounces=24; cy.use_adaptive_sampling=False; cy.sample_clamp_indirect=6; sc.render.threads_mode='FIXED'; sc.render.threads=int(a[2]) if len(a)>2 and a[2].isdigit() else 7; bk=sc.render.bake; bk.margin=4; bk.use_clear=True
 if 'blend' in CEL: 

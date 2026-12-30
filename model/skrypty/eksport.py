@@ -56,6 +56,12 @@ def tekstury():
         n=o+'/'+f.rsplit('.',1)[0]+'.webp'
         if os.path.exists(n) and os.path.getmtime(n)>os.path.getmtime(t+f): continue
         i=cv2.imread(t+f,cv2.IMREAD_UNCHANGED); cv2.imwrite(n,i,[cv2.IMWRITE_WEBP_QUALITY,88 if '_c' in f else 84])
+def obszary():
+    """budynki, między którymi przełącza się plan, cień słońca i test dojścia: środek, ramka [u0,v0,u1,v1], miejsce startu [u,v,z,obrót]"""
+    from okolica import UKL_W,UKL_P,z_ter; o={}
+    for n,(M,k,(W,H),z),st in(('willa',UKL_W,(11.55,-7,0)),('pawilon',UKL_P,(1.4,6.5,math.pi))):
+        d=(0,0) if n=='willa' else (-W/2,-H/2); q=np.array([(M@np.array([x+d[0],y+d[1],0,1.]))[:2] for x,y in((-5,-9),(W+5,-9),(W+5,H+6),(-5,H+6))]); c=(M@np.array([W/2+d[0],H/2+d[1],0,1.]))[:2]; s=(M@np.array([st[0],st[1],0,1.]))[:2]; o[n]=dict(c=[round(float(v),2) for v in c],r=[round(float(v),2) for v in(*q.min(0),*q.max(0))],start=[round(float(s[0]),2),round(float(s[1]),2),round(float(z_ter(*s))+.05,2),round(k+st[2],3)])
+    return o
 def run():
     os.makedirs(P,exist_ok=True); G=np.load(B+'/geo.npz'); M=json.load(open(B+'/meta.json')); g=Glb(); atl={}
     for a in M['atlas']:
@@ -86,9 +92,9 @@ def run():
     dod={'KOR-0W':('Hall przy toaletach (tabela 2006: hall 16,66 m²)','opis-projektu-2006 s. 14, rzut 1983','prawdopodobne'),'21-P':('Korytarz prawego skrzydła, odcinek wzdłuż sal 22A i 20 (tabela 2006: korytarz 27,8 m²)','opis-projektu-2006 s. 14, rzut-pietra.pdf','prawdopodobne'),'WC-0A':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'WC-0B':('Toalety','układ po przebudowie nieznany (założenie)','nieustalone'),'22-P':('Korytarz prawego skrzydła','rzut-pietra.pdf 2006','potwierdzone')}
     for k,s in SALE.items():
         q=dod.get(k) or POM.get(k) or ('Pomieszczenie bez opisu','plany/','nieustalone'); sale.append(dict(id=k,f=s['f'],p=[[round(float(c),3) for c in x] for x in s['p']],z0=round(s['z0']+DZ,3),z1=round(s['z1']+DZ,3),nazwa=q[0],zrodlo=q[1],pewnosc=q[2],foto=k in FOTO))
-    import csv
+    sale+=M['sale_w']; import csv
     with open(R+'/model/rejestr-wiernosci.csv','w',encoding='utf8',newline='') as o:
         w=csv.writer(o); w.writerow(['kod','kondygnacja','nazwa','uklad_pewnosc','zrodlo','wykonczenie_i_wyposazenie']); [w.writerow([s['id'],s['f'],s['nazwa'],s['pewnosc'],s['zrodlo'],'według zdjęć lub filmu' if s['foto'] else 'założenie']) for s in sale]
-    json.dump(dict(sale=sale,drzwi=M['drzwi'],drzewa=[{a:(round(b,2) if isinstance(b,float) else b) for a,b in d.items()} for d in M['drzewa']],atlas=atl,mxV=mxV,mat={k:dict(t=m[0],k=m[1],r=m[2] if len(m)>2 else None,m=m[3] if len(m)>3 else 0,f=m[4] if len(m)>4 else '') for k,m in materialy.M.items()},otwory=[dict(id=o['id'],f=o['f'],ax=o['ax'],a=o['a'],d=(o['str'][0][0]+o['str'][1][0])/2,w=o['w'],typ=o['kind'],str=[o['str'][0][1],o['str'][1][1]]) for o in OTW]),open(P+'/dane.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); tekstury()
+    json.dump(dict(sale=sale,drzwi=M['drzwi'],drzewa=[{a:(round(b,2) if isinstance(b,float) else b) for a,b in d.items()} for d in M['drzewa']],atlas=atl,mxV=mxV,mat={k:dict(t=m[0],k=m[1],r=m[2] if len(m)>2 else None,m=m[3] if len(m)>3 else 0,f=m[4] if len(m)>4 else '') for k,m in materialy.M.items()},otwory=[dict(id=o['id'],f=o['f'],ax=o['ax'],a=o['a'],d=(o['str'][0][0]+o['str'][1][0])/2,w=o['w'],typ=o['kind'],str=[o['str'][0][1],o['str'][1][1]]) for o in OTW]+M['otwory_w'],obszary=obszary()),open(P+'/dane.json','w',encoding='utf8'),ensure_ascii=False,separators=(',',':')); tekstury()
     print('palac.glb',os.path.getsize(P+'/palac.glb')>>20,'MB, drzewa',os.path.getsize(P+'/drzewa.glb')>>20,'MB, atlasy',atl)
 FOTO={'HALL-0','OGROD-0','DELFT','GAB-DYR','GAB-W0','SAL-E0','BIBL','KOMINK','KL-S0','KL-S1','WIEZA-0','SKLEP-E','SCHODY-G','SCHODY-W','SCHODY-W1','ZAP-W1','SCHODY-E','SCHODY-E1','HALL-1','HIST','PN','PODD-14','PODD-15','PODD-20','WIATR-W'}
