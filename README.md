@@ -4,6 +4,12 @@
 
 Uruchom `python build_pages.py` i otwórz `Krzyzowice-3.html`. Kliknij widok i poruszaj się klawiszami **WASD**. **M** otwiera listę miejsc, **L** plan, **I** opis źródeł, **V** widok z lotu. Trasę przez pałac możesz zacząć w punkcie „Wejście ogrodowe E1”.
 
+### Spacer według rzutów NID
+
+Wybierz **Rzuty NID • spacer** w prawym górnym rogu lub w menu **M**. Przejdź z dziedzińca przez portal E2 do ogrodu E1 albo wejdź bocznymi drzwiami E3 pod schody. Na planie **L** możesz wybrać każde z 69 pomieszczeń parteru i piętra. **I** pokazuje opis, źródło i pewność ustaleń. Przycisk **Spacer z wyposażeniem** przywraca widok całego kampusu i poddasza.
+
+[Co odwzorowuje tryb NID i jak sprawdzić trasy](projekt3/PRZEGLAD_MODELU.md#spacer-według-rzutów-nid)
+
 ## Wspólna dokumentacja projektu
 
 Główna gałąź (`main`) pełni rolę **wspólnego, zweryfikowanego źródła prawdy (Golden Source)** dla projektu cyfrowego bliźniaka 1:1 **Powiatowego Zespołu Szkół nr 1 w Krzyżowicach** (ul. Główna 2, 55-040 Krzyżowice, gm. Kobierzyce, pow. wrocławski, nr rej. zabytków `499/W`).

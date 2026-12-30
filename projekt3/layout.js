@@ -7,6 +7,7 @@ function showView(which){
  id('viewTitle').textContent=which?'Plan pałacu w modelu':'Wybierz miejsce';
  id('planbox').hidden=!which;id('allStops').hidden=!!which;
  if(!which)return;
+ if(survey)return measuredMap(survey,which-1);
  id('scheme').hidden=false;
  id('legend').hidden=technical;
  const upper=which===3,b=technical?atticTechnical.level:upper?attic.level:(which-1)*F;

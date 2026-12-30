@@ -4,7 +4,18 @@ Przegląd gałęzi `codex` z 30 grudnia 2026 r. Punktem wyjścia jest `ff4f5c8`,
 
 **Rekomendacja** — zachować spacer w Three.js. Największą poprawę da odtworzenie rzeczywistych grubości ścian i przejść z planów metrycznych. Zacząć od trasy z dziedzińca przez hol i schody główne na piętro. Połączenia pomieszczeń, ruch gracza i plan pod klawiszem L powinny wynikać z tych samych danych. Blender przyda się do rzeźb, detali portalu i sklepień.
 
-## Co można sprawdzić w tej wersji
+## Spacer według rzutów NID
+
+W drugim etapie powstał osobny wariant tego samego pliku HTML. Przełącznik **Rzuty NID • spacer** otwiera go z parametrem `?nid`. Wariant umeblowany zachowuje kampus i poddasze. Wariant NID umożliwia kontrolę geometrii parteru i piętra przed przeniesieniem wyposażenia. Oba działają lokalnie.
+
+[plans.py](plans.py) łączy [oba rzuty](../plany/README.md) z [rejestrem](../sale.csv) po kodzie. Współrzędne w metrach to `x = 20,54 − u`, `z = v`. W obu kondygnacjach oś schodów znajduje się w punkcie (0, 13,10). Rzędne otworów są względne wobec posadzek. Różnica poziomów wynosi 3,34 m. [survey.js](survey.js) buduje ściany, ścianki i kabiny z 155 wielokątów. Wykorzystuje 187 obrysów otworów do budowy nadproży, parapetów i przejść. Kolizje z murami uwzględniają odległość od krawędzi, a plan L pokazuje te same wielokąty. Opisy pod I uwzględniają także późniejsze zmiany funkcji.
+
+- **Trasy.** Przejście E2–hol–E1 i wejście E3 pod powrotnym biegiem są dostępne w obu kierunkach. Na piętro prowadzą trzy klatki. Główna używa promieni 0,15 i 1,65 m. Liczba 20 stopni głównych, podział biegów i podcięcie E3 są hipotezami. Na zachodzie przyjęto 18 stopni. Brakuje metalowej klatki bocznej i dalszych schodów wieży.
+- **Zakres czasowy.** Podstawą jest rok 1983. E4 i E5 są oknami zgodnie z fotografiami. W rezultacie trzy dawne WC (`WC-0A`, `WC-0B`, `WC-0C`) są dostępne tylko przez menu i plan. Ich obecny układ wymaga dokumentacji po remoncie. Historyczne kabiny na piętrze zachodnim pozostają w studium NID. Nowszą adaptację ze schodami na poddasze przedstawia spacer z wyposażeniem.
+- **Granice dokładności.** Kody wielokątów nie zawsze odpowiadają numerom na drzwiach. Obrysy stropów, schody, detale portalu, posadzki i oświetlenie są przybliżone. W tym wariancie pominięto dach, otoczenie kampusu i ruchome skrzydła drzwi. Kolejny krok to porównanie przebiegu klatek z pomiarami i dopasowanie wyposażenia do wewnętrznych lic murów.
+- **Test.** Po `python build_pages.py` uruchom `node projekt3/test_walk.cjs --survey`. [Test wariantu NID](test_survey.js) wczytuje zbudowany HTML, sprawdza widoki CPU, sześć wejść, trzy klatki, prześwit E3 oraz 69 punktów. Przeszukanie siatki 10 cm od E2 dociera do 66 punktów. To wynik symulacji, bez potwierdzenia aktualnej dostępności budynku.
+
+## Spacer z wyposażeniem • pierwszy etap
 
 - **Z ogrodu na dziedziniec.** W menu M wybierz „Wejście ogrodowe E1”. Przejdź przez dwuskrzydłowe drzwi, korytarz z flizami i hol do portalu E2. Wcześniej w miejscu E1 było niskie okno. Szerokość 1,50 m pochodzi z [planu parteru](../plany/palace_ground_corrected.json), oś pozostaje dopasowana do korytarza modelu. Rysunek skrzydeł i automatyczne otwieranie są umowne. [Rzut NID, s. 20](../dokumentacja/nid/palac-161512/strona-20.jpg) i [film szkoły, 34–38 s](../filmy/oryginaly/tt_7237773466546556187.mp4) dokumentują przejście. Dostępność drzwi w czasie zajęć wymaga potwierdzenia.
 - **Z prawej klatki do pracowni.** Na I piętrze przy północnym szczycie jest informatyka 21, a przy korytarzu angielski 22 i 22A. Kody wielokątów [planu piętra](../plany/palace_first_corrected.json) to odpowiednio `22a`, `22`, `21`. Te przypisania służą teraz do wyboru wyposażenia, opisów, punktów i pól na planie. Kod `20` pozostaje salą o nieustalonej funkcji. Liczba komputerów, słuchawki i układ ławek są przykładowe.

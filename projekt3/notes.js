@@ -37,6 +37,15 @@ const notes=[
  ['Park','Plan sytuacyjny identyfikuje położenie pałacu, pawilonu, willi, internatu i zabudowań folwarku. Drzewa, drogi, staw z wyspą i dalsze zabudowania są uproszczone.', 'g-259669/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161508/23']
 ];
 function info(){
+ if(survey){
+  const room=survey.current();
+  id('infotitle').textContent=room?room.title+' • '+room.code+' • '+room.area.toFixed(2)+' m²':'Pałac • rzuty NID';
+  id('infotext').textContent=room?(room.isolated?'Brak potwierdzonego dojścia po przebudowie. Wróć przez M lub L. ':'')+room.text+' • '+room.confidence+' • '+room.source:'Inwentaryzacja z 1983 r. Wejścia E4 i E5 zastąpiono oknami. Układ sprzed przebudów może różnić się od obecnego.';
+  id('ref').href='https://zabytek.pl/pl/obiekty/krzyzowice-palac/dokumenty/PL.1.9.ZIPOZ.NID_N_02_EN.161512/'+(y>F/2?22:20);
+  if(document.pointerLockElement)document.exitPointerLock();
+  for(const key in keys)keys[key]=0;
+  id('more').showModal();return;
+ }
  const name=id('where').textContent.toLowerCase();
  let n=notes.find((s,i)=>i>0&&name.includes(s[0].toLowerCase()))||notes.find((s,i)=>i>0&&id('area').textContent.includes(s[0]))||notes[0];
  id('infotitle').textContent=n[0];id('infotext').textContent=n[1]+(inPalace(x,z)?' Sala lub przejście • '+approximate+'.':'');id('ref').href=n[2].startsWith('https:')?n[2]:'https://zabytek.pl/pl/obiekty/'+n[2];

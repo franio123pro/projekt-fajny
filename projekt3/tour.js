@@ -1,4 +1,7 @@
+const survey=typeof planData!=='undefined'&&planData?measuredWalk(planData):null;
+if(!survey){
 palaceShell();plan();palaceRooms();villa();gym();internat();stables();court();park();ornaments();parkDetails();gates();doors();finish();
+}
 stop('Dziedziniec','Pałac • wejście główne',-8.52,0,36.4,-.139,.163)
 stop('Hol główny','Pałac • parter',-4.34,0,5.86,-.135,.018)
 stop('Błękitna Laguna','Pokój holenderski • parter',-11.78,0,3.21,1.56,-.014)
@@ -89,6 +92,12 @@ function inPalace(a,b){
 }
 const keys={},guide=id('guide');let x,y,z,yaw,pitch,air=false,back,look=false,tick=0,rendered=false,signal=true,readyFlag=false;
 function locate(){
+ if(survey){
+  const room=survey.current();
+  id('where').textContent=air?'Widok z góry':room?room.title:'Pałac';
+  id('area').textContent='Rzuty NID • '+(y>F/2?'I piętro':'Parter')+(room?' • '+room.code+' • '+room.area.toFixed(1)+' m²':'');
+  return;
+ }
  let place;
  for(const q of zones){
   if(q.x1<=x&&x<q.x2&&q.z1<=z&&z<q.z2&&q.b<=y+.02&&y<q.b+q.h&&(!place||q.b>place.b))place=q;
@@ -101,7 +110,17 @@ function locate(){
  if(area!==id('area').textContent)id('area').textContent=area
 }
 function jump(i){
- ({x,y,z,yaw,pitch}=stops[i]);air=false;signal=true;guide.close();swing(1);swingSides(1);locate()
+ ({x,y,z,yaw,pitch}=stops[i]);air=false;signal=true;guide.close();if(!survey){swing(1);swingSides(1)}locate()
+}
+if(survey){
+ survey.build();
+ id('modeLink').href='?tour';
+ id('modeLink').textContent='Spacer z wyposażeniem';
+ id('views').querySelectorAll('button').forEach((el,i)=>el.hidden=i>2);
+ id('tourMode').textContent='Wróć do spaceru z wyposażeniem';
+ id('tourMode').href='?tour';
+ id('intro').textContent='Pałac • rzuty NID z 1983 r. z korektą E4 i E5. Wybierz kod pomieszczenia lub piętro. Klawisz I pokazuje ustalenia i źródła. Klawisz L otwiera plan.';
+ id('about').textContent='Studium geometrii bez wyposażenia i dachu. Kody identyfikują wielokąty. Opisy odnoszą się także do późniejszych przebudów. Schody i wysokości otworów są przybliżone.';
 }
 jump(0);
 stops.forEach((s,i)=>{let b=document.createElement('button');b.className='entry';b.innerHTML='<span>'+String(i+1).padStart(2,'0')+'</span>'+s.name+'<div>'+s.desc+'</div>';b.onclick=()=>jump(i);id('list').append(b)})
@@ -121,6 +140,11 @@ function heightAt(a,b,h){
  return wingHeight(a,b,h)
 }
 function move(a,b){
+ if(survey){
+  const next=survey.height(a,b,y);
+  if(next===null)return false;
+  x=a;z=b;y=next;return true;
+ }
  if(cornerCollision(a,b))return false;
  if(a< -176||a>260||b< -214||b>343)return false;
  let h=heightAt(a,b,y);
@@ -177,7 +201,7 @@ function render(){
  }
  draw();locate();
  const distance=gateDistance();
- const gateHint=!air&&distance<6&&distance>3.37&&y<1&&gateAngle<.1;
+ const gateHint=!survey&&!air&&distance<6&&distance>3.37&&y<1&&gateAngle<.1;
  const hint=id('hint'),hide=!gateHint&&(look||air||x!=stops[0].x||z!=stops[0].z);
  if(hint.hidden!==hide)hint.hidden=hide;
  if(!hide){
@@ -189,7 +213,7 @@ function render(){
 function frame(t){
  const elapsed=(t-tick)/1000;let delta=Math.min(.09,elapsed);tick=t;
  if(!guide.open&&!id("more").open){
- swing(elapsed>.25?2:elapsed);swingSides(elapsed>.25?2:elapsed);
+ if(!survey){swing(elapsed>.25?2:elapsed);swingSides(elapsed>.25?2:elapsed)}
  let f=(keys.KeyW||0)-(keys.KeyS||0),r=(keys.KeyD||0)-(keys.KeyA||0),u=(keys.Space||0)-(keys.KeyC||0);
  let speed=(keys.ShiftLeft||keys.ShiftRight?air?39:7.5:air?14:3.1)*delta/Math.max(1,Math.hypot(f,r));
  let a=(r*cos(yaw)-f*sin(yaw))*speed,b=(-f*cos(yaw)-r*sin(yaw))*speed;

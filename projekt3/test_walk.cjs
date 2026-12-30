@@ -18,12 +18,19 @@ const env={model:{},groundPlan,firstPlan,measured,THREE,assert,console,document:
 THREE.TextureLoader=class{load(){return {image:true}}};
 env.setTimeout=noop;
 const read=name=>fs.readFileSync(__dirname+'/'+name+'.js','utf8');
-if(process.argv.includes('--cpu')){
+if(process.argv.includes('--cpu')||process.argv.includes('--survey')){
  THREE.WebGLRenderer=class{constructor(){throw Error('WebGL disabled for test')}};
  env.console={...console,warn:noop};
  element.style={};
  ctx.createImageData=(w,h)=>({data:new Uint8ClampedArray(w*h*4)});
  ctx.putImageData=frame=>{env.pixels=frame.data};
+}
+if(process.argv.includes('--survey')){
+ const page=fs.readFileSync(__dirname+'/../Krzyzowice-3.html','utf8');
+ const scripts=[...page.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+ Object.assign(env,{window:{},location:{search:'?nid'},requestAnimationFrame:noop,URLSearchParams});
+ vm.runInNewContext(scripts[1][1]+'\n'+read('test_survey'),env);
+ return;
 }
 const code=['software','engine','effects','detail','palace','rooms','estate','park','ornament','inside','street','notes'].map(read).join('\n');
 vm.runInNewContext(code+(process.argv.includes('--cpu')?'\n':'\nshape=finish=()=>{};\n')+read('tour').split('function menu(')[0]+'\n'+read('layout')+ `

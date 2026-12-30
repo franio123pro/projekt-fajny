@@ -1,11 +1,12 @@
 from pathlib import Path
 import base64
 import json
+from plans import compile_plans
 
 p = Path(__file__).resolve().parent
 files = [
     'software', 'engine', 'detail', 'palace', 'rooms', 'estate', 'park',
-    'effects', 'ornament', 'inside', 'street', 'notes', 'tour', 'layout',
+    'effects', 'ornament', 'inside', 'street', 'notes', 'survey', 'tour', 'layout',
 ]
 
 
@@ -21,6 +22,7 @@ html = '\n'.join([
     source('shell.html'),
     '<script>', source('three.min.js'), '</script>',
     '<script>', 'const maps=' + json.dumps(encoded) + ';',
+    "const planData=location.search==='?nid' ? " + compile_plans() + " : null;",
     *(source(name + '.js') for name in files),
     '</script><!--' + source('LICENCJA-Three.txt') + '--></body></html>',
 ])

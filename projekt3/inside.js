@@ -114,7 +114,7 @@ function winderPolygons(inner,outer,turn,end,winders){
 }
 function buildLowerStair(stair){
  const {start,turn,end,inner,outer,top,runs}=stair;
- const east=stair===leftLower,dir=Math.sign(outer-inner);
+ const east=outer<inner,dir=Math.sign(outer-inner);
  const [lower,winders,upper]=runs,rise=F/(lower+winders+upper);
  const firstGoing=(turn-start)/lower,lastGoing=(inner-top)/upper;
  const timber=east?0x94562c:0x9c6137,thickness=east?rise:.16;
