@@ -1662,11 +1662,131 @@ def export_glb(filepath: Path):
         export_texcoords=True,
         export_normals=True,
         export_materials="EXPORT",
-        export_image_format="JPEG",
-        export_image_quality=88,
+        export_image_format="WEBP",
+        export_image_quality=85,
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
         export_yup=True,
     )
     print(f"  [GLB] Exported {filepath.name} ({filepath.stat().st_size / 1e6:.2f} MB)")
+
+
+def export_palace_collider(pf: PalaceFrame, plans: dict[int, dict], ext_faces: list, int_faces: list,
+                           slab_f1_bm: bmesh.types.BMesh, ceil_f1_bm: bmesh.types.BMesh):
+    """Export clean, lightweight `palace_collider.glb` (masonry + floor slabs + smooth stair walk ramps)
+    so Three.js BVH never snags on decorative moldings, radiators, chandeliers, or stair risers."""
+    clear_scene()
+    col = new_collection("Palace_Collider")
+    bm = bmesh.new()
+    write_face_records_to_bm(bm, ext_faces)
+    write_face_records_to_bm(bm, int_faces)
+
+    lv = plans[0]["levels_z"]
+    z_g = float(lv["z_floor_0"]["value"])
+    z_f1 = float(lv["z_floor_1"]["value"])
+    z_c1 = float(lv["z_ceiling_1"]["value"])
+    z_f2 = float(lv["z_floor_2"]["value"])
+
+    # Ground floor slabs
+    add_box_uv(bm, pf, 0.05, 7.35, -0.15, 10.40, 34.85, z_g, 0)
+    add_box_uv(bm, pf, 40.30, 0.15, -0.15, 51.55, 35.05, z_g, 0)
+    add_box_uv(bm, pf, 9.90, 0.35, -0.15, 40.40, 11.75, z_g, 0)
+    add_box_uv(bm, pf, 18.0, 11.7, -0.15, 23.3, 15.6, z_g, 0)
+    add_box_uv(bm, pf, 18.0, -1.55, -0.15, 22.0, 0.45, z_g, 0)
+    add_box_uv(bm, pf, 9.75, 24.0, -0.15, 11.75, 27.6, z_g, 0)
+    add_box_uv(bm, pf, 4.65, 0.45, -0.15, 9.90, 5.20, z_g, 0)
+    add_box_uv(bm, pf, 23.5, 11.5, -0.15, 26.0, 13.1, z_g, 0)
+
+    # F1 & ceiling slabs (with all 5 stair cutouts)
+    append_local_bm_to_world_bm(slab_f1_bm, bm, pf, mat_idx=0)
+    append_local_bm_to_world_bm(ceil_f1_bm, bm, pf, mat_idx=0)
+
+    # Attic F2 slabs & partition walls (clean collider)
+    add_box_uv(bm, pf, 0.82, 16.55, z_c1, 9.72, 23.25, z_f2, 0)
+    add_box_uv(bm, pf, 4.52, 23.25, z_c1, 9.72, 28.60, z_f2, 0)
+    add_box_uv(bm, pf, 0.82, 25.68, z_c1, 4.52, 28.60, z_f2, 0)
+    add_box_uv(bm, pf, 0.82, 28.60, z_c1, 9.72, 34.45, z_f2, 0)
+    # Attic knee & perimeter enclosure colliders
+    add_box_uv(bm, pf, 0.72, 16.55, z_f2, 0.86, 34.45, z_f2 + 2.66, 0)
+    add_box_uv(bm, pf, 9.68, 16.55, z_f2, 9.82, 34.45, z_f2 + 2.66, 0)
+    add_box_uv(bm, pf, 0.86, 16.41, z_f2, 9.68, 16.55, z_f2 + 2.66, 0)
+    add_box_uv(bm, pf, 0.86, 34.36, z_f2, 9.68, 34.50, z_f2 + 2.66, 0)
+
+    def add_ramp(p00, p10, p11, p01):
+        """Smooth sloped quad ramp for buttery stair walking."""
+        vs = [bm.verts.new(pf.pt(*p)) for p in (p00, p10, p11, p01)]
+        try:
+            bm.faces.new(vs)
+        except ValueError:
+            pass
+
+    # Smooth ramps for SCHODY-G (lower, 180-deg curved apse, upper)
+    cu, cv, r_in, r_out = 20.54, 13.10, 0.18, 1.65
+    z_m1 = z_g + (z_f1 - z_g) * 0.20
+    z_m2 = z_g + (z_f1 - z_g) * 0.80
+    add_ramp((cu + r_in, 12.06, z_g), (cu + r_out, 12.06, z_g), (cu + r_out, 13.10, z_m1), (cu + r_in, 13.10, z_m1))
+    for i in range(12):
+        a0 = math.pi * i / 12.0
+        a1 = math.pi * (i + 1) / 12.0
+        za = z_m1 + (z_m2 - z_m1) * (i / 12.0)
+        zb = z_m1 + (z_m2 - z_m1) * ((i + 1) / 12.0)
+        add_ramp(
+            (cu + r_in * math.cos(a0), cv + r_in * math.sin(a0), za),
+            (cu + r_out * math.cos(a0), cv + r_out * math.sin(a0), za),
+            (cu + r_out * math.cos(a1), cv + r_out * math.sin(a1), zb),
+            (cu + r_in * math.cos(a1), cv + r_in * math.sin(a1), zb),
+        )
+    add_ramp((cu - r_out, 13.10, z_m2), (cu - r_in, 13.10, z_m2), (cu - r_in, 12.14, z_f1), (cu - r_out, 12.14, z_f1))
+
+    # Smooth ramps for SCHODY-E, SCHODY-W, KL-S0, and West Attic Stairs (ZAP-W1 -> PODD-20)
+    z_mid = 0.5 * (z_g + z_f1)
+    add_ramp((43.40, 22.40, z_g), (43.40, 23.45, z_g), (45.40, 23.45, z_mid), (45.40, 22.40, z_mid))
+    add_box_uv(bm, pf, 45.40, 22.40, z_mid - 0.15, 46.25, 24.75, z_mid, 0)
+    add_ramp((45.40, 23.65, z_mid), (45.40, 24.75, z_mid), (43.40, 24.75, z_f1), (43.40, 23.65, z_f1))
+
+    add_ramp((5.15, 25.65, z_g), (6.30, 25.65, z_g), (6.30, 27.40, z_mid), (5.15, 27.40, z_mid))
+    add_box_uv(bm, pf, 5.15, 27.40, z_mid - 0.15, 7.65, 28.20, z_mid, 0)
+    add_ramp((6.50, 27.40, z_mid), (7.65, 27.40, z_mid), (7.65, 25.65, z_f1), (6.50, 25.65, z_f1))
+
+    add_ramp((33.42, 4.60, z_g), (34.88, 4.60, z_g), (34.88, 2.45, z_f1), (33.42, 2.45, z_f1))
+
+    # Attic turning stairs smooth ramps (ZAP-W1 z_f1 -> PODD-20 z_f2)
+    z_a1 = z_f1 + (z_f2 - z_f1) * (7.0 / 19.0)
+    z_a2 = z_f1 + (z_f2 - z_f1) * (11.0 / 19.0)
+    add_ramp((0.88, 26.75, z_f1), (2.18, 26.75, z_f1), (2.18, 24.85, z_a1), (0.88, 24.85, z_a1))
+    add_box_uv(bm, pf, 0.88, 23.45, z_a1 - 0.15, 2.18, 24.85, 0.5 * (z_a1 + z_a2), 0)
+    add_ramp((2.18, 23.45, z_a2), (2.18, 24.75, z_a2), (4.54, 24.75, z_f2), (4.54, 23.45, z_f2))
+
+    # Smooth exterior approach ramps at all 6 active palace entrances
+    for o in plans[0]["openings"]:
+        if o["kind"] != "exterior_entrance":
+            continue
+        uc, vc = o["center_uv"]
+        w = o["width_m"] * 0.5 + 0.30
+        if o["axis"] == "u":
+            sgn = -1.0 if vc < 5.0 else 1.0
+            add_ramp((uc - w, vc, z_g), (uc + w, vc, z_g), (uc + w, vc + sgn * 1.45, -0.15), (uc - w, vc + sgn * 1.45, -0.15))
+        else:
+            sgn = -1.0 if uc > 30.0 else 1.0
+            add_ramp((uc, vc - w, z_g), (uc, vc + w, z_g), (uc + sgn * 1.45, vc + w, -0.15), (uc + sgn * 1.45, vc - w, -0.15))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new("Palace_Collider")
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new("Palace_Collider", mesh)
+    col.objects.link(obj)
+    bpy.ops.export_scene.gltf(
+        filepath=str(MODELS_OUT / "palace_collider.glb"),
+        export_format="GLB",
+        export_texcoords=False,
+        export_normals=False,
+        export_materials="NONE",
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
+        export_yup=True,
+    )
+    print(f"  [COLLIDER] Exported palace_collider.glb ({len(mesh.polygons):,} faces, {(MODELS_OUT / 'palace_collider.glb').stat().st_size / 1e6:.2f} MB)")
 
 
 def main():
@@ -1678,6 +1798,9 @@ def main():
     clear_scene()
     ext_faces, int_faces = build_masonry_and_openings(pf, plans)
     slab_f1_bm, ceil_f1_bm = build_first_floor_slabs(plans)
+
+    # Dedicated clean collision proxy with smooth stair ramps
+    export_palace_collider(pf, plans, ext_faces, int_faces, slab_f1_bm, ceil_f1_bm)
 
     # Exterior Scene
     clear_scene()

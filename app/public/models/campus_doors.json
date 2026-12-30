@@ -3,13 +3,13 @@
     "id": "door_willa_main",
     "label": "Wejście do Willi (Sale W11–W15)",
     "hinge_world": [
-      -16.161,
-      46.123,
+      -17.384,
+      46.259,
       0.601
     ],
     "yaw_rad": 1.46,
     "width_m": 1.8,
-    "height_m": 2.6,
+    "height_m": 2.55,
     "double": true
   },
   {
@@ -88,6 +88,19 @@
     "yaw_rad": -0.1363,
     "width_m": 1.6,
     "height_m": 2.5,
+    "double": true
+  },
+  {
+    "id": "door_ujezdzalnia_main",
+    "label": "Wrota Krytej Ujeżdżalni (przybliżenie)",
+    "hinge_world": [
+      5.529,
+      141.278,
+      0.033
+    ],
+    "yaw_rad": 1.3673,
+    "width_m": 3.6,
+    "height_m": 3.4,
     "double": true
   }
 ]

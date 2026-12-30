@@ -1,6 +1,7 @@
 import "./style.css";
 import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
+import { DRACOLoader } from "three/examples/jsm/loaders/DRACOLoader.js";
 import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { MeshBVH, acceleratedRaycast } from "three-mesh-bvh";
 
@@ -63,22 +64,28 @@ async function bootstrap() {
   const controller = new FirstPersonController(camera, renderer.domElement);
   controller.setDoorCollisionCheck((feetPos, radius) => doors.isBlockedByClosedDoor(feetPos, radius));
 
-  // Load Modular Blender 5.3 GLB Scenes
+  // Load Modular Blender 5.3 Draco+WebP GLB Scenes in parallel + Dedicated Palace Collision Proxy
   const loader = new GLTFLoader();
+  const dracoLoader = new DRACOLoader();
+  dracoLoader.setDecoderPath("./draco/");
+  loader.setDRACOLoader(dracoLoader);
+
   const modules: Array<{
     key: string;
     file: string;
     label: string;
     collide: boolean;
+    visible?: boolean;
     castShadow: boolean;
     receiveShadow: boolean;
     frontSideOnly?: boolean;
   }> = [
-    { key: "terrain", file: "./models/terrain_surroundings.glb", label: "Teren NMT LiDAR + Ortofotomapa 2025 + Otoczenie 2026", collide: true, castShadow: false, receiveShadow: true },
-    { key: "exterior", file: "./models/palace_exterior.glb", label: "Bryła 1:1 Pałacu i Wieży Neogotyckiej (29,86 m)", collide: true, castShadow: true, receiveShadow: true },
-    { key: "interiors", file: "./models/palace_interiors.glb", label: "Wnętrza Pałacu (Kafle z Delft, Schody, Sala Historyczna, Sale)", collide: true, castShadow: false, receiveShadow: false },
-    { key: "campus", file: "./models/campus_buildings.glb", label: "Willa, Sala Gimnastyczna SG, Stajnia KZ, Internat i Oficyny", collide: true, castShadow: true, receiveShadow: true },
-    { key: "trees", file: "./models/park_trees.glb", label: "514 rzeczywistych drzew zabytkowego parku z LiDARu", collide: false, castShadow: true, receiveShadow: true, frontSideOnly: true },
+    { key: "terrain", file: "./models/terrain_surroundings.glb", label: "Teren NMT LiDAR + Ortofotomapa 2025 + Otoczenie 2026", collide: true, visible: true, castShadow: false, receiveShadow: true },
+    { key: "palace_collider", file: "./models/palace_collider.glb", label: "Siatka kolizji Pałacu 1:1 (pochylnie schodowe)", collide: true, visible: false, castShadow: false, receiveShadow: false },
+    { key: "exterior", file: "./models/palace_exterior.glb", label: "Bryła 1:1 Pałacu i Wieży Neogotyckiej (29,62 m)", collide: false, visible: true, castShadow: true, receiveShadow: true },
+    { key: "interiors", file: "./models/palace_interiors.glb", label: "Wnętrza Pałacu + Poddasze (II p.)", collide: false, visible: true, castShadow: false, receiveShadow: true },
+    { key: "campus", file: "./models/campus_buildings.glb", label: "Willa 1:1, Sala SG, Stajnia KZ, Internat, Ujeżdżalnia", collide: true, visible: true, castShadow: true, receiveShadow: true },
+    { key: "trees", file: "./models/park_trees.glb", label: "511 drzew zabytkowego parku z LiDARu", collide: false, visible: true, castShadow: true, receiveShadow: true, frontSideOnly: true },
   ];
 
   const moduleMeshes: Record<string, THREE.Mesh[]> = {};
@@ -103,9 +110,17 @@ async function bootstrap() {
     }
   };
 
-  for (const mod of modules) {
-    setProgress(15 + (loadedCount / modules.length) * 70, `Wczytywanie: ${mod.label}...`);
-    const gltf = await loader.loadAsync(mod.file);
+  setProgress(15, "Równoległe wczytywanie scen 3D (Draco + WebP)...");
+  const loadedGltfs = await Promise.all(
+    modules.map(async (mod) => {
+      const gltf = await loader.loadAsync(mod.file);
+      loadedCount++;
+      setProgress(15 + (loadedCount / modules.length) * 70, `Wczytano: ${mod.label}`);
+      return { mod, gltf };
+    })
+  );
+
+  for (const { mod, gltf } of loadedGltfs) {
     gltf.scene.updateMatrixWorld(true);
     const meshes: THREE.Mesh[] = [];
     const processedMats = new Set<THREE.Material>();
@@ -131,7 +146,6 @@ async function bootstrap() {
 
             if (std.isMeshStandardMaterial) {
               if (isGlass) {
-                // Crisp sky & sun reflections on palace windows without blocking interior light
                 std.envMapIntensity = 2.4;
                 std.roughness = Math.min(std.roughness, 0.08);
                 std.depthWrite = false;
@@ -142,10 +156,8 @@ async function bootstrap() {
                 nameLower.includes("zinc") ||
                 std.metalness >= 0.5
               ) {
-                // Rich sky IBL sheen on copper cupola, gutters, wrought-iron railings & finials
                 std.envMapIntensity = 1.35;
               } else {
-                // Preserve authored PBR stone/brick/plaster/slate/wood roughness & metalness!
                 std.envMapIntensity = 1.0;
               }
 
@@ -167,7 +179,6 @@ async function bootstrap() {
         if (mod.collide && !isGlassMesh) {
           const cloned = mesh.geometry.clone();
           cloned.applyMatrix4(mesh.matrixWorld);
-          // Strip non-position attributes before merging into pure collision BVH
           const posOnly = new THREE.BufferGeometry();
           posOnly.setAttribute("position", cloned.getAttribute("position"));
           if (cloned.index) posOnly.setIndex(cloned.index);
@@ -178,9 +189,11 @@ async function bootstrap() {
       }
     });
     moduleMeshes[mod.key] = meshes;
-    scene.add(gltf.scene);
-    loadedCount++;
+    if (mod.visible !== false) {
+      scene.add(gltf.scene);
+    }
   }
+  dracoLoader.dispose();
 
   // Front-to-back render ordering for Early-Z hardware depth rejection
   let lastOrderIndoors: boolean | null = null;
@@ -329,6 +342,8 @@ async function bootstrap() {
       const on = audio.toggle();
       btnAudio.textContent = on ? "🔊 U" : "🔇 U";
       btnAudio.classList.toggle("active", on);
+    } else if (e.code === "KeyI") {
+      hud.toggleInspector();
     } else if (e.code === "KeyE") {
       const toggled = doors.toggleNearest(controller.getPosition());
       if (toggled) audio.playDoorSound();

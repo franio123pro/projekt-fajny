@@ -25,6 +25,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from blender_materials import create_material_palette, get_pbr_material
 
 PROC_DIR = ROOT / "data" / "processed"
+POMIARY_DIR = ROOT / "pomiary"
 GRAPH_PATH = ROOT / "docs" / "rooms_graph.json"
 MODELS_OUT = ROOT / "app" / "public" / "models"
 RENDERS_OUT = ROOT / "blender" / "renders"
@@ -33,7 +34,7 @@ RENDERS_OUT.mkdir(parents=True, exist_ok=True)
 
 
 def load_nmt_sampler():
-    gz = np.load(PROC_DIR / "nmt_grid_z.npy")
+    gz = np.load(POMIARY_DIR / "nmt_grid_z.npy")
     ny, nx = gz.shape
     half = 260.0
     step = (2.0 * half) / (nx - 1)
@@ -107,7 +108,7 @@ def add_poly_prism(bm, ring_xy, z0, z1, mat_idx=0, uv_tile=3.0):
 def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
     # 1. Exact LiDAR NMT Terrain with 4096px 2025 Ortofotomapa
     obj_path = PROC_DIR / "terrain_nmt.obj"
-    orto_path = PROC_DIR / "ortofoto_2025_520m.jpg"
+    orto_path = POMIARY_DIR / "ortofoto_2025_520m.jpg"
     bpy.ops.wm.obj_import(filepath=str(obj_path), forward_axis="Y", up_axis="Z")
     mat_ter = get_pbr_material("Mat_Terrain_Orto2025", (1, 1, 1, 1), roughness=0.92)
     nt = mat_ter.node_tree
@@ -218,16 +219,31 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
                  sample_z(0.5 * (p_start[0] + p_end[0]), 0.5 * (p_start[1] + p_end[1])))
         add_poly_prism(bm, poly, zm - 0.35, zm + 0.07, 0, 2.2)
 
-    # Courtyard small architecture: wooden-slat benches (period courtyard lamp posts are authored in ext_courtyard_portal.py!)
-    for bu, bv in [(15.0, 20.0), (15.0, 28.0), (35.5, 20.0), (35.5, 28.0), (25.5, 34.0)]:
-        bx, by, _ = pal_pt(bu, bv)
-        bz = z_cy_top
-        # Bench seat & backrest
-        add_world_box(bm, bx - 0.9, by - 0.25, bz + 0.42, bx + 0.9, by + 0.25, bz + 0.48, 7, 1.0)
-        add_world_box(bm, bx - 0.9, by - 0.28, bz + 0.48, bx + 0.9, by - 0.20, bz + 0.88, 7, 1.0)
-        add_world_box(bm, bx - 0.8, by - 0.22, bz, bx - 0.7, by + 0.22, bz + 0.42, 3, 0.5)
-        add_world_box(bm, bx + 0.7, by - 0.22, bz, bx + 0.8, by + 0.22, bz + 0.42, 3, 0.5)
-    # Slender heritage park lantern posts along outer driveway & campus walkways (clunky white-box courtyard lamps removed!)
+    # Open granite cobblestone courtyard matching SM Krzyżowice pałac 2019.jpg & TikTok 0-14s:
+    # Concentric pale-sandstone granite paving rings in the open courtyard (no cluttering benches inside!)
+    c_u, c_v = 25.0, 22.8
+    for r_ring, rw in [(4.2, 0.24), (8.4, 0.26)]:
+        n_seg = 36
+        for si in range(n_seg):
+            a0 = 2.0 * math.pi * si / n_seg
+            a1 = 2.0 * math.pi * (si + 1) / n_seg
+            p00 = pal_pt(c_u + (r_ring - rw) * math.cos(a0), c_v + (r_ring - rw) * math.sin(a0))[:2]
+            p10 = pal_pt(c_u + (r_ring + rw) * math.cos(a0), c_v + (r_ring + rw) * math.sin(a0))[:2]
+            p11 = pal_pt(c_u + (r_ring + rw) * math.cos(a1), c_v + (r_ring + rw) * math.sin(a1))[:2]
+            p01 = pal_pt(c_u + (r_ring - rw) * math.cos(a1), c_v + (r_ring - rw) * math.sin(a1))[:2]
+            add_poly_prism(bm, [p00, p10, p11, p01], z_cy_top - 0.04, z_cy_top + 0.014, 8, 1.5)
+
+    # Blue bus stop shelter ('przystanek') & school signage along ul. Główna (TikTok cz. 1, 0-14 s!)
+    bs_x, bs_y = 58.2, 13.5
+    bs_z = sample_z(bs_x, bs_y)
+    add_world_box(bm, bs_x - 0.9, bs_y - 1.8, bs_z - 0.1, bs_x + 0.9, bs_y + 1.8, bs_z + 0.12, 0, 1.5)  # platform
+    add_world_box(bm, bs_x + 0.65, bs_y - 1.65, bs_z + 0.12, bs_x + 0.78, bs_y + 1.65, bs_z + 2.45, 16, 1.5)  # back glass
+    add_world_box(bm, bs_x - 0.75, bs_y - 1.72, bs_z + 2.42, bs_x + 0.85, bs_y + 1.72, bs_z + 2.56, 3, 1.0)   # roof
+    for py_b in (-1.65, 1.65):
+        add_world_box(bm, bs_x - 0.68, bs_y + py_b - 0.05, bs_z + 0.12, bs_x - 0.58, bs_y + py_b + 0.05, bs_z + 2.45, 3, 1.0)
+        add_world_box(bm, bs_x + 0.66, bs_y + py_b - 0.05, bs_z + 0.12, bs_x + 0.76, bs_y + py_b + 0.05, bs_z + 2.45, 3, 1.0)
+    add_world_box(bm, bs_x + 0.25, bs_y - 1.25, bs_z + 0.45, bs_x + 0.60, bs_y + 1.25, bs_z + 0.52, 7, 1.0)  # shelter bench
+    # Slender heritage park lantern posts along outer driveway & campus walkways
     for lx, ly in [(36.0, 22.0), (48.0, 20.0), (-12.0, 40.0), (-18.0, 66.0)]:
         lz = sample_z(lx, ly)
         add_world_box(bm, lx - 0.14, ly - 0.14, lz, lx + 0.14, ly + 0.14, lz + 0.45, 3, 1.0)
@@ -402,25 +418,24 @@ def build_surroundings(graph, buildings, vectors, sample_z, mats, col):
 
 
 def build_lidar_park_trees(graph, mats, col):
-    """Build smooth organic LiDAR-detected historic park & village trees in <1s via fast mesh assembly."""
-    trees = json.loads((PROC_DIR / "park_trees_lidar.json").read_text(encoding="utf-8"))
+    """Build layered natural-silhouette LiDAR-detected historic park & village trees in <1s."""
+    trees = json.loads((POMIARY_DIR / "park_trees_lidar.json").read_text(encoding="utf-8"))
     tr = graph["palace_transform"]
     ox, oy, _ = tr["origin_world"]
     vx_x, vx_y = tr["vx"]
     vy_x, vy_y = tr["vy"]
 
-    mat_list = [mats["bark_dark"], mats["foliage_park"], mats["foliage_conifer"]]
+    mat_list = [mats["bark_dark"], mats["foliage_park"], mats["foliage_conifer"], mats["hedge_boxwood"]]
     rng = np.random.default_rng(2026)
 
-    # Pre-build tiny reusable unit primitives once in isolated bmeshes (O(1) instead of O(N^2)!)
     def make_template(kind: str):
         tb = bmesh.new()
         if kind == "trunk":
-            bmesh.ops.create_cone(tb, cap_ends=False, cap_tris=False, segments=7, radius1=1.0, radius2=0.52, depth=1.0)
+            bmesh.ops.create_cone(tb, cap_ends=False, cap_tris=False, segments=8, radius1=1.0, radius2=0.45, depth=1.0)
         elif kind == "conifer":
-            bmesh.ops.create_cone(tb, cap_ends=True, cap_tris=False, segments=8, radius1=1.0, radius2=0.06, depth=1.0)
+            bmesh.ops.create_cone(tb, cap_ends=True, cap_tris=False, segments=10, radius1=1.0, radius2=0.05, depth=1.0)
         else:
-            bmesh.ops.create_icosphere(tb, subdivisions=1, radius=1.0)
+            bmesh.ops.create_icosphere(tb, subdivisions=2, radius=1.0)
         tb.verts.ensure_lookup_table()
         verts = np.array([[v.co.x, v.co.y, v.co.z] for v in tb.verts], dtype=np.float32)
         faces = [[v.index for v in f.verts] for f in tb.faces]
@@ -454,7 +469,6 @@ def build_lidar_park_trees(graph, mats, col):
 
     for idx, t in enumerate(trees):
         x, y, zg, h, r = t["x"], t["y"], t["z_ground"], t["height_m"], t["crown_r_m"]
-        # Exclude small shrubs/overhanging branches inside the open revitalized Palace cobblestone courtyard!
         u = (x - ox) * vx_x + (y - oy) * vx_y
         v = (x - ox) * vy_x + (y - oy) * vy_y
         if 8.0 <= u <= 42.0 and 10.0 <= v <= 42.0:
@@ -463,23 +477,34 @@ def build_lidar_park_trees(graph, mats, col):
             continue
         kept += 1
         is_conifer = (idx % 5 == 0)
-        trunk_h = h * (0.34 if is_conifer else 0.44)
-        trunk_r = min(0.42, max(0.14, r * 0.075))
+        trunk_h = h * (0.30 if is_conifer else 0.42)
+        trunk_r = min(0.42, max(0.14, r * 0.072))
         append_part(t_trunk, trunk_r, trunk_r, trunk_h, x, y, zg + trunk_h * 0.5 - 0.25, 0)
 
         if is_conifer:
-            for zf, rf, df in [(0.30, 0.92, 0.40), (0.54, 0.70, 0.36), (0.75, 0.45, 0.30)]:
+            # 5-tier spruce/pine silhouette
+            for zf, rf, df in [(0.22, 0.95, 0.30), (0.38, 0.80, 0.28), (0.54, 0.64, 0.26), (0.69, 0.46, 0.24), (0.83, 0.28, 0.20)]:
                 append_part(t_conif, r * rf, r * rf, h * df, x, y, zg + h * zf + h * df * 0.5, 2)
         else:
+            # Multi-layered 9-lobe natural deciduous canopy (varied park greens + organic crown asymmetry)
+            canopy_mat = 1 if (idx % 3 != 0) else 3
+            rot = rng.uniform(0.0, 2.0 * math.pi)
+            cr, sr = math.cos(rot), math.sin(rot)
             lobes = [
-                (0.0, 0.0, 0.74, 0.78),
-                (0.36, 0.24, 0.64, 0.58),
-                (-0.34, 0.22, 0.65, 0.56),
-                (0.10, -0.36, 0.62, 0.55),
-                (-0.22, -0.24, 0.59, 0.50),
+                (0.00,  0.00, 0.82, 0.62, 0.52),
+                (0.38,  0.18, 0.72, 0.52, 0.42),
+                (-0.36, 0.22, 0.70, 0.50, 0.40),
+                (0.14, -0.38, 0.68, 0.48, 0.38),
+                (-0.28,-0.30, 0.65, 0.46, 0.36),
+                (0.48, -0.18, 0.58, 0.42, 0.34),
+                (-0.46,-0.08, 0.56, 0.40, 0.32),
+                (0.04,  0.44, 0.60, 0.44, 0.34),
+                (0.00,  0.00, 0.55, 0.58, 0.36),
             ]
-            for ox_l, oy_l, zf, rf in lobes:
-                append_part(t_lobe, r * rf, r * rf, r * rf * 0.85, x + ox_l * r, y + oy_l * r, zg + h * zf, 1, jitter=0.11)
+            for ox_l, oy_l, zf, rf, szf in lobes:
+                rx_l = ox_l * cr - oy_l * sr
+                ry_l = ox_l * sr + oy_l * cr
+                append_part(t_lobe, r * rf, r * rf, r * szf, x + rx_l * r, y + ry_l * r, zg + h * zf, canopy_mat, jitter=0.14)
 
     verts_np = np.vstack(all_verts)
     mesh = bpy.data.meshes.new("Park_Trees_LiDAR_Organic")
@@ -503,8 +528,10 @@ def export_glb(filepath: Path):
         export_texcoords=True,
         export_normals=True,
         export_materials="EXPORT",
-        export_image_format="JPEG",
-        export_image_quality=85,
+        export_image_format="WEBP",
+        export_image_quality=84,
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
         export_yup=True,
     )
     print(f"  [GLB] Exported {filepath.name} ({filepath.stat().st_size / 1e6:.2f} MB)")
@@ -586,8 +613,8 @@ def assemble_master_and_render():
 
 def main():
     graph = json.loads(GRAPH_PATH.read_text(encoding="utf-8"))
-    buildings = json.loads((PROC_DIR / "campus_buildings_measured.json").read_text(encoding="utf-8"))
-    vectors = json.loads((PROC_DIR / "site_vectors_local.json").read_text(encoding="utf-8"))
+    buildings = json.loads((POMIARY_DIR / "campus_buildings_measured.json").read_text(encoding="utf-8"))
+    vectors = json.loads((POMIARY_DIR / "site_vectors_local.json").read_text(encoding="utf-8"))
     sample_z = load_nmt_sampler()
 
     # 1. Build Terrain & Surroundings (export separate GLB for clean loading)
@@ -616,6 +643,8 @@ def main():
         export_texcoords=False,
         export_normals=True,
         export_materials="EXPORT",
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
         export_yup=True,
     )
     print(f"  [GLB] Exported park_trees.glb ({(MODELS_OUT / 'park_trees.glb').stat().st_size / 1e6:.2f} MB)")

@@ -1,7 +1,7 @@
 import * as THREE from "three";
 import { RoomNode, RoomsGraph, blenderToThree, threeToBlender } from "../types";
 
-type MapLayer = "orto" | "bp0" | "bp1";
+type MapLayer = "orto" | "bp0" | "bp1" | "bp2";
 
 export class HudManager {
   private graph: RoomsGraph;
@@ -35,6 +35,9 @@ export class HudManager {
   private locSubjects = document.getElementById("loc-subjects")!;
   private telemetryEl = document.getElementById("telemetry")!;
   private promptEl = document.getElementById("interact-prompt")!;
+  private inspectorEl = document.getElementById("source-inspector");
+  private inspectorBody = document.getElementById("inspector-body");
+  private isInspectorOpen = false;
 
   constructor(graph: RoomsGraph, onTeleport: (room: RoomNode) => void) {
     this.graph = graph;
@@ -59,14 +62,16 @@ export class HudManager {
   }
 
   private preloadMapImages() {
-    const paths: Record<MapLayer, string> = {
+    const paths: Partial<Record<MapLayer, string>> = {
       orto: "./data/ortofoto_2025_campus_260m.jpg",
       bp0: "./data/blueprint_palace_ground.jpg",
       bp1: "./data/blueprint_palace_first.jpg",
     };
     (Object.keys(paths) as MapLayer[]).forEach((key) => {
+      const src = paths[key];
+      if (!src) return;
       const img = new Image();
-      img.src = paths[key];
+      img.src = src;
       img.onload = () => {
         this.images[key] = img;
         if (key === this.activeLayer) {
@@ -119,6 +124,11 @@ export class HudManager {
         this.setMapOpen(false);
       }
     });
+  }
+
+  public toggleInspector() {
+    this.isInspectorOpen = !this.isInspectorOpen;
+    this.inspectorEl?.classList.toggle("hidden", !this.isInspectorOpen);
   }
 
   public toggleMap() {
@@ -246,6 +256,16 @@ export class HudManager {
       const srcLine = nearest.source ? `Źródło: ${nearest.source}` : "";
       const subjLine = nearest.subjects.length > 0 ? `Zajęcia: ${nearest.subjects.slice(0, 4).join(", ")}` : "";
       this.locSubjects.textContent = [subjLine, srcLine].filter(Boolean).join(" • ");
+      if (this.inspectorBody) {
+        const areaStr = nearest.area_m2 ? `${nearest.area_m2.toFixed(1)} m²` : "—";
+        this.inspectorBody.innerHTML = `
+          <div><b>Kod / ID:</b> ${nearest.display_code || nearest.code} <span style="opacity:0.65;">(${nearest.code})</span></div>
+          <div><b>Pewność:</b> ${badgeMap[confKey] || confKey}</div>
+          <div><b>Powierzchnia / Sufit:</b> ${areaStr} • ${nearest.ceiling_type}</div>
+          <div><b>Podstawa:</b> ${nearest.source || "brak"}</div>
+          ${nearest.subjects.length > 0 ? `<div><b>Plan lekcji:</b> ${nearest.subjects.join(", ")}</div>` : ""}
+        `;
+      }
     }
 
     if (this.isMapOpen) {
@@ -273,6 +293,12 @@ export class HudManager {
     // Calibrated 1:1 against verified blueprint_ground_walls_overlay.png (page_23) & blueprint_first_walls_overlay.png (page_25)!
     const u = (x - ox) * vxX + (y - oy) * vxY;
     const v = (x - ox) * vyX + (y - oy) * vyY;
+    if (this.activeLayer === "bp2") {
+      // West-Wing Attic (u in [0, 11], v in [15.5, 35.5]) mapped cleanly onto 640x640 canvas
+      const px = (0.15 + (u / 11.0) * 0.70) * W;
+      const py = (0.08 + ((35.5 - v) / 20.0) * 0.84) * H;
+      return [px, py];
+    }
     const [fx0, fy0, fx1, fy1] =
       this.activeLayer === "bp0"
         ? [0.078, 0.112, 0.978, 0.955]
@@ -295,17 +321,50 @@ export class HudManager {
       bctx.drawImage(img, 0, 0, W, H);
     }
 
+    const confFill: Record<string, string> = {
+      potwierdzone: "#39d98a",
+      prawdopodobne: "#f5b841",
+      nieustalone: "#9aa6b8",
+      sprzeczne: "#ff5964",
+    };
+
+    // For bp2 (Attic), draw clean vector room polygons directly from rooms_graph.json
+    if (this.activeLayer === "bp2") {
+      const tr = this.graph.palace_transform;
+      const [ox, oy] = tr.origin_world;
+      const [vxX, vxY] = tr.vx;
+      const [vyX, vyY] = tr.vy;
+      for (const r of this.graph.rooms) {
+        if (r.building !== "palac" || r.floor !== 2 || !r.polygon_uv) continue;
+        bctx.beginPath();
+        r.polygon_uv.forEach(([pu, pv], idx) => {
+          const wx = ox + pu * vxX + pv * vyX;
+          const wy = oy + pu * vxY + pv * vyY;
+          const [cx, cy] = this.toMinimapCanvas(wx, wy, W, H);
+          if (idx === 0) bctx.moveTo(cx, cy);
+          else bctx.lineTo(cx, cy);
+        });
+        bctx.closePath();
+        bctx.fillStyle = "rgba(229, 168, 60, 0.22)";
+        bctx.fill();
+        bctx.strokeStyle = "#e5a83c";
+        bctx.lineWidth = 2;
+        bctx.stroke();
+      }
+    }
+
     this.pinHitboxes = [];
     for (const r of this.graph.rooms) {
       if (this.activeLayer === "bp0" && !(r.building === "palac" && r.floor === 0)) continue;
       if (this.activeLayer === "bp1" && !(r.building === "palac" && r.floor === 1)) continue;
+      if (this.activeLayer === "bp2" && !(r.building === "palac" && r.floor === 2)) continue;
       const [px, py] = this.toMinimapCanvas(r.world_spawn[0], r.world_spawn[1], W, H);
       if (px < 0 || px > W || py < 0 || py > H) continue;
       this.pinHitboxes.push({ x: px, y: py, room: r });
 
       bctx.beginPath();
       bctx.arc(px, py, 7, 0, Math.PI * 2);
-      bctx.fillStyle = r.building === "palac" ? "#e5a83c" : (r.building === "exterior" ? "#46c982" : "#56a8ff");
+      bctx.fillStyle = confFill[r.confidence || r.verification] || "#e5a83c";
       bctx.fill();
       bctx.lineWidth = 2;
       bctx.strokeStyle = "#111";
@@ -315,8 +374,9 @@ export class HudManager {
       bctx.fillStyle = "#fff";
       bctx.strokeStyle = "#000";
       bctx.lineWidth = 3;
-      bctx.strokeText(r.code, px + 9, py + 3);
-      bctx.fillText(r.code, px + 9, py + 3);
+      const lbl = r.display_code || r.code;
+      bctx.strokeText(lbl, px + 9, py + 3);
+      bctx.fillText(lbl, px + 9, py + 3);
     }
     this.mapBgLayer = this.activeLayer;
   }

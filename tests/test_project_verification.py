@@ -152,3 +152,34 @@ def test_blender_files_glbs_doors_and_vite_dist():
         assert all(math.isfinite(c) for c in d["hinge_world"])
 
     assert (ROOT / "app/dist/index.html").exists(), "Vite production bundle missing!"
+
+
+def test_palace_collider_and_draco_glbs_compact():
+    models_dir = ROOT / "app/public/models"
+    collider = models_dir / "palace_collider.glb"
+    assert collider.exists() and collider.stat().st_size > 10_000, "Missing palace_collider.glb"
+    assert collider.read_bytes()[:4] == b"glTF"
+
+    wasm = ROOT / "app/public/draco/draco_decoder.wasm"
+    assert wasm.exists() and wasm.stat().st_size > 100_000, "Missing offline Draco WASM decoder"
+
+    # Draco + WebP compression must significantly shrink total GLB bundle vs old 54.2 MB baseline
+    total_mb = sum(p.stat().st_size for p in models_dir.glob("*.glb")) / 1e6
+    assert total_mb < 35.0, f"GLB bundle still too large after Draco+WebP: {total_mb:.2f} MB"
+
+
+def test_sale_csv_parity_with_rooms_graph():
+    import csv
+
+    graph = json.loads((ROOT / "docs/rooms_graph.json").read_text(encoding="utf-8"))
+    floor_map = {"parter": 0, "I piętro": 1, "II piętro (poddasze zach.)": 2}
+    by_key = {(r["floor"], r["code"]): r for r in graph["rooms"] if r["building"] == "palac"}
+
+    with (ROOT / "sale.csv").open("r", encoding="utf-8-sig", newline="") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == 75
+    for row in rows:
+        fl = floor_map[row["kondygnacja"].strip()]
+        code = row["id_w_planie"].strip()
+        assert (fl, code) in by_key, f"Missing sale.csv room in rooms_graph.json: {(fl, code)}"
+        assert by_key[(fl, code)]["confidence"] == row["pewnosc"].strip()

@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 from blender_materials import create_material_palette
 
-PROC_DIR = ROOT / "data" / "processed"
+PROC_DIR = ROOT / "pomiary"
 MODELS_OUT = ROOT / "app" / "public" / "models"
 MODELS_OUT.mkdir(parents=True, exist_ok=True)
 
@@ -207,6 +207,7 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
         mats["logistics_charts"],   # 29 - Real Logistics wall charts photo!
         mats["brick_vault"],        # 30 - Real red-brick vault masonry (TikTok)!
         mats["window_frame_wood"],  # 31 - Authentic dark brown heritage window frames!
+        mats["sand_arena"],         # 32 - Indoor riding arena sand floor (bldg_057)!
     ]
     b_map = {b["uid"]: b for b in buildings}
     bm = bmesh.new()
@@ -222,59 +223,96 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
         })
 
     # =========================================================================
-    # 1. WILLA PAŁACOWA (bldg_067, ul. Główna 2c — W11..W15 + Round Corner Turret!)
-    #    Matches yt_qotwLqKQLmM frame_10 & frame_11: pale-yellow neo-baroque villa!
+    # 1. WILLA PAŁACOWA (bldg_067, ul. Główna 2b — 1:1 from NID s. 11-12 & 2006 project!)
+    #    21.44 x 12.77 m, h=6.50 m (F0 + F1), ridge 12.60 m, central corridor +
+    #    CENTRAL REAR SEMICIRCULAR STAIRCASE APSE (not a corner turret!).
     # =========================================================================
     bw = b_map["bldg_067"]
     fw = LocalBoxFrame(bw)
-    hl, hw = bw["length_m"] * 0.5, bw["width_m"] * 0.5  # ~10.56 x 7.61 m
-    he, hr = bw["h_eave_m"], bw["h_ridge_m"]            # ~7.6m eave, 12.9m ridge
-    # Walkable Ground & First Floor Slabs
-    add_box(bm, fw, -hl, -hw, -0.5, hl, hw, 0.30, 11, 2.2)
-    add_box(bm, fw, -hl + 0.3, -hw + 0.3, 3.80, hl - 0.3, hw - 0.3, 4.05, 11, 2.2)
-    # Leave stairwell slot on First Floor (u in [-2.0, 2.0], v in [2.5, 6.8]) — add staircase steps!
-    for i in range(18):
-        add_box(bm, fw, -1.6 + i * 0.18, 4.5, 0.30 + i * 0.20, -1.40 + i * 0.18, 6.6, 0.50 + i * 0.20, 15, 1.2)
-    # Outer walls with walkable main doorway facing courtyard/East!
-    add_wall_with_door(bm, fw, "u", -hw, 0.42, -hl, hl, -0.5, he, 0.0, 1.8, 2.6, 1, 0.30)
-    reg_door("door_willa_main", "Wejście do Willi (Sale W11–W15)", fw, -0.9, -hw, 0.30, 0.0, 1.8, 2.6, True)
-    add_box(bm, fw, -hl, hw - 0.42, -0.5, hl, hw, he, 1, 2.8)
-    add_box(bm, fw, -hl, -hw, -0.5, -hl + 0.42, hw, he, 1, 2.8)
-    add_box(bm, fw, hl - 0.42, -hw, -0.5, hl, hw, he, 1, 2.8)
-    # Sandstone plinth & cornices
+    hl, hw = 21.44 * 0.5, 12.77 * 0.5  # Exact NID s. 11-12: 21.44 x 12.77 m
+    z_f0, z_f1, z_f2 = 0.30, 3.55, 6.80
+    he, hr = 6.80, 12.60               # Exact 2006 project: h=6.50 above floor + 12.60m ridge
+    # Ground floor slab + First floor slab + Attic floor slab (leaving stairwell open in rear apse!)
+    add_box(bm, fw, -hl, -hw, -0.5, hl, hw, z_f0, 11, 2.2)
+    add_box(bm, fw, -hl + 0.35, -hw + 0.35, z_f1 - 0.25, hl - 0.35, hw - 0.35, z_f1, 11, 2.2)
+    add_box(bm, fw, -hl + 0.35, -hw + 0.35, z_f2 - 0.25, hl - 0.35, hw - 0.35, z_f2, 11, 2.2)
+
+    # Outer walls with walkable main entrance centered at u=0.0, v=-hw (front portal)
+    add_wall_with_door(bm, fw, "u", -hw, 0.44, -hl, hl, -0.5, he, 0.0, 1.8, 2.55, 1, z_f0)
+    reg_door("door_willa_main", "Wejście do Willi (Sale W11–W15)", fw, -0.9, -hw, z_f0, 0.0, 1.8, 2.55, True)
+    # Rear wall splits around central semicircular staircase apse (u in [-2.35, +2.35])
+    add_box(bm, fw, -hl, hw - 0.44, -0.5, -2.35, hw, he, 1, 2.8)
+    add_box(bm, fw, 2.35, hw - 0.44, -0.5, hl, hw, he, 1, 2.8)
+    add_box(bm, fw, -hl, -hw, -0.5, -hl + 0.44, hw, he, 1, 2.8)
+    add_box(bm, fw, hl - 0.44, -hw, -0.5, hl, hw, he, 1, 2.8)
+
+    # Central Rear Semicircular Staircase Apse (NID s. 11-12: centered at u=0, v=hw, r=2.45 m!)
+    apse_r = 2.45
+    apse_segs = 12
+    for si in range(apse_segs):
+        a0 = math.pi * si / apse_segs
+        a1 = math.pi * (si + 1) / apse_segs
+        am = 0.5 * (a0 + a1)
+        pu = apse_r * math.cos(am)
+        pv = hw + apse_r * math.sin(am)
+        add_box(bm, fw, pu - 0.36, pv - 0.36, -0.5, pu + 0.36, pv + 0.36, he + 0.35, 1, 2.2)
+    # Floor of semicircular apse + Baroque ogee cupola roof over staircase apse
+    add_cyl(bm, fw, 0.0, hw, -0.5, z_f0, apse_r, apse_r, 16, 11, 2.0)
+    add_ogee_cap(bm, fw, 0.0, hw, apse_r + 0.15, he + 0.35, 3.20, 7, 27, segs=20)
+
+    # Walkable curved wooden winder stairs inside the central rear apse (F0->F1 and F1->F2!)
+    for flight_idx, (zb, zt) in enumerate([(z_f0, z_f1), (z_f1, z_f2)]):
+        n_st = 18
+        rh = (zt - zb) / n_st
+        for i in range(n_st):
+            ang = math.pi * (i + 0.5) / n_st
+            su = 1.45 * math.cos(ang)
+            sv = hw + 1.35 * math.sin(ang)
+            sz = zb + (i + 1) * rh
+            add_box(bm, fw, su - 0.62, sv - 0.28, sz - 0.12, su + 0.62, sv + 0.28, sz, 15, 1.2)
+
+    # Real Interior Partition Walls from NID s. 11-12 (Central Corridor u=-1.65..+1.65 + rooms on both sides!)
+    for z_fl, z_cl in [(z_f0, z_f1 - 0.25), (z_f1, z_f2 - 0.25)]:
+        # Corridor side walls with 2 interior doors on each side
+        add_wall_with_door(bm, fw, "v", -1.65, 0.24, -hw + 0.44, hw - 0.44, z_fl, z_cl, -2.4, 1.1, 2.2, 3, z_fl)
+        add_wall_with_door(bm, fw, "v", 1.65, 0.24, -hw + 0.44, hw - 0.44, z_fl, z_cl, -2.4, 1.1, 2.2, 3, z_fl)
+        # Cross dividers on West (u < -1.65) and East (u > +1.65) wings of Willa
+        add_wall_with_door(bm, fw, "u", 0.0, 0.22, -hl + 0.44, -1.65, z_fl, z_cl, -5.5, 1.1, 2.2, 3, z_fl)
+        add_wall_with_door(bm, fw, "u", 0.0, 0.22, 1.65, hl - 0.44, z_fl, z_cl, 5.5, 1.1, 2.2, 3, z_fl)
+        add_wall_with_door(bm, fw, "v", 6.20, 0.20, -hw + 0.44, hw - 0.44, z_fl, z_cl, -2.8, 1.0, 2.2, 3, z_fl)
+
+    # Sandstone plinth, portal surround, stringcourse & eaves cornice
     add_box(bm, fw, -hl - 0.12, -hw - 0.12, -0.5, hl + 0.12, hw + 0.12, 0.65, 5, 2.0)
+    add_box(bm, fw, -hl - 0.16, -hw - 0.16, z_f1 - 0.18, hl + 0.16, hw + 0.16, z_f1 + 0.04, 5, 2.0)
     add_box(bm, fw, -hl - 0.18, -hw - 0.18, he - 0.22, hl + 0.18, hw + 0.18, he + 0.12, 5, 2.0)
-    # Windows on all 4 faces
-    win_u = [-7.2, -3.6, 3.6, 7.2]
-    add_windows_row(bm, fw, "u", -hw, win_u, 1.15, 2.85, 1.35, -1.0, 9, 10, 5)
-    add_windows_row(bm, fw, "u", -hw, win_u, 4.85, 6.55, 1.35, -1.0, 9, 10, 5)
-    add_windows_row(bm, fw, "u", hw, win_u, 1.15, 2.85, 1.35, 1.0, 9, 10, 5)
-    add_windows_row(bm, fw, "u", hw, win_u, 4.85, 6.55, 1.35, 1.0, 9, 10, 5)
-    # Iconic Round Corner Turret with Smooth Contoured Baroque Ogee Cupola + Copper Spire (yt_qotwLqKQLmM frame_11!)
-    add_cyl(bm, fw, -hl + 0.4, -hw + 0.4, -0.5, he + 0.4, 2.35, 2.35, 22, 1, 2.4)
-    add_ogee_cap(bm, fw, -hl + 0.4, -hw + 0.4, 2.45, he + 0.4, 3.65, 7, 27, segs=22)
-    # Hipped/Gabled dark slate roof
+    # Front entrance steps
+    add_box(bm, fw, -1.2, -hw - 0.9, -0.4, 1.2, -hw, z_f0 - 0.14, 5, 1.5)
+    # Windows on all 4 faces (matching NID s. 11-12 bay rhythm!)
+    win_u = [-8.2, -4.4, 4.4, 8.2]
+    add_windows_row(bm, fw, "u", -hw, win_u, 1.15, 2.75, 1.25, -1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "u", -hw, win_u, 4.40, 6.00, 1.25, -1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "u", hw, win_u, 1.15, 2.75, 1.25, 1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "u", hw, win_u, 4.40, 6.00, 1.25, 1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "v", -hl, [-3.2, 3.2], 1.15, 2.75, 1.25, -1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "v", -hl, [-3.2, 3.2], 4.40, 6.00, 1.25, -1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "v", hl, [-3.2, 3.2], 1.15, 2.75, 1.25, 1.0, 31, 10, 5)
+    add_windows_row(bm, fw, "v", hl, [-3.2, 3.2], 4.40, 6.00, 1.25, 1.0, 31, 10, 5)
+    # Dark slate roof
     add_pitched_roof(bm, fw, -hl, -hw, hl, hw, he, hr, 7, 1, 0.55)
-    # Walkable Interiors inside Willa:
-    # - W11 Hotel Reception Desk + checkered hospitality accent column (14_pracownie_hotelarskie_02!)
-    add_box(bm, fw, -8.5, -5.5, 0.30, -4.5, -4.6, 1.35, 15, 1.2)  # Hotel reception desk
-    add_box(bm, fw, -3.0, -3.5, 0.30, -2.3, -2.8, 3.80, 17, 1.0)  # Checkered accent pillar
-    # - W14/W15 Logistics classrooms on 1st floor with forest-green walls + REAL logistics charts photo!
-    add_box(bm, fw, -hl + 0.45, -hw + 0.45, 4.05, hl - 0.45, -hw + 0.55, he - 0.1, 4, 2.2)
-    add_quad_fit(bm, fw, (-7.0, -hw + 0.58, 5.2), (-2.2, -hw + 0.58, 5.2), (-2.2, -hw + 0.58, 6.6), (-7.0, -hw + 0.58, 6.6), 29)
-    add_quad_fit(bm, fw, (2.2, -hw + 0.58, 5.2), (7.0, -hw + 0.58, 5.2), (7.0, -hw + 0.58, 6.6), (2.2, -hw + 0.58, 6.6), 29)
-    for dx in (-6.5, -2.5, 2.5, 6.0):
-        for dy in (-4.5, -1.5, 1.5):
-            add_box(bm, fw, dx - 0.7, dy - 0.35, 1.04, dx + 0.7, dy + 0.35, 1.10, 16, 1.2)
-            add_box(bm, fw, dx - 0.7, dy - 0.35, 4.78, dx + 0.7, dy + 0.35, 4.84, 16, 1.2)
-    add_box(bm, fw, -2.0, -hw + 0.58, 5.1, 2.0, -hw + 0.65, 6.4, 26, 1.5)  # Whiteboard
-    for lu in (-5.0, 0.0, 5.0):
-        add_box(bm, fw, lu - 0.8, 0.0, 3.68, lu + 0.8, 0.25, 3.76, 18, 1.0)
-        add_box(bm, fw, lu - 0.8, 0.0, he - 0.22, lu + 0.8, 0.25, he - 0.14, 18, 1.0)
+    # Walkable Interiors inside Willa (approximate classroom layouts per TikTok cz. 2)
+    add_box(bm, fw, -8.8, -5.2, z_f0, -5.2, -4.4, z_f0 + 1.05, 15, 1.2)  # Reception desk
+    add_quad_fit(bm, fw, (2.2, -hw + 0.52, 4.8), (5.8, -hw + 0.52, 4.8), (5.8, -hw + 0.52, 6.1), (2.2, -hw + 0.52, 6.1), 29)
+    for dx in (-7.2, -3.6, 3.8, 8.2):
+        for dy in (-4.0, 2.4):
+            add_box(bm, fw, dx - 0.65, dy - 0.32, z_f0 + 0.72, dx + 0.65, dy + 0.32, z_f0 + 0.78, 16, 1.2)
+            add_box(bm, fw, dx - 0.65, dy - 0.32, z_f1 + 0.72, dx + 0.65, dy + 0.32, z_f1 + 0.78, 16, 1.2)
+    for lu in (-6.0, 0.0, 6.0):
+        add_box(bm, fw, lu - 0.7, 0.0, z_f1 - 0.32, lu + 0.7, 0.22, z_f1 - 0.26, 18, 1.0)
+        add_box(bm, fw, lu - 0.7, 0.0, z_f2 - 0.32, lu + 0.7, 0.22, z_f2 - 0.26, 18, 1.0)
 
     # =========================================================================
-    # 2. SALA GIMNASTYCZNA (bldg_066, SG — ICONIC BARREL-VAULTED ARCHED CEILING!)
-    #    Matches 5_sala_gimnastyczna_01_600x500.jpg & yt_Px1U7wt6xeY frame_08/13!
+    # 2. SALA GIMNASTYCZNA (bldg_066, SG — 7 WINDOW BAYS & BARREL VAULT WITH LUNETTES!)
+    #    Matches NID zespol-161508.pdf s. 7-8, 27-30 (7 osi, 280 m2, kolebka z lunetami).
     # =========================================================================
     bg = b_map["bldg_066"]
     fg = LocalBoxFrame(bg)
@@ -291,7 +329,7 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
     add_box(bm, fg, -gl, gw - 0.42, -0.5, gl, gw, ge, 2, 2.8)
     add_box(bm, fg, -gl, -gw, -0.5, -gl + 0.42, gw, gr - 0.3, 2, 2.8)
     add_box(bm, fg, gl - 0.42, -gw, -0.5, gl, gw, gr - 0.3, 2, 2.8)
-    # Iconic Interior Barrel-Vaulted Ceiling + 6 Transverse Arched Structural Ribs (5_sala_gimnastyczna_01!)
+    # Iconic Interior Barrel-Vaulted Ceiling + 6 Transverse Arched Structural Ribs + 7 Lunettes!
     n_arch = 12
     uv_l = bm.loops.layers.uv.verify()
     z_spring = 4.6
@@ -310,75 +348,92 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
         f.smooth = True
         for loop, uv in zip(f.loops, [(0, 0), (0, 1), (8, 1), (8, 0)]):
             loop[uv_l].uv = uv
-    # Transverse ribs along barrel vault (sandstone/cream contrast, NOT blinding white!) + lamps
-    for ru in [-10.0, -5.0, 0.0, 5.0, 10.0]:
+    # 7 symmetrical window bays (`7 osi` per NID zespol-161508.pdf) + 6 ribs between bays + lunette hoods
+    bay_span = (2.0 * (gl - 1.2)) / 7.0
+    gym_bays = [-(gl - 1.2) + (i + 0.5) * bay_span for i in range(7)]
+    gym_ribs = [-(gl - 1.2) + i * bay_span for i in range(1, 7)]
+    for ru in gym_ribs:
         for seg in range(n_arch):
             a = math.pi * (seg + 0.5) / n_arch
             vc = -r_vault * 0.96 * math.cos(a)
             zc = z_spring + r_vault * 0.68 * math.sin(a)
             add_box(bm, fg, ru - 0.16, vc - 0.25, zc - 0.18, ru + 0.16, vc + 0.25, zc + 0.18, 5, 1.0)
         add_box(bm, fg, ru - 0.55, -0.22, z_spring + r_vault * 0.66, ru + 0.55, 0.22, z_spring + r_vault * 0.72, 18, 1.0)
+    # Recessed lunette arches above all 7 window bays on both long walls
+    for bu in gym_bays:
+        for sgn in (-1.0, 1.0):
+            add_box(bm, fg, bu - 0.95, sgn * (r_vault - 0.12) - 0.10, z_spring + 0.45,
+                    bu + 0.95, sgn * (r_vault - 0.12) + 0.10, z_spring + 0.60, 5, 1.0)
     # Dark green protective wall mats along both ends + wooden gymnastic wall bars (drabinki) + basketball hoops + volleyball net!
     add_box(bm, fg, -gl + 0.44, -gw + 0.8, 0.25, -gl + 0.54, gw - 0.8, 2.25, 19, 1.5)
     add_box(bm, fg, gl - 0.54, -gw + 0.8, 0.25, gl - 0.44, gw - 0.8, 2.25, 19, 1.5)
-    # Basketball backboards & hoops at both ends
     for sgn in (-1.0, 1.0):
         bx = sgn * (gl - 1.1)
         add_box(bm, fg, bx - 0.06, -0.95, 2.95, bx + 0.06, 0.95, 4.05, 3, 1.0)
         add_box(bm, fg, bx - sgn * 0.48, -0.24, 3.02, bx, 0.24, 3.09, 22, 0.5)
-    # Wooden wall bars (drabinki) along side wall
     for wu in [-8.5, -6.5, -4.5, 4.5, 6.5, 8.5]:
         add_box(bm, fg, wu - 0.45, gw - 0.60, 0.30, wu - 0.38, gw - 0.45, 2.90, 16, 1.0)
         add_box(bm, fg, wu + 0.38, gw - 0.60, 0.30, wu + 0.45, gw - 0.45, 2.90, 16, 1.0)
         for rz in [0.55 + r * 0.24 for r in range(10)]:
             add_box(bm, fg, wu - 0.40, gw - 0.56, rz, wu + 0.40, gw - 0.50, rz + 0.04, 16, 0.5)
-    # Volleyball net across center
     add_box(bm, fg, -0.04, -gw + 1.2, 0.25, 0.04, -gw + 1.32, 2.55, 17, 1.0)
     add_box(bm, fg, -0.04, gw - 1.32, 0.25, 0.04, gw - 1.2, 2.55, 17, 1.0)
     add_box(bm, fg, -0.02, -gw + 1.3, 1.45, 0.02, gw - 1.3, 2.38, 3, 1.0)
-    add_windows_row(bm, fg, "u", -gw, [-10, -6, 0, 4, 8, 11], 2.4, 4.6, 1.6, -1.0, 9, 10, 5)
-    add_windows_row(bm, fg, "u", gw, [-10, -6, -2, 2, 6, 10], 2.4, 4.6, 1.6, 1.0, 9, 10, 5)
+    add_windows_row(bm, fg, "u", -gw, gym_bays, 2.4, 4.6, 1.5, -1.0, 9, 10, 5)
+    add_windows_row(bm, fg, "u", gw, gym_bays, 2.4, 4.6, 1.5, 1.0, 9, 10, 5)
     add_pitched_roof(bm, fg, -gl, -gw, gl, gw, ge, gr, 7, 0, 0.45)
 
     # =========================================================================
     # 3. STAJNIA SZKOLNA / OBORA I (bldg_055, dz. 82/39 — KZ)
-    #    Matches 15_stajnia_600x500.jpg: Cross-vaulted central cobble aisle on heavy square pillars!
+    #    Matches USTALENIA.md §6, NID s. 11-12, Echo24 & TikTok:
+    #    THREE AISLES, ROUND COLUMNS (okrągłe kolumny) & TRUE CROSS VAULTS!
     # =========================================================================
     bs = b_map["bldg_055"]
     fs = LocalBoxFrame(bs)
     sl, sw = bs["length_m"] * 0.5, bs["width_m"] * 0.5  # ~25.0 x 7.7 m
     se, sr = bs["h_eave_m"], bs["h_ridge_m"]            # ~6.57m eave, 9.37m ridge
-    zf_st = 0.72  # Raised cleanly above slight 50m terrain slope so zero NMT clips into aisle!
-    add_box(bm, fs, -sl, -sw, -0.5, sl, sw, zf_st, 14, 1.8)  # Cobblestone stable floor
+    zf_st = 0.72
+    add_box(bm, fs, -sl, -sw, -0.5, sl, sw, zf_st, 14, 1.8)
     add_wall_with_door(bm, fs, "v", -sl, 0.50, -sw, sw, -0.5, se, 0.0, 3.0, 3.2, 0, zf_st)
     reg_door("door_stajnia_main", "Wrota Główne Stajni Szkolnej (KZ)", fs, -sl, -1.5, zf_st, math.pi * 0.5, 3.0, 3.2, True)
-    # Gentle cobble approach ramp outside stable doors
     add_box(bm, fs, -sl - 1.8, -2.0, -0.4, -sl, 2.0, zf_st - 0.25, 14, 1.5)
     add_box(bm, fs, sl - 0.50, -sw, -0.5, sl, sw, se, 0, 3.0)
     add_box(bm, fs, -sl, -sw, -0.5, sl, -sw + 0.50, se, 0, 3.0)
     add_box(bm, fs, -sl, sw - 0.50, -0.5, sl, sw, se, 0, 3.0)
-    add_box(bm, fs, -sl + 0.5, -sw + 0.5, 5.10, sl - 0.5, sw - 0.5, 5.35, 30, 2.5)  # Authentic brick-vault ceiling!
-    # Iconic 2 rows of heavy square pillars + arched transverse vault ribs + wooden/blue horse box stalls!
-    for pu in [-20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0]:
-        for pv in (-2.4, 2.4):
-            add_box(bm, fs, pu - 0.42, pv - 0.42, zf_st, pu + 0.42, pv + 0.42, 5.10, 0, 1.8)
-            add_box(bm, fs, pu - 0.52, pv - 0.52, 4.70, pu + 0.52, pv + 0.52, 5.10, 5, 1.0)
-        # Curved segmental masonry arch rib across stable aisle
-        for ai in range(7):
-            ang = math.pi * (ai + 0.5) / 7.0
-            av = -2.4 + 4.8 * (ai + 0.5) / 7.0
-            az = 4.35 + 0.68 * math.sin(ang)
-            add_box(bm, fs, pu - 0.22, av - 0.38, az - 0.14, pu + 0.22, av + 0.38, 5.10, 5, 1.5)
-        add_box(bm, fs, pu - 0.35, -0.25, 4.50, pu + 0.35, 0.25, 4.60, 18, 1.0)
+    add_box(bm, fs, -sl + 0.5, -sw + 0.5, 5.20, sl - 0.5, sw - 0.5, 5.45, 30, 2.5)
+    # Two rows of ROUND columns (r=0.24 m) with molded stone plinths & capitals + vaulted brick ribs across all 3 aisles!
+    col_us = [-20.0, -15.0, -10.0, -5.0, 0.0, 5.0, 10.0, 15.0, 20.0]
+    for pu in col_us:
+        for pv in (-2.45, 2.45):
+            # Square stone plinth base + round stone/plaster shaft + flared Doric capital
+            add_box(bm, fs, pu - 0.34, pv - 0.34, zf_st, pu + 0.34, pv + 0.34, zf_st + 0.42, 5, 1.2)
+            add_cyl(bm, fs, pu, pv, zf_st + 0.42, 4.35, 0.24, 0.21, 16, 0, 1.8)
+            add_cyl(bm, fs, pu, pv, 4.35, 4.62, 0.21, 0.34, 16, 5, 1.2)
+            add_box(bm, fs, pu - 0.38, pv - 0.38, 4.62, pu + 0.38, pv + 0.38, 4.78, 5, 1.0)
+        # Transverse arched vault ribs across center aisle & both side aisles
+        for va, vb in [(-sw + 0.50, -2.45), (-2.45, 2.45), (2.45, sw - 0.50)]:
+            for ai in range(6):
+                ang = math.pi * (ai + 0.5) / 6.0
+                av = va + (vb - va) * (ai + 0.5) / 6.0
+                az = 4.45 + 0.72 * math.sin(ang)
+                add_box(bm, fs, pu - 0.18, av - 0.32, az - 0.12, pu + 0.18, av + 0.32, 5.20, 30, 1.5)
+        add_box(bm, fs, pu - 0.35, -0.25, 4.55, pu + 0.35, 0.25, 4.65, 18, 1.0)
+    # Longitudinal arcade ribs connecting consecutive round columns
+    for i in range(len(col_us) - 1):
+        ua, ub = col_us[i], col_us[i + 1]
+        for pv in (-2.45, 2.45):
+            for ai in range(6):
+                ang = math.pi * (ai + 0.5) / 6.0
+                au = ua + (ub - ua) * (ai + 0.5) / 6.0
+                az = 4.45 + 0.68 * math.sin(ang)
+                add_box(bm, fs, au - 0.38, pv - 0.16, az - 0.12, au + 0.38, pv + 0.16, 5.20, 30, 1.5)
     # Horse box wooden partitions & blue-trimmed stable doors on both sides of central aisle!
     for bu in [-22.5, -17.5, -12.5, -7.5, -2.5, 2.5, 7.5, 12.5, 17.5, 22.5]:
         for side in (-1.0, 1.0):
-            # Side divider between stalls
-            add_box(bm, fs, bu - 0.08, side * 2.5, zf_st, bu + 0.08, side * (sw - 0.55), zf_st + 1.95, 15, 1.5)
-            # Front stall wall facing aisle with dark wood + signature blue trim (15_stajnia!)
+            add_box(bm, fs, bu - 0.08, side * 2.55, zf_st, bu + 0.08, side * (sw - 0.55), zf_st + 1.95, 15, 1.5)
             if bu < 20.0:
-                add_box(bm, fs, bu + 0.2, side * 2.42 - 0.08, zf_st, bu + 4.8, side * 2.42 + 0.08, zf_st + 1.25, 15, 1.5)
-                add_box(bm, fs, bu + 0.2, side * 2.42 - 0.06, zf_st + 1.25, bu + 4.8, side * 2.42 + 0.06, zf_st + 2.05, 24, 1.2)
+                add_box(bm, fs, bu + 0.2, side * 2.46 - 0.08, zf_st, bu + 4.8, side * 2.46 + 0.08, zf_st + 1.25, 15, 1.5)
+                add_box(bm, fs, bu + 0.2, side * 2.46 - 0.06, zf_st + 1.25, bu + 4.8, side * 2.46 + 0.06, zf_st + 2.05, 24, 1.2)
     add_windows_row(bm, fs, "u", -sw, [-18, -12, -6, 0, 6, 12, 18], 2.2, 3.5, 1.4, -1.0, 9, 10, 5)
     add_windows_row(bm, fs, "u", sw, [-18, -12, -6, 0, 6, 12, 18], 2.2, 3.5, 1.4, 1.0, 9, 10, 5)
     add_pitched_roof(bm, fs, -sl, -sw, sl, sw, se, sr, 8, 6, 0.45)
@@ -469,16 +524,37 @@ def build_all_campus_buildings(buildings: list[dict], mats: dict, col):
             add_box(bm, fo, -1.5, -0.5, 3.55, 1.5, 0.5, 3.64, 18, 1.0)
 
     # =========================================================================
-    # 6. REMAINING HISTORIC & FARM CAMPUS BUILDINGS (Spichlerz, Ujeżdżalnia, Garaże, Pawilon, Kaplica)
+    # 5B. KRYTA UJEŻDŻALNIA ("TARANT", bldg_057 — WALKABLE INDOOR RIDING HALL!)
+    # =========================================================================
+    if "bldg_057" in b_map:
+        bu = b_map["bldg_057"]
+        fu = LocalBoxFrame(bu)
+        ul, uw = bu["length_m"] * 0.5, bu["width_m"] * 0.5
+        ue, ur = bu["h_eave_m"], bu["h_ridge_m"]
+        add_box(bm, fu, -ul, -uw, -0.5, ul, uw, 0.20, 32, 3.5)  # Sand riding arena floor
+        add_wall_with_door(bm, fu, "v", -ul, 0.45, -uw, uw, -0.5, ue, 0.0, 3.6, 3.4, 0, 0.20)
+        reg_door("door_ujezdzalnia_main", "Wrota Krytej Ujeżdżalni (przybliżenie)", fu, -ul, -1.8, 0.20, math.pi * 0.5, 3.6, 3.4, True)
+        add_box(bm, fu, ul - 0.45, -uw, -0.5, ul, uw, ue, 0, 3.0)
+        add_box(bm, fu, -ul, -uw, -0.5, ul, -uw + 0.45, ue, 0, 3.0)
+        add_box(bm, fu, -ul, uw - 0.45, -0.5, ul, uw, ue, 0, 3.0)
+        # Wooden perimeter kick-boards (banda ujeżdżalni) + exposed timber trusses
+        add_box(bm, fu, -ul + 0.5, -uw + 0.48, 0.20, ul - 0.5, -uw + 0.62, 1.55, 15, 2.0)
+        add_box(bm, fu, -ul + 0.5, uw - 0.62, 0.20, ul - 0.5, uw - 0.48, 1.55, 15, 2.0)
+        for tu in [-ul + 6.0 + i * 7.5 for i in range(int((2.0 * ul - 12.0) / 7.5) + 1)]:
+            add_box(bm, fu, tu - 0.14, -uw + 0.45, ue - 0.35, tu + 0.14, uw - 0.45, ue - 0.05, 15, 1.8)
+            add_box(bm, fu, tu - 0.5, -0.2, ue - 0.42, tu + 0.5, 0.2, ue - 0.35, 18, 1.0)
+        add_pitched_roof(bm, fu, -ul, -uw, ul, uw, ue, ur, 7, 0, 0.40)
+
+    # =========================================================================
+    # 6. REMAINING HISTORIC & FARM CAMPUS BUILDINGS (Spichlerz, Garaże, Pawilon, Kaplica)
     # =========================================================================
     secondary = [
         ("bldg_012", 28, 8, True),  # Spichlerz (tall 16.6m historic granary with real weathered ochre plaster & stepped gable!)
-        ("bldg_057", 0, 7, False),  # Kryta ujeżdżalnia / stodoła
         ("bldg_064", 0, 7, False),  # Budynek gospodarczy / zaplecze
         ("bldg_137", 6, 7, False),  # Park maszynowy / garaże
         ("bldg_138", 6, 7, False),  # Park maszynowy / garaże
         ("bldg_139", 6, 7, False),  # Park maszynowy / garaże
-        ("bldg_071", 1, 8, False),  # Pawilon parkowy / dom ogrodnika
+        ("bldg_071", 1, 8, False),  # Pawilon parkowy / dom ogrodnika (NID 161526)
         ("bldg_027", 6, 7, False),  # Kaplica grobowa w parku!
         ("bldg_031", 0, 7, False),
         ("bldg_006", 0, 7, False),
@@ -538,8 +614,10 @@ def main():
         export_texcoords=True,
         export_normals=True,
         export_materials="EXPORT",
-        export_image_format="JPEG",
-        export_image_quality=88,
+        export_image_format="WEBP",
+        export_image_quality=85,
+        export_draco_mesh_compression_enable=True,
+        export_draco_mesh_compression_level=6,
         export_yup=True,
     )
     (MODELS_OUT / "campus_doors.json").write_text(json.dumps(doors, indent=2, ensure_ascii=False), encoding="utf-8")
